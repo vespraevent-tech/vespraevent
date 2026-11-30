@@ -1875,7 +1875,8 @@ const gestionnaire = async (request) => {
       const items = latestById(subs)
         .filter((x) => itemSignatureValid(x, secret))
         .map(({ sig, _submissionId, _created, ...rest }) => rest);
-      return jsonPublic(items);
+      /* avis Google affichés sur l'accueil : gardés 30 min par le réseau de diffusion (économie de crédits : plus de fonction par visite) */
+      return new Response(JSON.stringify(items), { status: 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate', 'netlify-cdn-cache-control': 'public, s-maxage=1800, stale-while-revalidate=21600', 'cache-tag': CACHE_TAG } });
     } catch (e) { console.error(e.message); return jsonPublic([]); }
   }
 
