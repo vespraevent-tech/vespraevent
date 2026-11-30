@@ -2007,11 +2007,13 @@ const gestionnaire = async (request) => {
   /* ── Répartition du stockage : Netlify Blobs (back-office) / Supabase (contenu du site) ──
      GET  /stockage/migrer?action=inventaire&store=X[&depuis=N] : fiches et poids par dossier, côté Supabase (lecture seule, par tranches)
      POST /stockage/migrer {store, depuis}     : recopie dans Netlify Blobs les fiches du back-office stockées dans Supabase
+     GET  /stockage/migrer?action=etat         : mode actuel
+     POST /stockage/migrer {action:'basculer', mode:'hybride'|'supabase'} : bascule (ou retour arrière) immédiat, sans redéploiement
      GET  /stockage/migrer?action=verifier&store=X[&purge=1] : compare les deux côtés ; purge=1 supprime de Blobs les fiches absentes de Supabase
      Rien n'est jamais supprimé de Supabase par cette route. */
   if (path === '/stockage/migrer') {
     try {
-      const { _interne, coteSupabasePrevu } = await import('./_stockage.mjs');
+      const { _interne, coteSupabasePrevu, basculer, modeRoutage } = await import('./_stockage.mjs');
       const action = url.searchParams.get('action') || '';
       const STOCKS = ['vespra-admin-data', 'vespra-auth', 'vespra-clients', 'vespra-media', 'vespra-reviews', 'vespra-sauvegardes', 'vespra-limites', 'vespra-surveillance'];
       if (request.method === 'GET' && action === 'inventaire') {
@@ -2034,8 +2036,14 @@ const gestionnaire = async (request) => {
         }
         return json({ ok: true, store: nom, suivant: fini ? null : depuis, groupes: Object.entries(groupes).map(([d, v]) => ({ dossier: d, fiches: v.n, ko: Math.round(v.octets / 1024), cote: v.cote })) });
       }
+      if (request.method === 'GET' && action === 'etat') return json({ ok: true, hybride: await modeRoutage(), serveur: new Date().toISOString() });
       if (request.method === 'POST') {
         const b = await request.json().catch(() => ({}));
+        if (b.action === 'basculer') {
+          if (b.mode !== 'hybride' && b.mode !== 'supabase') return json({ error: 'mode : hybride ou supabase' }, 400);
+          const v = await basculer(b.mode);
+          return json({ ok: true, hybride: v });
+        }
         const nom = String(b.store || '');
         if (!STOCKS.includes(nom)) return json({ error: 'stockage inconnu' }, 400);
         const cible = blobsVb(nom);
