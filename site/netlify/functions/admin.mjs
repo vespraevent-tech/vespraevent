@@ -328,8 +328,8 @@ async function blobItems(collection) {
     }
     return null;
   };
-  for (let i = 0; i < blobs.length; i += 25) {
-    const lot = await Promise.all(blobs.slice(i, i + 25).map(lire));
+  for (let i = 0; i < blobs.length; i += 80) {
+    const lot = await Promise.all(blobs.slice(i, i + 80).map(lire));
     lot.forEach((x) => { if (x) items.push(x); });
   }
   return { form: { name: collection, blobs: true }, subs: items };
