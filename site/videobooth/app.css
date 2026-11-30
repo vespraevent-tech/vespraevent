@@ -471,3 +471,11 @@ body:not(.mode-seul) #modes{flex:0 0 auto;height:auto;grid-template-rows:auto;al
 body.mode-seul #s-accueil{padding-bottom:clamp(8px,2vh,24px)}
 body.mode-seul.noel-on #s-accueil{padding-bottom:calc(min(15vh,150px) - 2vh)}
 .ecran-tech .noel,.ecran-tech .neige{display:none!important}
+/* dialogues dessinés par la page (le WebView Android n'affiche pas confirm()/alert()) */
+.vb-dlg{position:fixed;inset:0;z-index:99999;background:rgba(5,12,32,.72);display:flex;align-items:center;justify-content:center;padding:24px}
+.vb-dlg-c{max-width:520px;width:100%;background:#fff;color:#14223b;border-radius:18px;padding:26px 26px 20px;box-shadow:0 24px 70px rgba(0,0,0,.45);font:500 17px/1.5 Inter,system-ui,sans-serif}
+.vb-dlg-c p{margin:0 0 20px;white-space:pre-line}
+.vb-dlg-b{display:flex;gap:12px;justify-content:flex-end}
+.vb-dlg-b button{border:0;border-radius:12px;padding:13px 24px;font:700 16px Inter,system-ui,sans-serif;cursor:pointer}
+.vb-dlg-n{background:#eef1f6;color:#14223b}
+.vb-dlg-o{background:#14304f;color:#fff}

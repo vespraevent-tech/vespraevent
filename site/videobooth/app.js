@@ -3,6 +3,24 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  /* ── dialogues dans la page ──
+     Le WebView de l'application Android n'affiche ni confirm() ni alert() : confirm() répondait « non » sans rien montrer, et « Quitter l'application »,
+     « Mettre à jour » ou « Vider » ne faisaient donc rien. Ces fenêtres-ci sont dessinées par la page elle-même. */
+  function dialogue(msg, oui, non) {
+    return new Promise(function (fin) {
+      var f = document.createElement('div'); f.className = 'vb-dlg';
+      var c = document.createElement('div'); c.className = 'vb-dlg-c'; c.setAttribute('role', 'alertdialog');
+      var p = document.createElement('p'); p.textContent = msg; c.appendChild(p);
+      var l = document.createElement('div'); l.className = 'vb-dlg-b';
+      function clore(v) { try { f.remove(); } catch (e) {} fin(v); }
+      if (non) { var bn = document.createElement('button'); bn.type = 'button'; bn.textContent = non; bn.className = 'vb-dlg-n'; bn.onclick = function () { clore(false); }; l.appendChild(bn); }
+      var bo = document.createElement('button'); bo.type = 'button'; bo.textContent = oui; bo.className = 'vb-dlg-o'; bo.onclick = function () { clore(true); }; l.appendChild(bo);
+      c.appendChild(l); f.appendChild(c); document.body.appendChild(f);
+      try { bo.focus(); } catch (e) {}
+    });
+  }
+  function confirmer(msg) { return dialogue(msg, 'Confirmer', 'Annuler'); }
+  function prevenir(msg) { return dialogue(msg, 'OK', null); }
   var CFG0 = { event: '', titre: 'Enregistrer un souvenir', sous: 'Laissez un petit message vidéo de 30 secondes', serveur: '', cle: '', max: 30, cam: '', pin: '0104' };
   function lireCfg() { try { return Object.assign({}, CFG0, JSON.parse(localStorage.getItem('vb-cfg') || '{}')); } catch (e) { return Object.assign({}, CFG0); } }
   function ecrireCfg(c) { try { localStorage.setItem('vb-cfg', JSON.stringify(c)); } catch (e) {} }
@@ -501,7 +519,7 @@ $('b-stop').onclick = arreterRec;
       var svg = qrSvg(v); $('l-qr-img').innerHTML = svg; $('l-qr').hidden = !svg; $('l-mail').parentNode.style.gridTemplateColumns = svg ? '' : '1fr';
       majPanneaux(); montrer('s-livraison'); $('s-livraison').scrollTop = 0; veille();
       synchro();   /* pré-envoi immédiat : l'essentiel de la vidéo part pendant que l'invité scanne ou saisit son e-mail */
-    }).catch(function () { bt.disabled = false; alert('La vidéo n’a pas pu être enregistrée : la mémoire de la tablette est pleine. Prévenez l’équipe.'); });
+    }).catch(function () { bt.disabled = false; prevenir('La vidéo n’a pas pu être enregistrée : la mémoire de la tablette est pleine. Prévenez l’équipe.'); });
   }
   function libererEnAttente() {
     var v = videoEnCours; if (!v) return; videoEnCours = null; v.retenue = false;
@@ -619,7 +637,7 @@ $('b-stop').onclick = arreterRec;
   }
   /* ── état de la tablette, envoyé toutes les 2 minutes au back-office (batterie, vidéos en attente, caméra, micro, place) ── */
   /* mise à jour automatique : si le site propose une version plus récente de l'appli, la tablette se recharge toute seule, uniquement quand elle est sur l'écran d'accueil et ne filme pas */
-  var BUILD = 76;
+  var BUILD = 77;
   function verifierMaj() {
     try {
       if (enregistrement) return;
@@ -781,9 +799,11 @@ $('b-stop').onclick = arreterRec;
     r.onload = function () {
       try {
         var j = JSON.parse(r.result); if (!j || !j.vespraVideobooth || !j.cfg || !Array.isArray(j.cfg.events)) throw new Error('fichier non reconnu');
-        if (!confirm('Remplacer les réglages actuels (' + (cfg.events || []).length + ' événement(s)) par ceux du fichier (' + j.cfg.events.length + ' événement(s)) ? Les vidéos de la tablette ne sont pas touchées.')) return;
-        cfg = Object.assign({}, CFG0, j.cfg); if (!cfg.cle) cfg.cle = ''; ecrireCfg(cfg); appliquerActif(); ouvrirAdmin();
-      } catch (e) { alert('Import impossible : ' + e.message); }
+        confirmer('Remplacer les réglages actuels (' + (cfg.events || []).length + ' événement(s)) par ceux du fichier (' + j.cfg.events.length + ' événement(s)) ? Les vidéos de la tablette ne sont pas touchées.').then(function (ok) {
+          if (!ok) return;
+          cfg = Object.assign({}, CFG0, j.cfg); if (!cfg.cle) cfg.cle = ''; ecrireCfg(cfg); appliquerActif(); ouvrirAdmin();
+        });
+      } catch (e) { prevenir('Import impossible : ' + e.message); }
       self.value = '';
     };
     r.readAsText(f);
@@ -821,21 +841,26 @@ $('b-stop').onclick = arreterRec;
         fetch(baseApi() + '/api/appli/version', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
           if (!j || !j.code) { $('a-ver').textContent = 'Impossible de savoir si une mise à jour existe. Réessayez.'; return; }
           if (j.code <= verInstallee) { $('a-ver').textContent = 'L’application est à jour (version ' + (j.nom || j.code) + ').'; return; }
-          if (confirm('Installer la version ' + (j.nom || j.code) + ' ?\n\nVos réglages et vos vidéos sont conservés. Android va demander de confirmer.')) { $('a-ver').textContent = 'Mise à jour en cours…'; window.VespraAndroid.majApk(baseApi() + '/api/appli/apk'); }
-          else $('a-ver').textContent = 'Version installée : ' + verInstallee + '.';
+          return confirmer('Installer la version ' + (j.nom || j.code) + ' ?\n\nVos réglages et vos vidéos sont conservés. Android va demander de confirmer.').then(function (ok) {
+            if (ok) { $('a-ver').textContent = 'Mise à jour en cours…'; window.VespraAndroid.majApk(baseApi() + '/api/appli/apk'); }
+            else $('a-ver').textContent = 'Version installée : ' + verInstallee + '.';
+          });
         }).catch(function () { $('a-ver').textContent = 'Réseau indisponible. Réessayez.'; });
       };
     }
   } catch (e) {}
-  try { if (window.VespraAndroid && window.VespraAndroid.quitter) { $('adm-quitter').hidden = false; $('a-quitter').onclick = function () { if (confirm('Quitter le vidéobooth ?')) window.VespraAndroid.quitter(); }; } } catch (e) {}
+  try { if (window.VespraAndroid && window.VespraAndroid.quitter) { $('adm-quitter').hidden = false; $('a-quitter').onclick = function () { confirmer('Quitter le vidéobooth ?').then(function (ok) { if (ok) window.VespraAndroid.quitter(); }); }; } } catch (e) {}
   $('a-close').onclick = function () { sauverConnexion(); appliquerActif(); accueil(); synchro(); };
   $('e-retour').onclick = function () { lireEdition(); appliquerActif(); ouvrirAdmin(); };
   $('e-ok').onclick = function () { lireEdition(); appliquerActif(); ouvrirAdmin(); };
   $('e-actif').onclick = function () { lireEdition(); cfg.actif = edite.id; appliquerActif(); sauverConnexion(); accueil(); synchro(); };
   $('e-sup').onclick = function () {
-    if (!edite || !confirm('Supprimer cet événement des réglages ? (les vidéos déjà enregistrées ne sont pas supprimées)')) return;
-    cfg.events = cfg.events.filter(function (x) { return x.id !== edite.id; }); if (cfg.actif === edite.id) cfg.actif = cfg.events[0] ? cfg.events[0].id : '';
-    edite = null; appliquerActif(); ouvrirAdmin();
+    if (!edite) return;
+    confirmer('Supprimer cet événement des réglages ? (les vidéos déjà enregistrées ne sont pas supprimées)').then(function (ok) {
+      if (!ok || !edite) return;
+      cfg.events = cfg.events.filter(function (x) { return x.id !== edite.id; }); if (cfg.actif === edite.id) cfg.actif = cfg.events[0] ? cfg.events[0].id : '';
+      edite = null; appliquerActif(); ouvrirAdmin();
+    });
   };
   $('a-sync').onclick = function () {
     if (!(cfg.jeton || cfg.cle)) { noterMsg('aucune session ouverte : ouvrez une session pour envoyer'); return majEtat(); }
@@ -850,7 +875,7 @@ $('b-stop').onclick = arreterRec;
   };
   $('a-export').onclick = function () {
     toutes().then(function (l) {
-      if (!l.length) return alert('Aucune vidéo en attente.');
+      if (!l.length) return prevenir('Aucune vidéo en attente.');
       var csv = ['fichier;prenom;nom;email;evenement;date'].concat(l.map(function (v) { return [v.fichier, v.prenom, v.nom, v.email, v.event, v.cree].map(function (x) { return '"' + String(x || '').replace(/"/g, '""') + '"'; }).join(';'); })).join('\r\n');
       var tel = function (blob, nom) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
       tel(new Blob(['﻿' + csv], { type: 'text/csv' }), 'contacts-videobooth.csv');
@@ -865,11 +890,15 @@ $('b-stop').onclick = arreterRec;
       var poids = env.reduce(function (t, v) { return t + ((v.blob && v.blob.size) || 0); }, 0);
       var mo = poids >= 1073741824 ? (poids / 1073741824).toFixed(2) + ' Go' : Math.round(poids / 1048576) + ' Mo';
       if (!env.length) { $('a-vider-r').textContent = 'Aucune vidéo envoyée à supprimer' + (att ? ' (' + att + ' pas encore envoyée' + (att > 1 ? 's' : '') + ', conservée' + (att > 1 ? 's' : '') + ')' : '') + '.'; return; }
-      if (!confirm('Supprimer de la tablette ' + env.length + ' vidéo' + (env.length > 1 ? 's' : '') + ' déjà envoyée' + (env.length > 1 ? 's' : '') + ' (' + mo + ') ?\n\nElles restent sur le serveur selon la durée de conservation de la session.' + (att ? '\n' + att + ' vidéo' + (att > 1 ? 's' : '') + ' pas encore envoyée' + (att > 1 ? 's sont' : ' est') + ' conservée' + (att > 1 ? 's' : '') + '.' : '') + '\n\nPensez à avoir exporté ce dont vous avez besoin : il n’y a pas de retour en arrière.')) return;
-      if (!confirm('Dernière confirmation : supprimer ' + env.length + ' vidéo' + (env.length > 1 ? 's' : '') + ' de la tablette ?')) return;
-      var suite = Promise.resolve();
-      env.forEach(function (v) { suite = suite.then(function () { return retirer(v.id); }); });
-      suite.then(function () { $('a-vider-r').textContent = env.length + ' vidéo' + (env.length > 1 ? 's supprimées' : ' supprimée') + ' de la tablette.'; majEtat(); majStock(); }).catch(function (e) { $('a-vider-r').textContent = 'Échec : ' + (e && e.message || 'erreur'); });
+      confirmer('Supprimer de la tablette ' + env.length + ' vidéo' + (env.length > 1 ? 's' : '') + ' déjà envoyée' + (env.length > 1 ? 's' : '') + ' (' + mo + ') ?\n\nElles restent sur le serveur selon la durée de conservation de la session.' + (att ? '\n' + att + ' vidéo' + (att > 1 ? 's' : '') + ' pas encore envoyée' + (att > 1 ? 's sont' : ' est') + ' conservée' + (att > 1 ? 's' : '') + '.' : '') + '\n\nPensez à avoir exporté ce dont vous avez besoin : il n’y a pas de retour en arrière.').then(function (ok) {
+        if (!ok) return;
+        return confirmer('Dernière confirmation : supprimer ' + env.length + ' vidéo' + (env.length > 1 ? 's' : '') + ' de la tablette ?').then(function (ok2) {
+          if (!ok2) return;
+        var suite = Promise.resolve();
+        env.forEach(function (v) { suite = suite.then(function () { return retirer(v.id); }); });
+        suite.then(function () { $('a-vider-r').textContent = env.length + ' vidéo' + (env.length > 1 ? 's supprimées' : ' supprimée') + ' de la tablette.'; majEtat(); majStock(); }).catch(function (e) { $('a-vider-r').textContent = 'Échec : ' + (e && e.message || 'erreur'); });
+        });
+      });
     });
   };
 
@@ -993,7 +1022,7 @@ $('b-stop').onclick = arreterRec;
     }).catch(function () { $('sm-ok').disabled = false; $('sm-err').textContent = 'Pas de réseau : réessayez.'; });
   };
   $('sm-in').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('sm-ok').click(); });
-  $('a-chsess').onclick = function () { if (!confirm('Fermer la session en cours et en choisir une autre ? Les vidéos déjà enregistrées restent sur la tablette.')) return; try { localStorage.removeItem('vb-sess'); sessionStorage.setItem('vb-manuel', '1'); } catch (e) {} cfg.session = null; cfg.jeton = ''; appliquerActif(); if (accesStocke()) listerSessions(); else versAcces(); };
+  $('a-chsess').onclick = function () { confirmer('Fermer la session en cours et en choisir une autre ? Les vidéos déjà enregistrées restent sur la tablette.').then(function (ok) { if (!ok) return; try { localStorage.removeItem('vb-sess'); sessionStorage.setItem('vb-manuel', '1'); } catch (e) {} cfg.session = null; cfg.jeton = ''; appliquerActif(); if (accesStocke()) listerSessions(); else versAcces(); }); };
   /* tablette allumée toute la journée : rechargement discret (écran d'accueil, personne en train d'enregistrer) au bout de 8 h,
      pour repartir d'une mémoire propre et récupérer les mises à jour de l'appli */
   var debutPage = Date.now();
