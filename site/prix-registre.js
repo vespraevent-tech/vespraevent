@@ -658,7 +658,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "cabine-telephonique",
     "n": "Cabine téléphonique",
     "v": "",
-    "p": 60,
+    "p": 80,
     "pg": "produit-cabine-telephonique.html",
     "vi": -1,
     "ci": "p31",
@@ -677,10 +677,19 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "cabine-telephonique-opt-2",
     "n": "Cabine téléphonique",
     "v": "Option : Vidéobooth intégré dans la cabine",
-    "p": 180,
+    "p": 210,
     "pg": "produit-cabine-telephonique.html",
     "opt": 1,
     "champ": "optionVideobooth"
+  },
+  {
+    "i": "cabine-telephonique-opt-3",
+    "n": "Cabine téléphonique",
+    "v": "Option : Livre d'or audio dans la cabine",
+    "p": 35,
+    "pg": "produit-cabine-telephonique.html",
+    "opt": 1,
+    "champ": "optionLivre"
   },
   {
     "i": "livre-d-or-audio-opt-2",
@@ -695,7 +704,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "livre-d-or-audio-opt-3",
     "n": "Livre d'or audio",
     "v": "Option : Cabine téléphonique seule",
-    "p": 60,
+    "p": 80,
     "pg": "produit-livre-or-audio.html",
     "opt": 1,
     "champ": "optionCabine"
@@ -713,7 +722,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "livre-d-or-audio-opt-5",
     "n": "Livre d'or audio",
     "v": "Option : Vidéobooth Premium",
-    "p": 240,
+    "p": 290,
     "pg": "produit-livre-or-audio.html",
     "opt": 1,
     "champ": "optionVbPrem"
@@ -732,7 +741,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "videobooth-2",
     "n": "Vidéobooth",
     "v": "Premium · cabine blanche",
-    "p": 240,
+    "p": 290,
     "pg": "produit-videobooth.html",
     "vi": 1,
     "ci": "p46",
@@ -742,7 +751,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "videobooth-3",
     "n": "Vidéobooth",
     "v": "Premium · cabine rouge",
-    "p": 240,
+    "p": 290,
     "pg": "produit-videobooth.html",
     "vi": 1,
     "ci": "p46",
@@ -2648,7 +2657,7 @@ window.VESPRA_PRODUITS = [
       "Animations",
       "Décoration"
     ],
-    "desc": "Cabine à portes vitrées, blanche ou rouge, en décor. Pour les messages vidéo et l'écran tactile : le Vidéobooth premium, 240 € avec la cabine.",
+    "desc": "Cabine à portes vitrées, blanche ou rouge, en décor. Pour les messages vidéo et l'écran tactile : le Vidéobooth premium, 290 € avec la cabine.",
     "img": "cabine-decor-blanche.webp",
     "imgCat": "cabine-decor-blanche.webp",
     "page": "produit-cabine-telephonique.html",
@@ -2682,7 +2691,7 @@ window.VESPRA_PRODUITS = [
       "Photobooth et Vidéobooth",
       "Animations"
     ],
-    "desc": "Livre d'or vidéo avec écran tactile. Standard 190 € (sans cabine) ou Premium 240 € dans une cabine téléphonique rouge ou blanche.",
+    "desc": "Livre d'or vidéo avec écran tactile. Standard 190 € (sans cabine) ou Premium 290 € dans une cabine téléphonique rouge ou blanche.",
     "img": "videobooth-standard.webp",
     "imgCat": "videobooth-standard.webp",
     "page": "produit-videobooth.html",

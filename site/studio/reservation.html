@@ -1220,9 +1220,9 @@ var P=[
   ['Panneau de direction','animation',40,['Standard'],'Panneau dir.'],
   ['Livre d\'or audio','animation',35,['Standard'],'Livre d\'or'],
   ['Cabine téléphonique','animation',null,['Blanche','Rouge'],'Cabine',
-    {'Blanche':60,'Rouge':60}],
+    {'Blanche':80,'Rouge':80}],
   ['Vidéobooth','photobooth',null,['Standard','Premium · cabine blanche','Premium · cabine rouge'],'Vidéobooth',
-    {'Standard':190,'Premium · cabine blanche':240,'Premium · cabine rouge':240}],
+    {'Standard':190,'Premium · cabine blanche':290,'Premium · cabine rouge':290}],
   ['Néon lumineux','animation',20,['Standard'],'Néon'],
   ['Baby-foot','animation',50,['Standard'],'Baby-foot'],
   ['Machine à étincelles froides','animation',null,['1 machine','2 machines'],'Étincelles',
@@ -5499,10 +5499,11 @@ var PK_COULEURS = [['Rose',0],['Bleu',0],['Blanc',0],['Rouge',0],['Jaune',10],['
 var PK_OPT = {
   cadre:   {nom:'Cadre photo', label:'Cadre photo personnalisable', prix:20},
   deguis:  {nom:'Déguisement', label:'Lot de déguisement', prix:20},
-  cabine:  {nom:'Cabine téléphonique', label:'Cabine téléphonique décor', prix:60},
+  cabine:  {nom:'Cabine téléphonique', label:'Cabine téléphonique décor', prix:80},
   vbstd:   {nom:'Vidéobooth Standard', label:'Vidéobooth Standard', prix:190},
-  vbprem:  {nom:'Vidéobooth Premium', label:'Vidéobooth Premium (avec cabine)', prix:240},
-  vbint:   {nom:'Vidéobooth intégré dans la cabine', label:'Vidéobooth intégré dans la cabine', prix:180},
+  vbprem:  {nom:'Vidéobooth Premium', label:'Vidéobooth Premium (avec cabine)', prix:290},
+  vbint:   {nom:'Vidéobooth intégré dans la cabine', label:'Vidéobooth intégré dans la cabine', prix:210},
+  livrecab:{nom:"Livre d'or audio dans la cabine", label:"Livre d'or audio dans la cabine", prix:35},
   neon:    {nom:'Néon lumineux', label:'Néon lumineux', prix:20},
   usb:     {nom:'Clé USB', label:'Clé USB', prix:10},
   b3x3:    {nom:'Barnum 3x3m', label:'Barnum 3×3 m', prix:60},
@@ -5549,7 +5550,7 @@ OPTIONS_PRODUIT['Buvette 4x4m']=[PK_OPT.install,PK_OPT.guir10,PK_OPT.guir20];
 OPTIONS_PRODUIT['Pack Vespra 180 à 250 personnes']=[PK_OPT.microFil,PK_OPT.microSF,PK_OPT.fumeeUp];
 ['Jeux de lumières Ibiza 4 spots','Jeux de lumières Eurolite','Boule à facettes'].forEach(function(n){OPTIONS_PRODUIT[n]=[PK_OPT.fumeeOpt,PK_OPT.fumeeM,PK_OPT.fumeeS,PK_OPT.fumeeP];});
 OPTIONS_PRODUIT["Livre d'or audio"]=[PK_OPT.cabine];
-['Cabine téléphonique','Cabine téléphonique audio / vidéo','Cabine téléphonique audio','Cabine téléphonique vidéo','Cabine téléphonique blanche','Cabine téléphonique rouge','Cabine téléphonique en bois blanc'].forEach(function(n){OPTIONS_PRODUIT[n]=(n==='Cabine téléphonique'||/blanche|rouge|bois/.test(n))?[PK_OPT.vbint,PK_OPT.neon]:[PK_OPT.neon];});
+['Cabine téléphonique','Cabine téléphonique audio / vidéo','Cabine téléphonique audio','Cabine téléphonique vidéo','Cabine téléphonique blanche','Cabine téléphonique rouge','Cabine téléphonique en bois blanc'].forEach(function(n){OPTIONS_PRODUIT[n]=(n==='Cabine téléphonique'||/blanche|rouge|bois/.test(n))?[PK_OPT.livrecab,PK_OPT.vbint,PK_OPT.neon]:[PK_OPT.neon];});
 OPTIONS_PRODUIT['Vidéobooth']=[PK_OPT.usb,PK_OPT.neon];
 OPTIONS_PRODUIT['Guirlande lumineuse']=[PK_OPT.b3x3,PK_OPT.b4x8,PK_OPT.b6x10,PK_OPT.tente10,PK_OPT.tente14,PK_OPT.tenteet,PK_OPT.buvette];
 OPTIONS_PRODUIT['Néon lumineux']=[];
@@ -7120,7 +7121,7 @@ if(true){
    'panneau-direction':{p:['Panneau de direction']},'fontaine-cocktail':{p:['Fontaine à cocktail']},'citroen-traction':{p:['Citroën Traction']},'ford-mustang':{p:['Ford Mustang']},'machine-glacons':{p:['Machine à glaçons']},
    'chateau-gonflable-1':{p:['Mini château gonflable crocodile']},'chateau-gonflable-2':{p:['Château gonflable Safari']},'chateau-gonflable-3':{p:['Château gonflable Dino World']},'chateau-gonflable-4':{p:['Château gonflable Summer Party']},
    'panneau-de-bienvenue':{p:['Panneau de bienvenue']},'livre-d-or-audio':{p:["Livre d'or audio"],o:['livreor']},
-   'cabine-telephonique':{v:[['Cabine téléphonique','Blanche'],['Cabine téléphonique','Rouge']],o:['cabine']},'cabine-telephonique-opt-1':{p:['Néon lumineux'],o:['neon']},'cabine-telephonique-opt-2':{o:['vbint']},
+   'cabine-telephonique':{v:[['Cabine téléphonique','Blanche'],['Cabine téléphonique','Rouge']],o:['cabine']},'cabine-telephonique-opt-1':{p:['Néon lumineux'],o:['neon']},'cabine-telephonique-opt-2':{o:['vbint']},'cabine-telephonique-opt-3':{o:['livrecab']},
    'livre-d-or-audio-opt-2':{p:['Néon lumineux'],o:['neon']},'livre-d-or-audio-opt-3':{o:['cabine']},'livre-d-or-audio-opt-4':{o:['vbstd']},'livre-d-or-audio-opt-5':{o:['vbprem']},
    'videobooth-1':{v:[['Vidéobooth','Standard']],o:['vbstd']},'videobooth-2':{v:[['Vidéobooth','Premium · cabine blanche']],o:['vbprem']},'videobooth-3':{v:[['Vidéobooth','Premium · cabine rouge']]},
    'videobooth-opt-1':{p:['Néon lumineux'],o:['neon']},'videobooth-opt-2':{o:['usb']},'neon-lumineux':{p:['Néon lumineux'],o:['neon']},

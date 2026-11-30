@@ -6708,7 +6708,7 @@ function materielListe(d){
         }
       }catch(e){}
       /* anciennes demandes de la cabine audio / vidéo : le site écrivait « Cabine téléphonique vidéo (rouge) ».
-         Le nom ressemblait à la cabine seule (60 €) : on le rattache à la bonne fiche, avec sa formule. */
+         Le nom ressemblait à la cabine seule (80 €) : on le rattache à la bonne fiche, avec sa formule. */
       try{
         const mcab = /^cabine t[ée]l[ée]phonique\s+(audio|vid[ée]o)\b(?!\s*\/)\s*(?:\(\s*(blanche|rouge)\s*\))?\s*(.*)$/i.exec(String(nom).trim());
         if(mcab){
@@ -10004,7 +10004,7 @@ const PAGES_SITE = [
   ['produit-panneau-bienvenue.html','Fiche — Panneau de bienvenue'],
   ['produit-panneau-direction.html','Fiche — Panneau de direction'], ['produit-fontaine-cocktail.html','Fiche — Fontaine à cocktail'], ['produit-citroen-traction.html','Fiche — Citroën Traction'], ['produit-ford-mustang.html','Fiche — Ford Mustang'],
   ['produit-cornhole.html','Fiche — Cornhole'], ['produit-palet-breton.html','Fiche — Palet breton'], ['produit-puissance-4-geant.html','Fiche — Puissance 4 géant'], ['produit-passe-trappe.html','Fiche — Passe-trappe'],
-  ['produit-cabine-telephonique.html','Fiche — Cabine téléphonique (60 €)'],
+  ['produit-cabine-telephonique.html','Fiche — Cabine téléphonique (80 €)'],
   ['produit-videobooth.html','Fiche — Vidéobooth'],
   ['article-cabine-telephonique-video.html','Article — Livre d\'or vidéo'],
   ['produit-neon-lumineux.html','Fiche — Néon lumineux'],
