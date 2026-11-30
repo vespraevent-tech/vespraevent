@@ -10,6 +10,7 @@
 - Positionnement : haut de gamme / premium. Pas d'éléments qui font « cheap » (promos agressives, gros boutons, croix énormes, listes déroulantes basiques).
 
 ## Livraison
+- **RÈGLE (30/11/2026) : ne JAMAIS publier sur Netlify de sa propre initiative.** Chaque déploiement consomme des crédits Netlify de Thomas (il a épuisé les siens en une journée). Travailler en local, tester en local, committer, puis demander « je publie ? » et regrouper TOUS les changements en UN seul déploiement, uniquement sur son accord explicite. Les zips (`/tmp/claude-0/vespra-site-vNNNN.zip`) restent la solution de secours.
 - Site statique dans `site/`. Depuis le 25/11/2026, Thomas a autorisé Claude à publier lui-même : outil MCP Netlify `deploy-site` (siteId `1c257de3-2d43-4a2d-891c-a0e4758e4961`), puis lancer la commande `npx @netlify/mcp …` qu'il renvoie depuis `site/`, avec `NODE_USE_ENV_PROXY=1`. Vérifier ensuite `https://www.vespraevent.fr/api/version` et tester en réel. Les zips (`/tmp/claude-0/vespra-site-vNNNN.zip`) restent en secours.
 - Vidéos du site : Cloudflare R2 (préfixe `site-medias/`), servies par `/videos/<nom>`, envoyées par l'onglet Vidéos du back-office ou par l'API `/api/admin/medias` (morceaux de 3 Mo assemblés par deux).
 - Fonctions Netlify dans `site/netlify/functions/`.
