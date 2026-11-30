@@ -2090,9 +2090,14 @@ const gestionnaire = async (request) => {
         const { blobs } = await cible.list();
         for (const x of blobs) presentes.add(normaliser(x.key));
         const manquantes = [...attendues.keys()].filter((k) => !presentes.has(k));
-        const enTrop = [...presentes].filter((k) => !attendues.has(k) && !(nom === 'vespra-media' && k.startsWith('uploads/')));
+        /* ne concerne que les fiches destinées à Blobs ; les copies périmées du contenu du site restent sans effet (jamais lues) */
+        const enTrop = [...presentes].filter((k) => !attendues.has(k) && !coteSupabasePrevu(nom, k) && !k.startsWith('_ancien/'));
         let supprimees = 0;
-        if (purge) for (const k of enTrop) { await cible.delete(k); supprimees++; }
+        /* purge=1 : rien n'est effacé, les fiches en trop sont mises de côté sous « _ancien/… » (elles ne réapparaissent plus dans les listes) */
+        if (purge) for (const k of enTrop) {
+          const v = await cible.getWithMetadata(k, { type: 'arrayBuffer' });
+          if (v) { await cible.set('_ancien/' + k, v.data, v.metadata && Object.keys(v.metadata).length ? { metadata: v.metadata } : undefined); await cible.delete(k); supprimees++; }
+        }
         const parDossier = {}; for (const k of enTrop) { const d = k.split('/')[0]; parDossier[d] = (parDossier[d] || 0) + 1; }
         return json({ ok: manquantes.length === 0, store: nom, parDossier, tousEnTrop: url.searchParams.get('tout') === '1' ? enTrop : undefined, attendues: attendues.size, presentesBlobs: presentes.size, manquantes: manquantes.slice(0, 30), nbManquantes: manquantes.length, enTrop: enTrop.slice(0, 30), nbEnTrop: enTrop.length, supprimees });
       }
