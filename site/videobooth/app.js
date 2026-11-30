@@ -619,7 +619,7 @@ $('b-stop').onclick = arreterRec;
   }
   /* ── état de la tablette, envoyé toutes les 2 minutes au back-office (batterie, vidéos en attente, caméra, micro, place) ── */
   /* mise à jour automatique : si le site propose une version plus récente de l'appli, la tablette se recharge toute seule, uniquement quand elle est sur l'écran d'accueil et ne filme pas */
-  var BUILD = 75;
+  var BUILD = 76;
   function verifierMaj() {
     try {
       if (enregistrement) return;
@@ -855,6 +855,21 @@ $('b-stop').onclick = arreterRec;
       var tel = function (blob, nom) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nom; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
       tel(new Blob(['﻿' + csv], { type: 'text/csv' }), 'contacts-videobooth.csv');
       l.forEach(function (v, i) { setTimeout(function () { tel(v.blob, v.fichier); }, 600 * (i + 1)); });
+    });
+  };
+
+  /* ── vider la tablette : ne supprime QUE les vidéos déjà reçues par le serveur (envoyées) ; une vidéo pas encore envoyée n'est jamais touchée ── */
+  $('a-vider').onclick = function () {
+    toutes().then(function (l) {
+      var env = l.filter(function (v) { return v.envoye && !v.complement && !v.retenue; }), att = l.length - env.length;
+      var poids = env.reduce(function (t, v) { return t + ((v.blob && v.blob.size) || 0); }, 0);
+      var mo = poids >= 1073741824 ? (poids / 1073741824).toFixed(2) + ' Go' : Math.round(poids / 1048576) + ' Mo';
+      if (!env.length) { $('a-vider-r').textContent = 'Aucune vidéo envoyée à supprimer' + (att ? ' (' + att + ' pas encore envoyée' + (att > 1 ? 's' : '') + ', conservée' + (att > 1 ? 's' : '') + ')' : '') + '.'; return; }
+      if (!confirm('Supprimer de la tablette ' + env.length + ' vidéo' + (env.length > 1 ? 's' : '') + ' déjà envoyée' + (env.length > 1 ? 's' : '') + ' (' + mo + ') ?\n\nElles restent sur le serveur selon la durée de conservation de la session.' + (att ? '\n' + att + ' vidéo' + (att > 1 ? 's' : '') + ' pas encore envoyée' + (att > 1 ? 's sont' : ' est') + ' conservée' + (att > 1 ? 's' : '') + '.' : '') + '\n\nPensez à avoir exporté ce dont vous avez besoin : il n’y a pas de retour en arrière.')) return;
+      if (!confirm('Dernière confirmation : supprimer ' + env.length + ' vidéo' + (env.length > 1 ? 's' : '') + ' de la tablette ?')) return;
+      var suite = Promise.resolve();
+      env.forEach(function (v) { suite = suite.then(function () { return retirer(v.id); }); });
+      suite.then(function () { $('a-vider-r').textContent = env.length + ' vidéo' + (env.length > 1 ? 's supprimées' : ' supprimée') + ' de la tablette.'; majEtat(); majStock(); }).catch(function (e) { $('a-vider-r').textContent = 'Échec : ' + (e && e.message || 'erreur'); });
     });
   };
 
