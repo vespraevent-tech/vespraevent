@@ -947,6 +947,8 @@ window.togglePanneauDescription=togglePanneauDescription;
 
 window.ppApercu=function(){};
 window.addToCartProduct=function(){
+  var deja=getCart().reduce(function(n,i){return i.id==='p49'?n+(i.qty||1):n;},0);
+  if(deja>=3){alert('Les 3 fontaines à cocktail sont déjà dans votre devis.');return;}
   window.addToCart({id:'p49',name:'Fontaine à cocktail',price:50,img:'fontaine-cocktail.webp'});
 };
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ppApercu);
