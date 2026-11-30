@@ -110,7 +110,8 @@ public class MainActivity extends Activity {
             @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (r.isForMainFrame()) {
                     horsLigne = true; pageHorsLigne = true;
-                    v.loadDataWithBaseURL(null, PAGE_HORS_LIGNE, "text/html", "utf-8", null);
+                    String detail = Build.VERSION.SDK_INT >= 23 ? (e.getErrorCode() + " · " + e.getDescription()) : "";
+                    v.loadDataWithBaseURL(null, PAGE_HORS_LIGNE.replace("%DETAIL%", detail.replace("<", "")), "text/html", "utf-8", null);
                     tempo.removeCallbacks(reessayer); tempo.postDelayed(reessayer, 5000);   /* nouvelle tentative toute seule, jusqu'au retour du réseau */
                 }
             }
@@ -274,5 +275,5 @@ public class MainActivity extends Activity {
     @Override public void onBackPressed() { }
     @Override protected void onDestroy() { tempo.removeCallbacksAndMessages(null); web.destroy(); super.onDestroy(); }
 
-    private static final String PAGE_HORS_LIGNE = "<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><body style=\"margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;background:#fff;color:#0C0F14;text-align:center\"><h1 style='font-size:26px;margin:0 0 10px'>Pas de connexion</h1><p style='color:#646D7C;margin:0'>Vérifiez le Wi-Fi de la tablette. Nouvelle tentative automatique…</p></body>";
+    private static final String PAGE_HORS_LIGNE = "<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><body style=\"margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;background:#fff;color:#0C0F14;text-align:center\"><h1 style='font-size:26px;margin:0 0 10px'>Pas de connexion</h1><p style='color:#646D7C;margin:0'>Vérifiez la connexion de la tablette (Wi-Fi ou 4G). Nouvelle tentative automatique…</p><p style='color:#9aa3b2;margin:18px 0 0;font-size:13px'>%DETAIL%</p></body>";
 }
