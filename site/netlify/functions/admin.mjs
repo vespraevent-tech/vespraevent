@@ -2005,7 +2005,7 @@ const gestionnaire = async (request) => {
      aucun contenu sensible ; elle vérifie simplement que les stores
      persistants sont accessibles depuis la Function. */
   /* ── Répartition du stockage : Netlify Blobs (back-office) / Supabase (contenu du site) ──
-     GET  /stockage/migrer?action=inventaire   : fiches et poids par stockage et dossier, côté Supabase (lecture seule)
+     GET  /stockage/migrer?action=inventaire&store=X[&depuis=N] : fiches et poids par dossier, côté Supabase (lecture seule, par tranches)
      POST /stockage/migrer {store, depuis}     : recopie dans Netlify Blobs les fiches du back-office stockées dans Supabase
      GET  /stockage/migrer?action=verifier&store=X[&purge=1] : compare les deux côtés ; purge=1 supprime de Blobs les fiches absentes de Supabase
      Rien n'est jamais supprimé de Supabase par cette route. */
@@ -2015,21 +2015,24 @@ const gestionnaire = async (request) => {
       const action = url.searchParams.get('action') || '';
       const STOCKS = ['vespra-admin-data', 'vespra-auth', 'vespra-clients', 'vespra-media', 'vespra-reviews', 'vespra-sauvegardes', 'vespra-limites', 'vespra-surveillance'];
       if (request.method === 'GET' && action === 'inventaire') {
-        const groupes = {}; const LOT = 200;
-        for (let depart = 0; depart < 80000; depart += LOT) {
-          const r = await _interne.rest(`kv?select=store,key,texte,octets&order=store,key&limit=${LOT}&offset=${depart}`);
+        /* par tranches (limite de durée d'une fonction) : rappeler avec &depuis=<suivant> jusqu'à suivant = null */
+        const nom = String(url.searchParams.get('store') || '');
+        if (!STOCKS.includes(nom)) return json({ error: 'stockage inconnu' }, 400);
+        let depuis = Math.max(0, Number(url.searchParams.get('depuis')) || 0); const t0 = Date.now(); let fini = false;
+        const groupes = {};
+        while (Date.now() - t0 < 15000) {
+          const r = await _interne.rest(`kv?store=eq.${encodeURIComponent(nom)}&select=key,texte,octets&order=key&limit=40&offset=${depuis}`);
           const l = await r.json();
           for (const x of l) {
             const parts = String(x.key).split('/');
             const dossier = parts.slice(0, parts[0] === 'espace' || parts[0] === 'historique' ? 2 : 1).join('/');
-            const g = (groupes[x.store + ' · ' + dossier] ||= { n: 0, octets: 0, cote: coteSupabasePrevu(x.store, x.key) ? 'Supabase' : 'Blobs' });
+            const g = (groupes[dossier] ||= { n: 0, octets: 0, cote: coteSupabasePrevu(nom, x.key) ? 'Supabase' : 'Blobs' });
             g.n++; g.octets += (x.texte ? Buffer.byteLength(x.texte) : 0) + (x.octets ? Math.floor(x.octets.length * 0.75) : 0);
           }
-          if (l.length < LOT) break;
+          depuis += l.length;
+          if (l.length < 40) { fini = true; break; }
         }
-        const liste = Object.entries(groupes).map(([k, v]) => ({ dossier: k, fiches: v.n, ko: Math.round(v.octets / 1024), cote: v.cote })).sort((a, b) => b.ko - a.ko);
-        const somme = (c) => liste.filter((x) => x.cote === c).reduce((t, x) => t + x.ko, 0);
-        return json({ ok: true, koSupabaseGarde: somme('Supabase'), koVersBlobs: somme('Blobs'), liste });
+        return json({ ok: true, store: nom, suivant: fini ? null : depuis, groupes: Object.entries(groupes).map(([d, v]) => ({ dossier: d, fiches: v.n, ko: Math.round(v.octets / 1024), cote: v.cote })) });
       }
       if (request.method === 'POST') {
         const b = await request.json().catch(() => ({}));
