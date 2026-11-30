@@ -60,6 +60,7 @@ public class MainActivity extends Activity {
     private boolean horsLigne = false;
     private boolean pageHorsLigne = false;   /* vrai tant que l'écran « Pas de connexion » est affiché : c'est lui, et non horsLigne, qui commande les nouvelles tentatives */
     private final Handler tempo = new Handler(Looper.getMainLooper());
+    private android.net.ConnectivityManager.NetworkCallback reseau;
     private final Runnable reessayer = new Runnable() {
         @Override public void run() { if (pageHorsLigne && web != null) { web.loadUrl(ADRESSE); tempo.postDelayed(this, 6000); } }
     };
@@ -132,6 +133,18 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 23) requestPermissions(new String[]{ Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO }, CODE_PERMISSIONS);
         if (b != null) web.restoreState(b); else web.loadUrl(ADRESSE);
         inviterApplicationAccueil();
+        /* au démarrage de la tablette, le réseau (Wi-Fi ou 4G) arrive parfois après l'application : dès qu'il est là, la page se recharge toute seule */
+        try {
+            final android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (cm != null && Build.VERSION.SDK_INT >= 24) {
+                reseau = new android.net.ConnectivityManager.NetworkCallback() {
+                    @Override public void onAvailable(android.net.Network n) {
+                        runOnUiThread(new Runnable() { @Override public void run() { if (pageHorsLigne && web != null) web.loadUrl(ADRESSE); } });
+                    }
+                };
+                cm.registerDefaultNetworkCallback(reseau);
+            }
+        } catch (Exception e) { }
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] p, int[] res) {
@@ -295,7 +308,9 @@ public class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
     /* le retour de la tablette ne quitte pas le vidéobooth (les invités ne le ferment pas par erreur) */
     @Override public void onBackPressed() { }
-    @Override protected void onDestroy() { tempo.removeCallbacksAndMessages(null); web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() {
+        try { if (reseau != null) ((android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE)).unregisterNetworkCallback(reseau); } catch (Exception e) { }
+        tempo.removeCallbacksAndMessages(null); web.destroy(); super.onDestroy(); }
 
     private static final String PAGE_HORS_LIGNE = "<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><body style=\"margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;background:#fff;color:#0C0F14;text-align:center\"><h1 style='font-size:26px;margin:0 0 10px'>Pas de connexion</h1><p style='color:#646D7C;margin:0'>Vérifiez la connexion de la tablette (Wi-Fi ou 4G). Nouvelle tentative automatique…</p><p style='color:#9aa3b2;margin:18px 0 0;font-size:13px'>%DETAIL%</p></body>";
 }
