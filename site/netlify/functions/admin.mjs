@@ -2713,6 +2713,22 @@ const gestionnaire = async (request) => {
     const g = await vbGalEcrire(videoStore(), e, m.slice(0, 40));
     return json({ ok: true, mdp: g ? g.mdp : '' });
   }
+  /* vidéos téléchargées par l'organisation : on retient la date pour ne proposer ensuite que les nouvelles */
+  if (path === '/videobooth/telecharge' && request.method === 'POST') {
+    try {
+      const st = videoStore();
+      let body = {}; try { body = await request.json(); } catch {}
+      const ids = (Array.isArray(body.ids) ? body.ids : []).map((x) => String(x || '').replace(/[^A-Za-z0-9_-]/g, '')).filter(Boolean).slice(0, 500);
+      const quand = new Date().toISOString(); let n = 0;
+      for (let i = 0; i < ids.length; i += 20) {
+        await Promise.all(ids.slice(i, i + 20).map(async (id) => {
+          const m = await st.get('meta/' + id, { type: 'json' }).catch(() => null);
+          if (!m) return; m.dlLe = quand; await st.setJSON('meta/' + id, m); n++;
+        }));
+      }
+      return json({ ok: true, n, quand });
+    } catch (e) { return json({ error: 'Marquage impossible : ' + e.message }, 500); }
+  }
   if (path === '/videobooth' || path === '/videobooth/video') {
     try {
       const st = videoStore();

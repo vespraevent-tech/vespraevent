@@ -29,7 +29,8 @@ const CORS = {
 const rep = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', ...CORS } });
 const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const GARDE_JOURS = 7;   /* chaque vidéo est supprimée du site (Cloudflare) au bout de 7 jours, sauf durée plus longue choisie sur la session */
+const GARDE_JOURS = 7;      /* durée minimale réglable sur une session */
+const GARDE_DEFAUT = 30;    /* sans réglage : chaque vidéo reste 30 jours sur le site (Cloudflare) ; la galerie annonce « 30 jours » aux organisateurs */
 const SANS_NOM = '(sans nom d’événement)';   /* nom affiché dans le back-office pour une vidéo sans événement */
 const PJ_MAX = 25 * 1024 * 1024;   /* au-delà, la limite d'un e-mail (≈ 40 Mo une fois encodé) serait dépassée */
 const idOk = (s) => /^[A-Za-z0-9_-]{6,60}$/.test(s || '');
@@ -50,15 +51,22 @@ export { noter };
 /* passage quotidien (fonction planifiée) : supprime les vidéos de plus de 7 jours, même si aucune nouvelle vidéo n'arrive */
 export async function nettoyerMaintenant() {
   const st = store();
-  const vieilles = await lireMetas(st, perimee);
+  const vieilles = await lirePerimees(st);
   for (const m of vieilles) { await binSupprimer(st, 'video/' + m.id); await st.delete('meta/' + m.id).catch(() => {}); }
   return vieilles.length;
 }
 
 /* durée de conservation propre à chaque vidéo (réglée sur la session au moment de l'enregistrement) */
-/* durée de conservation : 7 jours par défaut (la vidéo reste jointe à l'e-mail de l'invité) */
-const gardeJours = (m) => { const n = Math.round(Number(m && m.garde) || 0); return n > 0 ? Math.min(730, Math.max(GARDE_JOURS, n)) : GARDE_JOURS; };
-const perimee = (m) => gardeJours(m) > 0 && Date.parse(m.cree) < Date.now() - gardeJours(m) * 86400000;
+/* durée de conservation : celle de la vidéo (réglée sur la session à l'enregistrement) ou, si plus longue, celle que la session porte aujourd'hui ; 30 jours sans réglage.
+   Un réglage modifié plus tard dans le back-office ne raccourcit jamais une vidéo déjà reçue. */
+const gardeJours = (m, ses) => { const n = Math.max(Math.round(Number(m && m.garde) || 0), Math.round(Number(ses && ses.conserv) || 0)); return n > 0 ? Math.min(730, Math.max(GARDE_JOURS, n)) : GARDE_DEFAUT; };
+const perimee = (m, ses) => Date.parse(m.cree) < Date.now() - gardeJours(m, ses) * 86400000;
+/* fiches périmées, en tenant compte de la durée de conservation actuelle de chaque session */
+async function lirePerimees(st) {
+  const ses = await sessionsLire(st).catch(() => []);
+  const par = new Map((ses || []).map((e) => [labelSession(e), e]));
+  return lireMetas(st, (m) => perimee(m, par.get(m.event)));
+}
 /* lecture des fiches en parallèle, par paquets : des milliers de vidéos restent lisibles en quelques secondes */
 export async function lireMetas(st, filtre) {
   const { blobs } = await st.list({ prefix: 'meta/' });
@@ -75,7 +83,7 @@ async function nettoyer(st) {
     const dern = await st.get('etat/nettoyage', { type: 'json' }).catch(() => null);
     if (dern && Date.now() - Date.parse(dern.date) < 6 * 3600e3) return;
     await st.setJSON('etat/nettoyage', { date: new Date().toISOString() });
-    const vieilles = await lireMetas(st, perimee);
+    const vieilles = await lirePerimees(st);
     for (const m of vieilles) { await binSupprimer(st, 'video/' + m.id); await st.delete('meta/' + m.id).catch(() => {}); }
   } catch (e) { console.error('Videobooth : nettoyage impossible', e.message); }
 }
@@ -119,7 +127,7 @@ const appareilConnu = (request, m, type) => { const sec = lireCookie(request, no
    (sinon l'invité qui ouvre sa vidéo pendant l'envoi de l'e-mail perdrait sa reconnaissance et verrait « Vidéo protégée »). */
 export async function metaEcrireSure(st, m) {
   const f = await st.get('meta/' + m.id, { type: 'json' }).catch(() => null);
-  if (f) for (const k of ['appQr', 'appQrLe', 'appMail', 'appMailLe', 'scanne']) if (f[k] !== undefined) m[k] = f[k];
+  if (f) for (const k of ['appQr', 'appQrLe', 'appMail', 'appMailLe', 'scanne', 'dlLe']) if (f[k] !== undefined) m[k] = f[k];
   await st.setJSON('meta/' + m.id, m);
 }
 async function lierAppareil(st, m, type) {
@@ -211,7 +219,7 @@ const visible = (e) => e.actif !== false && (!e.fin || e.fin >= aujourdhuiParis(
 const carte = (e) => ({ id: e.id, nom: e.nom, date: e.date, prot: !!e.mdp });
 /* ce que la tablette reçoit d'une session (à l'ouverture, puis régulièrement : une modification du back-office arrive seule sur la tablette) */
 const vueSession = (ses) => ({ id: ses.id, nom: ses.nom, date: ses.date, label: labelSession(ses), titre: ses.titre, sous: ses.sous, max: ses.max, format: ses.format, noel: ses.noel, cadrage: ses.cadrage, qui: ses.qui, quiSous: ses.quiSous, qualite: ses.qualite, garde: ses.garde, choixFormat: ses.choixFormat !== false,
-  conserv: ses.conserv || GARDE_JOURS, type: ses.type || 'autre', modeQ: !!ses.modeQ, modeP: !!ses.modeP, heureP: ses.heureP || '23:00', qs: ses.qs || [], qp: ses.qp || [], secQ: ses.secQ || 0, merciOrga: ses.merciOrga || '', orgaOn: ses.orgaOn === true || ses.orgaOn === false ? ses.orgaOn : null, amb: AMBIANCES.includes(ses.amb) ? ses.amb : (ses.amb === 'nuit' ? 'noir' : 'blanc'), fond: ses.fond || '', accent: ses.accent || '', ori: ORIENTATIONS.includes(ses.ori) ? ses.ori : 'auto', police: POLICES.includes(ses.police) ? ses.police : 'elegante', textes: ses.textes || {} });
+  conserv: ses.conserv || GARDE_DEFAUT, type: ses.type || 'autre', modeQ: !!ses.modeQ, modeP: !!ses.modeP, heureP: ses.heureP || '23:00', qs: ses.qs || [], qp: ses.qp || [], secQ: ses.secQ || 0, merciOrga: ses.merciOrga || '', orgaOn: ses.orgaOn === true || ses.orgaOn === false ? ses.orgaOn : null, amb: AMBIANCES.includes(ses.amb) ? ses.amb : (ses.amb === 'nuit' ? 'noir' : 'blanc'), fond: ses.fond || '', accent: ses.accent || '', ori: ORIENTATIONS.includes(ses.ori) ? ses.ori : 'auto', police: POLICES.includes(ses.police) ? ses.police : 'elegante', textes: ses.textes || {} });
 export { envoyerMail, jeton, jetonMail, jetonEvt, GARDE_JOURS, gardeJours, visible, galLire, galEcrire, genMdp, accesLire, accesEcrire, sessionsLire, sessionsEcrire, labelSession };
 
 const SECURITE = {

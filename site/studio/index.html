@@ -2040,7 +2040,8 @@ html body .modal-actions .btn.btn-corbeille:hover{background:#FEF2F2!important}
         <div class="actions-bar" style="margin-left:auto;padding-top:0;border:0">
           <button class="btn btn-ghost" id="vbRetour" onclick="vbOuvrir('')" hidden>‹ Tous les événements</button>
           <button class="btn btn-ghost" id="vbReglages" onclick="vbReglagesOuvrir()" hidden>Réglages de la session</button>
-          <button class="btn btn-ghost" id="vbZip" onclick="vbToutTelecharger()" hidden>Tout télécharger (.zip)</button>
+          <button class="btn btn-ghost" id="vbBtnZip" onclick="vbToutTelecharger()" hidden>Tout télécharger (.zip)</button>
+          <button class="btn btn-ghost" id="vbZipRe" onclick="vbToutTelecharger(true)" hidden>Tout retélécharger</button>
           <button class="btn btn-ghost" id="vbVider" onclick="vbViderEvenement()" hidden style="color:#b03a2a">Vider les vidéos</button>
           <button class="btn btn-ghost" id="vbLien" onclick="vbLienPartage()" hidden>Partager la galerie</button>
           <button class="btn btn-ghost" id="vbRelancer" onclick="vbRelancerEchecs()" hidden>Renvoyer les e-mails non partis</button>
@@ -2836,7 +2837,7 @@ function vbFormSession(){
     f('nom','Nom de l’événement',e.nom,'Mariage Sylvie')+f('date','Date affichée',e.date,'21 novembre')+
     '<label class="f">Type d’événement<select id="vs-type" onchange="vbTypeChange(this)">'+[['autre','Autre / soirée'],['mariage','Mariage'],['entreprise','Entreprise'],['anniversaire','Anniversaire']].map(o=>'<option value="'+o[0]+'"'+((e.type||'autre')===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'+
     f('fin','Dernier jour (la session disparaît ensuite de la tablette)',e.fin,'','date')+
-    f('conserv','Suppression des vidéos du site après… jours (7 par défaut, 7 minimum)',e.conserv||7,'7','number')+
+    f('conserv','Suppression des vidéos du site après… jours (30 par défaut, 7 minimum)',e.conserv||30,'30','number')+
     '<div class="plein ligne">'+sw('vs-actif',e.actif!==false)+'<span>Session ouverte sur la tablette</span></div>'+
     '<div class="plein ligne">'+sw('vs-prot',prot,"document.getElementById('vs-mdpbloc').style.display=this.checked?'':'none';if(this.checked&&!document.getElementById('vs-mdp').value)document.getElementById('vs-mdp').value=vbMdp()")+'<span>Protéger cette session par un mot de passe</span></div>'+
     '<div class="plein" id="vs-mdpbloc" style="'+(prot?'':'display:none')+'">'+f('mdp','Mot de passe de la session',e.mdp,'')+'</div>',nouveau);
@@ -3116,7 +3117,7 @@ function vbRendre(){
   const mo=vbMo;
   const ses=VBCFG.sessions||[];
   const sesDe=nom=>ses.findIndex(e=>vbLabel(e)===nom);
-  document.getElementById('vbRetour').hidden=!VBEVT; document.getElementById('vbZip').hidden=!VBEVT; document.getElementById('vbLien').hidden=!VBEVT; document.getElementById('vbSous').style.display=VBEVT?'none':'';
+  document.getElementById('vbRetour').hidden=!VBEVT; document.getElementById('vbBtnZip').hidden=!VBEVT; vbMajBoutonsZip(); document.getElementById('vbLien').hidden=!VBEVT; document.getElementById('vbSous').style.display=VBEVT?'none':'';
   const vid=document.getElementById('vbVider'); if(vid) vid.hidden=!VBEVT;
   const rg=document.getElementById('vbReglages'); if(rg) rg.hidden=!(VBEVT&&sesDe(VBEVT)>=0);
   if(!VBEVT){
@@ -3149,15 +3150,15 @@ function vbRendre(){
   document.getElementById('vbRelancer').hidden=!l.some(vbMailKo);
   const poids=l.reduce((t,v)=>t+(v.octets||0),0);
   z.innerHTML=vbJauge(false)+'<div class="hint" style="margin-bottom:10px">'+l.length+' vidéo'+(l.length>1?'s':'')+' · '+mo(poids)+'</div>'+(l.length?'':'<div class="hint" style="padding:18px 0">Aucune vidéo pour cet événement pour l’instant. Elles apparaîtront ici dès que la tablette les enverra.</div>')+'<div style="display:flex;flex-direction:column;gap:10px">'+
-  l.map(v=>{const d=new Date(v.cree);const ok=v.mail==='envoye';const j=Math.max(0,(Number(v.garde)||0)-Math.floor((Date.now()-d)/86400000));
+  l.map(v=>{const d=new Date(v.cree);const ok=v.mail==='envoye';const j=Math.max(0,(Number(v.garde)>0?Number(v.garde):30)-Math.floor((Date.now()-d)/86400000));
     const btn='class="btn btn-ghost" style="text-decoration:none;padding:7px 12px;font-size:13px"';
     return '<div style="background:#fff;border:1px solid #e6e1d6;border-radius:12px;padding:14px 16px">'+
       '<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><b style="font-size:15px">'+vbEsc(v.prenom)+' '+vbEsc(v.nom)+(v.pour==='autre'?' <span style="font-weight:500;color:#6b7280">→ pour '+vbEsc(v.dest||'une autre personne')+'</span>':'')+(v.mode?' <span style="font-weight:600;font-size:12px;color:#8a5a00;background:#fdf0d5;border-radius:999px;padding:2px 9px">'+(v.mode==='piquantes'?'Questions piquantes':'Boîte à questions')+'</span>':'')+'</b>'+(v.son!=null&&v.son<3?'<span style="color:#b03a2a;font-size:12.5px;font-weight:700">⚠ son très faible</span>':'')+
       (v.email||v.mail!=='aucun'?'<span style="color:'+((ok||v.scanne)?'#3d6e36':'#b03a2a')+';font-weight:600;font-size:13px">'+(ok?'E-mail envoyé'+(v.pj?' (vidéo jointe)':' (lien)'):(v.mail==='attente'?'E-mail en cours d’envoi':'E-mail non parti'+(v.mailErreur?' — '+vbEsc(v.mailErreur):'')))+'</span>':'<span style="color:#6b7280;font-weight:600;font-size:13px">Aucun e-mail demandé</span>')+'</div>'+(v.scanne?'<div style="color:#3d6e36;font-size:12.5px;font-weight:600;margin-top:2px">✓ Vidéo déjà récupérée par QR code ('+new Date(v.scanne).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+')'+(ok?'':' : l’e-mail n’est plus nécessaire')+'</div>':'')+
       (v.email?'<div style="color:#4a5565;font-size:13.5px;margin-top:2px;word-break:break-all">'+(v.pour==='autre'?'Envoyée à : ':'')+vbEsc(v.email)+'</div>':'<div style="color:#8a8f98;font-size:13px;margin-top:2px">L’invité n’a pas donné d’adresse : il pouvait récupérer sa vidéo par QR code, et les organisateurs reçoivent toutes les vidéos.</div>')+
       (v.autres||[]).map(a=>'<div style="font-size:13px;margin-top:2px;word-break:break-all;color:'+(a.mail==='envoye'?'#3d6e36':'#b03a2a')+'">Aussi envoyée à '+vbEsc(a.dest||'')+' ('+vbEsc(a.email)+') — '+(a.mail==='envoye'?'envoyé':(a.mail==='attente'?'en cours':'non parti'+(a.mailErreur?' : '+vbEsc(a.mailErreur):'')))+'</div>').join('')+
-      '<div style="color:#8a8f98;font-size:12.5px;margin-top:2px">'+d.toLocaleDateString('fr-FR')+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+' · '+mo(v.octets||0)+' · '+(Number(v.garde)>0?'supprimée du site dans '+j+' j':'conservée jusqu’à votre suppression')+'</div>'+
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a '+btn+' href="/api/admin/videobooth/video?id='+encodeURIComponent(v.id)+'" download>Télécharger</a><button '+btn+' onclick="vbRenvoyer(\''+v.id+'\')">Renvoyer l’e-mail</button><button '+btn+' onclick="vbSupprimer(\''+v.id+'\')">Supprimer</button></div></div>';}).join('')+'</div>';
+      '<div style="color:#8a8f98;font-size:12.5px;margin-top:2px">'+d.toLocaleDateString('fr-FR')+' à '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+' · '+mo(v.octets||0)+' · '+(v.dlLe?'<span style="color:#3d6e36;font-weight:600">✓ téléchargée le '+new Date(v.dlLe).toLocaleDateString('fr-FR')+'</span> · ':'')+'supprimée du site dans '+j+' j'+'</div>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a '+btn+' href="/api/admin/videobooth/video?id='+encodeURIComponent(v.id)+'" download onclick="setTimeout(()=>vbMarquer([\''+v.id+'\']).then(vbRendre),1500)">Télécharger</a><button '+btn+' onclick="vbRenvoyer(\''+v.id+'\')">Renvoyer l’e-mail</button><button '+btn+' onclick="vbSupprimer(\''+v.id+'\')">Supprimer</button></div></div>';}).join('')+'</div>';
 }
 function vbReglagesOuvrir(){ const i=(VBCFG.sessions||[]).findIndex(e=>vbLabel(e)===VBEVT); if(i>=0) vbSessEdit(i); }
 async function vbViderEvenement(){
@@ -3189,10 +3190,28 @@ async function vbRelancerEchecs(){
   showToast(ok+' sur '+l.length+' e-mail'+(l.length>1?'s':'')+' envoyé'+(ok>1?'s':''), ok!==l.length);
   await vbCharger();
 }
-function vbScript(src){ return new Promise((ok,ko)=>{ if(window.vbZip) return ok(); const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>ko(new Error('Chargement impossible')); document.head.appendChild(s); }); }
-async function vbToutTelecharger(){
-  const l=VB.filter(v=>vbNomEvt(v)===VBEVT).sort((a,b)=>String(a.cree).localeCompare(String(b.cree))); if(!l.length) return;
-  const b=document.getElementById('vbZip'), txt=b.textContent; b.disabled=true;
+function vbScript(src){ return new Promise((ok,ko)=>{ if(typeof window.vbZip==='function') return ok(); const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>ko(new Error('Chargement impossible')); document.head.appendChild(s); }); }
+/* libellés des boutons de téléchargement : on ne propose par défaut que les vidéos pas encore téléchargées */
+function vbMajBoutonsZip(){
+  const bz=document.getElementById('vbBtnZip'), br=document.getElementById('vbZipRe'); if(!bz||!br) return;
+  const l=VB.filter(v=>vbNomEvt(v)===VBEVT), nouv=l.filter(v=>!v.dlLe).length, deja=l.length-nouv;
+  bz.textContent=deja&&l.length?(nouv?'Télécharger les nouvelles vidéos ('+nouv+')':'Tout est déjà téléchargé'):'Tout télécharger (.zip)';
+  br.hidden=!(VBEVT&&deja&&nouv);
+}
+async function vbMarquer(ids){
+  try{ const r=await api('/videobooth/telecharge',{method:'POST',body:JSON.stringify({ids})}); const q=(r&&r.quand)||new Date().toISOString(); VB.forEach(v=>{ if(ids.includes(v.id)) v.dlLe=q; }); }catch(e){}
+}
+async function vbToutTelecharger(refaire){
+  const toutes=VB.filter(v=>vbNomEvt(v)===VBEVT).sort((a,b)=>String(a.cree).localeCompare(String(b.cree))); if(!toutes.length) return;
+  let l=refaire===true?toutes:toutes.filter(v=>!v.dlLe);
+  if(refaire===true&&toutes.some(v=>v.dlLe)&&!confirm('Retélécharger les '+toutes.length+' vidéos, y compris celles déjà téléchargées ?')) return;
+  if(!l.length){
+    const der=toutes.map(v=>v.dlLe).filter(Boolean).sort().pop();
+    if(!confirm('Les '+toutes.length+' vidéos de cet événement ont déjà été téléchargées'+(der?' (dernier téléchargement le '+new Date(der).toLocaleDateString('fr-FR')+')':'')+'.\n\nVoulez-vous quand même tout télécharger à nouveau ?')) return;
+    l=toutes;
+  }
+  const ignorees=toutes.length-l.length;
+  const b=document.getElementById('vbBtnZip'); b.disabled=true;
   /* par archives de 30 vidéos : une seule archive de plusieurs centaines de vidéos saturerait la mémoire du navigateur */
   const LOT=30, nb=Math.ceil(l.length/LOT), base=(VBEVT.replace(/[\\/:*?"<>|]+/g,' ').trim()||'videos');
   try{
@@ -3207,11 +3226,12 @@ async function vbToutTelecharger(){
       }
       const z=await vbZip(f), a=document.createElement('a'); a.href=URL.createObjectURL(z);
       a.download=base+(nb>1?' - partie '+(p+1)+' sur '+nb:'')+'.zip'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);
+      await vbMarquer(part.map(v=>v.id));   /* marquées seulement une fois l'archive créée */
       await new Promise(r=>setTimeout(r,1200));
     }
-    showToast(nb>1?nb+' archives téléchargées ('+l.length+' vidéos)':'Archive téléchargée ('+l.length+' vidéo'+(l.length>1?'s':'')+')');
+    showToast((nb>1?nb+' archives téléchargées ('+l.length+' vidéos)':'Archive téléchargée ('+l.length+' vidéo'+(l.length>1?'s':'')+')')+(ignorees?' · '+ignorees+' déjà téléchargée'+(ignorees>1?'s':'')+' ignorée'+(ignorees>1?'s':''):''));
   }catch(e){ showToast('Échec : '+e.message,true); }
-  b.disabled=false; b.textContent=txt;
+  b.disabled=false; vbRendre();
 }
 async function vbLienPartage(){
   try{
