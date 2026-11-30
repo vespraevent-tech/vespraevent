@@ -2132,7 +2132,7 @@ const gestionnaire = async (request) => {
         }
       }));
       const ok = Object.values(stores).every(x => x.ok);
-      const rep = { ok, provider: stockageActif() === 'supabase' ? 'Supabase' : 'Netlify Blobs', stores };
+      const rep = { ok, provider: stockageActif() === 'supabase' ? 'Netlify Blobs (back-office) + Supabase (contenu du site)' : 'Netlify Blobs', stores };
       if (ok) globalThis.__etatStockage = { t: Date.now(), rep };
       return json(rep);
     } catch (e) {

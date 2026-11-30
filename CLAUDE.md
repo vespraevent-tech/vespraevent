@@ -12,7 +12,9 @@
 ## Livraison
 - Site statique dans `site/`. Depuis le 25/11/2026, Thomas a autorisé Claude à publier lui-même : outil MCP Netlify `deploy-site` (siteId `1c257de3-2d43-4a2d-891c-a0e4758e4961`), puis lancer la commande `npx @netlify/mcp …` qu'il renvoie depuis `site/`, avec `NODE_USE_ENV_PROXY=1`. Vérifier ensuite `https://www.vespraevent.fr/api/version` et tester en réel. Les zips (`/tmp/claude-0/vespra-site-vNNNN.zip`) restent en secours.
 - Vidéos du site : Cloudflare R2 (préfixe `site-medias/`), servies par `/videos/<nom>`, envoyées par l'onglet Vidéos du back-office ou par l'API `/api/admin/medias` (morceaux de 3 Mo assemblés par deux).
-- Fonctions Netlify dans `site/netlify/functions/`, stockage Netlify Blobs.
+- Fonctions Netlify dans `site/netlify/functions/`.
+- Stockage (depuis le 30/11/2026, mode « hybride » dans `_stockage.mjs`, interrupteur en base `_system/routage`) : Netlify Blobs = tout le back-office et les données clients (réservations, demandes, clients, devis, comptes, avis, sauvegardes, justificatifs) ; Supabase = uniquement le contenu du site (produits, textes, thème, images `uploads/`, blog, salles, prestataires…) ; Cloudflare R2 = vidéos et photos (vidéos supprimées à 7 jours, voir `videobooth-nettoyage.mjs`). Outil : `/api/admin/stockage/migrer` (état, vérifier, basculer `hybride`/`supabase`). Retour arrière immédiat : `{action:'basculer',mode:'supabase'}`.
+- Offre −10 % : 5 produits DIFFÉRENTS (un produit compte une fois, quelle que soit la quantité ou la formule).
 - Back-office : `site/studio/`. Appli des bornes photobooth : `site/photobooth/app/` + appli Windows `photobooth-windows/` (mise à jour via `node photobooth-windows/publier-maj.js`).
 - Vidéobooth (tablette) : `site/videobooth/`.
 - Secrets : jamais dans le code ni la conversation (variables d'environnement Netlify).
