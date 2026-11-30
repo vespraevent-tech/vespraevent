@@ -144,7 +144,19 @@
     mode = m; var brut = m === 'questions' ? (cfg.qs || []).slice() : (m === 'piquantes' ? (cfg.qp || []).slice() : []);
     /* une question peut avoir sa propre durée : « Votre meilleure anecdote ? (15 s) » */
     dureesQ = []; questionsMode = brut.map(function (q) { var x = /\s*\((\d{1,3})\s*s\)\s*$/i.exec(String(q)); dureesQ.push(x ? Math.min(120, Math.max(3, +x[1])) : 0); return x ? String(q).slice(0, x.index) : String(q); });
-    formatInvite = null; majFormat(); invite = null; ouvrirCam();
+    /* mémoire de la tablette : on ne fait jamais filmer un invité si sa vidéo ne pourra pas être gardée (il la perdrait après l'avoir tournée) */
+    var lancer = function () { formatInvite = null; majFormat(); invite = null; ouvrirCam(); };
+    try {
+      if (navigator.storage && navigator.storage.estimate) {
+        navigator.storage.estimate().then(function (e) {
+          var libre = (e.quota || 0) - (e.usage || 0);
+          if (e.quota && libre < 300 * 1048576) prevenir('La mémoire de la tablette est presque pleine (' + Math.max(0, Math.round(libre / 1048576)) + ' Mo libres) : impossible de filmer pour le moment. Prévenez l’équipe.');
+          else lancer();
+        }).catch(lancer);
+        return;
+      }
+    } catch (e) {}
+    lancer();
   }
   /* durée de l'enregistrement : celle de la session, allongée si les questions demandent plus de temps (secondes par question réglées dans le back-office) */
   function dureesQuestions() {      /* secondes de chaque question : la sienne, sinon celle de la session, sinon répartition automatique */
@@ -238,7 +250,7 @@
       var a = s.getAudioTracks()[0]; if (!a) { micEtat = 'absent'; return; }
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       if (!audioCtx) audioCtx = new AC(); if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
-      analyseur = audioCtx.createAnalyser(); analyseur.fftSize = 512; audioCtx.createMediaStreamSource(new MediaStream([a])).connect(analyseur);
+      analyseur = audioCtx.createAnalyser(); analyseur.fftSize = 2048; audioCtx.createMediaStreamSource(new MediaStream([a])).connect(analyseur);
       micEtat = 'ok'; niveauMax = 0;
     } catch (e) {}
   }
@@ -424,9 +436,15 @@
   };
   /* qualité choisie sur la session : haute 3,5 Mbit/s, standard 2,5, économique 1,8 (vidéos plus légères, moins de stockage et de données mobiles) */
   /* débit vidéo : standard 10 Mbit/s (net en 1080 × 1920), haute 16, économique 5 */
-  function debitVideo() { return { eco: 5000000, haute: 16000000 }[cfg.qualite] || 10000000; }
+  function debitVideo() {
+    var d = { eco: 5000000, haute: 16000000 }[cfg.qualite] || 10000000;
+    /* fichier plafonné à ~150 Mo : au-delà, le site (60 morceaux de 4 Mo, mémoire de la fonction) ne pourrait pas l'assembler → la vidéo resterait bloquée sur la tablette */
+    try { var cap = Math.floor(150e6 * 8 / Math.max(5, dureeMax())); if (cap < d) d = Math.max(2000000, cap); } catch (e) {}
+    return d;
+  }
   function demarrer() {
     morceaux = []; blobFinal = null; mime = meilleurMime(); niveauMax = 0;
+    try { if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(function () {}); } catch (e) {}   /* le mesureur de son redémarre au geste de l'invité */
     var pisteV = cv.captureStream(30).getVideoTracks();
     /* « detail » : l'encodeur garde la finesse de l'image (visages, textes) plutôt que de la sacrifier */
     pisteV.forEach(function (t) { try { t.contentHint = 'detail'; } catch (e) {} });
@@ -438,7 +456,7 @@
       dureeRec = Math.max(1, Math.round((Date.now() - t0) / 1000));
       enregistrement = false; clearInterval(minuteur);
       blobFinal = new Blob(morceaux, { type: mime.split(';')[0] });
-      sonNiveau = Math.round(niveauMax * 100); var faible = sonNiveau < 3;
+      sonNiveau = Math.round(niveauMax * 100); var faible = sonNiveau < 3 && !(audioCtx && audioCtx.state !== 'running');   /* mesureur arrêté = inconnu : pas de fausse alerte (le son est bien enregistré) */
       $('son-alerte').hidden = !faible; $('son-alerte').textContent = faible ? 'On ne vous entend pas bien. Parlez un peu plus fort, plus près de la tablette, puis recommencez.' : ''; if (faible) nbSilence++;
       arreterCam(); revoir();
     };
@@ -637,7 +655,7 @@ $('b-stop').onclick = arreterRec;
   }
   /* ── état de la tablette, envoyé toutes les 2 minutes au back-office (batterie, vidéos en attente, caméra, micro, place) ── */
   /* mise à jour automatique : si le site propose une version plus récente de l'appli, la tablette se recharge toute seule, uniquement quand elle est sur l'écran d'accueil et ne filme pas */
-  var BUILD = 78;
+  var BUILD = 79;
   function verifierMaj() {
     try {
       if (enregistrement) return;
