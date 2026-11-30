@@ -9754,9 +9754,9 @@ function openNoticeModal(page){
    de retrouver son adresse côté serveur. */
 /* Une photo de téléphone ou d'appareil fait vite 5 à 10 Mo : trop lourd pour
    l'envoi (limite de 6 Mo côté serveur) et inutile pour le site. Les images
-   volumineuses sont réduites (2000 px de large au plus) avant l'envoi. */
+   volumineuses sont réduites (2400 px de large au plus) avant l'envoi. */
 async function reduireImage(fichier){
-  const LIMITE = 3*1024*1024;            /* cible : bien sous les 6 Mo du serveur */
+  const LIMITE = 4*1024*1024;            /* cible : sous les 6 Mo du serveur */
   const TROP_GROS = 5*1024*1024;         /* au-delà, un envoi tel quel échouerait */
   if(!/^image\//.test(fichier.type)) return fichier;
   /* petite image légère : rien à faire (les GIF/SVG animés ne sont pas retouchés) */
@@ -9768,8 +9768,8 @@ async function reduireImage(fichier){
     return fichier;
   }
   try{
-    let max = 2000, blob = null;
-    for(const q of [0.88, 0.78, 0.68, 0.58]){
+    let max = 2400, blob = null;
+    for(const q of [0.92, 0.85, 0.78, 0.68, 0.58]){
       const ech = Math.min(1, max / Math.max(bmp.width, bmp.height));
       const c = document.createElement('canvas');
       c.width = Math.max(1, Math.round(bmp.width * ech)); c.height = Math.max(1, Math.round(bmp.height * ech));
