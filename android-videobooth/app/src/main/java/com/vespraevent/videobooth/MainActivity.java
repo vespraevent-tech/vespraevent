@@ -234,6 +234,19 @@ public class MainActivity extends Activity {
         } catch (Exception e) { message("Mise à jour impossible : " + e.getMessage()); }
     }
 
+    /* Mode kiosque complet : seulement si l'appli est « propriétaire de l'appareil » (activé une fois par adb).
+       Barre d'état, boutons Retour / Accueil / Récents, menu d'extinction : tout est bloqué, le tactile fonctionne. */
+    private void verrouillerKiosque() {
+        try {
+            android.app.admin.DevicePolicyManager dpm = (android.app.admin.DevicePolicyManager) getSystemService(DEVICE_POLICY_SERVICE);
+            if (dpm == null || !dpm.isDeviceOwnerApp(getPackageName())) return;
+            android.content.ComponentName cn = new android.content.ComponentName(this, AdminReceiver.class);
+            dpm.setLockTaskPackages(cn, new String[]{ getPackageName() });
+            if (Build.VERSION.SDK_INT >= 28) dpm.setLockTaskFeatures(cn, android.app.admin.DevicePolicyManager.LOCK_TASK_FEATURE_NONE);
+            if (!epingle()) startLockTask();
+        } catch (Exception e) { }
+    }
+
     private boolean epingle() {
         try { return ((ActivityManager) getSystemService(ACTIVITY_SERVICE)).getLockTaskModeState() != ActivityManager.LOCK_TASK_MODE_NONE; }
         catch (Exception e) { return false; }
@@ -254,6 +267,7 @@ public class MainActivity extends Activity {
             }
             return;
         }
+        verrouillerKiosque();
         if (Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
             WindowInsetsController c = getWindow().getInsetsController();
