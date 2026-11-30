@@ -648,14 +648,32 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
       <div class="prod-from-label" id="fromLab">Prix</div>
       <div class="prod-price-main" id="prodPriceDisplay">35 € <small>/ événement</small></div><div class="prod-duree" style="font-size:12px;color:var(--g2);margin-top:4px">Retrait possible le vendredi, retour le lundi.</div>
 
-<div id="blocOptCab" class="prod-option-install" style="margin:0 0 18px;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
+<div class="prod-variants">
+        <div class="prod-variants-label">Choisissez votre formule</div>
+        <button class="prod-vbtn active" onclick="selectVariant(this,'Seul',35)" data-price="35">
+          <span class="prod-vbtn-name">Seul</span>
+          <span class="prod-vbtn-sub">Le téléphone vintage, que vous installez où vous voulez</span>
+          <span class="prod-vbtn-price">35 €</span>
+        </button>
+        <button class="prod-vbtn" onclick="selectVariant(this,'Dans sa cabine téléphonique',115)" data-price="115">
+          <span class="prod-vbtn-name">Dans sa cabine téléphonique</span>
+          <span class="prod-vbtn-sub">Une vraie cabine en bois (2,60 m de haut), rouge ou blanche. Livraison et montage obligatoires, sur devis</span>
+          <span class="prod-vbtn-price">115 €</span>
+        </button>
+      </div>
+<div id="blocCouleurLO" style="display:none;align-items:center;gap:8px;margin:0 0 6px;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1)">Couleur</span><button type="button" class="col-chip on" data-c="blanche" onclick="setCouleurLO('blanche')">Blanche</button><button type="button" class="col-chip" data-c="rouge" onclick="setCouleurLO('rouge')">Rouge</button></div>
+<div id="blocOptCab" class="prod-option-install" style="margin:18px 0;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
   <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1);margin-bottom:10px">Options</div>
-  <label class="fo-card prod-option-check" style="margin-bottom:0" onmouseout="updateOptionBorder(this)">
-    <input type="checkbox" id="optionCabLO" onchange="majOptions()">
-    <span><strong>Livre d'or audio dans sa cabine téléphonique</strong><br><span class="fo-sub">Une vraie cabine en bois (2,60 m de haut), blanche ou rouge, qui accueille le téléphone. Livraison et montage obligatoires, selon la distance.</span></span>
-    <span class="fo-prix" data-p="optionCabine">115&nbsp;€<br><small style="font-weight:400;color:var(--g2)">au total</small></span>
+  <label class="fo-card prod-option-check" style="margin-bottom:8px" onmouseout="updateOptionBorder(this)">
+    <input type="checkbox" id="optionUsb" onchange="majOptions()">
+    <span><strong>Clé USB</strong><br><span class="fo-sub">Tous les messages vocaux de vos invités sur une clé USB, remise après l'événement.</span></span>
+    <span class="fo-prix">+&nbsp;10&nbsp;€</span>
   </label>
-  <div id="blocCouleurLO" style="display:none;align-items:center;gap:8px;margin:12px 0 0;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1)">Couleur</span><button type="button" class="col-chip on" data-c="blanche" onclick="setCouleurLO('blanche')">Blanche</button><button type="button" class="col-chip" data-c="rouge" onclick="setCouleurLO('rouge')">Rouge</button></div>
+  <label class="fo-card prod-option-check" style="margin-bottom:0" onmouseout="updateOptionBorder(this)">
+    <input type="checkbox" id="optionNeon" onchange="majOptions()">
+    <span><strong>Néon lumineux</strong><br><span class="fo-sub">Il signale le coin messages. Le texte est celui du néon «&nbsp;Laisser un message&nbsp;».</span></span>
+    <span class="fo-prix">+&nbsp;20&nbsp;€</span>
+  </label>
 </div>
 <div id="blocVoirVB" style="margin:0 0 18px;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
   <p style="margin:0 0 10px;font-size:13px;color:var(--g2)">Pour un livre d'or vidéo (livre d'or audio inclus) :</p>
@@ -998,20 +1016,22 @@ window.allerCabine=function(couleur){
   var u={video:'produit-videobooth.html&c='}[CHOIX];
   if(u) location.href=u+couleur;
 };
-var PRIX_BASE_LO = 35;
+var CAB=false, COUL_LO='blanche';
 function prixOpt(champ, defaut){
   return (window.VESPRA_OPT ? window.VESPRA_OPT(champ, defaut) : defaut);
 }
-var COUL_LO='blanche';
+function prixFormule(){
+  var b=document.querySelector('.prod-vbtn.active'); var v=b?parseFloat(b.getAttribute('data-price')):0;
+  return isFinite(v)&&v>0 ? v : 35;
+}
 window.setCouleurLO=function(c){
   COUL_LO=c;
   document.querySelectorAll('#blocCouleurLO .col-chip').forEach(function(b){b.classList.toggle('on',b.dataset.c===c);});
-  window.majOptions();
 };
-function cabChoix(){ var c=document.getElementById('optionCabLO'); return c&&c.checked?'cabine':''; }
 function optionsLO(){
   var liste = [];
-  if (cabChoix()==='cabine') liste.push({champ:'optionCabine', nom:'Cabine téléphonique décor ('+COUL_LO+')', prix:prixOpt('optionCabine',80)});
+  if (document.getElementById('optionUsb') && document.getElementById('optionUsb').checked) liste.push({champ:'optionUsb', nom:"Clé USB", prix:prixOpt('optionUsb',10)});
+  if (document.getElementById('optionNeon') && document.getElementById('optionNeon').checked) liste.push({champ:'optionNeon', nom:"néon lumineux", prix:prixOpt('optionNeon',20)});
   return liste;
 }
 window.updateOptionBorder = function (el){
@@ -1021,27 +1041,35 @@ window.updateOptionBorder = function (el){
 };
 var updateOptionBorder = window.updateOptionBorder;
 window.majOptions = function(){
-  var cc=cabChoix(), bc=document.getElementById('blocCouleurLO');
-  if(bc) bc.style.display=(cc==='cabine')?'flex':'none';
-    document.querySelectorAll('#blocOptCab [data-p]').forEach(function(e){var v=prixOpt(e.getAttribute('data-p'),null); if(v!==null) e.innerHTML='+&nbsp;'+v+'&nbsp;€';});
-  ['optionCabLO'].forEach(function(id){
-    var cb = document.getElementById(id);
-    if (cb) updateOptionBorder(cb.closest('label'));
-  });
-  var base = (typeof window.VESPRA_PRIX_BASE === 'number') ? window.VESPRA_PRIX_BASE : PRIX_BASE_LO;
-  var total = base + optionsLO().reduce(function(t,o){return t+o.prix;}, 0);
+  var bc=document.getElementById('blocCouleurLO'); if(bc) bc.style.display=CAB?'flex':'none';
+  ['optionUsb','optionNeon'].forEach(function(id){ var cb = document.getElementById(id); if (cb) updateOptionBorder(cb.closest('label')); });
+  var total = prixFormule() + optionsLO().reduce(function(t,o){return t+o.prix;}, 0);
   var aff = document.getElementById('prodPriceDisplay');
   if (aff) aff.innerHTML = total + ' € <small>/ événement</small>';
   var lab = document.getElementById('fromLab'); if (lab) lab.textContent = optionsLO().length ? 'Total' : 'Prix';
 };
+window.selectVariant=function(btn,label,price){
+  document.querySelectorAll('.prod-vbtn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  CAB = /cabine/i.test(label);
+  window.majOptions();
+};
+(function(){
+  var m=/[?&]c=(rouge|blanche)/.exec(location.search); if(m) window.setCouleurLO(m[1]);
+  if(/[?&]f=cabine/.test(location.search)||m){ var bt=document.querySelectorAll('.prod-vbtn')[1]; if(bt) bt.click(); }
+  window.majOptions();
+})();
 window.addToCartProduct=function(){
   var opts = optionsLO();
   var suffixe = opts.map(function(o){return ' + ' + o.nom + ' (' + o.prix + ' €)';}).join('');
   window.addToCart({
-    id: 'p10' + (opts.length ? '_' + Date.now() : ''),
-    name: "Livre d'or audio" + suffixe,
-    price: PRIX_BASE_LO + opts.reduce(function(t,o){return t+o.prix;}, 0),
-    img: 'telephone-vintage-2.webp'
+    id: 'p10' + (opts.length || CAB ? '_' + Date.now() : ''),
+    name: "Livre d'or audio" + (CAB ? ' dans sa cabine (' + COUL_LO + ')' : '') + suffixe,
+    price: prixFormule() + opts.reduce(function(t,o){return t+o.prix;}, 0),
+    img: 'telephone-vintage-2.webp',
+    baseName: "Livre d'or audio",
+    formule: CAB ? 'Dans sa cabine · ' + COUL_LO : 'Seul',
+    detail: opts.map(function(o){return o.champ==='optionUsb'?'Clé USB':'Néon lumineux';}).join(', ')
   });
 };
 updateBadge();

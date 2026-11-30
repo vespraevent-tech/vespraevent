@@ -645,24 +645,94 @@ window.VESPRA_PRIX_REGISTRE = [
     "cvi": -1
   },
   {
-    "i": "livre-d-or-audio",
-    "n": "Livre d'or audio",
-    "v": "",
-    "p": 35,
-    "pg": "produit-livre-or-audio.html",
-    "vi": -1,
-    "ci": "p10",
-    "cvi": -1
+      "i": "livre-d-or-audio-1",
+      "n": "Livre d'or audio",
+      "v": "Seul",
+      "p": 35,
+      "pg": "produit-livre-or-audio.html",
+      "vi": 0,
+      "ci": "p10",
+      "cvi": 0
   },
   {
-    "i": "cabine-telephonique",
-    "n": "Cabine téléphonique",
-    "v": "",
-    "p": 80,
-    "pg": "produit-cabine-telephonique.html",
-    "vi": -1,
-    "ci": "p31",
-    "cvi": -1
+      "i": "livre-d-or-audio-2",
+      "n": "Livre d'or audio",
+      "v": "Dans sa cabine · blanche",
+      "p": 115,
+      "pg": "produit-livre-or-audio.html",
+      "vi": 1,
+      "ci": "p10",
+      "cvi": 1
+  },
+  {
+      "i": "livre-d-or-audio-3",
+      "n": "Livre d'or audio",
+      "v": "Dans sa cabine · rouge",
+      "p": 115,
+      "pg": "produit-livre-or-audio.html",
+      "vi": 1,
+      "ci": "p10",
+      "cvi": 2
+  },
+  {
+      "i": "cabine-telephonique-1",
+      "n": "Cabine téléphonique",
+      "v": "Décor seul · blanche",
+      "p": 80,
+      "pg": "produit-cabine-telephonique.html",
+      "vi": 0,
+      "ci": "p31",
+      "cvi": 0
+  },
+  {
+      "i": "cabine-telephonique-2",
+      "n": "Cabine téléphonique",
+      "v": "Décor seul · rouge",
+      "p": 80,
+      "pg": "produit-cabine-telephonique.html",
+      "vi": 0,
+      "ci": "p31",
+      "cvi": 1
+  },
+  {
+      "i": "cabine-telephonique-3",
+      "n": "Cabine téléphonique",
+      "v": "Avec livre d'or audio · blanche",
+      "p": 115,
+      "pg": "produit-cabine-telephonique.html",
+      "vi": 1,
+      "ci": "p31",
+      "cvi": 2
+  },
+  {
+      "i": "cabine-telephonique-4",
+      "n": "Cabine téléphonique",
+      "v": "Avec livre d'or audio · rouge",
+      "p": 115,
+      "pg": "produit-cabine-telephonique.html",
+      "vi": 1,
+      "ci": "p31",
+      "cvi": 3
+  },
+  {
+      "i": "cabine-telephonique-5",
+      "n": "Cabine téléphonique",
+      "v": "Avec vidéobooth · blanche",
+      "p": 290,
+      "pg": "produit-cabine-telephonique.html",
+      "vi": 2,
+      "ci": "p31",
+      "cvi": 4
+  },
+  {
+      "i": "cabine-telephonique-6",
+      "n": "Cabine téléphonique",
+      "v": "Avec vidéobooth · rouge",
+      "p": 290,
+      "pg": "produit-cabine-telephonique.html",
+      "vi": 2,
+      "ci": "p31",
+      "cvi": 5
   },
   {
     "i": "cabine-telephonique-opt-1",
@@ -674,24 +744,6 @@ window.VESPRA_PRIX_REGISTRE = [
     "champ": "optionNeon"
   },
   {
-    "i": "cabine-telephonique-opt-2",
-    "n": "Cabine téléphonique",
-    "v": "Option : Vidéobooth intégré dans la cabine",
-    "p": 210,
-    "pg": "produit-cabine-telephonique.html",
-    "opt": 1,
-    "champ": "optionVideobooth"
-  },
-  {
-    "i": "cabine-telephonique-opt-3",
-    "n": "Cabine téléphonique",
-    "v": "Option : Livre d'or audio dans la cabine",
-    "p": 35,
-    "pg": "produit-cabine-telephonique.html",
-    "opt": 1,
-    "champ": "optionLivre"
-  },
-  {
     "i": "livre-d-or-audio-opt-2",
     "n": "Livre d'or audio",
     "v": "Option : Néon lumineux",
@@ -701,13 +753,13 @@ window.VESPRA_PRIX_REGISTRE = [
     "champ": "optionNeon"
   },
   {
-    "i": "livre-d-or-audio-opt-3",
-    "n": "Livre d'or audio",
-    "v": "Option : Cabine téléphonique seule",
-    "p": 80,
-    "pg": "produit-livre-or-audio.html",
-    "opt": 1,
-    "champ": "optionCabine"
+      "i": "livre-d-or-audio-opt-3",
+      "n": "Livre d'or audio",
+      "v": "Option : Clé USB",
+      "p": 10,
+      "pg": "produit-livre-or-audio.html",
+      "opt": 1,
+      "champ": "optionUsb"
   },
   {
     "i": "livre-d-or-audio-opt-4",

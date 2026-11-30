@@ -1293,16 +1293,31 @@ const ALL_PRODUCTS=[
     name:"Livre d'or audio",
     price:35,unit:'',
     img:'telephone-vintage-2.webp',
-    desc:"Téléphone vintage qui enregistre les messages vocaux de vos invités"},
+    desc:"Téléphone vintage qui enregistre les messages vocaux de vos invités",
+    variants:[
+      {label:'Seul',price:35},
+      {label:'Dans sa cabine téléphonique · blanche',price:115},
+      {label:'Dans sa cabine téléphonique · rouge',price:115},
+    ],
+    options:[
+      {id:'usb',label:'Clé USB',price:10},
+      {id:'neon',label:'Néon lumineux',price:20},
+    ]},
 
   {id:'cab',cat:'photobooth',
     name:"Cabine téléphonique",
     price:80,unit:'',
     img:'cabine-decor-blanche.webp',
     desc:"Vraie cabine en bois (2,60 m de haut), blanche ou rouge, en décor seul. Livraison et montage obligatoires, facturés selon la distance",
+    variants:[
+      {label:'Décor seul · blanche',price:80},
+      {label:'Décor seul · rouge',price:80},
+      {label:"Avec livre d'or audio · blanche",price:115},
+      {label:"Avec livre d'or audio · rouge",price:115},
+      {label:'Avec vidéobooth · blanche',price:290},
+      {label:'Avec vidéobooth · rouge',price:290},
+    ],
     options:[
-      {id:'lo',label:"Livre d'or audio dans la cabine (115 € au total)",price:35},
-      {id:'vbprem',label:'Vidéobooth intégré dans la cabine (290 € au total)',price:210},
       {id:'neon',label:'Néon lumineux',price:20},
     ]},
 
@@ -1311,8 +1326,13 @@ const ALL_PRODUCTS=[
     price:190,unit:'',
     img:'videobooth-standard.webp',
     desc:"Livre d'or vidéo avec écran tactile. Standard 190 € ; Premium 290 € dans une cabine rouge ou blanche",
+    variants:[
+      {label:'Standard',price:190},
+      {label:'Premium · cabine blanche',price:290},
+      {label:'Premium · cabine rouge',price:290},
+    ],
     options:[
-      {id:'vbprem',label:'Premium : dans une cabine téléphonique (rouge ou blanche), livraison et montage de la cabine obligatoires',price:100},
+      {id:'usb',label:'Clé USB',price:10},
       {id:'neon',label:'Néon lumineux',price:20},
     ]},
 

@@ -643,35 +643,39 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
 
       <div class="prod-from-label" id="fromLab">Prix</div>
       <div class="prod-price-main" id="prodPriceDisplay">80 € <small>/ événement</small></div><div class="prod-duree" style="font-size:12px;color:var(--g2);margin-top:4px">Retrait possible le vendredi, retour le lundi.</div>
-      <p style="margin:6px 0 0;font-size:13px;color:var(--g2)">Cabine seule, en décor. Livraison et montage obligatoires, facturés selon la distance.</p>
+      <p style="margin:6px 0 16px;font-size:13px;color:var(--g2)">Livraison et montage obligatoires, facturés sur devis selon la distance.</p>
+<div class="prod-variants">
+        <div class="prod-variants-label">Choisissez votre formule</div>
+        <button class="prod-vbtn active" onclick="selectVariant(this,'Décor seul',80)" data-price="80">
+          <span class="prod-vbtn-name">Décor seul</span>
+          <span class="prod-vbtn-sub">La cabine en bois, en décor</span>
+          <span class="prod-vbtn-price">80 €</span>
+        </button>
+        <button class="prod-vbtn" onclick="selectVariant(this,'Avec livre d\'or audio',115)" data-price="115">
+          <span class="prod-vbtn-name">Avec livre d'or audio</span>
+          <span class="prod-vbtn-sub">Le téléphone vintage intégré : vos invités laissent un message vocal</span>
+          <span class="prod-vbtn-price">115 €</span>
+        </button>
+        <button class="prod-vbtn" onclick="selectVariant(this,'Avec vidéobooth',290)" data-price="290">
+          <span class="prod-vbtn-name">Avec vidéobooth</span>
+          <span class="prod-vbtn-sub">Le Vidéobooth Premium : téléphone, tablette qui filme, vidéo instantanée</span>
+          <span class="prod-vbtn-price">290 €</span>
+        </button>
+      </div>
 <div style="display:flex;align-items:center;gap:8px;margin:14px 0 0;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1)">Couleur</span><button type="button" class="col-chip on" data-c="blanche" onclick="setCouleur('blanche')">Blanche</button><button type="button" class="col-chip" data-c="rouge" onclick="setCouleur('rouge')">Rouge</button></div>
 <p id="colNote" style="display:none;margin:6px 0 0;font-size:12px;color:var(--g2)">Photo de la cabine rouge bientôt disponible.</p>
 <div class="prod-option-install" style="margin:18px 0;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
-  <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1);margin-bottom:10px">Options</div>
-<label class="fo-card prod-option-check" style="margin-bottom:8px" onmouseout="updateOptionBorder(this)">
-    <input type="checkbox" id="optionLivre" onchange="majOptions('optionLivre')">
-    <span><strong>Livre d'or audio dans la cabine</strong><br><span class="fo-sub">Le téléphone vintage est installé dans la cabine : vos invités décrochent et laissent un message vocal. Blanche ou rouge, au choix.</span></span>
-    <span class="fo-prix">115&nbsp;€<br><small style="font-weight:400;color:var(--g2)">au total</small></span>
-  </label>
-<label class="fo-card prod-option-check" style="margin-bottom:8px" onmouseout="updateOptionBorder(this)">
-    <input type="checkbox" id="optionVideobooth" onchange="majOptions('optionVideobooth')">
-    <span><strong>Vidéobooth intégré dans la cabine</strong><br><span class="fo-sub">Le livre d'or vidéo avec écran tactile est installé à l'intérieur de la cabine : c'est le <a href="produit-videobooth.html?f=premium" onclick="event.stopPropagation()">Vidéobooth Premium</a> (cabine comprise).</span></span>
-    <span class="fo-prix">290&nbsp;€<br><small style="font-weight:400;color:var(--g2)">au total</small></span>
-  </label>
+  <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1);margin-bottom:10px">Option</div>
 <label class="fo-card prod-option-check" style="margin-bottom:0" onmouseout="updateOptionBorder(this)">
     <input type="checkbox" id="optionNeon" onchange="majOptions()">
     <span><strong>Néon lumineux</strong><br><span class="fo-sub">Il éclaire l'intérieur et signale le coin messages. Le texte est celui du néon «&nbsp;Laisser un message&nbsp;».</span></span>
     <span class="fo-prix">+&nbsp;20&nbsp;€</span>
   </label>
 </div>
-<div style="margin:0 0 18px;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
-  <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1);margin-bottom:10px">Avec écran tactile et vidéo</div>
-  <a class="fo-card" data-f="premium" href="produit-videobooth.html" style="margin-bottom:0"><span><strong>Vidéobooth Premium</strong><br><span class="fo-sub">Écran tactile, souvenirs vidéo et sonores de vos invités, dans une cabine.</span></span><span class="fo-prix">290&nbsp;€&nbsp;›</span></a>
-</div>
 <div class="prod-ctas">
         <button class="btn-add-cart" id="addToCartBtn" data-product-id="p31" onclick="addToCartProduct()">Ajouter au devis</button>
       </div>
-      <p class="prod-short-desc">Une <strong>cabine téléphonique</strong> à portes vitrées, blanche ou rouge, fabriquée dans notre atelier : un décor qui attire le regard à l'entrée, au coin photo ou sur la piste. Pour laisser des messages, ajoutez le livre d'or audio (115 € au total) ou le <a href="produit-videobooth.html?f=premium">Vidéobooth</a> en vidéo (290 € au total).</p>
+      <p class="prod-short-desc">Une <strong>cabine téléphonique</strong> à portes vitrées, blanche ou rouge, fabriquée dans notre atelier : un décor qui attire le regard à l'entrée, au coin photo ou sur la piste. Pour laisser des messages, choisissez la formule avec livre d'or audio (115 €) ou avec vidéobooth (290 €).</p>
 
       <ul class="prod-features">
         <li>Cabine de taille réelle, portes vitrées à petits carreaux</li>
@@ -959,12 +963,14 @@ function updateBadge(){var n=getCart().reduce(function(s,i){return s+(i.qty||1);
 function updateOptionBorder(el){const cb=el&&el.querySelector('input[type=checkbox]');if(el)el.style.borderColor=cb&&cb.checked?'var(--navy)':'var(--g3)';}
 window.addToCart=function(item){var cart=getCart();var idx=cart.findIndex(function(i){return i.id===item.id&&i.label===item.label;});if(idx>-1){cart[idx].qty=(cart[idx].qty||1)+1;}else{cart.push(Object.assign({},item,{qty:1}));}saveCart(cart);updateBadge();if(typeof openCart==='function')openCart();flashBtn(item.id);};
 function flashBtn(id){document.querySelectorAll('[data-product-id="'+id+'"]').forEach(function(btn){btn.textContent='✓ Ajouté au devis !';btn.style.background='#22c55e';setTimeout(function(){btn.textContent='Ajouter au devis';btn.style.background='';},1800);});}
-var PRIX_BASE_LO = 80;
+var FORM='seul', COUL='blanche';
 function prixOpt(champ, defaut){ return (window.VESPRA_OPT ? window.VESPRA_OPT(champ, defaut) : defaut); }
+function prixFormule(){
+  var b=document.querySelector('.prod-vbtn.active'); var v=b?parseFloat(b.getAttribute('data-price')):0;
+  return isFinite(v)&&v>0 ? v : 80;
+}
 function optionsLO(){
   var liste = [];
-  if (document.getElementById('optionLivre') && document.getElementById('optionLivre').checked) liste.push({champ:'optionLivre', nom:"livre d'or audio dans la cabine", prix:prixOpt('optionLivre',35)});
-  if (document.getElementById('optionVideobooth') && document.getElementById('optionVideobooth').checked) liste.push({champ:'optionVideobooth', nom:"Vidéobooth intégré dans la cabine", prix:prixOpt('optionVideobooth',210)});
   if (document.getElementById('optionNeon') && document.getElementById('optionNeon').checked) liste.push({champ:'optionNeon', nom:"néon lumineux", prix:prixOpt('optionNeon',20)});
   return liste;
 }
@@ -974,42 +980,45 @@ window.updateOptionBorder = function (el){
   el.style.borderColor = cb && cb.checked ? 'var(--navy)' : 'var(--g3)';
 };
 var updateOptionBorder = window.updateOptionBorder;
-window.majOptions = function(choisi){
-  /* le Vidéobooth enregistre déjà la voix : on ne cumule pas les deux livres d'or */
-  if (choisi === 'optionLivre' && document.getElementById('optionLivre').checked && document.getElementById('optionVideobooth')) document.getElementById('optionVideobooth').checked = false;
-  if (choisi === 'optionVideobooth' && document.getElementById('optionVideobooth').checked && document.getElementById('optionLivre')) document.getElementById('optionLivre').checked = false;
-  ['optionLivre','optionVideobooth','optionNeon'].forEach(function(id){var cb = document.getElementById(id); if (cb) updateOptionBorder(cb.closest('label'));});
-  var base = (typeof window.VESPRA_PRIX_BASE === 'number') ? window.VESPRA_PRIX_BASE : PRIX_BASE_LO;
-  var total = base + optionsLO().reduce(function(t,o){return t+o.prix;}, 0);
+window.majOptions = function(){
+  ['optionNeon'].forEach(function(id){var cb = document.getElementById(id); if (cb) updateOptionBorder(cb.closest('label'));});
+  var total = prixFormule() + optionsLO().reduce(function(t,o){return t+o.prix;}, 0);
   var aff = document.getElementById('prodPriceDisplay');
   if (aff) aff.innerHTML = total + ' € <small>/ événement</small>';
-  var lab = document.getElementById('fromLab'); if (lab) lab.textContent = (total > base) ? 'Total' : 'Prix';
+  var lab = document.getElementById('fromLab'); if (lab) lab.textContent = optionsLO().length ? 'Total' : 'Prix';
 };
-window.majLiens = function(){
-  document.querySelectorAll('a[data-f]').forEach(function(a){
-    a.href = 'produit-videobooth.html?f=' + a.dataset.f + '&c=' + COUL;
-  });
+window.selectVariant=function(btn,label,price){
+  document.querySelectorAll('.prod-vbtn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  FORM = /vid[ée]obooth/i.test(label) ? 'video' : (/livre/i.test(label) ? 'livre' : 'seul');
+  window.majOptions();
 };
-var COUL='blanche';
 window.setCouleur=function(c){
   COUL=c;
   document.querySelectorAll('.col-chip').forEach(function(b){b.classList.toggle('on',b.dataset.c===c);});
-  
   var im=document.getElementById('prodMainImg'), note=document.getElementById('colNote');
   if(im){
     im.src = c==='rouge' ? 'cabine-decor-rouge.webp' : 'cabine-decor-blanche.webp'; if(note) note.style.display='none';
   }
-  if(window.majLiens) window.majLiens();
 };
-(function(){var m=/[?&]c=(rouge|blanche)/.exec(location.search); if(m&&m[1]==='rouge') window.setCouleur('rouge');})();
+(function(){
+  var m=/[?&]c=(rouge|blanche)/.exec(location.search); if(m&&m[1]==='rouge') window.setCouleur('rouge');
+  var f=/[?&]f=(livre|video)/.exec(location.search); if(f){ var bt=document.querySelectorAll('.prod-vbtn')[f[1]==='livre'?1:2]; if(bt) bt.click(); }
+  window.majOptions();
+})();
 window.addToCartProduct=function(){
   var opts = optionsLO();
+  var libelle = FORM==='video' ? 'Avec vidéobooth' : (FORM==='livre' ? "Avec livre d'or audio" : 'Décor seul');
   var suffixe = opts.map(function(o){return ' + ' + o.nom + ' (' + o.prix + ' €)';}).join('');
   window.addToCart({
     id: 'p31_' + Date.now(),
-    name: "Cabine téléphonique (" + COUL + ")" + suffixe,
-    price: PRIX_BASE_LO + opts.reduce(function(t,o){return t+o.prix;}, 0),
-    img: (COUL==='rouge' ? 'cabine-decor-rouge.webp' : 'cabine-decor-blanche.webp')
+    name: 'Cabine téléphonique (' + COUL + ') — ' + libelle.toLowerCase() + suffixe,
+    price: prixFormule() + opts.reduce(function(t,o){return t+o.prix;}, 0),
+    img: (COUL==='rouge' ? 'cabine-decor-rouge.webp' : 'cabine-decor-blanche.webp'),
+    /* ce que lit le back-office : la fiche, la formule du catalogue et les options */
+    baseName: 'Cabine téléphonique',
+    formule: libelle + ' · ' + COUL,
+    detail: opts.map(function(){return 'Néon lumineux';}).join(', ')
   });
 };
 updateBadge();

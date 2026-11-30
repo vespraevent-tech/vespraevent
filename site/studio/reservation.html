@@ -1218,9 +1218,10 @@ var P=[
   ['Écran de projection','sono',10,['Standard'],'Écran'],
   ['Panneau de bienvenue','animation',190,['Standard'],'Panneau'],
   ['Panneau de direction','animation',40,['Standard'],'Panneau dir.'],
-  ['Livre d\'or audio','animation',35,['Standard'],'Livre d\'or'],
-  ['Cabine téléphonique','animation',null,['Blanche','Rouge'],'Cabine',
-    {'Blanche':80,'Rouge':80}],
+  ['Livre d\'or audio','animation',null,['Seul','Dans sa cabine · blanche','Dans sa cabine · rouge'],'Livre d\'or',
+    {'Seul':35,'Dans sa cabine · blanche':115,'Dans sa cabine · rouge':115}],
+  ['Cabine téléphonique','animation',null,['Décor seul · blanche','Décor seul · rouge','Avec livre d\'or audio · blanche','Avec livre d\'or audio · rouge','Avec vidéobooth · blanche','Avec vidéobooth · rouge'],'Cabine',
+    {'Décor seul · blanche':80,'Décor seul · rouge':80,'Avec livre d\'or audio · blanche':115,'Avec livre d\'or audio · rouge':115,'Avec vidéobooth · blanche':290,'Avec vidéobooth · rouge':290}],
   ['Vidéobooth','photobooth',null,['Standard','Premium · cabine blanche','Premium · cabine rouge'],'Vidéobooth',
     {'Standard':190,'Premium · cabine blanche':290,'Premium · cabine rouge':290}],
   ['Néon lumineux','animation',20,['Standard'],'Néon'],
@@ -5549,8 +5550,8 @@ OPTIONS_PRODUIT['Buvette 4x4m']=[PK_OPT.install,PK_OPT.guir10,PK_OPT.guir20];
 ['Pack Vespra 20 personnes','Pack Vespra 40 à 60 personnes','Pack Vespra 80 à 100 personnes','Pack Vespra 120 à 150 personnes'].forEach(function(n){OPTIONS_PRODUIT[n]=[PK_OPT.caisson,PK_OPT.microFil,PK_OPT.microSF,PK_OPT.fumeeUp];});
 OPTIONS_PRODUIT['Pack Vespra 180 à 250 personnes']=[PK_OPT.microFil,PK_OPT.microSF,PK_OPT.fumeeUp];
 ['Jeux de lumières Ibiza 4 spots','Jeux de lumières Eurolite','Boule à facettes'].forEach(function(n){OPTIONS_PRODUIT[n]=[PK_OPT.fumeeOpt,PK_OPT.fumeeM,PK_OPT.fumeeS,PK_OPT.fumeeP];});
-OPTIONS_PRODUIT["Livre d'or audio"]=[PK_OPT.cabine];
-['Cabine téléphonique','Cabine téléphonique audio / vidéo','Cabine téléphonique audio','Cabine téléphonique vidéo','Cabine téléphonique blanche','Cabine téléphonique rouge','Cabine téléphonique en bois blanc'].forEach(function(n){OPTIONS_PRODUIT[n]=(n==='Cabine téléphonique'||/blanche|rouge|bois/.test(n))?[PK_OPT.livrecab,PK_OPT.vbint,PK_OPT.neon]:[PK_OPT.neon];});
+OPTIONS_PRODUIT["Livre d'or audio"]=[PK_OPT.usb,PK_OPT.neon];
+['Cabine téléphonique','Cabine téléphonique audio / vidéo','Cabine téléphonique audio','Cabine téléphonique vidéo','Cabine téléphonique blanche','Cabine téléphonique rouge','Cabine téléphonique en bois blanc'].forEach(function(n){OPTIONS_PRODUIT[n]=[PK_OPT.neon];});
 OPTIONS_PRODUIT['Vidéobooth']=[PK_OPT.usb,PK_OPT.neon];
 OPTIONS_PRODUIT['Guirlande lumineuse']=[PK_OPT.b3x3,PK_OPT.b4x8,PK_OPT.b6x10,PK_OPT.tente10,PK_OPT.tente14,PK_OPT.tenteet,PK_OPT.buvette];
 OPTIONS_PRODUIT['Néon lumineux']=[];
@@ -7120,9 +7121,9 @@ if(true){
    'tente-etoile-10m':{p:['Tente étoile 10m'],o:['tente10']},'tente-etoile-14m':{p:['Tente étoile 14m'],o:['tente14']},'tente-etoile-22m':{p:['Tente étoile 22m'],o:['tenteet']},
    'panneau-direction':{p:['Panneau de direction']},'fontaine-cocktail':{p:['Fontaine à cocktail']},'citroen-traction':{p:['Citroën Traction']},'ford-mustang':{p:['Ford Mustang']},'machine-glacons':{p:['Machine à glaçons']},
    'chateau-gonflable-1':{p:['Mini château gonflable crocodile']},'chateau-gonflable-2':{p:['Château gonflable Safari']},'chateau-gonflable-3':{p:['Château gonflable Dino World']},'chateau-gonflable-4':{p:['Château gonflable Summer Party']},
-   'panneau-de-bienvenue':{p:['Panneau de bienvenue']},'livre-d-or-audio':{p:["Livre d'or audio"],o:['livreor']},
-   'cabine-telephonique':{v:[['Cabine téléphonique','Blanche'],['Cabine téléphonique','Rouge']],o:['cabine']},'cabine-telephonique-opt-1':{p:['Néon lumineux'],o:['neon']},'cabine-telephonique-opt-2':{o:['vbint']},'cabine-telephonique-opt-3':{o:['livrecab']},
-   'livre-d-or-audio-opt-2':{p:['Néon lumineux'],o:['neon']},'livre-d-or-audio-opt-3':{o:['cabine']},'livre-d-or-audio-opt-4':{o:['vbstd']},'livre-d-or-audio-opt-5':{o:['vbprem']},
+   'panneau-de-bienvenue':{p:['Panneau de bienvenue']},
+   'cabine-telephonique-1':{v:[['Cabine téléphonique','Décor seul · blanche']]},'cabine-telephonique-2':{v:[['Cabine téléphonique','Décor seul · rouge']]},'cabine-telephonique-3':{v:[['Cabine téléphonique','Avec livre d\'or audio · blanche']]},'cabine-telephonique-4':{v:[['Cabine téléphonique','Avec livre d\'or audio · rouge']]},'cabine-telephonique-5':{v:[['Cabine téléphonique','Avec vidéobooth · blanche']]},'cabine-telephonique-6':{v:[['Cabine téléphonique','Avec vidéobooth · rouge']]},'cabine-telephonique-opt-1':{p:['Néon lumineux'],o:['neon']},'livre-d-or-audio-1':{v:[['Livre d\'or audio','Seul']],o:['livreor']},'livre-d-or-audio-2':{v:[['Livre d\'or audio','Dans sa cabine · blanche']]},'livre-d-or-audio-3':{v:[['Livre d\'or audio','Dans sa cabine · rouge']]},'livre-d-or-audio-opt-3':{o:['usb']},
+   'livre-d-or-audio-opt-2':{p:['Néon lumineux'],o:['neon']},'livre-d-or-audio-opt-4':{o:['vbstd']},'livre-d-or-audio-opt-5':{o:['vbprem']},
    'videobooth-1':{v:[['Vidéobooth','Standard']],o:['vbstd']},'videobooth-2':{v:[['Vidéobooth','Premium · cabine blanche']],o:['vbprem']},'videobooth-3':{v:[['Vidéobooth','Premium · cabine rouge']]},
    'videobooth-opt-1':{p:['Néon lumineux'],o:['neon']},'videobooth-opt-2':{o:['usb']},'neon-lumineux':{p:['Néon lumineux'],o:['neon']},
    'baby-foot':{p:['Baby-foot'],v:[['Jeux en bois','Baby-foot']]},
