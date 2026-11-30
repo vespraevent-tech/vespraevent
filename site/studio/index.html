@@ -2801,6 +2801,7 @@ function vbTypeChange(sel){
   const txt=ta.value.trim(), preset=Object.values(VB_QS).some(l=>l.join('\n')===txt);
   if(!txt||preset) ta.value=(VB_QS[sel.value]||VB_QS.autre).join('\n');
   const o=document.getElementById('vs-merciOrga'); if(o) o.placeholder=VB_ORGA[sel.value]||'(aucune phrase)';
+  const qs=document.getElementById('vs-quiSous'); if(qs) qs.placeholder=sel.value==='entreprise'?'Pour retrouver votre vidéo':'Pour que les organisateurs sachent qui a laissé ce message';
   /* tant qu'on n'a pas touché à l'interrupteur : phrase activée pour les particuliers, désactivée pour un événement pro */
   const sw=document.getElementById('vs-orgaOn'); if(sw&&!sw.dataset.touche){ sw.checked=sel.value!=='entreprise'; const b=document.getElementById('vs-orgabloc'); if(b) b.style.display=sw.checked?'':'none'; }
 }
@@ -2874,7 +2875,7 @@ function vbFormSession(){
     pastille('vfs-ep',e.modeP,'Activé','Désactivé')+sw('vs-modeP',e.modeP,"vbPast('vfs-ep',this.checked)"));
 
   const sFin=sec('Fin du parcours','Nom, récupération de la vidéo (QR code, e-mail, envoi à quelqu’un), remerciement',
-    '<div class="ssT">Nom de l’invité</div>'+f('qui','Titre',e.qui,'Qui êtes-vous ?')+f('quiSous','Phrase sous le titre',e.quiSous,'Pour que les organisateurs sachent qui a laissé ce message')+t('quiB','Bouton')+
+    '<div class="ssT">Nom de l’invité</div>'+f('qui','Titre',e.qui,'Qui êtes-vous ?')+f('quiSous','Phrase sous le titre',e.quiSous,(e.type==='entreprise'?'Pour retrouver votre vidéo':'Pour que les organisateurs sachent qui a laissé ce message'))+t('quiB','Bouton')+
     '<div class="ssT">Récupérer la vidéo</div>'+t('livT','Titre','plein')+
     '<div class="plein ligne">'+sw('vs-orgaOn',(e.orgaOn==null?(e.type||'autre')!=='entreprise':e.orgaOn),"this.dataset.touche='1';document.getElementById('vs-orgabloc').style.display=this.checked?'':'none'")+'<span>Afficher une phrase au-dessus des boutons (ex. « les mariés recevront toutes les vidéos ») — conseillé pour un mariage ou un anniversaire, inutile pour un événement pro</span></div>'+
     '<label class="f plein" id="vs-orgabloc" style="'+((e.orgaOn==null?(e.type||'autre')!=='entreprise':e.orgaOn)?'':'display:none')+'">Phrase (laisser vide = phrase proposée pour ce type d’événement)<input id="vs-merciOrga" type="text" value="'+vbEsc(e.merciOrga||'')+'" placeholder="'+vbEsc(VB_ORGA[e.type||'autre'])+'" maxlength="300"></label>'+
