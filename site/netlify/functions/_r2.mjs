@@ -117,7 +117,15 @@ export async function r2SupprimerPrefixe(prefixe) {
 
 /* ── points d'entrée utilisés par le reste du site : R2 si configuré, sinon Netlify Blobs ── */
 export async function binEcrire(st, cle, donnees) {
-  if (r2Actif()) { await r2Put(cle, donnees); return 'r2'; }
+  if (r2Actif()) {
+    try { await r2Put(cle, donnees); return 'r2'; }
+    catch (e) {
+      /* repli d'urgence : Cloudflare refuse l'écriture (espace plein, panne…) → la vidéo est gardée dans Netlify Blobs plutôt que perdue.
+         La lecture (binLire) et la suppression (binSupprimer) cherchent déjà aux deux endroits. */
+      console.error('R2 écriture impossible, repli sur Netlify Blobs :', cle, e && e.message);
+      await st.set(cle, donnees); return 'blobs';
+    }
+  }
   await st.set(cle, donnees); return 'blobs';
 }
 export async function binLire(st, cle) {
