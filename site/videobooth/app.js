@@ -637,7 +637,7 @@ $('b-stop').onclick = arreterRec;
   }
   /* ── état de la tablette, envoyé toutes les 2 minutes au back-office (batterie, vidéos en attente, caméra, micro, place) ── */
   /* mise à jour automatique : si le site propose une version plus récente de l'appli, la tablette se recharge toute seule, uniquement quand elle est sur l'écran d'accueil et ne filme pas */
-  var BUILD = 77;
+  var BUILD = 78;
   function verifierMaj() {
     try {
       if (enregistrement) return;
@@ -849,7 +849,13 @@ $('b-stop').onclick = arreterRec;
       };
     }
   } catch (e) {}
-  try { if (window.VespraAndroid && window.VespraAndroid.quitter) { $('adm-quitter').hidden = false; $('a-quitter').onclick = function () { confirmer('Quitter le vidéobooth ?').then(function (ok) { if (ok) window.VespraAndroid.quitter(); }); }; } } catch (e) {}
+  try { if (window.VespraAndroid && window.VespraAndroid.quitter) { $('adm-quitter').hidden = false; $('a-quitter').onclick = function () { confirmer('Quitter le vidéobooth ?').then(function (ok) {
+          if (!ok) return;
+          var z = $('a-quitter-r'); if (z) z.textContent = 'Sortie en cours…';
+          try { window.VespraAndroid.quitter(); } catch (e) { if (z) z.textContent = 'Sortie impossible : ' + (e && e.message || 'erreur'); return; }
+          /* si l'application est encore là 4 secondes après, la sortie n'a pas répondu : on le dit, avec le moyen de secours */
+          setTimeout(function () { if (z && !document.hidden) z.textContent = 'La tablette n’a pas répondu. Moyen de secours : 5 appuis rapides en haut à gauche de l’écran, le code, puis « Application d’accueil » ou « Réglages Android ».'; }, 4000);
+        }); }; } } catch (e) {}
   $('a-close').onclick = function () { sauverConnexion(); appliquerActif(); accueil(); synchro(); };
   $('e-retour').onclick = function () { lireEdition(); appliquerActif(); ouvrirAdmin(); };
   $('e-ok').onclick = function () { lireEdition(); appliquerActif(); ouvrirAdmin(); };
