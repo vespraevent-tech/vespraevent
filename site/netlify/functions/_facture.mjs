@@ -390,6 +390,13 @@ export function construireFacture({ emetteur, client, facture, lignes, reglages 
   /* ── date de l'événement ── */
   p.texte(G, y, estDevis ? 'Date de l\u2019événement :' : 'Date de la prestation :', { taille: 9.5, gras: true, couleur: NAVY });
   p.texte(G + largeur(estDevis ? 'Date de l\u2019événement :' : 'Date de la prestation :', 9.5, true) + 8, y, facture.datePrestation || facture.dateEmission, { taille: 9.5, couleur: NOIR, aere: true });
+  /* lieu de l'événement (adresse de livraison) : sous la date */
+  if (facture.lieu) {
+    y -= 14;
+    const tl = estDevis ? 'Lieu de l\u2019événement :' : 'Lieu de la prestation :';
+    p.texte(G, y, tl, { taille: 9.5, gras: true, couleur: NAVY });
+    p.texte(G + largeur(tl, 9.5, true) + 8, y, String(facture.lieu).slice(0, 110), { taille: 9.5, couleur: NOIR });
+  }
   y -= 30;
 
   /* ── pages ──────────────────────────────────────────────────────

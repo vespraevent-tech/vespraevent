@@ -430,7 +430,7 @@ h1 em{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--gold);tex
   $('#zone').addEventListener('input',function(e){if(e.target.id==='q'){S.q=e.target.value;var pos=e.target.selectionStart;rendre();var q=$('#q');q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}});
   /* Envoi : même formulaire Netlify « reservation » que la page Réservation, donc même arrivée dans le back-office. */
   function jj(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()}
-  function infoPack(){try{return window.VESPRA_PACK?VESPRA_PACK.info(S.panier.map(function(x){return {id:x.pid,price:x.price,qty:x.qty}})):null}catch(e){return null}}
+  function infoPack(){try{return window.VESPRA_PACK?VESPRA_PACK.info(S.panier.map(function(x){return {id:x.pid,name:x.nom,label:x.label,price:x.price,qty:x.qty}})):null}catch(e){return null}}
   $('#zone').addEventListener('input',function(e){if(e.target.form&&e.target.form.id==='form'){S.coord=S.coord||{};S.coord[e.target.name]=e.target.value}});
   $('#zone').addEventListener('submit',function(e){
     e.preventDefault();var f=e.target,ok=true,g=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};
@@ -450,7 +450,7 @@ h1 em{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--gold);tex
       livraison:S.mode==='livraison'?'oui':'non',adresse_livraison:g('adresse'),source:'Parcours de réservation en 3 étapes',
       message:periode+(g('message')?'\n\n'+g('message'):''),cartData:JSON.stringify(lignes,null,1),
       livraison_installation:S.mode==='livraison'?'Oui — livraison et installation demandées':'Non',
-      details_devis:det.join('\n'),pack_mariage:(pk&&pk.actif&&we)?('Oui — '+pk.n+' produits — remise de 10 % ('+pk.remise+' €) à déduire'):'',
+      details_devis:det.join('\n'),pack_mariage:(pk&&pk.actif&&we)?('Oui — '+pk.n+' produits différents — remise de 10 % ('+pk.remise+' €) à déduire'):'',
       conditions_acceptees:'Oui',donnees_acceptees:'Oui'};
     var b=$('#envoyer');b.disabled=true;b.textContent='Envoi en cours…';
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()})

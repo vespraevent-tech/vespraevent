@@ -636,6 +636,7 @@
           acomptePct: pctAc,
           cond: cond,
           dateEvenement: (r && r.date) || '',
+          lieuEvenement: (r && /^(oui|o|true|1)/i.test(String(r.livraison || '')) && r.adresse) ? String(r.adresse) : '',
           dateFinEvenement: (r && (r.dateFin || r.datefin)) || '',
           client: {
             nom: societeClient || (r && r.nom) || 'Client',

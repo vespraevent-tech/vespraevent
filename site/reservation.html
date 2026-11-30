@@ -2374,7 +2374,7 @@ function submitRes(e){
       if(pk.present){
         lines.push('');
         lines.push(pk.actif
-          ? 'OFFRE ÉVÉNEMENT : '+pk.n+' produits — remise de 10 % ('+pk.remise+' €) à déduire du total des locations (livraison exclue)'
+          ? 'OFFRE ÉVÉNEMENT : '+pk.n+' produits différents — remise de 10 % ('+pk.remise+' €) à déduire du total des locations (livraison exclue)'
           : 'OFFRE ÉVÉNEMENT : '+pk.n+' produit(s) seulement sur 5 nécessaires — remise de 10 % non appliquée');
       }
     }
@@ -2394,7 +2394,7 @@ function submitRes(e){
   const hidPack=document.getElementById('hidPackMariage');
   if(hidPack){
     const pkx=window.VESPRA_PACK?window.VESPRA_PACK.info():null;
-    hidPack.value=(pkx&&pkx.actif)?('Oui — '+pkx.n+' produits — remise de 10 % ('+pkx.remise+' €) à déduire'):'';
+    hidPack.value=(pkx&&pkx.actif)?('Oui — '+pkx.n+' produits différents — remise de 10 % ('+pkx.remise+' €) à déduire'):'';
   }
   const hidPar=document.getElementById('hidParrainRemise');
   const parrainOk=!!(window.VESPRA_PARRAIN && window.VESPRA_PARRAIN.code && window.paRemiseActive && window.paRemiseActive()>0);

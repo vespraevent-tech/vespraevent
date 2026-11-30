@@ -261,7 +261,7 @@ function buildHtml(kind, data) {
      page « Pack mariage » : à déduire du total des locations. */
   const packInfo = String(data.pack_mariage || '').trim();
   const packBlock = packInfo ? `
-  <h2 style="margin:30px 0 12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9a3412">Pack mariage</h2>
+  <h2 style="margin:30px 0 12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9a3412">Offre −10 % (5 produits différents)</h2>
   <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:#fff7ed;border-left:3px solid #ea580c;border-radius:0 8px 8px 0">
     <tr><td style="padding:16px 20px;font-size:15px;line-height:1.7;color:${G1}">
       <strong style="color:#9a3412">${esc(packInfo.replace(/^Oui\s*—\s*/, ''))}</strong><br>

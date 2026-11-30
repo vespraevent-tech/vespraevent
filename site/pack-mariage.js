@@ -19,14 +19,19 @@
     cart = cart || lire();
     if (!offreActive()) { var t = 0, k = 0; cart.forEach(function(it){ var q = (it && it.qty) || 1; t += (Number(it && it.price) || 0) * q; k += q; });
       return { n: k, seuil: SEUIL, actif: false, restant: 0, brut: t, remise: 0, net: t, present: false, off: true }; }
-    var n = 0, brut = 0;
-    /* Tous les produits comptent, d'où qu'ils aient été ajoutés (2 barnums = 2 produits) */
+    var n = 0, brut = 0, vus = {};
+    /* Un produit compte UNE fois, quelle que soit la quantité ou la formule (4 mange-debout = 1 produit,
+       feux d'artifice 6 ou 12 canons = 1 produit). Exception : 2 machines à étincelles froides = 2 produits. */
     cart.forEach(function(it){
       /* −10 % : matériel loué uniquement, jamais les prestations de prestataires partenaires */
-      if (it && (it.prestation === true || /^presta_/.test(String(it.id || '')))) return;
+      if (!it || it.prestation === true || /^presta_/.test(String(it.id || ''))) return;
       var q = it.qty || 1;
       brut += (Number(it.price) || 0) * q;
-      n += q;
+      var b = base(it) || String(it.name || '');
+      var etinc = b === 'p35' || /étincelles/i.test(String(it.name || ''));
+      var deux = etinc && /2\s*machines/i.test(String(it.variant || '') + ' ' + String(it.label || '') + ' ' + String(it.name || ''));
+      var cle = etinc ? b + '|' + (deux ? 2 : 1) + '|' + Object.keys(vus).length : b;
+      if (!vus[cle]) { vus[cle] = 1; n += deux ? 2 : 1; }
     });
     var actif = n >= SEUIL;
     var remise = actif ? Math.round(brut * TAUX) : 0;
@@ -51,7 +56,7 @@
     if (inf.actif) {
       return '<div class="vp-ligne vp-ok"><span>Remise 10 %</span><strong>− ' + inf.remise + ' €</strong></div><div class="vp-seg vp-full">' + seg + '</div>';
     }
-    return '<div class="vp-nudge"><div class="vp-msg"><span>−10 % dès ' + inf.seuil + ' produits</span></div><div class="vp-seg">' + seg + '</div></div>';
+    return '<div class="vp-nudge"><div class="vp-msg"><span>−10 % dès ' + inf.seuil + ' produits différents</span></div><div class="vp-seg">' + seg + '</div></div>';
   }
 
   /* Le style des lignes est injecté une fois, partout */

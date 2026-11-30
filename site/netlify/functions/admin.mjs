@@ -2133,7 +2133,7 @@ const gestionnaire = async (request) => {
           client: String(envoi.client && envoi.client.nom || '').trim(),
           phone: (envoi.client && envoi.client.tel) || '',
           email: (envoi.client && envoi.client.email) || '',
-          place: '',
+          place: String(envoi.lieuEvenement || '').replace(/[<>]/g, '').replace(/\s*\n\s*/g, ', ').slice(0, 160),
           dateStart: (envoi.dateEvenement || ''),
           dateEnd: (envoi.dateFinEvenement || ''),
           products: [], livraisonPrice: 0, montage: 0, supplements: [],
@@ -2273,6 +2273,7 @@ const gestionnaire = async (request) => {
           numero: fiche.numero,
           dateEmission,
           datePrestation: periodeFr(r.dateStart, r.dateEnd) || jourFr(r.dateStart),
+          lieu: String(r.place || '').replace(/\s*\n\s*/g, ', ').slice(0, 160),
           /* court : la case du haut est étroite, et le détail figure
              dans les conditions de règlement au bas du document */
           echeance: type === 'devis'

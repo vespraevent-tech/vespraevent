@@ -6111,8 +6111,10 @@ function mdOuvert(i, o){ if(mdLignes[i]) mdLignes[i].ouvert = !!o; }
 function mdQte(i, delta){
   const l = mdLignes[i]; if(!l) return;
   const max = Math.max(qteMaxProduit(l.produit), l.qte||1);
+  const avant = l.qte || 1;
   l.qte = Math.max(1, Math.min(max, (l.qte||1) + delta));
-  l.prixForce = null;          /* le prix suit de nouveau le catalogue × la quantité */
+  /* prix figé (celui vu par le client, ou saisi à la main) : on garde le même prix unitaire, multiplié par la nouvelle quantité */
+  if(l.prixForce != null && avant > 0) l.prixForce = Math.round(l.prixForce / avant * l.qte * 100) / 100;
   mdRendre();
 }
 function mdPrix(i, v){
@@ -6858,11 +6860,13 @@ function materielListe(d){
       /* Une demande encore en cours (non validée) n'a pas de prix figé : on
          le recalcule d'après le catalogue — formule + options, chaque option
          une seule fois. Les réservations validées gardent leur prix. */
-      if(d && d.statut !== 'validee' && !a.prixManuel){
+      /* Prix figé : une demande reçue garde le prix que le client a vu sur le site, même si le tarif change ensuite.
+         Le catalogue ne sert que pour une ligne arrivée sans prix. */
+      if(d && d.statut !== 'validee' && !a.prixManuel && !(Number(ligne.prix) > 0)){
         try{
           const fiche = ficheProduit(ligne.nom, ligne.formule);
           if(fiche){
-            const tmp = { produit: ligne.nom, formule: ligne.formule, options: ligne.options.slice(), prix: ligne.prix, perso: ligne.perso || null, optPrix: ligne.optPrix || null };
+            const tmp = { produit: ligne.nom, formule: ligne.formule, options: ligne.options.slice(), prix: (Number(ligne.prix) || 0) / (ligne.qte > 1 ? ligne.qte : 1), perso: ligne.perso || null, optPrix: ligne.optPrix || null };
             if(estFeux(tmp)) feuxLireCouleurs(tmp);
             const calcule = prixLigne(tmp);
             /* ligne reçue à l'ancien tarif : le client a vu ce prix, on ne le recalcule pas */
@@ -10742,7 +10746,7 @@ checkSession();
 <script src="/studio/ik.js?v=2"></script>
 <script src="/adresse-autocomplete.js?v=2"></script>
 <script src="/studio/dates-jolies.js?v=4"></script>
-<script src="/studio/facture.js?v=8"></script>
+<script src="/studio/facture.js?v=9"></script>
 <script>
 /* ── Accueil ── */
 function acFr(iso){ if(!iso) return ''; const d=new Date(iso+'T12:00:00'); return isNaN(d)?'':d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'}); }
