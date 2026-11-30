@@ -2064,6 +2064,14 @@ const gestionnaire = async (request) => {
         }
         return json({ ok: true, store: nom, copies, ignores, suivant: fini ? null : depuis, fini });
       }
+      if (request.method === 'GET' && action === 'lireblobs') {
+        /* lecture d'une fiche côté Netlify Blobs (contrôle) : résumé seulement, jamais de données sensibles en entier */
+        const nom = String(url.searchParams.get('store') || ''); const cle = String(url.searchParams.get('cle') || '');
+        if (!STOCKS.includes(nom)) return json({ error: 'stockage inconnu' }, 400);
+        const v = await blobsVb(nom).get(cle, { type: 'text' });
+        let r = null; try { r = JSON.parse(v); } catch {}
+        return json({ ok: true, existe: v != null, taille: v ? v.length : 0, champs: r && typeof r === 'object' ? Object.keys(r).slice(0, 25) : null, statut: r && (r.statut || r.status) || null, date: r && (r.recue || r.date || r.cree || r.created || r.createdAt) || null });
+      }
       if (request.method === 'GET' && action === 'verifier') {
         const nom = String(url.searchParams.get('store') || '');
         if (!STOCKS.includes(nom)) return json({ error: 'stockage inconnu' }, 400);
@@ -2085,7 +2093,8 @@ const gestionnaire = async (request) => {
         const enTrop = [...presentes].filter((k) => !attendues.has(k) && !(nom === 'vespra-media' && k.startsWith('uploads/')));
         let supprimees = 0;
         if (purge) for (const k of enTrop) { await cible.delete(k); supprimees++; }
-        return json({ ok: manquantes.length === 0, store: nom, attendues: attendues.size, presentesBlobs: presentes.size, manquantes: manquantes.slice(0, 30), nbManquantes: manquantes.length, enTrop: enTrop.slice(0, 30), nbEnTrop: enTrop.length, supprimees });
+        const parDossier = {}; for (const k of enTrop) { const d = k.split('/')[0]; parDossier[d] = (parDossier[d] || 0) + 1; }
+        return json({ ok: manquantes.length === 0, store: nom, parDossier, tousEnTrop: url.searchParams.get('tout') === '1' ? enTrop : undefined, attendues: attendues.size, presentesBlobs: presentes.size, manquantes: manquantes.slice(0, 30), nbManquantes: manquantes.length, enTrop: enTrop.slice(0, 30), nbEnTrop: enTrop.length, supprimees });
       }
       return json({ error: 'action inconnue' }, 400);
     } catch (e) {
