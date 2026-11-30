@@ -58,9 +58,10 @@ public class MainActivity extends Activity {
     private long premiereTouche = 0;
     private PermissionRequest enAttente;
     private boolean horsLigne = false;
+    private boolean pageHorsLigne = false;   /* vrai tant que l'écran « Pas de connexion » est affiché : c'est lui, et non horsLigne, qui commande les nouvelles tentatives */
     private final Handler tempo = new Handler(Looper.getMainLooper());
     private final Runnable reessayer = new Runnable() {
-        @Override public void run() { if (horsLigne && web != null) web.loadUrl(ADRESSE); }
+        @Override public void run() { if (pageHorsLigne && web != null) { web.loadUrl(ADRESSE); tempo.postDelayed(this, 6000); } }
     };
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -105,12 +106,12 @@ public class MainActivity extends Activity {
                 String h = r.getUrl().getHost();
                 return !(h != null && (h.equals(HOTE) || h.endsWith("." + HOTE)));   /* seuls les pages du site s'ouvrent */
             }
-            @Override public void onPageStarted(WebView v, String u, Bitmap f) { horsLigne = false; }
+            @Override public void onPageStarted(WebView v, String u, Bitmap f) { horsLigne = false; if (u != null && u.startsWith("http")) pageHorsLigne = false; }
             @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (r.isForMainFrame()) {
-                    horsLigne = true;
+                    horsLigne = true; pageHorsLigne = true;
                     v.loadDataWithBaseURL(null, PAGE_HORS_LIGNE, "text/html", "utf-8", null);
-                    tempo.postDelayed(reessayer, 5000);   /* nouvelle tentative toute seule */
+                    tempo.removeCallbacks(reessayer); tempo.postDelayed(reessayer, 5000);   /* nouvelle tentative toute seule, jusqu'au retour du réseau */
                 }
             }
         });
@@ -265,7 +266,7 @@ public class MainActivity extends Activity {
         }
         /* plus d'épinglage : Android affichait à chaque ouverture la fenêtre « L'application est épinglée ». Les barres restent masquées (glissement depuis le bord = affichage passager). */
     }
-    @Override protected void onResume() { super.onResume(); plein(); web.onResume(); if (horsLigne) web.loadUrl(ADRESSE); }
+    @Override protected void onResume() { super.onResume(); plein(); web.onResume(); if (pageHorsLigne) web.loadUrl(ADRESSE); }
     @Override protected void onPause() { web.onPause(); super.onPause(); }
     @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) plein(); }
     @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
