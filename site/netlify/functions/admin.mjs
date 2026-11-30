@@ -2068,19 +2068,21 @@ const gestionnaire = async (request) => {
         const nom = String(url.searchParams.get('store') || '');
         if (!STOCKS.includes(nom)) return json({ error: 'stockage inconnu' }, 400);
         const purge = url.searchParams.get('purge') === '1';
+        /* Netlify Blobs rend les clés décodées (« a%40b » → « a@b ») : on compare les deux sous la même forme */
+        const normaliser = (k) => { try { return decodeURIComponent(k); } catch { return k; } };
         const attendues = new Map();
         for (let depart = 0; ; depart += 1000) {
           const r = await _interne.rest(`rpc/kv_liste`, { method: 'POST', body: { p_store: nom, p_prefix: '', p_depart: depart, p_lot: 1000 } });
           const l = await r.json();
-          for (const x of l) if (!coteSupabasePrevu(nom, x.key)) attendues.set(x.key, true);
+          for (const x of l) if (!coteSupabasePrevu(nom, x.key)) attendues.set(normaliser(x.key), x.key);
           if (l.length < 1000) break;
         }
         const cible = blobsVb(nom);
         const presentes = new Set(); let curseur;
         const { blobs } = await cible.list();
-        for (const x of blobs) presentes.add(x.key);
+        for (const x of blobs) presentes.add(normaliser(x.key));
         const manquantes = [...attendues.keys()].filter((k) => !presentes.has(k));
-        const enTrop = [...presentes].filter((k) => !attendues.has(k));
+        const enTrop = [...presentes].filter((k) => !attendues.has(k) && !(nom === 'vespra-media' && k.startsWith('uploads/')));
         let supprimees = 0;
         if (purge) for (const k of enTrop) { await cible.delete(k); supprimees++; }
         return json({ ok: manquantes.length === 0, store: nom, attendues: attendues.size, presentesBlobs: presentes.size, manquantes: manquantes.slice(0, 30), nbManquantes: manquantes.length, enTrop: enTrop.slice(0, 30), nbEnTrop: enTrop.length, supprimees });
