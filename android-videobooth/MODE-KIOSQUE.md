@@ -4,7 +4,7 @@ Une seule fois, depuis un PC Windows relié en USB-C.
 
 ## Sur le PC
 1. Télécharger « SDK Platform-Tools for Windows » (developer.android.com/tools/releases/platform-tools) et décompresser le dossier.
-2. Copier `vespra-videobooth-1.1.10.apk` dans ce dossier `platform-tools`.
+2. Sur le PC, ouvrir www.vespraevent.fr/telecharger, saisir le mot de passe, télécharger l’application Android, puis déplacer `vespra-videobooth.apk` dans le dossier `platform-tools`.
 
 ## Sur la tablette
 1. Réglages → À propos de la tablette → Informations sur le logiciel → toucher 7 fois « Numéro de version ».
@@ -14,7 +14,7 @@ Une seule fois, depuis un PC Windows relié en USB-C.
 
 ## Sur le PC (dans le dossier platform-tools : Maj + clic droit → « Ouvrir dans le terminal »)
     .\adb devices
-    .\adb install -r vespra-videobooth-1.1.10.apk
+    .\adb install -r vespra-videobooth.apk
     .\adb shell dpm set-device-owner com.vespraevent.videobooth/.AdminReceiver
 
 Résultat attendu : « Success: Device owner set to package … ». Ouvrir ensuite l'application : plus de Retour/Accueil/Récents, plus de volet, plus de menu d'extinction.
