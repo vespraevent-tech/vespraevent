@@ -243,6 +243,14 @@ public class MainActivity extends Activity {
             android.content.ComponentName cn = new android.content.ComponentName(this, AdminReceiver.class);
             dpm.setLockTaskPackages(cn, new String[]{ getPackageName() });
             if (Build.VERSION.SDK_INT >= 28) dpm.setLockTaskFeatures(cn, android.app.admin.DevicePolicyManager.LOCK_TASK_FEATURE_NONE);
+            /* sécurités permanentes : pas de réinitialisation d'usine, pas de mode sans échec, pas de nouvel utilisateur ; caméra et micro déjà accordés (aucune fenêtre d'autorisation en kiosque) */
+            try { dpm.addUserRestriction(cn, android.os.UserManager.DISALLOW_FACTORY_RESET); } catch (Exception e) { }
+            try { dpm.addUserRestriction(cn, android.os.UserManager.DISALLOW_SAFE_BOOT); } catch (Exception e) { }
+            try { dpm.addUserRestriction(cn, android.os.UserManager.DISALLOW_ADD_USER); } catch (Exception e) { }
+            if (Build.VERSION.SDK_INT >= 23) {
+                try { dpm.setPermissionGrantState(cn, getPackageName(), Manifest.permission.CAMERA, android.app.admin.DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED); } catch (Exception e) { }
+                try { dpm.setPermissionGrantState(cn, getPackageName(), Manifest.permission.RECORD_AUDIO, android.app.admin.DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED); } catch (Exception e) { }
+            }
             if (!epingle()) startLockTask();
         } catch (Exception e) { }
     }
