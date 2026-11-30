@@ -2835,7 +2835,7 @@ function vbFormSession(){
     f('nom','Nom de l’événement',e.nom,'Mariage Sylvie')+f('date','Date affichée',e.date,'21 novembre')+
     '<label class="f">Type d’événement<select id="vs-type" onchange="vbTypeChange(this)">'+[['autre','Autre / soirée'],['mariage','Mariage'],['entreprise','Entreprise'],['anniversaire','Anniversaire']].map(o=>'<option value="'+o[0]+'"'+((e.type||'autre')===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></label>'+
     f('fin','Dernier jour (la session disparaît ensuite de la tablette)',e.fin,'','date')+
-    f('conserv','Suppression automatique sur le site après… jours (0 = jamais)',e.conserv||0,'0','number')+
+    f('conserv','Suppression des vidéos du site après… jours (7 par défaut, 7 minimum)',e.conserv||7,'7','number')+
     '<div class="plein ligne">'+sw('vs-actif',e.actif!==false)+'<span>Session ouverte sur la tablette</span></div>'+
     '<div class="plein ligne">'+sw('vs-prot',prot,"document.getElementById('vs-mdpbloc').style.display=this.checked?'':'none';if(this.checked&&!document.getElementById('vs-mdp').value)document.getElementById('vs-mdp').value=vbMdp()")+'<span>Protéger cette session par un mot de passe</span></div>'+
     '<div class="plein" id="vs-mdpbloc" style="'+(prot?'':'display:none')+'">'+f('mdp','Mot de passe de la session',e.mdp,'')+'</div>',nouveau);

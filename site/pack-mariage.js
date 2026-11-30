@@ -21,17 +21,14 @@
       return { n: k, seuil: SEUIL, actif: false, restant: 0, brut: t, remise: 0, net: t, present: false, off: true }; }
     var n = 0, brut = 0, vus = {};
     /* Un produit compte UNE fois, quelle que soit la quantité ou la formule (4 mange-debout = 1 produit,
-       feux d'artifice 6 ou 12 canons = 1 produit). Exception : 2 machines à étincelles froides = 2 produits. */
+       feux d'artifice 6 ou 12 canons = 1 produit). */
     cart.forEach(function(it){
       /* −10 % : matériel loué uniquement, jamais les prestations de prestataires partenaires */
       if (!it || it.prestation === true || /^presta_/.test(String(it.id || ''))) return;
       var q = it.qty || 1;
       brut += (Number(it.price) || 0) * q;
       var b = base(it) || String(it.name || '');
-      var etinc = b === 'p35' || /étincelles/i.test(String(it.name || ''));
-      var deux = etinc && /2\s*machines/i.test(String(it.variant || '') + ' ' + String(it.label || '') + ' ' + String(it.name || ''));
-      var cle = etinc ? b + '|' + (deux ? 2 : 1) + '|' + Object.keys(vus).length : b;
-      if (!vus[cle]) { vus[cle] = 1; n += deux ? 2 : 1; }
+      if (!vus[b]) { vus[b] = 1; n += 1; }
     });
     var actif = n >= SEUIL;
     var remise = actif ? Math.round(brut * TAUX) : 0;

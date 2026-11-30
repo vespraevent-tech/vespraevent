@@ -189,10 +189,67 @@ class StoreSupabase {
   }
 }
 
+/* ── Répartition (mode « hybride ») ───────────────────────────────────────
+   Netlify Blobs : tout le back-office et les données clients (réservations, demandes, clients, devis,
+   documents, comptes, avis, sauvegardes…).
+   Supabase      : uniquement le contenu du site (produits, textes, images du site, blog, thème, salles…),
+                   pour rester dans l'offre gratuite.
+   Cloudflare R2 : vidéos et photos (géré ailleurs, voir _r2.mjs).
+   Activer : ROUTAGE_HYBRIDE = true (et STOCKAGE=supabase pour que Supabase reste utilisé pour le contenu du site). */
+export const ROUTAGE_HYBRIDE = false;   /* passe à true une fois les données recopiées dans Netlify Blobs (voir /api/admin/stockage/migrer) */
+export const PREFIXES_SITE = ['produits/', 'catalogue/', 'blog/', 'theme/', 'textes/', 'google/', 'notices/', 'images/', 'mise-en-page/', 'salles/', 'prestataires/', 'entreprise/'];
+const STOCKS_SITE = new Set(['vespra-media']);          /* images envoyées depuis le back-office pour le site */
+const STOCK_MIXTE = 'vespra-admin-data';                /* contenu du site ET données du back-office, séparés par le préfixe de la clé */
+
+/* côté prévu pour une fiche, indépendamment de l'interrupteur : vrai = Supabase, faux = Netlify Blobs */
+export function coteSupabasePrevu(store, key) {
+  if (STOCKS_SITE.has(store)) return true;
+  if (store !== STOCK_MIXTE) return false;
+  const k = String(key || '');
+  return PREFIXES_SITE.some((p) => k.startsWith(p));
+}
+/* côté réellement utilisé */
+export function versSupabase(store, key) {
+  return ROUTAGE_HYBRIDE ? coteSupabasePrevu(store, key) : true;
+}
+
+class StoreHybride {
+  constructor(nom, options) {
+    this.name = nom;
+    this._sb = new StoreSupabase(nom);
+    this._bl = getStoreBlobs(options === undefined ? nom : options);
+  }
+  _cote(key) { return versSupabase(this.name, key) ? this._sb : this._bl; }
+  get(key, o) { return this._cote(key).get(key, o); }
+  getWithMetadata(key, o) { return this._cote(key).getWithMetadata(key, o); }
+  getMetadata(key, o) { return this._cote(key).getMetadata(key, o); }
+  set(key, d, o) { return this._cote(key).set(key, d, o); }
+  setJSON(key, d, o) { return this._cote(key).setJSON(key, d, o); }
+  delete(key) { return this._cote(key).delete(key); }
+  async list(options = {}) {
+    const prefix = options.prefix || '';
+    if (this.name !== STOCK_MIXTE) return this._cote('x').list(options);
+    /* le préfixe désigne-t-il sans ambiguïté un seul côté ? */
+    const cotes = new Set();
+    if (prefix) {
+      const sb = versSupabase(this.name, prefix);
+      /* « reservations/ » → Blobs ; « produits/ » → Supabase ; « p » (trop court) → les deux */
+      const ambigu = (sb && !PREFIXES_SITE.some((p) => prefix.startsWith(p))) || (!sb && PREFIXES_SITE.some((p) => p.startsWith(prefix) && p !== prefix && prefix.length < p.length));
+      if (!ambigu) cotes.add(sb ? 'sb' : 'bl'); else { cotes.add('sb'); cotes.add('bl'); }
+    } else { cotes.add('sb'); cotes.add('bl'); }
+    const blobs = [];
+    if (cotes.has('sb')) for (const b of (await this._sb.list(options)).blobs) if (versSupabase(this.name, b.key)) blobs.push(b);
+    if (cotes.has('bl')) for (const b of (await this._bl.list(options)).blobs) if (!versSupabase(this.name, b.key)) blobs.push(b);
+    blobs.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+    return { blobs, directories: [] };
+  }
+}
+
 export function getStore(entree, options) {
   if (stockageActif() !== 'supabase') return getStoreBlobs(entree, options);
   const nom = typeof entree === 'string' ? entree : entree && entree.name;
   if (!nom) throw new Error('getStore : nom de stockage manquant.');
+  if (ROUTAGE_HYBRIDE) return new StoreHybride(nom, entree);
   return new StoreSupabase(nom);
 }
 

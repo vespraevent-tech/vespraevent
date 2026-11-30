@@ -29,9 +29,9 @@ const CORS = {
 const rep = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json', ...CORS } });
 const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const GARDE_JOURS = 30;
+const GARDE_JOURS = 7;   /* chaque vidéo est supprimée du site (Cloudflare) au bout de 7 jours, sauf durée plus longue choisie sur la session */
 const SANS_NOM = '(sans nom d’événement)';   /* nom affiché dans le back-office pour une vidéo sans événement */
-const PJ_MAX = 18 * 1024 * 1024;
+const PJ_MAX = 25 * 1024 * 1024;   /* au-delà, la limite d'un e-mail (≈ 40 Mo une fois encodé) serait dépassée */
 const idOk = (s) => /^[A-Za-z0-9_-]{6,60}$/.test(s || '');
 const jeton = (id) => createHmac('sha256', process.env.VIDEOBOOTH_CLE || '').update('vb:' + id).digest('hex').slice(0, 32);
 /* lien envoyé à l'invité par e-mail : jeton distinct de celui de la galerie, valable une semaine seulement */
@@ -47,10 +47,17 @@ async function noter(quoi, detail) {
   try { await store().setJSON('etat/' + quoi, { date: new Date().toISOString(), detail }); } catch (e) { console.error('Videobooth : trace impossible', e.message); }
 }
 export { noter };
+/* passage quotidien (fonction planifiée) : supprime les vidéos de plus de 7 jours, même si aucune nouvelle vidéo n'arrive */
+export async function nettoyerMaintenant() {
+  const st = store();
+  const vieilles = await lireMetas(st, perimee);
+  for (const m of vieilles) { await binSupprimer(st, 'video/' + m.id); await st.delete('meta/' + m.id).catch(() => {}); }
+  return vieilles.length;
+}
 
 /* durée de conservation propre à chaque vidéo (réglée sur la session au moment de l'enregistrement) */
-/* durée de conservation : 0 = pas de suppression automatique (c'est vous qui supprimez depuis le back-office) */
-const gardeJours = (m) => { const n = Math.round(Number(m && m.garde) || 0); return n > 0 ? Math.min(730, Math.max(7, n)) : 0; };
+/* durée de conservation : 7 jours par défaut (la vidéo reste jointe à l'e-mail de l'invité) */
+const gardeJours = (m) => { const n = Math.round(Number(m && m.garde) || 0); return n > 0 ? Math.min(730, Math.max(GARDE_JOURS, n)) : GARDE_JOURS; };
 const perimee = (m) => gardeJours(m) > 0 && Date.parse(m.cree) < Date.now() - gardeJours(m) * 86400000;
 /* lecture des fiches en parallèle, par paquets : des milliers de vidéos restent lisibles en quelques secondes */
 export async function lireMetas(st, filtre) {

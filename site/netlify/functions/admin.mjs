@@ -2004,6 +2004,82 @@ const gestionnaire = async (request) => {
      administrables doivent passer par Netlify Blobs. Cette route ne lit
      aucun contenu sensible ; elle vérifie simplement que les stores
      persistants sont accessibles depuis la Function. */
+  /* ── Répartition du stockage : Netlify Blobs (back-office) / Supabase (contenu du site) ──
+     GET  /stockage/migrer?action=inventaire   : fiches et poids par stockage et dossier, côté Supabase (lecture seule)
+     POST /stockage/migrer {store, depuis}     : recopie dans Netlify Blobs les fiches du back-office stockées dans Supabase
+     GET  /stockage/migrer?action=verifier&store=X[&purge=1] : compare les deux côtés ; purge=1 supprime de Blobs les fiches absentes de Supabase
+     Rien n'est jamais supprimé de Supabase par cette route. */
+  if (path === '/stockage/migrer') {
+    try {
+      const { _interne, coteSupabasePrevu } = await import('./_stockage.mjs');
+      const action = url.searchParams.get('action') || '';
+      const STOCKS = ['vespra-admin-data', 'vespra-auth', 'vespra-clients', 'vespra-media', 'vespra-reviews', 'vespra-sauvegardes', 'vespra-limites', 'vespra-surveillance'];
+      if (request.method === 'GET' && action === 'inventaire') {
+        const groupes = {}; const LOT = 200;
+        for (let depart = 0; depart < 80000; depart += LOT) {
+          const r = await _interne.rest(`kv?select=store,key,texte,octets&order=store,key&limit=${LOT}&offset=${depart}`);
+          const l = await r.json();
+          for (const x of l) {
+            const parts = String(x.key).split('/');
+            const dossier = parts.slice(0, parts[0] === 'espace' || parts[0] === 'historique' ? 2 : 1).join('/');
+            const g = (groupes[x.store + ' · ' + dossier] ||= { n: 0, octets: 0, cote: coteSupabasePrevu(x.store, x.key) ? 'Supabase' : 'Blobs' });
+            g.n++; g.octets += (x.texte ? Buffer.byteLength(x.texte) : 0) + (x.octets ? Math.floor(x.octets.length * 0.75) : 0);
+          }
+          if (l.length < LOT) break;
+        }
+        const liste = Object.entries(groupes).map(([k, v]) => ({ dossier: k, fiches: v.n, ko: Math.round(v.octets / 1024), cote: v.cote })).sort((a, b) => b.ko - a.ko);
+        const somme = (c) => liste.filter((x) => x.cote === c).reduce((t, x) => t + x.ko, 0);
+        return json({ ok: true, koSupabaseGarde: somme('Supabase'), koVersBlobs: somme('Blobs'), liste });
+      }
+      if (request.method === 'POST') {
+        const b = await request.json().catch(() => ({}));
+        const nom = String(b.store || '');
+        if (!STOCKS.includes(nom)) return json({ error: 'stockage inconnu' }, 400);
+        const cible = blobsVb(nom);
+        const t0 = Date.now(); let depuis = Math.max(0, Number(b.depuis) || 0); let copies = 0, ignores = 0, fini = false;
+        const sinceMaj = b.apres ? `&maj=gt.${encodeURIComponent(String(b.apres))}` : '';
+        while (Date.now() - t0 < 16000) {
+          const r = await _interne.rest(`kv?store=eq.${encodeURIComponent(nom)}${sinceMaj}&select=key,texte,octets,metadata&order=key&limit=25&offset=${depuis}`);
+          const l = await r.json();
+          for (const x of l) {
+            if (coteSupabasePrevu(nom, x.key)) { ignores++; continue; }
+            const donnee = x.octets != null ? Buffer.from(x.octets, 'base64') : (x.texte ?? '');
+            const meta = x.metadata && typeof x.metadata === 'object' && Object.keys(x.metadata).length ? { metadata: x.metadata } : undefined;
+            await cible.set(x.key, x.octets != null ? donnee.buffer.slice(donnee.byteOffset, donnee.byteOffset + donnee.byteLength) : donnee, meta);
+            copies++;
+          }
+          depuis += l.length;
+          if (l.length < 25) { fini = true; break; }
+        }
+        return json({ ok: true, store: nom, copies, ignores, suivant: fini ? null : depuis, fini });
+      }
+      if (request.method === 'GET' && action === 'verifier') {
+        const nom = String(url.searchParams.get('store') || '');
+        if (!STOCKS.includes(nom)) return json({ error: 'stockage inconnu' }, 400);
+        const purge = url.searchParams.get('purge') === '1';
+        const attendues = new Map();
+        for (let depart = 0; ; depart += 1000) {
+          const r = await _interne.rest(`rpc/kv_liste`, { method: 'POST', body: { p_store: nom, p_prefix: '', p_depart: depart, p_lot: 1000 } });
+          const l = await r.json();
+          for (const x of l) if (!coteSupabasePrevu(nom, x.key)) attendues.set(x.key, true);
+          if (l.length < 1000) break;
+        }
+        const cible = blobsVb(nom);
+        const presentes = new Set(); let curseur;
+        const { blobs } = await cible.list();
+        for (const x of blobs) presentes.add(x.key);
+        const manquantes = [...attendues.keys()].filter((k) => !presentes.has(k));
+        const enTrop = [...presentes].filter((k) => !attendues.has(k));
+        let supprimees = 0;
+        if (purge) for (const k of enTrop) { await cible.delete(k); supprimees++; }
+        return json({ ok: manquantes.length === 0, store: nom, attendues: attendues.size, presentesBlobs: presentes.size, manquantes: manquantes.slice(0, 30), nbManquantes: manquantes.length, enTrop: enTrop.slice(0, 30), nbEnTrop: enTrop.length, supprimees });
+      }
+      return json({ error: 'action inconnue' }, 400);
+    } catch (e) {
+      return json({ ok: false, error: e.message }, 500);
+    }
+  }
+
   if (path === '/storage-status' && request.method === 'GET') {
     try {
       const checks = [
