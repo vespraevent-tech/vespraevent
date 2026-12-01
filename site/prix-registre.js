@@ -3705,16 +3705,16 @@ window.VESPRA_MEDIAS = {
         "a": "Spots LED sur batterie allumés le long d'un mur"
       },
       {
-        "s": "spot-led-batterie-allume.webp",
-        "a": "Spot LED sur batterie allumé, 4 LED"
+        "s": "spot-led-batterie-tourpack.webp",
+        "a": "Spots LED sur batterie Stairville BEL6 en 6 couleurs, avec leur flycase"
       },
       {
-        "s": "spot-led-batterie.webp",
-        "a": "Spot LED sur batterie Starville BEL4"
+        "s": "spot-led-batterie-rose.webp",
+        "a": "Spot LED sur batterie Stairville BEL6 allumé en rose, avec ses connecteurs"
       },
       {
-        "s": "spot-led-batterie-flycase.webp",
-        "a": "Spots LED sur batterie avec flycase"
+        "s": "spot-led-batterie-cote.webp",
+        "a": "Spot LED sur batterie Stairville BEL6, vue de côté avec son écran de commande"
       }
     ],
     "options": {},
