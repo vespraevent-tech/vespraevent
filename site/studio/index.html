@@ -5870,9 +5870,17 @@ function aOption(l, nomCatalogue){ return (l.options||[]).some(o => memeOption(o
 
 /* ── Feux d'artifice de jour : une couleur par canon ───────────────
    La formule dit combien de canons ; chaque canon a sa couleur. Les
-   couleurs jaune, orange, vert et violet sont « premium » : 10 € de
-   plus par canon. */
-const FEUX_COULEURS = [['Rose',0],['Bleu',0],['Blanc',0],['Rouge',0],['Jaune',10],['Orange',10],['Vert',10],['Violet',10]];
+   couleurs jaune, orange, vert et violet sont « premium » : 5 € de
+   plus par canon (10 € sur les demandes et réservations enregistrées
+   avant le changement de tarif : elles gardent leur prix). */
+const FEUX_COULEURS = [['Rose',0],['Bleu',0],['Blanc',0],['Rouge',0],['Jaune',1],['Orange',1],['Vert',1],['Violet',1]];
+const FEUX_SUPP_ANCIEN = 10, FEUX_SUPP_DEFAUT = 5;
+/* tarif d'une couleur premium : celui du back-office (onglet Prix, « Couleur premium »), sinon 5 € */
+function feuxSuppDefaut(){
+  try{ const v = parseFloat(String((modifsPrix()||{}).couleurpremium||'').replace(',', '.')); if(isFinite(v) && v > 0) return v; }catch(e){}
+  return FEUX_SUPP_DEFAUT;
+}
+function feuxSupp(l){ return (l && l.suppPremium != null) ? Number(l.suppPremium) : feuxSuppDefaut(); }
 const FEUX_PREMIUM_GEN = /couleurs?\s+premium/i;
 function estFeux(l){ return RE_FEUX.test(String(l.produit||'')); }
 function feuxNb(l){ const m = /(\d+)\s*canons?/i.exec(String(l.formule||'')); return m ? Number(m[1]) : 0; }
@@ -5928,13 +5936,13 @@ function prixUnitaire(l, ancien){
   const p = ficheProduit(l.produit, l.formule);
   let base = 0;
   if(estFeux(l) && l.couleurs){
-    /* formule + 10 € par canon premium ; une ancienne demande qui annonçait
-       « couleur premium » sans dire laquelle garde son supplément de 10 € */
+    /* formule + supplément par canon premium ; une ancienne demande qui annonçait
+       « couleur premium » sans dire laquelle garde son supplément */
     const v = p ? varianteDe(p.variantes, l.formule) : null;
     base = v ? Number(v.prix)||0 : (Number(l.prix)||0);
     const prem = feuxPremium(l);
-    base += prem * 10;
-    if(!prem && l.premiumGen) base += 10;
+    base += prem * feuxSupp(l);
+    if(!prem && l.premiumGen) base += feuxSupp(l);
     return base;
   }
   if(p){
@@ -6001,6 +6009,19 @@ function mdCharger(d){
   /* ancien intitulé « Mange-debout housse blanche » : c'est le Mange-debout, formule « Housse blanche » */
   mdLignes.forEach(l => { if(/^mange-debout( ø ?80 ?cm| housse blanche)$/i.test(String(l.produit||'').trim())){ if(!l.formule && /housse blanche/i.test(l.produit)) l.formule = 'Housse blanche'; l.produit = 'Mange-debout'; } });
   mdLignes.forEach(l => { if(estFeux(l)) feuxLireCouleurs(l); });
+  /* tarif premium d'une ligne déjà enregistrée : celui d'après le prix retenu (10 € avant le changement de tarif, 5 € ensuite) */
+  mdLignes.forEach(l => {
+    if(!estFeux(l) || !l.couleurs) return;
+    const prem = feuxPremium(l), enr = (Number(l.prix) || 0);
+    if(!prem || !enr) return;
+    const p = ficheProduit(l.produit, l.formule), prixBases = [];
+    ((p && p.variantes) || []).forEach(v => prixBases.push(Number(v.prix) || 0));
+    if(p && Number(p.prix)) prixBases.push(Number(p.prix));
+    const colle = r => prixBases.some(b => Math.abs(enr - (b + prem * r)) < 0.01);
+    if(colle(feuxSuppDefaut())) l.suppPremium = feuxSuppDefaut();
+    else if(colle(FEUX_SUPP_ANCIEN)) l.suppPremium = FEUX_SUPP_ANCIEN;
+    else l.suppPremium = FEUX_SUPP_ANCIEN;       /* enregistrée avant le changement de tarif : on garde son prix */
+  });
   /* ligne enregistrée à l'ancien tarif : l'éditeur ne la passe pas au nouveau prix tout seul */
   mdLignes.forEach(l => {
     if(l.perso || l.prixForce != null) return;
@@ -6106,7 +6127,7 @@ function mdRendre(){
       blocCouleurs = '<div class="md-coul"><div class="md-coul-t">Couleurs des canons <span>' + etat + '</span></div><div class="md-coul-g">' +
         FEUX_COULEURS.map(c => {
           const q = (l.couleurs||{})[c[0]]||0;
-          return '<div class="md-cc' + (q ? ' on' : '') + '"><span class="md-cc-n">' + c[0] + (c[1] ? ' <em>premium +10 €</em>' : '') + '</span>' +
+          return '<div class="md-cc' + (q ? ' on' : '') + '"><span class="md-cc-n">' + c[0] + (c[1] ? ' <em>premium +' + feuxSuppDefaut() + ' €</em>' : '') + '</span>' +
             '<button type="button" aria-label="Retirer un canon ' + c[0] + '" onclick="mdCouleur(' + i + ', \'' + c[0] + '\', -1)">−</button><b>' + q + '</b>' +
             '<button type="button" aria-label="Ajouter un canon ' + c[0] + '" onclick="mdCouleur(' + i + ', \'' + c[0] + '\', 1)">+</button></div>';
         }).join('') + '</div></div>';

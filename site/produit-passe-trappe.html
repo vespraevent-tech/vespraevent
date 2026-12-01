@@ -1028,7 +1028,7 @@ function jxMenu(force){
 function jxPanel(){
   var pk=jxPack();
   document.getElementById('jxPanel').innerHTML=JX.map(function(j){
-    var pr=j.pack?'140 € <s>150 €</s>':j.p+' €'+(j.u?' pièce':'');
+    var pr=j.pack?'95 € <s>105 €</s>':j.p+' €'+(j.u?' pièce':'');
     var off=pk&&!j.pack;
     return '<button type="button" class="jx-opt'+(jxSel[j.k]?' on':'')+(off?' off':'')+'"'+(off?' disabled':'')+' onclick="jxToggle(\''+j.k+'\')"><span class="jx-box"></span><span class="jx-n">'+j.n+(j.pack?'<span class="jx-promo-tag">10 € de remise</span>':'')+'</span><span class="jx-p">'+pr+'</span></button>';
   }).join('')+(pk?'<div class="jx-note">Le pack contient déjà les 5 jeux : les autres choix sont désactivés. Vous pouvez ajouter des exemplaires en plus ci-dessous.</div>':'');
@@ -1043,7 +1043,7 @@ function jxMaj(){
   jxPanel();
   var h=JX.filter(function(j){return jxSel[j.k];}).map(function(j){
     var q=jxSel[j.k];
-    var pr=j.pack?'140 € <s>150 €</s> · 10 € de remise':j.p+' €'+(j.u?' pièce':'');
+    var pr=j.pack?'95 € <s>105 €</s> · 10 € de remise':j.p+' €'+(j.u?' pièce':'');
     var qt=j.u?'<span class="jx-q"><button type="button" onclick="jxQty(\''+j.k+'\',-1)" '+(q<=1?'disabled':'')+' aria-label="Moins">−</button><b>'+q+'</b><button type="button" onclick="jxQty(\''+j.k+'\',1)" '+(q>=j.max?'disabled':'')+' aria-label="Plus">+</button></span>':'';
     return '<div class="jx-line"><span class="jx-ln">'+j.n+'</span><span class="jx-lp">'+pr+'</span>'+qt+'<button type="button" class="jx-x" onclick="jxToggle(\''+j.k+'\')" aria-label="Retirer">×</button></div>';
   }).join('');
@@ -1100,7 +1100,7 @@ window.addToCartProduct=function(){
   }
   JX.forEach(function(j){
     var q=jxSel[j.k];if(!q)return;
-    ajout(j.pack?'Pack 5 jeux (au lieu de 150 € — 10 € de remise)':j.n,j.p,j.img,q);
+    ajout(j.pack?'Pack 5 jeux (au lieu de 105 € — 10 € de remise)':j.n,j.p,j.img,q);
   });
   if(jxPack()) JX_EXTRAS.forEach(function(k){if(jxExtra[k]){var j=jxGet(k);ajout(j.n+' (en plus du pack)',j.p,j.img,1);}});
   saveCart(cart);updateBadge();if(typeof openCart==='function')openCart();flashBtn('p2');

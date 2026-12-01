@@ -30,7 +30,7 @@
   ];
 
   /* ——— les couleurs ——— */
-  var SUPPLEMENT_PREMIUM = 10;          /* € par canon premium */
+  var SUPPLEMENT_PREMIUM = 5;           /* € par canon premium */
   var COULEURS = [
     { nom: 'Rose',   hex: '#EC4899', premium: false },
     { nom: 'Bleu',   hex: '#2563EB', premium: false },
