@@ -61,7 +61,7 @@
   "name": "Feux d'artifice de jour",
   "price": 179,
   "desc": "Feux d'artifice de jour à la poudre colorée : 4, 6, 8 ou 12 canons, une couleur par canon.",
-  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmul1d87x-5b8b49d7-2f9e-4e37-ab08-6a24fac9ce15-1000073203.png&w=900&fm=webp&q=92",
+  "img": "/.netlify/images?url=%2Ffeux-artifice-jour-arche.webp&w=900&fm=webp&q=92",
   "page": "produit-canons-poudre.html"
  },
  {
@@ -114,7 +114,7 @@
   "name": "Machine à étincelles froides",
   "price": 65,
   "desc": "Machines à étincelles froides professionnelles : un show spectaculaire sans chaleur, en intérieur comme en extérieur. 1 ou 2 machines, télécommande et flight case.",
-  "img": "etincelles-froides-situation.webp",
+  "img": "/.netlify/images?url=%2Fetincelles-froides-mariage.webp&w=900&fm=webp&q=92",
   "page": "produit-etincelles-froides.html",
   "variants": [
    {
@@ -145,7 +145,7 @@
   "price": 470,
   "carHoursRate": 94,
   "desc": "Ford Mustang de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.",
-  "img": "ford-mustang.webp",
+  "img": "ford-mustang-coupe-profil.webp",
   "page": "produit-ford-mustang.html",
   "variants": [
    {
@@ -165,7 +165,7 @@
   "name": "Machine à fumée lourde effet nuage",
   "price": 120,
   "desc": "Un vrai nuage au sol, plus joli et plus qualitatif : débit bien plus rapide, 100 m² en moins d'une minute. Sans glaçons ni CO₂, liquide compris.",
-  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuwj5itd-a4c944f2-1f28-4882-8a27-a253f146713d-Capture-d-cran-2026-10-06-122220.png&w=900&fm=webp&q=92",
+  "img": "/.netlify/images?url=%2Ffumee-lourde-nuage-mariage.webp&w=900&fm=webp&q=92",
   "page": "produit-fumee-lourde-nuage.html",
   "options": [
    {
@@ -265,7 +265,7 @@
   "price": 380,
   "carHoursRate": 76,
   "desc": "Citroën Traction de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.",
-  "img": "citroen-traction.webp",
+  "img": "citroen-traction-mariage-fleurs.webp",
   "page": "produit-citroen-traction.html",
   "variants": [
    {
@@ -349,20 +349,6 @@
   "img": "spot-led-batterie-ambiance.webp",
   "page": "produit-spot-led-batterie.html",
   "qteMax": 12
- },
- {
-  "id": "p61",
-  "cat": "Son, lumière et vidéo",
-  "cats": [
-   "Son, lumière et vidéo",
-   "Décoration"
-  ],
-  "name": "Projecteur LED RGBWA UV",
-  "price": 20,
-  "desc": "Projecteur LED RGBWA UV : 18 LED de 10 W, 6 couleurs dont l'UV, puissance réglable de 0 à 100 %, DMX et modes autonomes. 20 € l'unité, 4 disponibles.",
-  "img": "par-led-rgbwa-uv.webp",
-  "page": "produit-par-led-rgbwa-uv.html",
-  "qteMax": 4
  },
  {
   "id": "p56",
@@ -1034,7 +1020,7 @@
   "name": "Barnum 4×6 m",
   "price": 85,
   "desc": "Barnum auto-pliant 4×6 m, de 24 à 25 personnes assises (48 debout) : se monte sans outil, idéal pour un cocktail ou un buffet.",
-  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmwj3p4ke-4c1b7716-01fe-4016-a1af-a0be13606bcd-barnums-pliants-tentes-pliantes-alu-pro-55-eco-m2-4m-x-6m.jpg&w=900&fm=webp&q=92",
+  "img": "/.netlify/images?url=%2Fbarnum-4x6-ceremonie.webp&w=900&fm=webp&q=92",
   "page": "produit-barnum-4x6.html",
   "variants": [
    {
@@ -1308,7 +1294,7 @@
   "name": "Barnum 3×3 m",
   "price": 60,
   "desc": "Barnum pliant 3×3 m, de 8 à 12 personnes assises : le stand d'appoint ou le coin buvette.",
-  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuwkyaql-066d8341-bffc-4d30-8606-8196cc1e03ec-095d88a9b2b316b680d5ebbb6938_761_617.webp&w=900&fm=webp&q=92",
+  "img": "/.netlify/images?url=%2Fbarnum-3x3-buvette.webp&w=900&fm=webp&q=92",
   "page": "produit-barnum-3x3.html",
   "variants": [
    {
@@ -1711,6 +1697,20 @@
     "price": 150
    }
   ]
+ },
+ {
+  "id": "p61",
+  "cat": "Son, lumière et vidéo",
+  "cats": [
+   "Son, lumière et vidéo",
+   "Décoration"
+  ],
+  "name": "Projecteur LED RGBWA UV",
+  "price": 20,
+  "desc": "Projecteur LED RGBWA UV : 18 LED de 10 W, 6 couleurs dont l'UV, puissance réglable de 0 à 100 %, DMX et modes autonomes. 20 € l'unité, 4 disponibles.",
+  "img": "par-led-rgbwa-uv.webp",
+  "page": "produit-par-led-rgbwa-uv.html",
+  "qteMax": 4
  },
  {
   "id": "p59",

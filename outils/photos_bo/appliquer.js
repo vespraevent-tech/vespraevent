@@ -3,6 +3,7 @@
    (ou celles ajoutées depuis le back-office) réapparaissent sur le site publié.
    À lancer APRÈS le déploiement du site (les nouveaux fichiers doivent exister en ligne).
    Usage :  NODE_USE_ENV_PROXY=1 node appliquer.js            → simulation (ne modifie rien)
+            (--forcer : réécrit aussi les réglages déjà conformes, pour renouveler leur signature)
             NODE_USE_ENV_PROXY=1 node appliquer.js --appliquer → écrit en base */
 const SITE = process.env.SITE || 'https://www.vespraevent.fr';
 const API = SITE + '/api/admin';
@@ -35,7 +36,9 @@ const GALERIES = {
 };
 const IMAGES_A_RETIRER = ['canon-poudre-gender-bleu.webp', 'canon-poudre-gender-reveal.webp'];
 async function lire(c) { const r = await fetch(API + '/data?collection=' + c); if (!r.ok) throw new Error(c + ' ' + r.status); return r.json(); }
-async function ecrire(c, item) { const r = await fetch(API + '/data', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ collection: c, item }) }); if (!r.ok) throw new Error('écriture ' + item.id + ' ' + r.status); }
+async function ecrire(c, item) {
+  item = Object.assign({}, item); for (const k of Object.keys(item)) if (k.startsWith('_') || k === 'sig') delete item[k];   /* champs ajoutés par la lecture, pas à renvoyer */
+  const r = await fetch(API + '/data', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ collection: c, item }) }); if (!r.ok) throw new Error('écriture ' + item.id + ' ' + r.status + ' ' + (await r.text()).slice(0, 300)); }
 (async () => {
   const prods = await lire('produits'); let n = 0;
   for (const doc of prods) {
@@ -46,9 +49,10 @@ async function ecrire(c, item) { const r = await fetch(API + '/data', { method: 
     nouv = JSON.parse(txt);
     const G = GALERIES[doc.id];
     if (G && doc.type === 'produit') { nouv.photos = JSON.stringify(G.photos); nouv.image = G.image; if (G.imgcarte) nouv.imgcarte = G.imgcarte; }
-    if (JSON.stringify(nouv) !== JSON.stringify(doc)) {
+    const forcer = process.argv.includes('--forcer') && (GALERIES[doc.id] || doc.id === '__categories_catalogue');
+    if (forcer || JSON.stringify(nouv) !== JSON.stringify(doc)) {
       n++; console.log((APPLIQUER ? 'MAJ ' : 'à modifier ') + doc.id + ' (' + (doc.type || '') + ')');
-      if (APPLIQUER) await ecrire('produits', nouv);
+      if (APPLIQUER) { try { await ecrire('produits', nouv); } catch (e) { console.log('  (réponse d’erreur, à revérifier : ' + e.message.slice(0, 120) + ')'); } }
     }
   }
   const imgs = await lire('images').catch(() => []);
