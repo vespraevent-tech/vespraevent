@@ -2423,6 +2423,19 @@ async function _fusionnerResa(opts){
     return Object.assign({}, opts, {body: J(body)});
   }catch(e){ return opts; }
 }
+/* Contrôle après une saisie importante (acompte, virement, prix…) : on relit le serveur ; si la valeur n'y est pas,
+   on prévient tout de suite au lieu de laisser croire que c'est enregistré. Une seconde relecture évite les fausses alertes
+   (la liste du serveur peut avoir quelques secondes de retard). */
+async function verifierSurServeur(lire, estBon, texteOk, texteAlerte){
+  const essai = async () => { try{ return !!estBon(await lire()); }catch(e){ return false; } };
+  let ok = await essai();
+  if(!ok){ await new Promise(r => setTimeout(r, 2500)); ok = await essai(); }
+  if(typeof showToast === 'function'){
+    if(ok){ if(texteOk) showToast(texteOk); }
+    else showToast(texteAlerte, true);
+  }
+  return ok;
+}
 async function api(path, opts){
   if(opts && opts.method === 'POST' && path === '/data') opts = await _fusionnerResa(opts);
   const r = await fetch(API + path, Object.assign({credentials:'same-origin', headers:{'content-type':'application/json'}}, opts||{}));
@@ -5122,6 +5135,13 @@ async function basculerVirementRecuOk(id, mode, val, montantChoisi){
   try{
     await api('/data', {method:'POST', body: JSON.stringify({collection:'reservations', item:{id:String(r.id), d:JSON.stringify(r)}})});
     if(typeof rafraichirPlanning === 'function') rafraichirPlanning();
+    verifierSurServeur(async () => {
+      const l = await api('/data?collection=reservations', {cache:'no-store'});
+      const it = (l||[]).find(x => x && String(x.id) === String(r.id));
+      return it && it.d ? JSON.parse(it.d) : null;
+    }, sv => sv && ((sv.virementRecu === true) === (val === true)),
+      val ? 'Virement reçu enregistré' : 'Virement noté comme non reçu',
+      'ATTENTION : le virement n’est pas enregistré sur le serveur. Recochez puis vérifiez.');
   }catch(e){
     if(avant === undefined) delete r.virementRecu; else r.virementRecu = avant;
     if(montantAvant === undefined) delete r.virementMontant; else r.virementMontant = montantAvant;
@@ -5182,8 +5202,24 @@ async function basculerAcompte(id, mode, val){
   try{
     if(r) await api('/data', {method:'POST', body: JSON.stringify({collection:'reservations', item:{id:String(r.id), d:JSON.stringify(r)}})});
     if(d) await enregistrerSuivi(d);
-    if(typeof showToast === 'function') showToast(val ? 'Acompte noté comme reçu' : 'Acompte noté comme non reçu');
     if(r && typeof rafraichirPlanning === 'function') rafraichirPlanning();
+    verifierSurServeur(async () => {
+      let okR = true, okD = true;
+      if(r){
+        const l = await api('/data?collection=reservations', {cache:'no-store'});
+        const it = (l||[]).find(x => x && String(x.id) === String(r.id));
+        const sv = it && it.d ? JSON.parse(it.d) : null;
+        okR = !!sv && ((sv.acompte === true) === (val === true));
+      }
+      if(d){
+        const l2 = await api('/demandes', {cache:'no-store'});
+        const sd = (l2||[]).find(x => x && String(x.id) === String(d.id));
+        okD = !!sd && ((sd.acompteRecu === true) === (val === true));
+      }
+      return okR && okD;
+    }, ok => ok === true,
+      val ? 'Acompte reçu enregistré' : 'Acompte noté comme non reçu',
+      'ATTENTION : l’acompte n’est pas enregistré sur le serveur. Recochez puis vérifiez.');
   }catch(e){
     if(d) d.acompteRecu = avantD;
     if(r) r.acompte = avantR;
