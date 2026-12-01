@@ -1929,7 +1929,7 @@ window.VESPRA_PRODUITS = [
       "Mobilier, réception et barnums"
     ],
     "desc": "Barnum pliant 3×3 m, de 8 à 12 personnes assises : le stand d'appoint ou le coin buvette.",
-    "img": "barnum-situation.webp",
+    "img": "barnum-3x3-buvette.webp",
     "imgCat": "barnum-situation.webp",
     "page": "produit-barnum-3x3.html",
     "prix": 60,
@@ -2023,7 +2023,7 @@ window.VESPRA_PRODUITS = [
       "Mobilier, réception et barnums"
     ],
     "desc": "Barnum auto-pliant 4×6 m, de 24 à 25 personnes assises (48 debout) : se monte sans outil, idéal pour un cocktail ou un buffet.",
-    "img": "barnum-situation.webp",
+    "img": "barnum-4x6-ceremonie.webp",
     "imgCat": "barnum-situation.webp",
     "page": "produit-barnum-4x6.html",
     "prix": 85,
@@ -2833,8 +2833,8 @@ window.VESPRA_PRODUITS = [
       "Effets spéciaux et artifices"
     ],
     "desc": "Un vrai nuage au sol, plus joli et plus qualitatif : débit bien plus rapide, 500 m³/min, 100 m² en moins d'une minute. Sans glaçons ni CO₂, liquide compris.",
-    "img": "fumee-lourde-nuage.webp",
-    "imgCat": "fumee-lourde-nuage.webp",
+    "img": "fumee-lourde-nuage-mariage.webp",
+    "imgCat": "fumee-lourde-nuage-mariage.webp",
     "page": "produit-fumee-lourde-nuage.html",
     "prix": 150,
     "prixId": "fumee-lourde-nuage",
@@ -2851,8 +2851,8 @@ window.VESPRA_PRODUITS = [
       "Effets spéciaux et artifices"
     ],
     "desc": "Machines à étincelles froides professionnelles : un show spectaculaire sans chaleur, en intérieur comme en extérieur. 1 ou 2 machines, télécommande et flight case.",
-    "img": "etincelles-froides-situation.webp",
-    "imgCat": "etincelles-froides-situation.webp",
+    "img": "etincelles-froides-mariage.webp",
+    "imgCat": "etincelles-froides-mariage.webp",
     "page": "produit-etincelles-froides.html",
     "prix": 85,
     "prixId": null,
@@ -3558,8 +3558,16 @@ window.VESPRA_MEDIAS = {
         "a": "Feux d’artifice de jour : douze tirs de poudre colorée en éventail au-dessus d’une cérémonie"
       },
       {
-        "s": "canon-poudre-gender-reveal.webp",
-        "a": "Feux d’artifice de jour : jets de poudre bleue au-dessus d’une cérémonie"
+        "s": "feux-artifice-jour-arche.webp",
+        "a": "Feux d’artifice de jour : poudre colorée au-dessus d’une arche fleurie, première danse des mariés"
+      },
+      {
+        "s": "feux-artifice-jour-gateau.webp",
+        "a": "Feux d’artifice de jour : poudre colorée derrière les mariés, au-dessus du gâteau"
+      },
+      {
+        "s": "feux-artifice-jour-plage.webp",
+        "a": "Feux d’artifice de jour : poudre colorée sur une plage, mariés au coucher du soleil"
       }
     ],
     "options": {},
@@ -3730,6 +3738,10 @@ window.VESPRA_MEDIAS = {
   "produit-fumee-lourde-nuage.html": {
     "photos": [
       {
+        "s": "fumee-lourde-nuage-mariage.webp",
+        "a": "Première danse des mariés dans un nuage de fumée lourde, bulles et étincelles froides"
+      },
+      {
         "s": "fumee-lourde-nuage.webp",
         "a": "Nuage de fumée lourde au sol sous une lumière bleue"
       },
@@ -3744,7 +3756,7 @@ window.VESPRA_MEDIAS = {
   "produit-etincelles-froides.html": {
     "photos": [
       {
-        "s": "etincelles-froides-situation.webp",
+        "s": "etincelles-froides-mariage.webp",
         "a": "Étincelles froides lors d'une première danse"
       },
       {
@@ -4077,6 +4089,10 @@ window.VESPRA_MEDIAS = {
   "produit-barnum-3x3.html": {
     "photos": [
       {
+        "s": "barnum-3x3-buvette.webp",
+        "a": "Barnum 3×3 m monté en jardin, avec son stand boissons"
+      },
+      {
         "s": "barnum.webp",
         "a": "Barnum 3×3 m monté"
       },
@@ -4115,6 +4131,10 @@ window.VESPRA_MEDIAS = {
   },
   "produit-barnum-4x6.html": {
     "photos": [
+      {
+        "s": "barnum-4x6-ceremonie.webp",
+        "a": "Barnum 4×6 m monté sur pelouse, banquettes alignées pour une cérémonie"
+      },
       {
         "s": "barnum-4x6.webp",
         "a": "Barnum 4×6 m monté sur pelouse"
