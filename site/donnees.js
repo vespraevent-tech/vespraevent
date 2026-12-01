@@ -43,7 +43,8 @@
      redimensionnées et converties en WebP : la page se charge sans
      attendre plusieurs mégaoctets, et la photo reste nette.
      Une adresse qui n'est pas un envoi du back-office n'est pas touchée. */
-  window.VESPRA_IMG = function (src, largeur) {
+  /* 3e et 4e arguments facultatifs : qualité WebP (92 par défaut) et largeur maximale (2400 par défaut) — pour les grandes images d'ambiance qu'on veut légères */
+  window.VESPRA_IMG = function (src, largeur, qualite, plafond) {
     var s = String(src == null ? '' : src).trim();
     if (!s || s.indexOf('/.netlify/images') === 0) return s;
     var envoi = s.indexOf('/api/media/') === 0;
@@ -59,9 +60,10 @@
     var w = largeur || 900;
     try {
       var dpr = window.devicePixelRatio || 1;
-      if (dpr > 1.2) w = Math.min(Math.round(w * Math.min(dpr, 2)), 2400);
+      if (dpr > 1.2) w = Math.min(Math.round(w * Math.min(dpr, 2)), plafond || 2400);
     } catch (e) {}
-    return '/.netlify/images?url=' + encodeURIComponent(s) + '&w=' + w + '&fm=webp&q=92';
+    if (plafond) w = Math.min(w, plafond);
+    return '/.netlify/images?url=' + encodeURIComponent(s) + '&w=' + w + '&fm=webp&q=' + (qualite || 92);
   };
   var VIDE = { theme: {}, ambiance: {}, bandeau: {}, offres: {}, textes: [], notices: [], produits: [], google: [],
                images: [], miseEnPage: [], salles: [], prestataires: [], catalogue: [], entreprise: {} };
