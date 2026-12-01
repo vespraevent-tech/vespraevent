@@ -6672,7 +6672,7 @@ const PRODUIT_EN_OPTION = [
   { re: /^[ée]cran(\s+de\s+projection)?$/i, nom: 'Écran de projection' },
   { re: /^caisson(\s+de\s+basses?)?$/i, nom: 'Caisson de basse' },
   { re: /^spot\s+led(\s+sur\s+batterie)?$/i, nom: 'Spot LED sur batterie' },
-  { re: /^projecteur\s+par\s+led(\s+rgbwa\s*\+?\s*uv)?$/i, nom: 'Projecteur PAR LED RGBWA + UV' },
+  { re: /^projecteur\s+(par\s+)?led(\s+rgbwa\s*\+?\s*uv)?$/i, nom: 'Projecteur LED RGBWA UV' },
 ];
 
 function cleLigne(x){ return String(x.nom||'') + '|' + String(x.formule||''); }
@@ -10009,7 +10009,7 @@ const PAGES_SITE = [
   ['produit-jeux-lumieres.html','Fiche — Jeux de lumières'], ['produit-jeux-bois.html','Fiche — Jeux en bois'], ['produit-baby-foot.html','Fiche — Baby-foot'], ['produit-etincelles-froides.html','Fiche — Étincelles froides'], ['produit-fumee-lourde-brouillard.html','Fiche — Fumée lourde effet brouillard'], ['produit-fumee-lourde-nuage.html','Fiche — Fumée lourde effet nuage'],
   ['produit-karaoke.html','Fiche — Pack karaoké'], ['produit-livre-or-audio.html',"Fiche — Livre d'or audio"],
   ['produit-machines-effets.html','Fiche — Machines à fumée et à bulles'], ['produit-popcorn.html','Fiche — Machine à pop-corn'],
-  ['produit-boule-facettes.html','Fiche — Boule à facettes'], ['produit-spot-led-batterie.html','Fiche — Spot LED sur batterie'], ['produit-par-led-rgbwa-uv.html','Fiche — Projecteur PAR LED RGBWA + UV'], ['produit-buvette.html','Fiche — Buvette'],
+  ['produit-boule-facettes.html','Fiche — Boule à facettes'], ['produit-spot-led-batterie.html','Fiche — Spot LED sur batterie'], ['produit-par-led-rgbwa-uv.html','Fiche — Projecteur LED RGBWA UV'], ['produit-buvette.html','Fiche — Buvette'],
   ['produit-caisson-basse.html','Fiche — Caisson de basse'], ['produit-micro-shure-sm58.html','Fiche — Micro Shure SM58'], ['produit-ecran-projection.html','Fiche — Écran de projection'], ['produit-mega-ventilateur.html','Fiche — Ventilateur événementiel'],
   ['produit-tente-etoile-10m.html','Fiche — Tente étoile 10 m'], ['produit-tente-etoile-14m.html','Fiche — Tente étoile 14 m'], ['produit-tente-etoile-22m.html','Fiche — Tente étoile 22 m'], ['produit-videoprojecteur.html','Fiche — Vidéoprojecteur'],
   ['article-barnums.html','Article — Barnums'], ['article-boite-nuit.html','Article — Boîte de nuit'],

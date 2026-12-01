@@ -409,7 +409,7 @@ window.VESPRA_PRIX_REGISTRE = [
   },
   {
     "i": "par-led-rgbwa-uv",
-    "n": "Projecteur PAR LED RGBWA + UV",
+    "n": "Projecteur LED RGBWA UV",
     "v": "",
     "p": 20,
     "pg": "produit-par-led-rgbwa-uv.html",
@@ -2423,13 +2423,13 @@ window.VESPRA_PRODUITS = [
   {
     "id": "p61",
     "ref": "p61",
-    "nom": "Projecteur PAR LED RGBWA + UV",
+    "nom": "Projecteur LED RGBWA UV",
     "cat": "Son, lumière et vidéo",
     "cats": [
       "Son, lumière et vidéo",
       "Décoration"
     ],
-    "desc": "Projecteur PAR LED RGBWA + UV : 18 LED de 10 W, 6 couleurs dont l'UV, puissance réglable de 0 à 100 %, DMX et modes autonomes. 20 € l'unité.",
+    "desc": "Projecteur LED RGBWA UV : 18 LED de 10 W, 6 couleurs dont l'UV, puissance réglable de 0 à 100 %, DMX et modes autonomes. 20 € l'unité.",
     "img": "par-led-rgbwa-uv.webp",
     "imgCat": "par-led-rgbwa-uv.webp",
     "page": "produit-par-led-rgbwa-uv.html",
@@ -3672,7 +3672,27 @@ window.VESPRA_MEDIAS = {
     "photos": [
       {
         "s": "par-led-rgbwa-uv.webp",
-        "a": "Projecteur PAR LED RGBWA + UV allumé"
+        "a": "Projecteur LED RGBWA UV allumé en bleu"
+      },
+      {
+        "s": "par-led-rgbwa-uv-vert.webp",
+        "a": "Projecteur LED RGBWA UV allumé en vert"
+      },
+      {
+        "s": "par-led-rgbwa-uv-faisceaux.webp",
+        "a": "Faisceaux de projecteurs LED RGBWA UV bleu et rose en ambiance"
+      },
+      {
+        "s": "par-led-rgbwa-uv-blanc-chaud.webp",
+        "a": "Deux projecteurs LED en blanc chaud sur scène"
+      },
+      {
+        "s": "par-led-rgbwa-uv-rouge-rose.webp",
+        "a": "Détail des LED d'un projecteur LED RGBWA UV en rouge et rose"
+      },
+      {
+        "s": "par-led-rgbwa-uv-dos.webp",
+        "a": "Projecteur LED RGBWA UV, vue arrière : connectiques secteur et DMX"
       }
     ],
     "options": {},
