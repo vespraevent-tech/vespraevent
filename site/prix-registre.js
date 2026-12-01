@@ -2808,8 +2808,8 @@ window.VESPRA_PRODUITS = [
       "Effets spéciaux et artifices"
     ],
     "desc": "Un vrai nuage au sol, plus joli et plus qualitatif : débit bien plus rapide, 500 m³/min, 100 m² en moins d'une minute. Sans glaçons ni CO₂, liquide compris.",
-    "img": "fumee-lourde-nuage-mariage.webp",
-    "imgCat": "fumee-lourde-nuage-mariage.webp",
+    "img": "fumee-lourde-nuage-couple-enlaces.webp",
+    "imgCat": "fumee-lourde-nuage-couple-enlaces.webp",
     "page": "produit-fumee-lourde-nuage.html",
     "prix": 120,
     "prixId": "fumee-lourde-nuage",
@@ -3729,6 +3729,18 @@ window.VESPRA_MEDIAS = {
   },
   "produit-fumee-lourde-nuage.html": {
     "photos": [
+      {
+        "s": "fumee-lourde-nuage-couple-danse.webp",
+        "a": "Première danse des mariés dans un nuage de fumée lourde au sol : le marié penche la mariée"
+      },
+      {
+        "s": "fumee-lourde-nuage-couple-enlaces.webp",
+        "a": "Mariés enlacés au milieu d'un nuage de fumée lourde, invités autour de la piste"
+      },
+      {
+        "s": "fumee-lourde-nuage-confettis-etincelles.webp",
+        "a": "Ouverture de bal : nuage de fumée lourde au sol, étincelles froides et confettis"
+      },
       {
         "s": "fumee-lourde-nuage-mariage.webp",
         "a": "Première danse des mariés dans un nuage de fumée lourde, bulles et étincelles froides"
