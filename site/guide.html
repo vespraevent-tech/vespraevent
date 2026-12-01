@@ -383,7 +383,7 @@ bruine:x=>({id:'p40',name:'Machine à fumée lourde effet brouillard',img:'fumee
 feux:x=>{const c=C('feux');return{id:'p22_'+Date.now(),name:'Feux d\'artifice de jour',label:c.nb+' canons — '+COUL.filter(k=>c.col[k[0]]).map(k=>c.col[k[0]]+' '+k[0]+(k[2]?' (premium)':'')).join(', '),formule:c.nb+' canons',detail:COUL.filter(k=>c.col[k[0]]).map(k=>c.col[k[0]]+' '+k[0]+(k[2]?' (premium)':'')).join(', '),img:'canon-poudre-arc-en-ciel.webp'}},
 bulles:x=>({id:'p23',name:'Machine à bulles',img:'machine-bulles-situation.webp'}),
 photo:x=>{const c=C('photo'),L=['Photobooth Digital (numérique)','200 tirages papier','300 tirages papier','400 tirages papier','Formule illimitée'][x.k];return{id:'p3',name:'Photobooth en bois',label:L+(c.cadre?' + Cadre personnalisé +'+OPT.cadre+'€':'')+(c.deg?' + Déguisements +'+OPT.deg+'€':''),img:'photobooth-lifestyle.webp'}},
-livre:x=>({id:'p10',name:'Livre d\'or audio',img:'telephone-vintage-2.webp'}),
+livre:x=>({id:'p10',name:'Livre d\'or audio',img:'telephone-vintage.webp'}),
 panneau:x=>{const c=C('panneau'),m=[['Ligne d\'accueil',c.accroche],['Prénoms',c.noms],['Phrase',c.phrase],['Date',c.date]].filter(y=>y[1]&&y[1].trim()).map(y=>y[0]+' : '+y[1].trim()).join(' · ');return{id:'p24_'+Date.now(),name:'Panneau de bienvenue',label:m||'Texte à préciser',perso:m,img:'panneau-bienvenue.webp'}},
 neon:x=>({id:'p32',name:'Néon lumineux',img:'neon-lumineux.webp'}),
 cabine:x=>({id:'p46',name:'Vidéobooth Premium (cabine rouge)',img:'cabine-telephonique-audio.webp'}),

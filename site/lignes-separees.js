@@ -31,7 +31,7 @@
     [/^cabine téléphonique (audio|vidéo|video)/i, { id: 'p46', name: 'Vidéobooth Premium (cabine rouge)', label: 'Premium · cabine rouge', img: 'cabine-telephonique-audio.webp' }],
     [/^cabine téléphonique/i, { id: 'p31', name: 'Cabine téléphonique', img: 'cabine-decor-blanche.webp' }],
     [/^néon lumineux$/i, { id: 'p32', name: 'Néon lumineux', img: 'neon-lumineux.webp' }],
-    [/^livre d['’]or audio$/i, { id: 'p10', name: "Livre d'or audio", img: 'telephone-vintage-2.webp' }],
+    [/^livre d['’]or audio$/i, { id: 'p10', name: "Livre d'or audio", img: 'telephone-vintage.webp' }],
     [/^micro shure sm58$/i, { id: 'p42', name: 'Micro Shure SM58', img: 'micro-shure-sm58.webp' }],
     [/^mange-debout( housse blanche)?$/i, { id: 'p45', name: 'Mange-debout housse blanche', img: 'mange-debout.webp' }],
     [/^spot led sur batterie$/i, { id: 'p43', name: 'Spot LED sur batterie', img: 'spot-led-batterie-ambiance.webp' }],

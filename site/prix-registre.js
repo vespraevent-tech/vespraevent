@@ -1551,8 +1551,8 @@ window.VESPRA_PRODUITS = [
       "Voitures de collection"
     ],
     "desc": "Citroën Traction de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.",
-    "img": "citroen-traction.webp",
-    "imgCat": "citroen-traction.webp",
+    "img": "citroen-traction-mariage-fleurs.webp",
+    "imgCat": "citroen-traction-mariage-fleurs.webp",
     "page": "produit-citroen-traction.html",
     "prix": 380,
     "prixId": "citroen-traction",
@@ -1569,8 +1569,8 @@ window.VESPRA_PRODUITS = [
       "Voitures de collection"
     ],
     "desc": "Ford Mustang de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.",
-    "img": "ford-mustang.webp",
-    "imgCat": "ford-mustang.webp",
+    "img": "ford-mustang-coupe-profil.webp",
+    "imgCat": "ford-mustang-coupe-profil.webp",
     "page": "produit-ford-mustang.html",
     "prix": 470,
     "prixId": "ford-mustang",
@@ -1796,7 +1796,7 @@ window.VESPRA_PRODUITS = [
       "Animations"
     ],
     "desc": "Feux d'artifice de jour à la poudre colorée : 4, 6, 8 ou 12 canons, une couleur par canon.",
-    "img": "canon-poudre-arc-en-ciel.webp",
+    "img": "feux-artifice-jour-arche.webp",
     "imgCat": "canon-poudre-arc-en-ciel.webp",
     "page": "produit-canons-poudre.html",
     "prix": 179,
@@ -2682,7 +2682,7 @@ window.VESPRA_PRODUITS = [
       "Animations"
     ],
     "desc": "Téléphone vintage qui enregistre les messages vocaux de vos invités, jusqu'à 100 heures. Se loue seul, ou avec une cabine ou un Vidéobooth en plus. Pour l'écran tactile et la vidéo, voir le Vidéobooth (dès 190 €).",
-    "img": "telephone-vintage-2.webp",
+    "img": "telephone-vintage.webp",
     "imgCat": "telephone-vintage-2.webp",
     "page": "produit-livre-or-audio.html",
     "prix": 35,
@@ -3554,12 +3554,12 @@ window.VESPRA_MEDIAS = {
   "produit-canons-poudre.html": {
     "photos": [
       {
-        "s": "canon-poudre-arc-en-ciel.webp",
-        "a": "Feux d’artifice de jour : douze tirs de poudre colorée en éventail au-dessus d’une cérémonie"
-      },
-      {
         "s": "feux-artifice-jour-arche.webp",
         "a": "Feux d’artifice de jour : poudre colorée au-dessus d’une arche fleurie, première danse des mariés"
+      },
+      {
+        "s": "canon-poudre-arc-en-ciel.webp",
+        "a": "Feux d’artifice de jour : douze tirs de poudre colorée en éventail au-dessus d’une cérémonie"
       },
       {
         "s": "feux-artifice-jour-gateau.webp",
@@ -3682,16 +3682,16 @@ window.VESPRA_MEDIAS = {
   "produit-livre-or-audio.html": {
     "photos": [
       {
+        "s": "telephone-vintage.webp",
+        "a": "Livre d'or audio posé sur une table, lors d'un mariage"
+      },
+      {
         "s": "telephone-vintage-2.webp",
         "a": "Livre d'or audio — téléphone vintage"
       },
       {
-        "s": "telephone-vintage.webp",
-        "a": "Livre d'or audio en situation lors d'un mariage"
-      },
-      {
         "s": "cabine-telephonique-audio.webp",
-        "a": "Livre d'or audio — téléphone vintage"
+        "a": "Version cabine téléphonique du livre d'or audio"
       }
     ],
     "options": {
@@ -4091,14 +4091,6 @@ window.VESPRA_MEDIAS = {
       {
         "s": "barnum-3x3-buvette.webp",
         "a": "Barnum 3×3 m monté en jardin, avec son stand boissons"
-      },
-      {
-        "s": "barnum.webp",
-        "a": "Barnum 3×3 m monté"
-      },
-      {
-        "s": "barnum-situation.webp",
-        "a": "Le barnum monté dans un jardin, côtés fermés"
       }
     ],
     "options": {
@@ -4573,10 +4565,6 @@ window.VESPRA_MEDIAS = {
   "produit-citroen-traction.html": {
     "photos": [
       {
-        "s": "citroen-traction.webp",
-        "a": "Citroën Traction"
-      },
-      {
         "s": "citroen-traction-mariage-fleurs.webp",
         "a": "Citroën Traction blanche décorée de bouquets pour un mariage"
       }
@@ -4623,20 +4611,16 @@ window.VESPRA_MEDIAS = {
   "produit-ford-mustang.html": {
     "photos": [
       {
-        "s": "ford-mustang.webp",
-        "a": "Ford Mustang"
-      },
-      {
         "s": "ford-mustang-coupe-profil.webp",
         "a": "Ford Mustang coupé blanc, vue de profil"
       },
       {
-        "s": "ford-mustang-coupe-face.webp",
-        "a": "Ford Mustang coupé blanc, vue de face"
-      },
-      {
         "s": "ford-mustang-mariee-lunettes.webp",
         "a": "Mariée souriante à l’arrière d’une voiture de collection, bouquet à la main"
+      },
+      {
+        "s": "ford-mustang-coupe-face.webp",
+        "a": "Ford Mustang coupé blanc, vue de face"
       }
     ],
     "options": {},
@@ -4757,6 +4741,6 @@ window.VESPRA_MEDIAS = {
     "subs": []
   }
 };
-window.VESPRA_PRODUITS.push({id:'p50',ref:'p50',nom:'Citroën Traction',cat:'Voitures de collection',cats:['Voitures de collection'],desc:'Citroën Traction de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.',img:'citroen-traction.webp',imgCat:'citroen-traction.webp',page:'produit-citroen-traction.html',prix:380,prixId:null,variantes:[],notices:[]},{id:'p51',ref:'p51',nom:'Ford Mustang',cat:'Voitures de collection',cats:['Voitures de collection'],desc:'Ford Mustang de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.',img:'ford-mustang.webp',imgCat:'ford-mustang.webp',page:'produit-ford-mustang.html',prix:470,prixId:null,variantes:[],notices:[]});
+window.VESPRA_PRODUITS.push({id:'p50',ref:'p50',nom:'Citroën Traction',cat:'Voitures de collection',cats:['Voitures de collection'],desc:'Citroën Traction de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.',img:'citroen-traction-mariage-fleurs.webp',imgCat:'citroen-traction-mariage-fleurs.webp',page:'produit-citroen-traction.html',prix:380,prixId:null,variantes:[],notices:[]},{id:'p51',ref:'p51',nom:'Ford Mustang',cat:'Voitures de collection',cats:['Voitures de collection'],desc:'Ford Mustang de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.',img:'ford-mustang-coupe-profil.webp',imgCat:'ford-mustang-coupe-profil.webp',page:'produit-ford-mustang.html',prix:470,prixId:null,variantes:[],notices:[]});
 
 window.VESPRA_OPT = function(id, fallback){ const x=window.VESPRA_PRIX_REGISTRE.find(function(v){return v.i===id;}); return x&&x.p!=null?x.p:fallback; };
