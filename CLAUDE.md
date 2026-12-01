@@ -24,3 +24,9 @@
 - Disponibilité des produits selon les dates de l'événement (pastille « disponible / non disponible » dans le catalogue, dates demandées à l'arrivée) — idée d'Ozlaloc, à rediscuter.
 - Fusion photobooth + vidéobooth dans un même événement (mode Photo à côté de Vidéo souvenir ; Canon pour les photos, webcam + micro pour les vidéos).
 - Cloudflare R2 pour le stockage des photos/vidéos.
+
+## Photos du site (règles permanentes)
+- Photos libres de droits (Pexels) envoyées par Thomas : utilisables sans souci ; photo créditée = crédit incrusté dans l'image (ex. « Crédit photo : Le Fotobooth Cela »). Plaques d'immatriculation visibles : toujours les flouter.
+- Quand Thomas remplace une photo, la remplacer PARTOUT où l'ancienne apparaissait (fiche produit, catalogue, accueil, pages villes, articles, `prix-registre.js`, `images.js`) et retirer l'ancienne, sauf demande contraire. Toujours lui montrer ensuite un visuel « photo → produit » avant publication.
+- **Cabine téléphonique rouge (photos de Thomas, installation en centre commercial le 02/12/2026)** : dès qu'il envoie des photos de la cabine rouge, remplacer les visuels de : fiche Cabine téléphonique (décor seul), Livre d'or audio (variante cabine), Vidéobooth Premium (dans la cabine), ET dans les articles (ex. `article-cabine-telephonique-video.html`, `article-livre-or-audio.html`, `article-videobooth.html`). Cabine entière, sans bandes floues.
+- Les photos actuelles de la cabine sont extraites de sa vidéo (`cabine-decor-blanche.webp`, `cabine-decor-rouge.webp`, `cabine-telephonique.webp`, `cabine-telephonique-audio.webp`).
