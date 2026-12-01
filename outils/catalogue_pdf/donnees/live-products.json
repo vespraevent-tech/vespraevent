@@ -4,7 +4,8 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Animations"
+   "Animations",
+   "Photobooth et Vidéobooth"
   ],
   "name": "Photobooth",
   "price": 130,
@@ -69,7 +70,8 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Décoration"
+   "Décoration",
+   "Photobooth et Vidéobooth"
   ],
   "name": "Panneau de bienvenue",
   "price": 190,
@@ -426,7 +428,8 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Animations"
+   "Animations",
+   "Photobooth et Vidéobooth"
   ],
   "name": "Vidéobooth",
   "price": 190,
@@ -957,7 +960,8 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Animations"
+   "Animations",
+   "Photobooth et Vidéobooth"
   ],
   "name": "Livre d'or audio",
   "price": 35,
@@ -1361,7 +1365,8 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Animations"
+   "Animations",
+   "Photobooth et Vidéobooth"
   ],
   "name": "Cabine téléphonique (décor seul)",
   "price": 80,
@@ -1565,7 +1570,8 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Décoration"
+   "Décoration",
+   "Photobooth et Vidéobooth"
   ],
   "name": "Néon lumineux",
   "price": 20,
@@ -1702,8 +1708,7 @@
   "id": "p61",
   "cat": "Son, lumière et vidéo",
   "cats": [
-   "Son, lumière et vidéo",
-   "Décoration"
+   "Son, lumière et vidéo"
   ],
   "name": "Projecteur LED RGBWA UV",
   "price": 20,
