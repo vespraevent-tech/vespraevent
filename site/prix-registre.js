@@ -2410,11 +2410,11 @@ window.VESPRA_PRODUITS = [
       "Son, lumière et vidéo",
       "Décoration"
     ],
-    "desc": "Spot LED sur batterie Stairville BEL6 (6 × 15 W) : jusqu'à 20 h d'autonomie, changement de couleur, DMX. 20 € l'unité, 12 disponibles.",
+    "desc": "Spot LED sur batterie Stairville BEL6 (6 × 15 W) : jusqu'à 20 h d'autonomie, changement de couleur, DMX. 15 € l'unité, 12 disponibles.",
     "img": "spot-led-batterie-ambiance.webp",
     "imgCat": "spot-led-batterie-ambiance.webp",
     "page": "produit-spot-led-batterie.html",
-    "prix": 20,
+    "prix": 15,
     "prixId": "spot-led-batterie",
     "variantes": [],
     "notices": [],
@@ -2429,7 +2429,7 @@ window.VESPRA_PRODUITS = [
       "Son, lumière et vidéo",
       "Décoration"
     ],
-    "desc": "Projecteur LED RGBWA UV : 18 LED de 10 W, 6 couleurs dont l'UV, puissance réglable de 0 à 100 %, DMX et modes autonomes. 20 € l'unité.",
+    "desc": "Projecteur LED RGBWA UV : 18 LED de 10 W, 6 couleurs dont l'UV, puissance réglable de 0 à 100 %, DMX et modes autonomes. 20 € l'unité, 4 disponibles.",
     "img": "par-led-rgbwa-uv.webp",
     "imgCat": "par-led-rgbwa-uv.webp",
     "page": "produit-par-led-rgbwa-uv.html",
@@ -3703,6 +3703,14 @@ window.VESPRA_MEDIAS = {
       {
         "s": "spot-led-batterie-ambiance.webp",
         "a": "Spots LED sur batterie allumés le long d'un mur"
+      },
+      {
+        "s": "spot-led-batterie-salle-colonnes.webp",
+        "a": "Salle éclairée en violet et jaune par des spots LED sur batterie posés au pied des colonnes"
+      },
+      {
+        "s": "spot-led-batterie-allumes-couleurs.webp",
+        "a": "Six spots LED sur batterie allumés en six couleurs"
       },
       {
         "s": "spot-led-batterie-tourpack.webp",

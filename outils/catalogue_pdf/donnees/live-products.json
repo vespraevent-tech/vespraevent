@@ -359,10 +359,10 @@
   ],
   "name": "Projecteur LED RGBWA UV",
   "price": 20,
-  "desc": "Projecteur LED RGBWA UV : 18 LED de 10 W, 6 couleurs dont l'UV, puissance réglable de 0 à 100 %, DMX et modes autonomes. 20 € l'unité.",
+  "desc": "Projecteur LED RGBWA UV : 18 LED de 10 W, 6 couleurs dont l'UV, puissance réglable de 0 à 100 %, DMX et modes autonomes. 20 € l'unité, 4 disponibles.",
   "img": "par-led-rgbwa-uv.webp",
   "page": "produit-par-led-rgbwa-uv.html",
-  "qteMax": 20
+  "qteMax": 4
  },
  {
   "id": "p56",
