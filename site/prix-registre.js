@@ -3692,10 +3692,6 @@ window.VESPRA_MEDIAS = {
       {
         "s": "cabine-telephonique-audio.webp",
         "a": "Livre d'or audio — téléphone vintage"
-      },
-      {
-        "s": "livre-or-audio-cabine-fleurs.webp",
-        "a": "Livre d'or audio en cabine beige fleurie — crédit photo Le Fotobooth Cela"
       }
     ],
     "options": {

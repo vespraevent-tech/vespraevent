@@ -652,16 +652,14 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
         <div class="prod-variants-label">Choisissez votre formule</div>
         <button class="prod-vbtn active" onclick="selectVariant(this,'Seul',35)" data-price="35">
           <span class="prod-vbtn-name">Seul</span>
-          <span class="prod-vbtn-sub">Le téléphone vintage, que vous installez où vous voulez</span>
           <span class="prod-vbtn-price">35 €</span>
         </button>
         <button class="prod-vbtn" onclick="selectVariant(this,'Dans sa cabine téléphonique',115)" data-price="115">
           <span class="prod-vbtn-name">Dans sa cabine téléphonique</span>
-          <span class="prod-vbtn-sub">Une vraie cabine en bois (2,60 m de haut), rouge ou blanche. Livraison et montage obligatoires, sur devis</span>
           <span class="prod-vbtn-price">115 €</span>
         </button>
       </div>
-<div id="blocCouleurLO" style="display:none;align-items:center;gap:8px;margin:0 0 6px;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1)">Couleur</span><button type="button" class="col-chip on" data-c="blanche" onclick="setCouleurLO('blanche')">Blanche</button><button type="button" class="col-chip" data-c="rouge" onclick="setCouleurLO('rouge')">Rouge</button></div>
+<div id="blocCouleurLO" style="display:none;align-items:center;gap:8px;margin:16px 0 22px;flex-wrap:wrap"><span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1)">Couleur</span><button type="button" class="col-chip on" data-c="blanche" onclick="setCouleurLO('blanche')">Blanche</button><button type="button" class="col-chip" data-c="rouge" onclick="setCouleurLO('rouge')">Rouge</button></div>
 <div id="blocOptCab" class="prod-option-install" style="margin:18px 0;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
   <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1);margin-bottom:10px">Options</div>
   <label class="fo-card prod-option-check" style="margin-bottom:8px" onmouseout="updateOptionBorder(this)">
@@ -1140,7 +1138,7 @@ if(form)form.addEventListener('submit',function(e){
 })();
 
 /* — galerie produit — */
-const PG_IMGS=[{"s": "telephone-vintage-2.webp", "a": "Livre d'or audio — téléphone vintage", "t": "telephone-vintage-2-t.webp"}, {"s": "telephone-vintage.webp", "a": "Livre d'or audio en situation lors d'un mariage", "t": "telephone-vintage-t.webp"}, {"s": "cabine-telephonique-audio.webp", "a": "Version cabine téléphonique du livre d'or audio", "t": "cabine-telephonique-audio-t.webp"}, {"s": "livre-or-audio-cabine-fleurs.webp", "a": "Livre d'or audio en cabine beige fleurie, avec sa tablette et son téléphone à cadran — crédit photo Le Fotobooth Cela", "t": "livre-or-audio-cabine-fleurs-t.webp"}];
+const PG_IMGS=[{"s": "telephone-vintage-2.webp", "a": "Livre d'or audio — téléphone vintage", "t": "telephone-vintage-2-t.webp"}, {"s": "telephone-vintage.webp", "a": "Livre d'or audio en situation lors d'un mariage", "t": "telephone-vintage-t.webp"}, {"s": "cabine-telephonique-audio.webp", "a": "Version cabine téléphonique du livre d'or audio", "t": "cabine-telephonique-audio-t.webp"}];
 let _pgI=0;
 function pgThumbs(){
   const wrap=document.getElementById('prodThumbs');
