@@ -144,7 +144,6 @@ micro:{n:'Micro sans fil',img:'micro-shure-sm58',hook:'Discours, remerciements, 
 projo:{n:'Vidéoprojecteur + écran',img:'videoprojecteur',hook:'Diaporama, présentation, film de famille ou match : une vraie image, grande et nette.',p:30},
 etin:{n:'Étincelles froides',hook:'Une pluie d\'étincelles qui ne brûle pas, pour l\'entrée des mariés ou l\'ouverture de bal. Les invités sortent leur téléphone.',star:1,def:g=>g<=1?0:1,vars:[{l:'1 machine',p:85,img:'etincelles-froides-mariage'},{l:'2 machines',p:130,img:'etincelles-froides-mariage'}]},
 nuage:{n:'Fumée lourde nuage',img:'fumee-lourde-nuage',hook:'Une machine à fumée lourde dépose un film nuageux au sol : vous dansez à travers les nuages.',p:150,star:1},
-bruine:{n:'Fumée lourde brouillard',img:'fumee-lourde-wgf-2000-situation',hook:'Un brouillard bas et léger sur la piste, parfait pour une ambiance cinéma.',p:60},
 feux:{opt:1,n:'Feux d\'artifice de jour',img:'canon-poudre-arc-en-ciel',hook:'Des canons à poudre colorée : un nuage de couleurs en plein jour, pour l\'annonce, la sortie de l\'église ou un gender reveal.',p:179,dès:1,v:'4 à 12 canons',star:1},
 bulles:{n:'Machine à bulles',img:'machine-bulles',hook:'Des centaines de bulles pour les enfants (et les grands). Des photos magnifiques à la clé.',p:10},
 photo:{opt:1,n:'Photobooth',hook:'Le coin photo où tout le monde passe. Des souvenirs immédiats, des invités qui se prennent au jeu.',star:1,def:()=>0,vars:[{l:'Numérique',p:130,img:'photobooth-lifestyle'},{l:'200 photos imprimées',p:190,img:'photobooth-lifestyle'},{l:'300 photos imprimées',p:240,img:'photobooth-lifestyle'},{l:'400 photos imprimées',p:290,img:'photobooth-lifestyle'},{l:'Formule illimitée',p:420,img:'photobooth'}]},
@@ -228,7 +227,7 @@ const MAP={
  photo:['photobooth-1','photobooth-2','photobooth-3','photobooth-4','photobooth-5'],
  guir:['guirlande-lumineuse-1','guirlande-lumineuse-2','guirlande-lumineuse-3'],
  bois:['jeux-en-bois-1','jeux-en-bois-2','jeux-en-bois-3','jeux-en-bois-5','jeux-en-bois-6'],
- spot:'spot-led-batterie',boule:'boule-a-facettes',karaoke:'pack-karaoke',micro:'micro-shure-sm58-2',projo:'videoprojecteur-2',nuage:'fumee-lourde-nuage',bruine:'fumee-lourde-brouillard',bulles:'pyrotechnie-1',livre:'livre-d-or-audio',panneau:'panneau-de-bienvenue',neon:'neon-lumineux',cabine:'cabine-telephonique',mange:'mange-debout',brasero:'brasero',popcorn:'machine-a-pop-corn',baby:'baby-foot',
+ spot:'spot-led-batterie',boule:'boule-a-facettes',karaoke:'pack-karaoke',micro:'micro-shure-sm58-2',projo:'videoprojecteur-2',nuage:'fumee-lourde-nuage',bulles:'pyrotechnie-1',livre:'livre-d-or-audio',panneau:'panneau-de-bienvenue',neon:'neon-lumineux',cabine:'cabine-telephonique',mange:'mange-debout',brasero:'brasero',popcorn:'machine-a-pop-corn',baby:'baby-foot',
  b33:'barnums-1',b46:'barnums-4',b48:'barnums-2',b610:'barnums-3',t10:'tente-etoile-10m',t14:'tente-etoile-14m',t22:'tente-etoile-22m'
 };
 function majPrix(prix){
@@ -260,7 +259,7 @@ mariage:{pre:'Votre mariage',st:[
  ['Vos invités','Les petits détails qui font qu\'on se sent bien chez vous.',['mange','brasero','popcorn','baby']]]},
 anniv:{pre:'Votre anniversaire',st:[
  ['L\'ambiance','Pour que la soirée démarre fort et ne retombe pas. Choisissez la formule qui vous convient.',['pack','sono','boule','karaoke','jeux','spot']],
- ['Un effet qui marque','Un moment dont on parlera encore longtemps.',['etin','feux','nuage','bruine']],
+ ['Un effet qui marque','Un moment dont on parlera encore longtemps.',['etin','feux','nuage']],
  ['Souvenirs et fous rires','Le coin photo, le jeu, le détail qui amuse.',['photo','neon','baby','bois']],
  ['Le confort','Pour que chacun trouve sa place.',['mange','popcorn','brasero']]]},
 pro:{pre:'Votre événement',st:[
@@ -378,8 +377,7 @@ sono:x=>({id:'p13',name:'Sonorisation',label:'Sono '+x.v,img:x.img+'.webp'}),
 micro:x=>({id:'p42',name:'Micro Shure SM58',label:'Sans fil',img:'micro-shure-sm58.webp'}),
 projo:x=>({id:'p20',name:'Vidéoprojecteur',label:'Vidéoprojecteur + écran de projection',img:'videoprojecteur.webp'}),
 etin:x=>({id:'p35',name:'Machine à étincelles froides',label:x.v,img:'etincelles-froides-mariage.webp'}),
-nuage:x=>({id:'p41',name:'Machine à fumée lourde effet nuage',img:'fumee-lourde-nuage-mariage.webp',options:[{id:'fumee',label:'Machine à fumée',price:10},{id:'mfog',label:'Machine à fumée puissante M-Fog 1500',price:20},{id:'fbrou',label:'Fumée lourde — effet brouillard',price:60}]}),
-bruine:x=>({id:'p40',name:'Machine à fumée lourde effet brouillard',img:'fumee-lourde-wgf-2000-situation.webp',options:[{id:'fumee',label:'Machine à fumée',price:10},{id:'mfog',label:'Machine à fumée puissante M-Fog 1500',price:20},{id:'fnuage',label:'Fumée lourde — effet nuage',price:150}]}),
+nuage:x=>({id:'p41',name:'Machine à fumée lourde effet nuage',img:'fumee-lourde-nuage-mariage.webp',options:[{id:'fumee',label:'Machine à fumée',price:10},{id:'mfog',label:'Machine à fumée puissante M-Fog 1500',price:20}]}),
 feux:x=>{const c=C('feux');return{id:'p22_'+Date.now(),name:'Feux d\'artifice de jour',label:c.nb+' canons — '+COUL.filter(k=>c.col[k[0]]).map(k=>c.col[k[0]]+' '+k[0]+(k[2]?' (premium)':'')).join(', '),formule:c.nb+' canons',detail:COUL.filter(k=>c.col[k[0]]).map(k=>c.col[k[0]]+' '+k[0]+(k[2]?' (premium)':'')).join(', '),img:'canon-poudre-arc-en-ciel.webp'}},
 bulles:x=>({id:'p23',name:'Machine à bulles',img:'machine-bulles-situation.webp'}),
 photo:x=>{const c=C('photo'),L=['Photobooth Digital (numérique)','200 tirages papier','300 tirages papier','400 tirages papier','Formule illimitée'][x.k];return{id:'p3',name:'Photobooth en bois',label:L+(c.cadre?' + Cadre personnalisé +'+OPT.cadre+'€':'')+(c.deg?' + Déguisements +'+OPT.deg+'€':''),img:'photobooth-lifestyle.webp'}},
@@ -401,7 +399,7 @@ t10:x=>({id:'p38',name:'Tente étoile Ø 10 m',label:'Ø 10 m — 50 à 60 pers.
 t14:x=>({id:'p39',name:'Tente étoile Ø 14 m',label:'Ø 14 m — environ 80 pers. assises',img:'tente-etoile-star.webp'}),
 t22:x=>({id:'p6',name:'Tente étoile Ø 22 m',label:'Ø 22 m — jusqu\'à 150 pers. assises',img:'tente-etoile-situation.webp'})
 };
-const PAGE={pack:'produit-pack-vespra',jeux:'produit-jeux-lumieres',spot:'produit-spot-led-batterie',boule:'produit-boule-facettes',karaoke:'produit-karaoke',sono:'produit-sonorisation',micro:'produit-micro-shure-sm58',projo:'produit-videoprojecteur',etin:'produit-etincelles-froides',nuage:'produit-fumee-lourde-nuage',bruine:'produit-fumee-lourde-brouillard',feux:'produit-canons-poudre',bulles:'produit-machines-effets',photo:'produit-photobooth',livre:'produit-livre-or-audio',panneau:'produit-panneau-bienvenue',neon:'produit-neon-lumineux',cabine:'produit-cabine-telephonique',mange:'produit-mange-debout',brasero:'produit-brasero',popcorn:'produit-popcorn',guir:'produit-guirlande-lumineuse',baby:'produit-baby-foot',bois:'produit-jeux-bois',b33:'produit-barnum-3x3',b46:'produit-barnum-4x6',b48:'produit-barnum-4x8',b610:'produit-barnum-6x10',t10:'produit-tente-etoile-10m',t14:'produit-tente-etoile-14m',t22:'produit-tente-etoile-22m'};
+const PAGE={pack:'produit-pack-vespra',jeux:'produit-jeux-lumieres',spot:'produit-spot-led-batterie',boule:'produit-boule-facettes',karaoke:'produit-karaoke',sono:'produit-sonorisation',micro:'produit-micro-shure-sm58',projo:'produit-videoprojecteur',etin:'produit-etincelles-froides',nuage:'produit-fumee-lourde-nuage',feux:'produit-canons-poudre',bulles:'produit-machines-effets',photo:'produit-photobooth',livre:'produit-livre-or-audio',panneau:'produit-panneau-bienvenue',neon:'produit-neon-lumineux',cabine:'produit-cabine-telephonique',mange:'produit-mange-debout',brasero:'produit-brasero',popcorn:'produit-popcorn',guir:'produit-guirlande-lumineuse',baby:'produit-baby-foot',bois:'produit-jeux-bois',b33:'produit-barnum-3x3',b46:'produit-barnum-4x6',b48:'produit-barnum-4x8',b610:'produit-barnum-6x10',t10:'produit-tente-etoile-10m',t14:'produit-tente-etoile-14m',t22:'produit-tente-etoile-22m'};
 function selection(){
  const ids=Object.keys(S.picks).filter(k=>S.picks[k]);
  if(S.abri&&!ids.includes(S.abri))ids.unshift(S.abri);

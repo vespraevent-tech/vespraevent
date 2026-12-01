@@ -1180,7 +1180,6 @@ var P=[
   ['Machine à fumée','lumieres',10,['Standard'],'Fumée'],
   ['Machine à bulles','lumieres',10,['Standard'],'Bulles'],
   ['Machine à fumée puissante M-Fog 1500','lumieres',20,['Standard'],'Fumée M-Fog 1500'],
-  ['Machine à fumée lourde effet brouillard','lumieres',60,['Standard'],'Fumée lourde brouillard'],
   ['Machine à fumée lourde effet nuage','lumieres',120,['Standard'],'Fumée lourde nuage'],
   ['Barnum 3x3m','barnum',60,['3x3m'],'Barnum 3x3'],
   ['Barnum 4x6m','barnum',85,['4x6m'],'Barnum 4x6'],
@@ -5543,7 +5542,6 @@ var PK_OPT = {
   microSF: {nom:'Micro sans fil (SM58)', label:'Micro sans fil', prix:20},
   mais:    {nom:'Maïs à éclater', label:'Maïs à éclater', prix:10},
   pots:    {nom:'Pots à popcorn', label:'Pots à popcorn', prix:0, devis:true},
-  fumeeS:  {nom:'Machine à fumée lourde effet brouillard', label:'Machine à fumée lourde effet brouillard', prix:60},
   fumeeP:  {nom:'Machine à fumée lourde effet nuage', label:'Machine à fumée lourde effet nuage', prix:120},
   fumeeL:  {nom:'Machine à fumée', label:'Machine à fumée', prix:10},
   fumeeM:  {nom:'Machine à fumée puissante M-Fog 1500', label:'Machine à fumée puissante M-Fog 1500', prix:20},
@@ -5561,7 +5559,7 @@ OPTIONS_PRODUIT['Buvette 4x4m']=[PK_OPT.install,PK_OPT.guir10,PK_OPT.guir20];
 ['Pack Vespra 60 personnes','Pack Vespra 100 personnes','Pack Vespra 150 personnes','Pack Vespra 200 personnes'].forEach(function(n){OPTIONS_PRODUIT[n]=[PK_OPT.microFil,PK_OPT.microSF,PK_OPT.fumeeUp];});
 ['Pack Vespra 20 personnes','Pack Vespra 40 à 60 personnes','Pack Vespra 80 à 100 personnes','Pack Vespra 120 à 150 personnes'].forEach(function(n){OPTIONS_PRODUIT[n]=[PK_OPT.caisson,PK_OPT.microFil,PK_OPT.microSF,PK_OPT.fumeeUp];});
 OPTIONS_PRODUIT['Pack Vespra 180 à 250 personnes']=[PK_OPT.microFil,PK_OPT.microSF,PK_OPT.fumeeUp];
-['Jeux de lumières Ibiza 4 spots','Jeux de lumières Eurolite','Boule à facettes'].forEach(function(n){OPTIONS_PRODUIT[n]=[PK_OPT.fumeeOpt,PK_OPT.fumeeM,PK_OPT.fumeeS,PK_OPT.fumeeP];});
+['Jeux de lumières Ibiza 4 spots','Jeux de lumières Eurolite','Boule à facettes'].forEach(function(n){OPTIONS_PRODUIT[n]=[PK_OPT.fumeeOpt,PK_OPT.fumeeM,PK_OPT.fumeeP];});
 OPTIONS_PRODUIT["Livre d'or audio"]=[PK_OPT.usb,PK_OPT.neon];
 ['Cabine téléphonique','Cabine téléphonique audio / vidéo','Cabine téléphonique audio','Cabine téléphonique vidéo','Cabine téléphonique blanche','Cabine téléphonique rouge','Cabine téléphonique en bois blanc'].forEach(function(n){OPTIONS_PRODUIT[n]=[PK_OPT.neon];});
 OPTIONS_PRODUIT['Vidéobooth']=[PK_OPT.usb,PK_OPT.neon];
@@ -5570,11 +5568,10 @@ OPTIONS_PRODUIT['Néon lumineux']=[];
 OPTIONS_PRODUIT['Machine à étincelles froides']=[PK_OPT.sachet];
 OPTIONS_PRODUIT['Baby-foot']=[PK_OPT.cornhole,PK_OPT.palet,PK_OPT.puiss4,PK_OPT.passetr];
 OPTIONS_PRODUIT['Machine à pop-corn']=[PK_OPT.mais,PK_OPT.pots];
-OPTIONS_PRODUIT['Machine à fumée lourde effet brouillard']=[PK_OPT.fumeeP,PK_OPT.fumeeL,PK_OPT.fumeeM,PK_OPT.bulles];
-OPTIONS_PRODUIT['Machine à fumée lourde effet nuage']=[PK_OPT.fumeeS,PK_OPT.fumeeL,PK_OPT.fumeeM,PK_OPT.bulles];
-OPTIONS_PRODUIT['Machine à fumée']=[PK_OPT.fumeeM,PK_OPT.fumeeS,PK_OPT.fumeeP,PK_OPT.bulles];
-OPTIONS_PRODUIT['Machine à fumée puissante M-Fog 1500']=[PK_OPT.fumeeL,PK_OPT.fumeeS,PK_OPT.fumeeP,PK_OPT.bulles];
-OPTIONS_PRODUIT['Machine à bulles']=[PK_OPT.fumeeS,PK_OPT.fumeeP,PK_OPT.fumeeL,PK_OPT.fumeeM];
+OPTIONS_PRODUIT['Machine à fumée lourde effet nuage']=[PK_OPT.fumeeL,PK_OPT.fumeeM,PK_OPT.bulles];
+OPTIONS_PRODUIT['Machine à fumée']=[PK_OPT.fumeeM,PK_OPT.fumeeP,PK_OPT.bulles];
+OPTIONS_PRODUIT['Machine à fumée puissante M-Fog 1500']=[PK_OPT.fumeeL,PK_OPT.fumeeP,PK_OPT.bulles];
+OPTIONS_PRODUIT['Machine à bulles']=[PK_OPT.fumeeP,PK_OPT.fumeeL,PK_OPT.fumeeM];
 OPTIONS_PRODUIT["Feux d'artifice de jour"]=PK_COULEURS.map(function(c){
   return {nom:'Canon '+c[0]+(c[1]?' (premium)':''), label:c[0], prix:c[1], compte:true, cat:'feux'};
 });
@@ -7141,7 +7138,7 @@ if(true){
    'baby-foot':{p:['Baby-foot'],v:[['Jeux en bois','Baby-foot']]},
    'baby-foot-opt-1':{o:['cornhole']},'baby-foot-opt-2':{o:['palet']},'baby-foot-opt-3':{o:['puiss4']},'baby-foot-opt-4':{o:['passetr']},
    'jeux-en-bois-1':{v:[['Jeux en bois','Cornhole']],o:['cornhole']},'jeux-en-bois-2':{v:[['Jeux en bois','Palet breton']],o:['palet']},'jeux-en-bois-3':{v:[['Jeux en bois','Puissance 4 géant']],o:['puiss4']},'jeux-en-bois-4':{v:[['Jeux en bois','Baby-foot']]},'jeux-en-bois-5':{v:[['Jeux en bois','Passe-trappe']],o:['passetr']},'jeux-en-bois-6':{v:[['Jeux en bois','Pack 5 jeux']]},
-   'fumee-lourde-brouillard':{p:['Machine à fumée lourde effet brouillard'],o:['fumeeS']},'fumee-lourde-nuage':{p:['Machine à fumée lourde effet nuage'],o:['fumeeP']},
+   'fumee-lourde-nuage':{p:['Machine à fumée lourde effet nuage'],o:['fumeeP']},
    'machine-fumee-m-fog-1500':{p:['Machine à fumée puissante M-Fog 1500'],o:['fumeeM']},
    'etincelles-froides-1':{v:[['Machine à étincelles froides','1 machine']]},'etincelles-froides-2':{v:[['Machine à étincelles froides','2 machines']]},'etincelles-froides-opt-1':{o:['sachet']},
    'guirlande-lumineuse-1':{v:[['Guirlande lumineuse','10 m']],p:['Guirlande 10 m'],o:['guir10']},'guirlande-lumineuse-2':{v:[['Guirlande lumineuse','20 m']],p:['Guirlande 20 m'],o:['guir20']},'guirlande-lumineuse-3':{v:[['Guirlande lumineuse','40 m']]},

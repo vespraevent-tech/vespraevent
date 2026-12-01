@@ -734,11 +734,6 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
     <span style="font-weight:700;color:var(--navy);margin-left:auto;flex-shrink:0;white-space:nowrap">+&nbsp;20&nbsp;€</span>
   </label>
   <label class="prod-option-check" style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid var(--g3);border-radius:var(--r);cursor:pointer;font-size:14px;transition:border-color .18s;margin-top:8px" onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor=(this.querySelector('input').checked?'var(--navy)':'var(--g3)')">
-    <input type="checkbox" id="optionFumeeB" style="width:18px;height:18px;margin-top:2px;accent-color:var(--navy);flex-shrink:0" onchange="toggleFumee(this)">
-    <span><strong>Fumée lourde — effet brouillard</strong><br><span style="color:var(--g2);font-size:12px">Une fumée qui reste au sol, aspect de brouillard</span></span>
-    <span style="font-weight:700;color:var(--navy);margin-left:auto;flex-shrink:0;white-space:nowrap">+&nbsp;60&nbsp;€</span>
-  </label>
-  <label class="prod-option-check" style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid var(--g3);border-radius:var(--r);cursor:pointer;font-size:14px;transition:border-color .18s;margin-top:8px" onmouseover="this.style.borderColor='var(--navy)'" onmouseout="this.style.borderColor=(this.querySelector('input').checked?'var(--navy)':'var(--g3)')">
     <input type="checkbox" id="optionFumeeN" style="width:18px;height:18px;margin-top:2px;accent-color:var(--navy);flex-shrink:0" onchange="toggleFumee(this)">
     <span><strong>Fumée lourde — effet nuage</strong><br><span style="color:var(--g2);font-size:12px">Un vrai nuage au sol, débit très rapide</span></span>
     <span style="font-weight:700;color:var(--navy);margin-left:auto;flex-shrink:0;white-space:nowrap">+&nbsp;120&nbsp;€</span>
@@ -1265,7 +1260,7 @@ function toggleNav(){
   document.body.style.overflow=open?'hidden':'';
 }
 let _selectedVariant={label:'Boule à facettes Ø 40 cm + moteur',price:35};
-const FUMEES=[['optionFumee','machine à fumée',10],['optionFumeeM','machine à fumée puissante M-Fog 1500',20],['optionFumeeB','fumée lourde — effet brouillard',60],['optionFumeeN','fumée lourde — effet nuage',120]];
+const FUMEES=[['optionFumee','machine à fumée',10],['optionFumeeM','machine à fumée puissante M-Fog 1500',20],['optionFumeeN','fumée lourde — effet nuage',120]];
 function fumeesChoisies(){return FUMEES.filter(function(f){var c=document.getElementById(f[0]);return c&&c.checked;});}
 function fumeeTotal(){return fumeesChoisies().reduce(function(t,f){return t+f[2];},0);}
 function majPrixBoule(){document.getElementById('prodPriceDisplay').innerHTML=(_selectedVariant.price+fumeeTotal())+' € <small>/ événement</small>';}

@@ -305,6 +305,8 @@ http://www.vespraevent.com/*   https://www.vespraevent.fr/:splat   301!
 # enregistré, la fonction construit sa page ; sinon elle rend la
 # page 404 du site. Les vingt fiches historiques ne passent donc
 # jamais par là et gardent leur adresse telle quelle.
+/produit-fumee-lourde-brouillard                      /produit-fumee-lourde-nuage     301
+/produit-fumee-lourde-brouillard.html                 /produit-fumee-lourde-nuage     301
 /*   /.netlify/functions/fiche   200
 
 # v748 : la cabine rouge est devenue un choix de couleur sur la fiche audio/vidéo

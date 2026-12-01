@@ -890,31 +890,15 @@ window.VESPRA_PRIX_REGISTRE = [
     "vi": 4
   },
   {
-    "i": "fumee-lourde-brouillard",
-    "n": "Machine à fumée lourde effet brouillard",
-    "v": "",
-    "p": 60,
-    "pg": "produit-machines-effets.html",
-    "vi": 3,
-    "ci": "p40",
-    "cvi": -1,
-    "pgs": [
-      "produit-fumee-lourde-brouillard.html",
-      "produit-fumee-lourde-nuage.html",
-      "produit-fumee-m-fog-1500.html"
-    ]
-  },
-  {
     "i": "fumee-lourde-nuage",
     "n": "Machine à fumée lourde effet nuage",
     "v": "",
     "p": 120,
     "pg": "produit-machines-effets.html",
-    "vi": 4,
+    "vi": 3,
     "ci": "p41",
     "cvi": -1,
     "pgs": [
-      "produit-fumee-lourde-brouillard.html",
       "produit-fumee-lourde-nuage.html",
       "produit-fumee-m-fog-1500.html"
     ]
@@ -929,7 +913,6 @@ window.VESPRA_PRIX_REGISTRE = [
     "ci": "p58",
     "cvi": -1,
     "pgs": [
-      "produit-fumee-lourde-brouillard.html",
       "produit-fumee-lourde-nuage.html",
       "produit-fumee-m-fog-1500.html"
     ]
@@ -1361,7 +1344,6 @@ window.VESPRA_PRIX_REGISTRE = [
     "ci": "p21",
     "cvi": -1,
     "pgs": [
-      "produit-fumee-lourde-brouillard.html",
       "produit-fumee-lourde-nuage.html",
       "produit-fumee-m-fog-1500.html"
     ]
@@ -1376,7 +1358,6 @@ window.VESPRA_PRIX_REGISTRE = [
     "ci": "p23",
     "cvi": -1,
     "pgs": [
-      "produit-fumee-lourde-brouillard.html",
       "produit-fumee-lourde-nuage.html",
       "produit-fumee-m-fog-1500.html"
     ]
@@ -2376,15 +2357,8 @@ window.VESPRA_PRODUITS = [
         "id": "p12-opt-optionFumeeM"
       },
       {
-        "nom": "Fumée lourde — effet brouillard",
-        "prix": 60,
-        "devis": false,
-        "champ": "optionFumeeB",
-        "id": "p12-opt-optionFumeeB"
-      },
-      {
         "nom": "Fumée lourde — effet nuage",
-        "prix": 150,
+        "prix": 120,
         "devis": false,
         "champ": "optionFumeeN",
         "id": "p12-opt-optionFumeeN"
@@ -2826,24 +2800,6 @@ window.VESPRA_PRODUITS = [
     "options": []
   },
   {
-    "id": "p40",
-    "ref": "p40",
-    "nom": "Machine à fumée lourde effet brouillard",
-    "cat": "Effets spéciaux et artifices",
-    "cats": [
-      "Effets spéciaux et artifices"
-    ],
-    "desc": "Une fumée lourde qui reste au sol, aspect de brouillard : environ 300 m³/min pour une piste de 50 à 60 m². Sans glaçons ni CO₂, liquide compris.",
-    "img": "fumee-lourde-wgf-2000-situation.webp",
-    "imgCat": "fumee-lourde-wgf-2000-situation.webp",
-    "page": "produit-fumee-lourde-brouillard.html",
-    "prix": 60,
-    "prixId": "fumee-lourde-brouillard",
-    "variantes": [],
-    "notices": [],
-    "options": []
-  },
-  {
     "id": "p41",
     "ref": "p41",
     "nom": "Machine à fumée lourde effet nuage",
@@ -2855,7 +2811,7 @@ window.VESPRA_PRODUITS = [
     "img": "fumee-lourde-nuage-mariage.webp",
     "imgCat": "fumee-lourde-nuage-mariage.webp",
     "page": "produit-fumee-lourde-nuage.html",
-    "prix": 150,
+    "prix": 120,
     "prixId": "fumee-lourde-nuage",
     "variantes": [],
     "notices": [],
@@ -3231,15 +3187,8 @@ window.VESPRA_PRODUITS = [
         "id": "p15-opt-optionFumeeM"
       },
       {
-        "nom": "Fumée lourde — effet brouillard",
-        "prix": 60,
-        "devis": false,
-        "champ": "optionFumeeB",
-        "id": "p15-opt-optionFumeeB"
-      },
-      {
         "nom": "Fumée lourde — effet nuage",
-        "prix": 150,
+        "prix": 120,
         "devis": false,
         "champ": "optionFumeeN",
         "id": "p15-opt-optionFumeeN"
@@ -3776,20 +3725,6 @@ window.VESPRA_MEDIAS = {
         "desc": "Il éclaire l'intérieur et signale le coin messages. Le texte est celui du néon « Laisser un message »."
       }
     },
-    "subs": []
-  },
-  "produit-fumee-lourde-brouillard.html": {
-    "photos": [
-      {
-        "s": "fumee-lourde-wgf-2000-situation.webp",
-        "a": "Fumée lourde sous une lumière verte sur une piste de danse"
-      },
-      {
-        "s": "machine-fumee-lourde-wgf-2000.webp",
-        "a": "Machine à fumée lourde effet brouillard WGF-2000"
-      }
-    ],
-    "options": {},
     "subs": []
   },
   "produit-fumee-lourde-nuage.html": {

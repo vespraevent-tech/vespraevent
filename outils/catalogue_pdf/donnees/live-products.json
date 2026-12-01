@@ -179,11 +179,6 @@
     "id": "mfog",
     "label": "Machine à fumée puissante M-Fog 1500",
     "price": 20
-   },
-   {
-    "id": "fbrou",
-    "label": "Fumée lourde — effet brouillard",
-    "price": 60
    }
   ]
  },
@@ -688,14 +683,9 @@
     "price": 20
    },
    {
-    "id": "fbrou",
-    "label": "Fumée lourde — effet brouillard",
-    "price": 60
-   },
-   {
     "id": "fnuage",
     "label": "Fumée lourde — effet nuage",
-    "price": 150
+    "price": 120
    }
   ]
  },
@@ -944,14 +934,9 @@
     "price": 20
    },
    {
-    "id": "fbrou",
-    "label": "Fumée lourde — effet brouillard",
-    "price": 60
-   },
-   {
     "id": "fnuage",
     "label": "Fumée lourde — effet nuage",
-    "price": 150
+    "price": 120
    }
   ]
  },
@@ -1227,35 +1212,6 @@
   "price": 15,
   "desc": "Machine à glaçons : des glaçons frais pour vos boissons et vos cocktails. Tarif pour le week-end.",
   "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmwj3skup-99d46b97-24d0-4e96-8bcd-62434ff2ce80-glacons-express-489003.jpg&w=900&fm=webp&q=92"
- },
- {
-  "id": "p40",
-  "cat": "Effets spéciaux et artifices",
-  "cats": [
-   "Effets spéciaux et artifices"
-  ],
-  "name": "Machine à fumée lourde effet brouillard",
-  "price": 60,
-  "desc": "Une fumée lourde au sol, aspect de brouillard : environ 300 m³/min pour une piste de 50 à 60 m². Sans glaçons ni CO₂, liquide compris.",
-  "img": "fumee-lourde-wgf-2000-situation.webp",
-  "page": "produit-fumee-lourde-brouillard.html",
-  "options": [
-   {
-    "id": "fumee",
-    "label": "Machine à fumée",
-    "price": 10
-   },
-   {
-    "id": "mfog",
-    "label": "Machine à fumée puissante M-Fog 1500",
-    "price": 20
-   },
-   {
-    "id": "fnuage",
-    "label": "Fumée lourde — effet nuage",
-    "price": 150
-   }
-  ]
  },
  {
   "id": "p33",
@@ -1693,14 +1649,9 @@
     "price": 20
    },
    {
-    "id": "fbrou",
-    "label": "Fumée lourde — effet brouillard",
-    "price": 60
-   },
-   {
     "id": "fnuage",
     "label": "Fumée lourde — effet nuage",
-    "price": 150
+    "price": 120
    }
   ]
  },
@@ -1795,14 +1746,9 @@
     "price": 10
    },
    {
-    "id": "fbrou",
-    "label": "Fumée lourde — effet brouillard",
-    "price": 60
-   },
-   {
     "id": "fnuage",
     "label": "Fumée lourde — effet nuage",
-    "price": 150
+    "price": 120
    }
   ]
  }
