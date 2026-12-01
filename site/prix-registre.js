@@ -4808,4 +4808,39 @@ window.VESPRA_MEDIAS = {
 };
 window.VESPRA_PRODUITS.push({id:'p50',ref:'p50',nom:'Citroën Traction',cat:'Voitures de collection',cats:['Voitures de collection'],desc:'Citroën Traction de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.',img:'citroen-traction-mariage-fleurs.webp',imgCat:'citroen-traction-mariage-fleurs.webp',page:'produit-citroen-traction.html',prix:380,prixId:null,variantes:[],notices:[]},{id:'p51',ref:'p51',nom:'Ford Mustang',cat:'Voitures de collection',cats:['Voitures de collection'],desc:'Ford Mustang de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.',img:'ford-mustang-coupe-profil.webp',imgCat:'ford-mustang-coupe-profil.webp',page:'produit-ford-mustang.html',prix:470,prixId:null,variantes:[],notices:[]});
 
+/* ── Alignement du catalogue du back-office sur celui du site (01/12/2026) ──────────────────
+   Cette liste sert à ajouter un produit à une demande ou à une réservation depuis le back-office.
+   Elle doit donner les mêmes formules et les mêmes prix que le catalogue du site (prix du back-office
+   appliqués ensuite par-dessus, comme avant). */
+(function(){
+  var L = window.VESPRA_PRODUITS || [];
+  function p(id){ for (var i = 0; i < L.length; i++) if (L[i] && L[i].id === id) return L[i]; return null; }
+  function v(prod, lab, prix){ var x = prod && (prod.variantes || []).filter(function(a){ return a.label === lab; })[0]; if (x) x.prix = prix; }
+  function o(prod, nom, prix){ var x = prod && (prod.options || []).filter(function(a){ return a.nom === nom; })[0]; if (x) x.prix = prix; }
+  var a;
+  if ((a = p('p52'))) a.prix = 15;                                   /* machine à glaçons */
+  if ((a = p('p34'))) a.prix = 50;                                   /* baby-foot */
+  if ((a = p('p41'))) a.prix = 120;                                  /* fumée lourde effet nuage */
+  if ((a = p('p22'))) { v(a, '6 canons', 229); v(a, '8 canons', 269); v(a, '12 canons', 359); }
+  if ((a = p('p46'))) { v(a, 'Premium · cabine blanche', 290); v(a, 'Premium · cabine rouge', 290); }
+  if ((a = p('p35'))) { v(a, '1 machine', 65); v(a, '2 machines', 100); o(a, 'Sachet supplémentaire', 30); }
+  ['p12', 'p15'].forEach(function(i){ o(p(i), 'Fumée lourde — effet nuage', 120); });
+  function V(pre, n, lab, prix){ return { prixId: pre + '-' + n, label: lab, labelCat: lab, prix: prix }; }
+  if ((a = p('p31'))) {                                              /* cabine téléphonique : 6 formules */
+    a.variantes = [V('cabine-telephonique', 1, 'Décor seul · blanche', 80), V('cabine-telephonique', 2, 'Décor seul · rouge', 80),
+      V('cabine-telephonique', 3, "Avec livre d'or audio · blanche", 115), V('cabine-telephonique', 4, "Avec livre d'or audio · rouge", 115),
+      V('cabine-telephonique', 5, 'Avec vidéobooth · blanche', 290), V('cabine-telephonique', 6, 'Avec vidéobooth · rouge', 290)];
+    a.prix = 80; a.prixId = null;
+    a.options = (a.options || []).filter(function(x){ return x.champ !== 'optionVideobooth'; });
+  }
+  if ((a = p('p10'))) {                                              /* livre d'or audio : seul ou dans sa cabine */
+    a.variantes = [V('livre-d-or-audio', 1, 'Seul', 35), V('livre-d-or-audio', 2, 'Dans sa cabine · blanche', 115), V('livre-d-or-audio', 3, 'Dans sa cabine · rouge', 115)];
+    a.prix = 35; a.prixId = null;
+    a.options = [{ nom: 'Néon lumineux', prix: 20, devis: false, champ: 'optionNeon', id: 'livre-d-or-audio-opt-2' },
+      { nom: 'Clé USB', prix: 10, devis: false, champ: 'optionUsb', id: 'livre-d-or-audio-opt-3' },
+      { nom: 'Vidéobooth Standard', prix: 190, devis: false, champ: 'optionVbStd', id: 'livre-d-or-audio-opt-4' },
+      { nom: 'Vidéobooth Premium', prix: 290, devis: false, champ: 'optionVbPrem', id: 'livre-d-or-audio-opt-5' }];
+  }
+})();
+
 window.VESPRA_OPT = function(id, fallback){ const x=window.VESPRA_PRIX_REGISTRE.find(function(v){return v.i===id;}); return x&&x.p!=null?x.p:fallback; };
