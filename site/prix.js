@@ -66,6 +66,9 @@
         }
       });
       window.VESPRA_PRIX_BO = prix;
+      try { appliquerCartesLiees(prix); } catch (eC) { if (window.console) console.error('cartes liées', eC); }
+      /* les cartes peuvent être reconstruites plus tard par complementaires.js : on réapplique ensuite */
+      [600, 1800].forEach(function (d) { setTimeout(function () { try { appliquerCartesLiees(prix); } catch (eC) {} }, d); });
       if (window.PRODUCTS && Array.isArray(window.PRODUCTS)) appliquerCatalogue(prix, fiches, nouveaux);
       else { appliquerFiche(prix); appliquerFicheInfos(fiches); }
       appliquerMentions(prix);
@@ -146,13 +149,23 @@
       }
     });
 
+    /* prix d'origine du bouton actif : la fiche l'ajoute au devis, et corrigerDevis y ajoute l'écart du back-office */
+    var actifOrigine = (function () { var x = document.querySelector('.prod-vbtn.active .prod-vbtn-price'); return x ? nombre(x.textContent) : null; })();
+    /* boutons « Choisissez votre château » : chacun renvoie vers sa propre fiche, son prix suit le back-office */
+    btns.forEach(function (b) {
+      var oc = b.getAttribute('onclick') || '', m = /location\.href='([^']+\.html)'/.exec(oc);
+      if (!m && !(b.classList.contains('active') && !oc && b.querySelector('.prod-vbtn-price') && entrees.length === 1 && entrees[0].vi === -1)) return;
+      var e = m ? REGISTRE.filter(function (x) { return x.pg === m[1] && !x.opt && x.vi === -1; })[0] : entrees[0];
+      var el = e && prix[e.i] && b.querySelector('.prod-vbtn-price');
+      if (el) { el.textContent = prix[e.i] + ' €'; touche = true; }
+    });
     /* le prix principal reflète la variante sélectionnée à l'ouverture */
     if (touche && btns.length) {
       var actif = document.querySelector('.prod-vbtn.active') || btns[0];
       var t = actif && actif.querySelector('.prod-vbtn-price');
       var v = t && nombre(t.textContent);
       /* la variante retenue en mémoire par la fiche repart du prix corrigé */
-      try { if (v && typeof _selectedVariant !== 'undefined' && _selectedVariant && typeof _selectedVariant.price === 'number') _selectedVariant.price = v; } catch (e9) {}
+      try { if (v && typeof _selectedVariant !== 'undefined' && _selectedVariant && typeof _selectedVariant.price === 'number') _selectedVariant.price = (actifOrigine && entrees.some(function (x) { return x.vi === -1; })) ? actifOrigine : v; } catch (e9) {}
       if (v) majPrixPrincipal(v);
       /* fiche qui garde sa variante dans une portée privée (étincelles froides…) : on rejoue le choix de la variante active avec le prix corrigé */
       try {
@@ -283,6 +296,21 @@
     }
   }
 
+  /* cartes « À compléter avec » et « À partir de » : le prix suit celui de la fiche vers laquelle elles renvoient */
+  function appliquerCartesLiees(prix) {
+    [].slice.call(document.querySelectorAll('a.rel-card, a.sp-plus')).forEach(function (a) {
+      var m = /(?:^|\/)([a-z0-9-]+\.html)(?:[?#]|$)/i.exec(a.getAttribute('href') || '');
+      var zone = a.querySelector('.rel-price');
+      if (!m || !zone) return;
+      var entrees = REGISTRE.filter(function (e) { return e.pg === m[1] && !e.opt && e.ci; });
+      if (!entrees.length) return;
+      var v = Math.min.apply(null, entrees.map(function (e) { return prix[e.i] || e.p; }));
+      var w = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT), n, dernier = null;
+      while ((n = w.nextNode())) if (/\d/.test(n.textContent)) dernier = n;
+      if (dernier && v > 0) dernier.textContent = dernier.textContent.replace(/\d+(?=\s*(€|&nbsp;€|\u00a0€))/, String(v));
+    });
+  }
+
   function majPrixPrincipal(v) {
     var disp = document.getElementById('prodPriceDisplay');
     if (!disp) return;
@@ -301,7 +329,7 @@
      intercepte l'ajout : si la ligne vient de cette fiche, elle repart
      avec le prix affiché. Les options cochées, elles, sont déjà
      comptées par la page et on ne touche qu'à l'écart. */
-  var prixAffiche = null;
+  var prixAffiche = null, dansAjout = false;
   function corrigerDevis(v) {
     var ancien = null;
     var e = REGISTRE.filter(function (x) { return surPage(x) && x.vi === -1 && !x.opt; })[0];
@@ -309,16 +337,32 @@
     ancien = e.p;
     prixAffiche = v;
     if (window.__vespraPrixIntercepte) return;
+    /* la fonction d'ajout au devis peut être (re)définie avant ou après ce script, dans un ordre qui varie :
+       on se place sur la propriété elle-même, pour que toute définition soit enveloppée */
     window.__vespraPrixIntercepte = true;
-    var vrai = window.addToCart;
-    if (typeof vrai !== 'function') return;
-    window.addToCart = function (item) {
-      if (item && prixAffiche && typeof item.price === 'number' && ancien) {
-        /* on décale du même montant : un supplément d'option reste compté */
-        item.price = item.price - ancien + prixAffiche;
-      }
-      return vrai.apply(this, arguments);
+    var enveloppe = function (vrai) {
+      if (typeof vrai !== 'function' || vrai.__vespraEnveloppe) return vrai;
+      var w = function (item) {
+        /* une page peut envelopper elle-même la fonction : l'écart n'est ajouté qu'une fois par ajout */
+        if (dansAjout) return vrai.apply(this, arguments);
+        if (item && prixAffiche && typeof item.price === 'number' && ancien) {
+          /* on décale du même montant : un supplément d'option reste compté */
+          item.price = item.price - ancien + prixAffiche;
+        }
+        dansAjout = true;
+        try { return vrai.apply(this, arguments); } finally { dansAjout = false; }
+      };
+      w.__vespraEnveloppe = true;
+      return w;
     };
+    var courante = enveloppe(window.addToCart);
+    try {
+      Object.defineProperty(window, 'addToCart', {
+        configurable: true, enumerable: true,
+        get: function () { return courante; },
+        set: function (f) { courante = enveloppe(f); }
+      });
+    } catch (eP) { window.addToCart = courante; }
   }
 
   /* ── prix cités dans le texte des pages ──────────────────────────────

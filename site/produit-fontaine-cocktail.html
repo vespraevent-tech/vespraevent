@@ -972,7 +972,7 @@ window.addToCartProduct=function(){
   var dispo=MAX_FONT-fontPanier();
   if(dispo<=0){alert('Les 3 fontaines à cocktail sont déjà dans votre devis.');return;}
   if(_qte>dispo){_qte=dispo;majQte();}
-  for(var k=0;k<_qte;k++) window.addToCart({id:'p49',name:'Fontaine à cocktail',price:(window.VESPRA_PRIX_BASE||50),img:'fontaine-cocktail.webp'});
+  for(var k=0;k<_qte;k++) window.addToCart({id:'p49',name:'Fontaine à cocktail',price:50,img:'fontaine-cocktail.webp'});
   majQte();
 };
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',ppApercu);

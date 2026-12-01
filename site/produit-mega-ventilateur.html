@@ -1255,7 +1255,7 @@ function majQte(){
   document.getElementById('mqN').textContent=_qte;
   document.getElementById('mqMoins').disabled=_qte<=1;
   document.getElementById('mqPlus').disabled=_qte>=dispo;
-  document.getElementById('prodPriceDisplay').innerHTML=(10*_qte)+' € <small>/ journée'+(_qte>1?' · '+_qte+' ventilateurs':'')+'</small>';
+  document.getElementById('prodPriceDisplay').innerHTML=((window.VESPRA_PRIX_BASE||10)*_qte)+' € <small>/ journée'+(_qte>1?' · '+_qte+' ventilateurs':'')+'</small>';
 }
 window.majPrixPrincipalHook=majQte;
 document.addEventListener('DOMContentLoaded',function(){

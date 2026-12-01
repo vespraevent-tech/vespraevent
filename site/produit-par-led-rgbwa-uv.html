@@ -1248,7 +1248,7 @@ function addToCartProduct(){
   var dispo=MAX_SPOTS-spotsPanier();
   if(dispo<=0){alert('Vous avez déjà 4 projecteurs dans votre devis : c\'est tout ce que nous avons.');return;}
   if(_qte>dispo){_qte=dispo;majQte();}
-  for(var i=0;i<_qte;i++) addToCart({id:'p61',name:'Projecteur LED RGBWA UV',price:(window.VESPRA_PRIX_BASE||20),img:'par-led-rgbwa-uv.webp'});
+  for(var i=0;i<_qte;i++) addToCart({id:'p61',name:'Projecteur LED RGBWA UV',price:20,img:'par-led-rgbwa-uv.webp'});
   majQte();
 }
 function toggleFaq(btn){

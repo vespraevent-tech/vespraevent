@@ -1245,7 +1245,7 @@ function addToCartProduct(){
   var dispo=MAX_SPOTS-spotsPanier();
   if(dispo<=0){alert('Vous avez déjà 12 spots dans votre devis : c\'est tout ce que nous avons.');return;}
   if(_qte>dispo){_qte=dispo;majQte();}
-  for(var i=0;i<_qte;i++) addToCart({id:'p43',name:'Spot LED sur batterie',price:(window.VESPRA_PRIX_BASE||15),img:'spot-led-batterie-ambiance.webp'});
+  for(var i=0;i<_qte;i++) addToCart({id:'p43',name:'Spot LED sur batterie',price:15,img:'spot-led-batterie-ambiance.webp'});
   majQte();
 }
 function toggleFaq(btn){

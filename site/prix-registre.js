@@ -772,24 +772,6 @@ window.VESPRA_PRIX_REGISTRE = [
       "champ": "optionUsb"
   },
   {
-    "i": "livre-d-or-audio-opt-4",
-    "n": "Livre d'or audio",
-    "v": "Option : Vidéobooth Standard",
-    "p": 190,
-    "pg": "produit-livre-or-audio.html",
-    "opt": 1,
-    "champ": "optionVbStd"
-  },
-  {
-    "i": "livre-d-or-audio-opt-5",
-    "n": "Livre d'or audio",
-    "v": "Option : Vidéobooth Premium",
-    "p": 290,
-    "pg": "produit-livre-or-audio.html",
-    "opt": 1,
-    "champ": "optionVbPrem"
-  },
-  {
     "i": "videobooth-1",
     "n": "Vidéobooth",
     "v": "Standard",
@@ -4775,8 +4757,8 @@ window.VESPRA_PRODUITS.push({id:'p50',ref:'p50',nom:'Citroën Traction',cat:'Voi
     a.prix = 35; a.prixId = null;
     a.options = [{ nom: 'Néon lumineux', prix: 20, devis: false, champ: 'optionNeon', id: 'livre-d-or-audio-opt-2' },
       { nom: 'Clé USB', prix: 10, devis: false, champ: 'optionUsb', id: 'livre-d-or-audio-opt-3' },
-      { nom: 'Vidéobooth Standard', prix: 190, devis: false, champ: 'optionVbStd', id: 'livre-d-or-audio-opt-4' },
-      { nom: 'Vidéobooth Premium', prix: 290, devis: false, champ: 'optionVbPrem', id: 'livre-d-or-audio-opt-5' }];
+      { nom: 'Vidéobooth Standard', prix: 190, devis: false, champ: 'optionVbStd', id: 'videobooth-1' },
+      { nom: 'Vidéobooth Premium', prix: 290, devis: false, champ: 'optionVbPrem', id: 'videobooth-2' }];
   }
 })();
 
