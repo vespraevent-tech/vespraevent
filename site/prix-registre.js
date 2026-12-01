@@ -3706,11 +3706,11 @@ window.VESPRA_MEDIAS = {
     "photos": [
       {
         "s": "cabine-decor-blanche.webp",
-        "a": "Cabine téléphonique blanche, décor seul"
+        "a": "Cabine téléphonique rouge, vue d’ensemble"
       },
       {
         "s": "cabine-decor-rouge.webp",
-        "a": "Cabine téléphonique rouge, décor seul"
+        "a": "Cabine téléphonique rouge, vue intérieure"
       }
     ],
     "options": {
