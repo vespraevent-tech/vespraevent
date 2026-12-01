@@ -6,6 +6,11 @@ import json, html, re, os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'donnees')
 L = lambda n: json.load(open(os.path.join(D, n), encoding='utf-8'))
 prod, site, reg, meta = L('live-products.json'), L('site.json'), L('registre.json'), L('meta.json')
+# titres affichés avec la puissance (affichage seul : les noms internes ne changent pas)
+TITRES = {'p21': 'Machine à fumée 400 W', 'p58': 'Machine à fumée puissante M-Fog 1500 W',
+          'p40': 'Machine à fumée lourde effet brouillard 2000 W', 'p41': 'Machine à fumée lourde effet nuage 2500 W'}
+for _p in prod:
+    if _p.get('id') in TITRES: _p['name'] = TITRES[_p['id']]
 ANC, DESC, LIB = meta['CAT_ANCIENNES'], meta['DESC'], meta['LIB_CAT']
 norm = lambda c: ANC.get(c, c)
 esc = lambda s: html.escape(str(s), quote=False)

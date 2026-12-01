@@ -1,3 +1,4 @@
+window.VESPRA_TITRES=window.VESPRA_TITRES||{"p21": "Machine à fumée 400 W", "p58": "Machine à fumée puissante M-Fog 1500 W", "p40": "Machine à fumée lourde effet brouillard 2000 W", "p41": "Machine à fumée lourde effet nuage 2500 W"};
 (function(){
 var PRODUCTS=[
   {id:'p3',cat:'Photobooth et Vidéobooth',cats:['Photobooth et Vidéobooth','Animations'],name:'Photobooth',price:130,desc:"Photobooth professionnel pour immortaliser tous les moments forts de votre soirée.",img:'photobooth-lifestyle.webp',page:'produit-photobooth.html',variants:[{label:'Photobooth Digital (numérique)',price:130},{label:'200 tirages papier',price:190},{label:'300 tirages papier',price:240},{label:'400 tirages papier',price:290},{label:'Formule illimitée',price:420}],options:[{id:'cadre',label:'Cadre photo personnalisable',price:20},{id:'deguis',label:'Lot de déguisement',price:20},{id:'usb',label:'Clé USB',price:10}]},
@@ -75,7 +76,7 @@ function handleAdd(id){loadCart();
   _vmp=p;window._vmQV=1;
   { const qb=document.getElementById('vmQteV'); if(qb){qb.hidden=true;qb.style.display='none';} }
   const vmImgEl=document.getElementById('vmImg');vmImgEl.hidden=!p.img;if(p.img){vmImgEl.src=p.img;vmImgEl.alt=p.name+' — location Vespra Event';}
-  document.getElementById('vmName').textContent=p.name;
+  document.getElementById('vmName').textContent=(window.VESPRA_TITRES||{})[p.id]||p.name;
   const vmBody=document.getElementById('vmBody');
   vmBody.innerHTML=`<p style="font-size:14px;color:var(--g1);line-height:1.7;margin-bottom:${p.perso?'4px':'20px'}">${p.desc}</p>` + vmPersoHTML(p);
   window._vmCarHours=0;
