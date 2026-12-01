@@ -941,7 +941,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "etincelles-froides-opt-1",
     "n": "Machine à étincelles froides",
     "v": "Option : Sachet supplémentaire",
-    "p": 35,
+    "p": 30,
     "pg": "produit-etincelles-froides.html",
     "opt": 1,
     "champ": "optionSachet"
@@ -2849,7 +2849,7 @@ window.VESPRA_PRODUITS = [
     "options": [
       {
         "nom": "Sachet supplémentaire",
-        "prix": 35,
+        "prix": 30,
         "devis": false,
         "champ": "optionSachet",
         "id": "etincelles-froides-opt-1"
