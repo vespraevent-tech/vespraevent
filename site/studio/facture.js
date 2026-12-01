@@ -88,6 +88,27 @@
         r.devisCond = v.cond || null;
         if (v.acomptePct) r.devisAcomptePct = v.acomptePct;
         return Promise.resolve(enregistrerSuivi(r)).then(function () {
+          /* contrôle : le prix saisi est bien relu sur le serveur (sinon on prévient tout de suite, au lieu de le découvrir plus tard) */
+          if ((v.livraison === null && v.montage === null) || typeof api !== 'function') return;
+          var verifier = function () {
+            return api('/demandes', { cache: 'no-store' }).then(function (liste) {
+              var s = (liste || []).filter(function (x) { return x && String(x.id) === String(r.id); })[0];
+              if (!s) return true;
+              var okL = v.livraison === null || (s.livraisonPrix !== null && s.livraisonPrix !== undefined && Number(s.livraisonPrix) === Number(v.livraison));
+              var okM = v.montage === null || (s.montagePrix !== null && s.montagePrix !== undefined && Number(s.montagePrix) === Number(v.montage));
+              return okL && okM;
+            });
+          };
+          return verifier().then(function (ok) {
+            if (ok) return true;
+            /* la liste du serveur peut avoir quelques secondes de retard : on relit une fois avant de s'alarmer */
+            return new Promise(function (res) { setTimeout(res, 2500); }).then(verifier);
+          }).then(function (ok) {
+            if (typeof showToast !== 'function') return;
+            if (ok) showToast('Livraison et montage enregistrés dans la demande');
+            else showToast('ATTENTION : le prix de livraison / montage n’est pas enregistré. Ressaisissez-le puis vérifiez.', true);
+          }).catch(function () {});
+        }).then(function () {
           /* une demande déjà au planning suit les mêmes montants */
           if (r.resaId && typeof cache !== 'undefined') {
             var rs = (cache.resas || []).filter(function (x) { return String(x.id) === String(r.resaId); })[0];
