@@ -1154,6 +1154,7 @@ function applyFilters(){
   document.body.classList.toggle('cat-in',cat!=='Tous'&&!q);
   const CATS_OF=p=>(p.cats||[p.cat]).map(normCat);
   let filtered=cat==='Tous'?PRODUCTS:PRODUCTS.filter(p=>CATS_OF(p).includes(cat));
+  if(cat!=='Tous'&&window.__ORDRE_CAT&&(window.__ORDRE_CAT[cat]||[]).length){const o=window.__ORDRE_CAT[cat];const pos=id=>{const k=o.indexOf(String(id));return k<0?100000:k;};filtered=filtered.map((p,k)=>[p,k]).sort((x,y)=>(pos(x[0].id)-pos(y[0].id))||(x[1]-y[1])).map(x=>x[0]);}
   if(priceRange!=='tous'){
     const[min,max]=priceRange.split('-').map(Number);
     filtered=filtered.filter(p=>p.price>=min&&p.price<=max);
@@ -1221,6 +1222,7 @@ if(urlCat){
       if(cfg.length){
         cfg.sort((a,b)=>(a.ordre||0)-(b.ordre||0));
         cfg.forEach(c=>{c.nom=normCat(c.nom);});
+        window.__ORDRE_CAT={};cfg.forEach(c=>{let pr=c.produits;if(typeof pr==='string'){try{pr=JSON.parse(pr)}catch(e){pr=[]}}window.__ORDRE_CAT[c.nom]=Array.isArray(pr)?pr.map(String):[];});   /* ordre des produits choisi dans le back-office, catégorie par catégorie */
         /* nouvelles catégories du site absentes de la liste enregistrée (sauf supprimées exprès) */
         const supp=(d.categoriesSupprimees||[]).map(normCat);
         fallbackNames.forEach(function(nom){if(!cfg.some(c=>c.nom===nom)&&supp.indexOf(nom)<0)cfg.push({nom:nom,image:fallbackImageByName[nom]||'',produits:[]});});

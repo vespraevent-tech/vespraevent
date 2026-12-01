@@ -8596,7 +8596,7 @@ function catAdminAfficher(){
   el.innerHTML='<div class="cat-admin-list">'+catAdminData.map((c,i)=>{
     const ouverte=catAdminOuverte===i,photo=c.image?urlImage(c.image):'';
     const ids=new Set((c.produits||[]).map(String));
-    const dedans=prods.filter(p=>ids.has(String(p.id)));
+    const dedans=(c.produits||[]).map(id=>prods.find(p=>String(p.id)===String(id))).filter((p,k,t)=>p&&t.indexOf(p)===k);   /* dans l'ordre choisi pour cette catégorie */
     const dehors=prods.filter(p=>!ids.has(String(p.id)));
     return '<section class="cat-admin-item '+(ouverte?'is-open':'')+'">'
      +'<div class="cat-admin-head">'
@@ -8611,7 +8611,7 @@ function catAdminAfficher(){
        +'<div class="cat-admin-photo-actions"><label class="btn btn-primary btn-sm">Choisir une photo<input type="file" accept="image/*" hidden onchange="catAdminImageUpload('+i+',this)"></label>'
        +(c.image?'<button type="button" class="btn btn-sm" onclick="catAdminData['+i+'].image=\'\';catAdminAfficher()">Retirer la photo</button>':'')+'</div></div>'
        +'<div class="field"><span>Produits de cette catégorie</span>'
-       +'<div class="cat-admin-chips">'+(dedans.length?dedans.map(x=>'<span class="cat-admin-chip">'+esc(x.nom)+'<button type="button" aria-label="Retirer" onclick="catAdminProduit('+i+',\''+escVal(x.id)+'\',false)">×</button></span>').join(''):'<span class="hint">Aucun produit pour le moment.</span>')+'</div>'
+       +'<div class="cat-admin-chips" style="flex-direction:column;align-items:stretch;gap:6px">'+(dedans.length?dedans.map((x,k)=>'<span class="cat-admin-chip" style="border-radius:10px;padding:6px 8px 6px 12px;justify-content:space-between"><span style="min-width:0"><b style="color:#8794a5;font-weight:600;margin-right:8px">'+(k+1)+'</b>'+esc(x.nom)+'</span><span style="display:inline-flex;gap:2px;flex:none"><button type="button" title="Monter" aria-label="Monter dans la catégorie" '+(k===0?'disabled style="opacity:.3;cursor:not-allowed" ':'')+'onclick="catAdminProduitOrdre('+i+',\''+escVal(x.id)+'\',-1)">↑</button><button type="button" title="Descendre" aria-label="Descendre dans la catégorie" '+(k===dedans.length-1?'disabled style="opacity:.3;cursor:not-allowed" ':'')+'onclick="catAdminProduitOrdre('+i+',\''+escVal(x.id)+'\',1)">↓</button><button type="button" aria-label="Retirer" onclick="catAdminProduit('+i+',\''+escVal(x.id)+'\',false)">×</button></span></span>').join(''):'<span class="hint">Aucun produit pour le moment.</span>')+'</div>'
        +'<select class="cat-admin-add" onchange="if(this.value){catAdminProduit('+i+',this.value,true)}"><option value="">＋ Ajouter un produit…</option>'+dehors.map(x=>'<option value="'+escVal(x.id)+'">'+esc(x.nom)+'</option>').join('')+'</select></div>'
        +'<div class="cat-admin-foot"><span class="hint">Un produit peut être dans plusieurs catégories.</span><button type="button" class="btn btn-danger btn-sm" onclick="catAdminSupprimer('+i+')">Supprimer la catégorie</button></div>'
        +'</div>':'')+'</section>';
@@ -8632,6 +8632,15 @@ function catAdminToggle(i){catAdminOuverte=catAdminOuverte===i?null:i;catAdminAf
 function catAdminTitre(i){const item=document.querySelectorAll('.cat-admin-item')[i];const t=item&&item.querySelector('.cat-admin-title strong');if(t)t.textContent=catAdminData[i].nom||'Nouvelle catégorie';}
 async function catAdminImageUpload(i,input){const f=input.files&&input.files[0];if(!f)return;if(!/^image\//.test(f.type)){showToast('Choisissez un fichier image.',true);input.value='';return;}try{const url=await envoyerFichier(f,msg=>{const e=document.getElementById('catAdminEtat');if(e)e.textContent=msg;});catAdminData[i].image=url;catAdminOuverte=i;catAdminAfficher();const e=document.getElementById('catAdminEtat');if(e)e.textContent='Photo envoyée. Cliquez sur « Enregistrer » pour publier.';showToast('Photo envoyée — pensez à enregistrer');}catch(err){showToast(err.message||'Envoi impossible',true);}finally{input.value='';}}
 function catAdminProduit(i,id,on){const a=(catAdminData[i].produits||[]).map(String);catAdminData[i].produits=on?[...new Set(a.concat(String(id)))]:a.filter(x=>x!==String(id));catAdminOuverte=i;catAdminAfficher();}
+function catAdminProduitOrdre(i,id,d){
+  const prods=catAdminProduitsListe();const connu=x=>prods.some(p=>String(p.id)===String(x));
+  let a=(catAdminData[i].produits||[]).map(String);
+  const vis=a.filter(connu);const k=vis.indexOf(String(id)),j=k+d;
+  if(k<0||j<0||j>=vis.length)return;
+  [vis[k],vis[j]]=[vis[j],vis[k]];
+  let n=0;a=a.map(x=>connu(x)?vis[n++]:x);
+  catAdminData[i].produits=a;catAdminOuverte=i;catAdminAfficher();
+}
 function catAdminAjouter(){catAdminData.push({id:'cat-'+Date.now(),nom:'Nouvelle catégorie',image:'',ordre:catAdminData.length,produits:[]});catAdminOuverte=catAdminData.length-1;catAdminAfficher();}
 function catAdminSupprimer(i){if(!confirm('Supprimer la catégorie « '+(catAdminData[i].nom||'')+' » ? Les produits restent dans le catalogue.'))return;const nom=catAdminData[i].nom;if(nom&&!catAdminSupprimees.includes(nom))catAdminSupprimees.push(nom);catAdminData.splice(i,1);catAdminData.forEach((x,j)=>x.ordre=j);catAdminOuverte=null;catAdminAfficher();}
 function catAdminMonter(i,d){const j=i+d;if(j<0||j>=catAdminData.length)return;[catAdminData[i],catAdminData[j]]=[catAdminData[j],catAdminData[i]];catAdminData.forEach((x,k)=>x.ordre=k);catAdminOuverte=j;catAdminAfficher();}
