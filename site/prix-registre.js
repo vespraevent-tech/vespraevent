@@ -1325,16 +1325,6 @@ window.VESPRA_PRIX_REGISTRE = [
     ]
   },
   {
-    "i": "jeux-en-bois-6",
-    "n": "Jeux en bois",
-    "v": "Pack 5 jeux",
-    "p": 95,
-    "pg": "produit-jeux-bois.html",
-    "vi": 5,
-    "ci": "p2",
-    "cvi": 5
-  },
-  {
     "i": "pyrotechnie-2",
     "n": "Machine à fumée",
     "v": "",
