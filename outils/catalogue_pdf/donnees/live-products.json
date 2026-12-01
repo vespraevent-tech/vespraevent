@@ -1,0 +1,1790 @@
+[
+ {
+  "id": "p3",
+  "cat": "Photobooth et Vidéobooth",
+  "cats": [
+   "Photobooth et Vidéobooth",
+   "Animations"
+  ],
+  "name": "Photobooth",
+  "price": 130,
+  "desc": "Photobooth professionnel pour immortaliser tous les moments forts de votre soirée.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmwevu0yb-f93e0d8c-b0ec-4a2d-84d7-0279cead33f7-1000075323.webp&w=900&fm=webp&q=92",
+  "page": "produit-photobooth.html",
+  "variants": [
+   {
+    "label": "Digital (numérique)",
+    "price": 130
+   },
+   {
+    "label": "200 tirages papier",
+    "price": 190
+   },
+   {
+    "label": "300 tirages papier",
+    "price": 240
+   },
+   {
+    "label": "400 tirages papier",
+    "price": 290
+   },
+   {
+    "label": "Formule illimitée",
+    "price": 420
+   }
+  ],
+  "options": [
+   {
+    "id": "cadre",
+    "label": "Cadre photo personnalisable",
+    "price": 20
+   },
+   {
+    "id": "deguis",
+    "label": "Lot de déguisement",
+    "price": 20
+   },
+   {
+    "id": "usb",
+    "label": "Clé USB",
+    "price": 10
+   }
+  ]
+ },
+ {
+  "id": "p22",
+  "cat": "Animations",
+  "cats": [
+   "Animations",
+   "Effets spéciaux et artifices"
+  ],
+  "name": "Feux d'artifice de jour",
+  "price": 179,
+  "desc": "Feux d'artifice de jour à la poudre colorée : 4, 6, 8 ou 12 canons, une couleur par canon.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmul1d87x-5b8b49d7-2f9e-4e37-ab08-6a24fac9ce15-1000073203.png&w=900&fm=webp&q=92",
+  "page": "produit-canons-poudre.html"
+ },
+ {
+  "id": "p24",
+  "cat": "Photobooth et Vidéobooth",
+  "cats": [
+   "Photobooth et Vidéobooth",
+   "Décoration"
+  ],
+  "name": "Panneau de bienvenue",
+  "price": 190,
+  "desc": "Panneau en bois blanc à paroi vitrée ruisselante : l'eau coule en continu derrière vos prénoms et votre date. Jardinières fleuries comprises.",
+  "img": "panneau-bienvenue.webp",
+  "page": "produit-panneau-bienvenue.html",
+  "perso": [
+   {
+    "id": "accroche",
+    "label": "Ligne d'accroche",
+    "ph": "Welcome to the wedding of",
+    "def": "Bienvenue au mariage de",
+    "max": 46
+   },
+   {
+    "id": "noms",
+    "label": "Prénoms ou noms",
+    "ph": "Hichan & Sennac",
+    "max": 40,
+    "req": true
+   },
+   {
+    "id": "phrase",
+    "label": "Phrase sous les prénoms",
+    "ph": "Forever and always",
+    "max": 46
+   },
+   {
+    "id": "date",
+    "label": "Date affichée",
+    "ph": "27 . 09 . 2024",
+    "max": 24
+   }
+  ]
+ },
+ {
+  "id": "p35",
+  "cat": "Effets spéciaux et artifices",
+  "cats": [
+   "Effets spéciaux et artifices"
+  ],
+  "name": "Machine à étincelles froides",
+  "price": 65,
+  "desc": "Machines à étincelles froides professionnelles : un show spectaculaire sans chaleur, en intérieur comme en extérieur. 1 ou 2 machines, télécommande et flight case.",
+  "img": "etincelles-froides-situation.webp",
+  "page": "produit-etincelles-froides.html",
+  "variants": [
+   {
+    "label": "1 machine",
+    "price": 65
+   },
+   {
+    "label": "2 machines",
+    "price": 100
+   }
+  ],
+  "options": [
+   {
+    "id": "sachet",
+    "label": "Sachet supplémentaire",
+    "price": 30
+   }
+  ]
+ },
+ {
+  "id": "p51",
+  "cat": "Voitures de collection",
+  "cats": [
+   "Voitures de collection",
+   "Voitures de collection"
+  ],
+  "name": "Ford Mustang",
+  "price": 470,
+  "carHoursRate": 94,
+  "desc": "Ford Mustang de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.",
+  "img": "ford-mustang.webp",
+  "page": "produit-ford-mustang.html",
+  "variants": [
+   {
+    "label": "5 heures · 150 km inclus",
+    "price": 470,
+    "nom": "Ford Mustang"
+   }
+  ],
+  "vdef": 0
+ },
+ {
+  "id": "p41",
+  "cat": "Effets spéciaux et artifices",
+  "cats": [
+   "Effets spéciaux et artifices"
+  ],
+  "name": "Machine à fumée lourde effet nuage",
+  "price": 120,
+  "desc": "Un vrai nuage au sol, plus joli et plus qualitatif : débit bien plus rapide, 100 m² en moins d'une minute. Sans glaçons ni CO₂, liquide compris.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuwj5itd-a4c944f2-1f28-4882-8a27-a253f146713d-Capture-d-cran-2026-10-06-122220.png&w=900&fm=webp&q=92",
+  "page": "produit-fumee-lourde-nuage.html",
+  "options": [
+   {
+    "id": "fumee",
+    "label": "Machine à fumée",
+    "price": 10
+   },
+   {
+    "id": "mfog",
+    "label": "Machine à fumée puissante M-Fog 1500",
+    "price": 20
+   },
+   {
+    "id": "fbrou",
+    "label": "Fumée lourde — effet brouillard",
+    "price": 60
+   }
+  ]
+ },
+ {
+  "id": "p8",
+  "cat": "Son, lumière et vidéo",
+  "cats": [
+   "Son, lumière et vidéo"
+  ],
+  "name": "Pack Vespra",
+  "price": 50,
+  "desc": "Pack tout-en-un pensé pour accueillir vos invités dans les meilleures conditions.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuy658ek-2e1e2cfd-e48d-4e2c-8ad2-0cbd89508859-1000074865.webp&w=900&fm=webp&q=92",
+  "page": "produit-pack-vespra.html",
+  "variants": [
+   {
+    "label": "20 personnes",
+    "price": 50,
+    "page": "produit-pack-vespra.html",
+    "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmwev2gc8-24029685-962b-4672-868d-17c2662dd282-pack-vespra-20-personnes.png&w=900&fm=webp&q=92"
+   },
+   {
+    "label": "40 à 60 personnes",
+    "price": 70,
+    "page": "produit-pack-vespra.html",
+    "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuy6515g-b7e170b9-a20d-496e-a4c6-63f162e7df3e-1000074862.jpg&w=900&fm=webp&q=92"
+   },
+   {
+    "label": "80 à 100 personnes",
+    "price": 80,
+    "page": "produit-pack-vespra.html",
+    "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuy65405-f6e4b2d6-3613-4b28-8656-4ebdbe9d36fd-1000074863.jpg&w=900&fm=webp&q=92"
+   },
+   {
+    "label": "120 à 150 personnes",
+    "price": 100,
+    "page": "produit-pack-vespra.html",
+    "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuy655wx-2e036c89-8a76-4ead-a750-22383fecd390-1000074864.jpg&w=900&fm=webp&q=92"
+   },
+   {
+    "label": "180 à 250 personnes",
+    "price": 130,
+    "page": "produit-pack-vespra.html",
+    "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuy658ek-2e1e2cfd-e48d-4e2c-8ad2-0cbd89508859-1000074865.webp&w=900&fm=webp&q=92"
+   }
+  ],
+  "options": [
+   {
+    "id": "caisson",
+    "label": "Caisson de basse",
+    "price": 40
+   },
+   {
+    "id": "fumeepuiss",
+    "label": "M-Fog 1500",
+    "price": 10,
+    "note": "Remplace la machine à fumée Eurolite du pack. Plus puissante."
+   }
+  ]
+ },
+ {
+  "id": "p57",
+  "cat": "Châteaux gonflables",
+  "cats": [
+   "Châteaux gonflables"
+  ],
+  "name": "Château gonflable Summer Party",
+  "price": 150,
+  "desc": "Grand château gonflable multi-activités sur le thème de la fête d'été : toboggan et obstacles, couleurs vives. Jusqu'à 12 enfants en même temps.",
+  "img": "chateau-summer-party.webp",
+  "page": "produit-chateau-summer-party.html"
+ },
+ {
+  "id": "p50",
+  "cat": "Voitures de collection",
+  "cats": [
+   "Voitures de collection",
+   "Voitures de collection"
+  ],
+  "name": "Citroën Traction",
+  "price": 380,
+  "carHoursRate": 76,
+  "desc": "Citroën Traction de collection avec chauffeur : 5 heures, 150 km inclus, carburant et assurance compris.",
+  "img": "citroen-traction.webp",
+  "page": "produit-citroen-traction.html",
+  "variants": [
+   {
+    "label": "5 heures · 150 km inclus",
+    "price": 380,
+    "nom": "Citroën Traction"
+   }
+  ],
+  "vdef": 0
+ },
+ {
+  "id": "p6",
+  "cat": "Mobilier, réception et barnums",
+  "cats": [
+   "Mobilier, réception et barnums"
+  ],
+  "name": "Tente étoile Ø 22 m",
+  "price": 590,
+  "desc": "Grande tente étoile blanche de 22 m de diamètre, pour mariages et événements d'envergure.",
+  "img": "/.netlify/images?url=%2Ftente-etoile-situation.webp&w=900&fm=webp&q=92",
+  "page": "produit-tente-etoile-22m.html",
+  "variants": [
+   {
+    "label": "Ø 10 m — 50 à 60 pers. assises",
+    "price": 190,
+    "page": "produit-tente-etoile-10m.html",
+    "fam": "Tente étoile"
+   },
+   {
+    "label": "Ø 14 m — environ 80 pers. assises",
+    "price": 270,
+    "page": "produit-tente-etoile-14m.html",
+    "fam": "Tente étoile"
+   },
+   {
+    "label": "Ø 22 m — jusqu'à 150 pers. assises",
+    "price": 590,
+    "page": "produit-tente-etoile-22m.html",
+    "fam": "Tente étoile"
+   }
+  ],
+  "vdef": 2,
+  "options": [
+   {
+    "id": "montage",
+    "label": "Montage",
+    "devis": true
+   },
+   {
+    "id": "demontage",
+    "label": "Démontage",
+    "devis": true
+   },
+   {
+    "id": "eclairage",
+    "label": "Éclairage néon",
+    "price": 20
+   },
+   {
+    "id": "guirlande10",
+    "label": "Guirlande 10 m",
+    "price": 9
+   },
+   {
+    "id": "guirlande20",
+    "label": "Guirlande 20 m",
+    "price": 18
+   }
+  ]
+ },
+ {
+  "id": "p43",
+  "cat": "Son, lumière et vidéo",
+  "cats": [
+   "Son, lumière et vidéo",
+   "Décoration"
+  ],
+  "name": "Spot LED sur batterie",
+  "price": 15,
+  "desc": "Spot LED sur batterie Starville BEL4 (4 × 15 W) : 15 heures d'autonomie, changement de couleur, DMX, fonctionne même en plein jour. Fourni avec flycases et accessoires. 12 disponibles.",
+  "img": "spot-led-batterie-ambiance.webp",
+  "page": "produit-spot-led-batterie.html",
+  "qteMax": 12
+ },
+ {
+  "id": "p56",
+  "cat": "Animations",
+  "cats": [
+   "Animations",
+   "Châteaux gonflables"
+  ],
+  "name": "Château gonflable Dino World",
+  "price": 150,
+  "desc": "Grand château gonflable multi-activités sur le thème des dinosaures : toboggan en façade, obstacles et filets. Jusqu'à 12 enfants en même temps.",
+  "img": "chateau-dinoworld-2.webp",
+  "page": "produit-chateau-dinoworld.html"
+ },
+ {
+  "id": "p49",
+  "qteMax": 3,
+  "qteNom": "fontaines",
+  "cat": "Restauration",
+  "cats": [
+   "Restauration"
+  ],
+  "name": "Fontaine à cocktail",
+  "price": 50,
+  "desc": "Fontaine à cocktail blanche, pour un vin d'honneur élégant. Tarif à l'événement.",
+  "img": "fontaine-cocktail.webp",
+  "page": "produit-fontaine-cocktail.html",
+  "vdef": 0,
+  "variants": [
+   {
+    "label": "L'événement",
+    "price": 50,
+    "nom": "Fontaine à cocktail"
+   }
+  ]
+ },
+ {
+  "id": "p34",
+  "cat": "Animations",
+  "cats": [
+   "Animations",
+   "Jeux en bois"
+  ],
+  "name": "Baby-foot",
+  "price": 50,
+  "desc": "Baby-foot en bois, produit unique, loué pour l'événement.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmwewjlou-55cdc6d0-b43b-4d88-b4e8-138d004178be-location-babyfoot-bonzini-b60.webp&w=900&fm=webp&q=92",
+  "page": "produit-baby-foot.html",
+  "optTitre": "En option",
+  "options": [
+   {
+    "id": "cornhole",
+    "label": "Cornhole",
+    "price": 15
+   },
+   {
+    "id": "palet",
+    "label": "Palet breton",
+    "price": 10
+   },
+   {
+    "id": "puissance4",
+    "label": "Puissance 4 géant",
+    "price": 15
+   },
+   {
+    "id": "passetrappe",
+    "label": "Passe-trappe",
+    "price": 15
+   }
+  ]
+ },
+ {
+  "id": "p46",
+  "cat": "Photobooth et Vidéobooth",
+  "cats": [
+   "Photobooth et Vidéobooth",
+   "Animations"
+  ],
+  "name": "Vidéobooth",
+  "price": 190,
+  "desc": "Livre d'or vidéo avec écran tactile. Standard 190 € (sans cabine) ou Premium 290 € dans une cabine téléphonique rouge ou blanche.",
+  "img": "videobooth-standard.webp",
+  "page": "produit-videobooth.html",
+  "variants": [
+   {
+    "label": "Standard",
+    "price": 190,
+    "nom": "Vidéobooth Standard",
+    "img": "videobooth-standard.webp",
+    "page": "produit-videobooth.html"
+   },
+   {
+    "label": "Premium · cabine blanche",
+    "price": 290,
+    "nom": "Vidéobooth Premium (cabine blanche)",
+    "img": "cabine-telephonique-audio.webp",
+    "page": "produit-videobooth.html"
+   },
+   {
+    "label": "Premium · cabine rouge",
+    "price": 290,
+    "nom": "Vidéobooth Premium (cabine rouge)",
+    "img": "cabine-telephonique-audio.webp",
+    "page": "produit-videobooth.html"
+   }
+  ],
+  "vdef": 0,
+  "options": [
+   {
+    "id": "neon",
+    "label": "Néon lumineux",
+    "price": 20
+   },
+   {
+    "id": "usb",
+    "label": "Clé USB",
+    "price": 10
+   }
+  ]
+ },
+ {
+  "id": "p37",
+  "cat": "Mobilier, réception et barnums",
+  "cats": [
+   "Mobilier, réception et barnums"
+  ],
+  "name": "Barnum 6×10 m",
+  "price": 190,
+  "desc": "Barnum pliant 6×10 m, de 60 à 80 personnes assises : la grande réception sous toile.",
+  "img": "/.netlify/images?url=%2Fbarnum-situation.webp&w=900&fm=webp&q=92",
+  "page": "produit-barnum-6x10.html",
+  "variants": [
+   {
+    "label": "3×3 m — 8 à 12 pers. assises",
+    "price": 60,
+    "page": "produit-barnum-3x3.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "4×6 m — 24 à 25 pers. assises",
+    "price": 85,
+    "page": "produit-barnum-4x6.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "4×8 m — 30 à 40 pers. assises",
+    "price": 125,
+    "page": "produit-barnum-4x8.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "6×10 m — 60 à 80 pers. assises",
+    "price": 190,
+    "page": "produit-barnum-6x10.html",
+    "fam": "Barnum"
+   }
+  ],
+  "vdef": 3,
+  "options": [
+   {
+    "id": "montage",
+    "label": "Montage",
+    "devis": true
+   },
+   {
+    "id": "demontage",
+    "label": "Démontage",
+    "devis": true
+   },
+   {
+    "id": "lestage",
+    "label": "Sacs de lestage",
+    "price": 45
+   },
+   {
+    "id": "eclairage",
+    "label": "Éclairage néon",
+    "price": 20
+   },
+   {
+    "id": "guirlande10",
+    "label": "Guirlande 10 m",
+    "price": 9
+   },
+   {
+    "id": "guirlande20",
+    "label": "Guirlande 20 m",
+    "price": 18
+   }
+  ]
+ },
+ {
+  "id": "p1",
+  "cat": "Restauration",
+  "cats": [
+   "Restauration"
+  ],
+  "name": "Brasero",
+  "price": 100,
+  "desc": "Brasero pour réchauffer vos convives lors de vos soirées en extérieur.",
+  "img": "/.netlify/images?url=%2Fbrasero-situation.webp&w=900&fm=webp&q=92",
+  "page": "produit-brasero.html"
+ },
+ {
+  "id": "p9",
+  "cat": "Animations",
+  "cats": [
+   "Animations"
+  ],
+  "name": "Boîte de nuit gonflable",
+  "price": 125,
+  "desc": "Structure gonflable disco avec effets lumineux intégrés pour une ambiance unique.",
+  "img": "/.netlify/images?url=%2Fboite-nuit-situation.webp&w=900&fm=webp&q=92",
+  "page": "produit-boite-nuit.html",
+  "variants": [
+   {
+    "label": "Boîte de nuit seule",
+    "price": 125,
+    "page": "produit-boite-nuit.html"
+   },
+   {
+    "label": "Boîte de nuit avec son et lumière",
+    "price": 195,
+    "page": "produit-boite-nuit.html"
+   }
+  ],
+  "options": [
+   {
+    "id": "montage",
+    "label": "Montage",
+    "devis": true
+   },
+   {
+    "id": "demontage",
+    "label": "Démontage",
+    "devis": true
+   }
+  ]
+ },
+ {
+  "id": "p39",
+  "cat": "Mobilier, réception et barnums",
+  "cats": [
+   "Mobilier, réception et barnums"
+  ],
+  "name": "Tente étoile Ø 14 m",
+  "price": 270,
+  "desc": "Tente étoile blanche de 14 m de diamètre (19,10 × 12,10 m au sol), environ 80 personnes assises.",
+  "img": "tente-etoile-star.webp",
+  "page": "produit-tente-etoile-14m.html",
+  "variants": [
+   {
+    "label": "Ø 10 m — 50 à 60 pers. assises",
+    "price": 190,
+    "page": "produit-tente-etoile-10m.html",
+    "fam": "Tente étoile"
+   },
+   {
+    "label": "Ø 14 m — environ 80 pers. assises",
+    "price": 270,
+    "page": "produit-tente-etoile-14m.html",
+    "fam": "Tente étoile"
+   },
+   {
+    "label": "Ø 22 m — jusqu'à 150 pers. assises",
+    "price": 590,
+    "page": "produit-tente-etoile-22m.html",
+    "fam": "Tente étoile"
+   }
+  ],
+  "vdef": 1,
+  "options": [
+   {
+    "id": "montage",
+    "label": "Montage",
+    "devis": true
+   },
+   {
+    "id": "demontage",
+    "label": "Démontage",
+    "devis": true
+   },
+   {
+    "id": "eclairage",
+    "label": "Éclairage néon",
+    "price": 20
+   },
+   {
+    "id": "guirlande10",
+    "label": "Guirlande 10 m",
+    "price": 9
+   },
+   {
+    "id": "guirlande20",
+    "label": "Guirlande 20 m",
+    "price": 18
+   }
+  ]
+ },
+ {
+  "id": "p55",
+  "cat": "Animations",
+  "cats": [
+   "Animations",
+   "Châteaux gonflables"
+  ],
+  "name": "Château gonflable Safari",
+  "price": 100,
+  "desc": "Château gonflable sur le thème de la jungle, avec toboggan : un dôme couvert, des animaux et un explorateur, pour un anniversaire d'enfants qui sort de l'ordinaire.",
+  "img": "chateau-bouncedome-amazone-safari.webp",
+  "page": "produit-bouncedome-amazone-safari.html"
+ },
+ {
+  "id": "p12",
+  "cat": "Son, lumière et vidéo",
+  "cats": [
+   "Son, lumière et vidéo"
+  ],
+  "name": "Boule à facettes",
+  "price": 35,
+  "desc": "Boule à facettes avec motorisation et éclairage pour une ambiance disco garantie.",
+  "img": "/.netlify/images?url=%2Fboule-facettes-situation.webp&w=900&fm=webp&q=92",
+  "page": "produit-boule-facettes.html",
+  "options": [
+   {
+    "id": "fumee",
+    "label": "Machine à fumée",
+    "price": 10
+   },
+   {
+    "id": "mfog",
+    "label": "Machine à fumée puissante M-Fog 1500",
+    "price": 20
+   },
+   {
+    "id": "fbrou",
+    "label": "Fumée lourde — effet brouillard",
+    "price": 60
+   },
+   {
+    "id": "fnuage",
+    "label": "Fumée lourde — effet nuage",
+    "price": 150
+   }
+  ]
+ },
+ {
+  "id": "p48",
+  "cat": "Décoration",
+  "cats": [
+   "Décoration"
+  ],
+  "name": "Panneau de direction",
+  "price": 40,
+  "desc": "Panneau de direction personnalisé : 5 flèches comprises, pour guider vos invités tout le week-end.",
+  "img": "panneau-direction.webp",
+  "page": "produit-panneau-direction.html",
+  "vdef": 0,
+  "variants": [
+   {
+    "label": "Week-end · 5 flèches personnalisées",
+    "price": 40,
+    "nom": "Panneau de direction"
+   }
+  ]
+ },
+ {
+  "id": "p13",
+  "cat": "Son, lumière et vidéo",
+  "cats": [
+   "Son, lumière et vidéo"
+  ],
+  "name": "Sonorisation",
+  "price": 20,
+  "desc": "Système de sonorisation complet pour animer vos soirées et événements, de 20 à 250 personnes.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuy5zw7m-d9787687-225c-4c14-912f-a3ce7da881eb-1000074857.webp&w=900&fm=webp&q=92",
+  "page": "produit-sonorisation.html",
+  "variants": [
+   {
+    "label": "20 personnes",
+    "price": 20,
+    "page": "produit-sonorisation.html",
+    "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuy5zhh2-16df1616-749d-435a-bd17-26c313ce7189-1000074853.webp&w=900&fm=webp&q=92"
+   },
+   {
+    "label": "40 à 60 personnes",
+    "price": 40,
+    "page": "produit-sonorisation.html",
+    "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuy603io-63b6b77c-d171-4c01-a3af-0a8772f47b11-1000074854.webp&w=900&fm=webp&q=92"
+   },
+   {
+    "label": "80 à 100 personnes",
+    "price": 50,
+    "page": "produit-sonorisation.html",
+    "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuy600qn-6115925f-09a6-414f-ab44-9e16567355e2-1000074855.jpg&w=900&fm=webp&q=92"
+   },
+   {
+    "label": "120 à 150 personnes",
+    "price": 70,
+    "page": "produit-sonorisation.html",
+    "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuy5zyu2-574e5e3f-dda9-4e92-a8f1-c23dd51214bd-1000074856.webp&w=900&fm=webp&q=92"
+   },
+   {
+    "label": "180 à 250 personnes",
+    "price": 100,
+    "page": "produit-sonorisation.html",
+    "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuy5zw7m-d9787687-225c-4c14-912f-a3ce7da881eb-1000074857.webp&w=900&fm=webp&q=92"
+   }
+  ],
+  "options": [
+   {
+    "id": "caisson",
+    "label": "Caisson de basse",
+    "price": 40
+   }
+  ]
+ },
+ {
+  "id": "p45",
+  "cat": "Mobilier, réception et barnums",
+  "cats": [
+   "Mobilier, réception et barnums",
+   "Restauration"
+  ],
+  "name": "Mange-debout Ø 80 cm",
+  "price": 10,
+  "desc": "Mange-debout avec housse, plateau de 80 cm, 110 cm de hauteur.",
+  "img": "/.netlify/images?url=%2Fmange-debout-ambiance-verte.webp&w=900&fm=webp&q=92",
+  "page": "produit-mange-debout.html",
+  "variants": [
+   {
+    "label": "Sans housse",
+    "price": 10,
+    "nom": "Mange-debout sans housse",
+    "img": "mange-debout-table.webp"
+   },
+   {
+    "label": "Blanche (+3 €)",
+    "price": 13,
+    "nom": "Mange-debout housse blanche",
+    "img": "mange-debout-blanche.webp"
+   },
+   {
+    "label": "Noire (+3 €)",
+    "price": 13,
+    "nom": "Mange-debout housse noire",
+    "img": "mange-debout-noire.webp"
+   },
+   {
+    "label": "Brune (+5 €)",
+    "price": 15,
+    "nom": "Mange-debout housse brune",
+    "img": "mange-debout-brune.webp"
+   },
+   {
+    "label": "Or (+5 €)",
+    "price": 15,
+    "nom": "Mange-debout housse or",
+    "img": "mange-debout-or.webp"
+   },
+   {
+    "label": "Bleu foncé (+5 €)",
+    "price": 15,
+    "nom": "Mange-debout housse bleu foncé",
+    "img": "mange-debout-bleu.webp"
+   },
+   {
+    "label": "Bordeaux (+5 €)",
+    "price": 15,
+    "nom": "Mange-debout housse bordeaux",
+    "img": "mange-debout-bordeaux.webp"
+   },
+   {
+    "label": "Verte (+5 €)",
+    "price": 15,
+    "nom": "Mange-debout housse verte",
+    "img": "mange-debout-verte.webp"
+   },
+   {
+    "label": "Terracotta (+5 €)",
+    "price": 15,
+    "nom": "Mange-debout housse terracotta",
+    "img": "mange-debout-terracotta.webp"
+   }
+  ],
+  "vdef": 0,
+  "varTitre": "Couleurs de la housse",
+  "varSansPrix": true,
+  "noteSimple": true,
+  "multi": true,
+  "dispo": "Plusieurs couleurs possibles : indiquez la quantité de chacune.",
+  "qteMax": 99,
+  "qteNom": "mange-debout"
+ },
+ {
+  "id": "p38",
+  "cat": "Mobilier, réception et barnums",
+  "cats": [
+   "Mobilier, réception et barnums"
+  ],
+  "name": "Tente étoile Ø 10 m",
+  "price": 190,
+  "desc": "Tente étoile blanche de 10 m de diamètre (13,65 × 8,65 m au sol), environ 50 à 60 personnes assises.",
+  "img": "tente-etoile-star.webp",
+  "page": "produit-tente-etoile-10m.html",
+  "variants": [
+   {
+    "label": "Ø 10 m — 50 à 60 pers. assises",
+    "price": 190,
+    "page": "produit-tente-etoile-10m.html",
+    "fam": "Tente étoile"
+   },
+   {
+    "label": "Ø 14 m — environ 80 pers. assises",
+    "price": 270,
+    "page": "produit-tente-etoile-14m.html",
+    "fam": "Tente étoile"
+   },
+   {
+    "label": "Ø 22 m — jusqu'à 150 pers. assises",
+    "price": 590,
+    "page": "produit-tente-etoile-22m.html",
+    "fam": "Tente étoile"
+   }
+  ],
+  "vdef": 0,
+  "options": [
+   {
+    "id": "montage",
+    "label": "Montage",
+    "devis": true
+   },
+   {
+    "id": "demontage",
+    "label": "Démontage",
+    "devis": true
+   },
+   {
+    "id": "eclairage",
+    "label": "Éclairage néon",
+    "price": 20
+   },
+   {
+    "id": "guirlande10",
+    "label": "Guirlande 10 m",
+    "price": 9
+   },
+   {
+    "id": "guirlande20",
+    "label": "Guirlande 20 m",
+    "price": 18
+   }
+  ]
+ },
+ {
+  "id": "p15",
+  "cat": "Son, lumière et vidéo",
+  "cats": [
+   "Son, lumière et vidéo"
+  ],
+  "name": "Jeux de lumières",
+  "price": 20,
+  "desc": "Pack de projecteurs LED et effets de lumières pour sublimer vos espaces.",
+  "img": "/.netlify/images?url=%2Fspots-ibiza.webp&w=900&fm=webp&q=92",
+  "page": "produit-jeux-lumieres.html",
+  "variants": [
+   {
+    "label": "Ibiza 4 spots",
+    "price": 20,
+    "page": "produit-jeux-lumieres.html",
+    "img": "spots-ibiza.webp"
+   },
+   {
+    "label": "Eurolite 9 spots",
+    "price": 30,
+    "page": "produit-jeux-lumieres.html",
+    "img": "spots-eurolite.webp"
+   }
+  ],
+  "options": [
+   {
+    "id": "fumee",
+    "label": "Machine à fumée",
+    "price": 10
+   },
+   {
+    "id": "mfog",
+    "label": "Machine à fumée puissante M-Fog 1500",
+    "price": 20
+   },
+   {
+    "id": "fbrou",
+    "label": "Fumée lourde — effet brouillard",
+    "price": 60
+   },
+   {
+    "id": "fnuage",
+    "label": "Fumée lourde — effet nuage",
+    "price": 150
+   }
+  ]
+ },
+ {
+  "id": "p10",
+  "cat": "Photobooth et Vidéobooth",
+  "cats": [
+   "Photobooth et Vidéobooth",
+   "Animations"
+  ],
+  "name": "Livre d'or audio",
+  "price": 35,
+  "desc": "Téléphone vintage qui enregistre les messages vocaux de vos invités, jusqu'à 100 heures. Se loue seul, ou avec une cabine décor en plus.",
+  "img": "/.netlify/images?url=%2Ftelephone-vintage.webp&w=900&fm=webp&q=92",
+  "page": "produit-livre-or-audio.html",
+  "variants": [
+   {
+    "label": "Seul",
+    "price": 35,
+    "nom": "Livre d'or audio",
+    "img": "telephone-vintage-2.webp"
+   },
+   {
+    "label": "Dans sa cabine · blanche",
+    "price": 115,
+    "nom": "Livre d'or audio dans sa cabine (blanche)",
+    "img": "cabine-decor-blanche.webp"
+   },
+   {
+    "label": "Dans sa cabine · rouge",
+    "price": 115,
+    "nom": "Livre d'or audio dans sa cabine (rouge)",
+    "img": "cabine-decor-rouge.webp"
+   }
+  ],
+  "vdef": 0,
+  "options": [
+   {
+    "id": "usb",
+    "label": "Clé USB",
+    "price": 10
+   },
+   {
+    "id": "neon",
+    "label": "Néon lumineux",
+    "price": 20
+   }
+  ],
+  "voir": {
+   "texte": "Pour un livre d'or vidéo (livre d'or audio inclus) :",
+   "liens": [
+    {
+     "l": "Vidéobooth Standard · 190 €",
+     "h": "produit-videobooth.html"
+    },
+    {
+     "l": "Vidéobooth Premium · 290 €",
+     "h": "produit-videobooth.html?f=premium"
+    }
+   ]
+  }
+ },
+ {
+  "id": "p44",
+  "cat": "Mobilier, réception et barnums",
+  "cats": [
+   "Mobilier, réception et barnums"
+  ],
+  "name": "Barnum 4×6 m",
+  "price": 85,
+  "desc": "Barnum auto-pliant 4×6 m, de 24 à 25 personnes assises (48 debout) : se monte sans outil, idéal pour un cocktail ou un buffet.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmwj3p4ke-4c1b7716-01fe-4016-a1af-a0be13606bcd-barnums-pliants-tentes-pliantes-alu-pro-55-eco-m2-4m-x-6m.jpg&w=900&fm=webp&q=92",
+  "page": "produit-barnum-4x6.html",
+  "variants": [
+   {
+    "label": "3×3 m — 8 à 12 pers. assises",
+    "price": 60,
+    "page": "produit-barnum-3x3.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "4×6 m — 24 à 25 pers. assises",
+    "price": 85,
+    "page": "produit-barnum-4x6.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "4×8 m — 30 à 40 pers. assises",
+    "price": 125,
+    "page": "produit-barnum-4x8.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "6×10 m — 60 à 80 pers. assises",
+    "price": 190,
+    "page": "produit-barnum-6x10.html",
+    "fam": "Barnum"
+   }
+  ],
+  "vdef": 1,
+  "options": [
+   {
+    "id": "montage",
+    "label": "Montage",
+    "devis": true
+   },
+   {
+    "id": "demontage",
+    "label": "Démontage",
+    "devis": true
+   },
+   {
+    "id": "lestage",
+    "label": "Sacs de lestage",
+    "price": 45
+   },
+   {
+    "id": "eclairage",
+    "label": "Éclairage néon",
+    "price": 20
+   },
+   {
+    "id": "guirlande10",
+    "label": "Guirlande 10 m",
+    "price": 9
+   },
+   {
+    "id": "guirlande20",
+    "label": "Guirlande 20 m",
+    "price": 18
+   }
+  ]
+ },
+ {
+  "id": "p36",
+  "cat": "Mobilier, réception et barnums",
+  "cats": [
+   "Mobilier, réception et barnums"
+  ],
+  "name": "Barnum 4×8 m",
+  "price": 125,
+  "desc": "Barnum pliant 4×8 m, de 30 à 40 personnes assises : idéal pour un repas ou un vin d'honneur.",
+  "img": "/.netlify/images?url=%2Fbarnum-situation.webp&w=900&fm=webp&q=92",
+  "page": "produit-barnum-4x8.html",
+  "variants": [
+   {
+    "label": "3×3 m — 8 à 12 pers. assises",
+    "price": 60,
+    "page": "produit-barnum-3x3.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "4×6 m — 24 à 25 pers. assises",
+    "price": 85,
+    "page": "produit-barnum-4x6.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "4×8 m — 30 à 40 pers. assises",
+    "price": 125,
+    "page": "produit-barnum-4x8.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "6×10 m — 60 à 80 pers. assises",
+    "price": 190,
+    "page": "produit-barnum-6x10.html",
+    "fam": "Barnum"
+   }
+  ],
+  "vdef": 2,
+  "options": [
+   {
+    "id": "montage",
+    "label": "Montage",
+    "devis": true
+   },
+   {
+    "id": "demontage",
+    "label": "Démontage",
+    "devis": true
+   },
+   {
+    "id": "lestage",
+    "label": "Sacs de lestage",
+    "price": 45
+   },
+   {
+    "id": "eclairage",
+    "label": "Éclairage néon",
+    "price": 20
+   },
+   {
+    "id": "guirlande10",
+    "label": "Guirlande 10 m",
+    "price": 9
+   },
+   {
+    "id": "guirlande20",
+    "label": "Guirlande 20 m",
+    "price": 18
+   }
+  ]
+ },
+ {
+  "id": "p14",
+  "cat": "Animations",
+  "cats": [
+   "Animations",
+   "Son, lumière et vidéo"
+  ],
+  "name": "Pack karaoké",
+  "price": 20,
+  "desc": "Pack karaoké sur batterie avec 2 micros — prêt à l'emploi, sans fil.",
+  "img": "karaoke.webp",
+  "page": "produit-karaoke.html"
+ },
+ {
+  "id": "p54",
+  "cat": "Animations",
+  "cats": [
+   "Animations",
+   "Châteaux gonflables"
+  ],
+  "name": "Mini château gonflable crocodile",
+  "price": 80,
+  "desc": "Mini château gonflable crocodile avec toboggan : compact, il se pose dans un jardin ou une cour. Idéal pour un anniversaire d'enfants à la maison.",
+  "img": "chateau-mini-bounce-crocodile.webp",
+  "page": "produit-mini-bounce-crocodile.html"
+ },
+ {
+  "id": "p5",
+  "cat": "Mobilier, réception et barnums",
+  "cats": [
+   "Mobilier, réception et barnums"
+  ],
+  "name": "Buvette 4 comptoirs",
+  "price": 265,
+  "desc": "Buvette pliante 4×4m avec 4 comptoirs en bois — idéale pour vos manifestations.",
+  "img": "buvette.webp",
+  "page": "produit-buvette.html",
+  "options": [
+   {
+    "id": "montage",
+    "label": "Montage",
+    "devis": true
+   },
+   {
+    "id": "demontage",
+    "label": "Démontage",
+    "devis": true
+   },
+   {
+    "id": "guirlande10",
+    "label": "Guirlande 10 m",
+    "price": 9
+   },
+   {
+    "id": "guirlande20",
+    "label": "Guirlande 20 m",
+    "price": 18
+   }
+  ]
+ },
+ {
+  "id": "p52",
+  "cat": "Restauration",
+  "cats": [
+   "Restauration"
+  ],
+  "name": "Machine à glaçons",
+  "price": 15,
+  "desc": "Machine à glaçons : des glaçons frais pour vos boissons et vos cocktails. Tarif pour le week-end.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmwj3skup-99d46b97-24d0-4e96-8bcd-62434ff2ce80-glacons-express-489003.jpg&w=900&fm=webp&q=92"
+ },
+ {
+  "id": "p40",
+  "cat": "Effets spéciaux et artifices",
+  "cats": [
+   "Effets spéciaux et artifices"
+  ],
+  "name": "Machine à fumée lourde effet brouillard",
+  "price": 60,
+  "desc": "Une fumée lourde au sol, aspect de brouillard : environ 300 m³/min pour une piste de 50 à 60 m². Sans glaçons ni CO₂, liquide compris.",
+  "img": "fumee-lourde-wgf-2000-situation.webp",
+  "page": "produit-fumee-lourde-brouillard.html",
+  "options": [
+   {
+    "id": "fumee",
+    "label": "Machine à fumée",
+    "price": 10
+   },
+   {
+    "id": "mfog",
+    "label": "Machine à fumée puissante M-Fog 1500",
+    "price": 20
+   },
+   {
+    "id": "fnuage",
+    "label": "Fumée lourde — effet nuage",
+    "price": 150
+   }
+  ]
+ },
+ {
+  "id": "p33",
+  "cat": "Son, lumière et vidéo",
+  "cats": [
+   "Son, lumière et vidéo",
+   "Décoration"
+  ],
+  "name": "Guirlande lumineuse",
+  "price": 9,
+  "qteVar": 3,
+  "desc": "Guirlande lumineuse à grosses ampoules, en 10, 20 ou 40 m : l'ambiance guinguette pour vos soirées.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuwl09ni-94481f66-22fc-44c5-a361-eaea79cb843f-AdobeStock_445635138-scaled.jpeg&w=900&fm=webp&q=92",
+  "page": "produit-guirlande-lumineuse.html",
+  "variants": [
+   {
+    "label": "10 mètres",
+    "price": 9,
+    "page": "produit-guirlande-lumineuse.html"
+   },
+   {
+    "label": "20 mètres",
+    "price": 18,
+    "page": "produit-guirlande-lumineuse.html"
+   },
+   {
+    "label": "40 mètres",
+    "price": 36,
+    "page": "produit-guirlande-lumineuse.html"
+   }
+  ],
+  "options": []
+ },
+ {
+  "id": "p4",
+  "cat": "Mobilier, réception et barnums",
+  "cats": [
+   "Mobilier, réception et barnums"
+  ],
+  "name": "Barnum 3×3 m",
+  "price": 60,
+  "desc": "Barnum pliant 3×3 m, de 8 à 12 personnes assises : le stand d'appoint ou le coin buvette.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmuwkyaql-066d8341-bffc-4d30-8606-8196cc1e03ec-095d88a9b2b316b680d5ebbb6938_761_617.webp&w=900&fm=webp&q=92",
+  "page": "produit-barnum-3x3.html",
+  "variants": [
+   {
+    "label": "3×3 m — 8 à 12 pers. assises",
+    "price": 60,
+    "page": "produit-barnum-3x3.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "4×6 m — 24 à 25 pers. assises",
+    "price": 85,
+    "page": "produit-barnum-4x6.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "4×8 m — 30 à 40 pers. assises",
+    "price": 125,
+    "page": "produit-barnum-4x8.html",
+    "fam": "Barnum"
+   },
+   {
+    "label": "6×10 m — 60 à 80 pers. assises",
+    "price": 190,
+    "page": "produit-barnum-6x10.html",
+    "fam": "Barnum"
+   }
+  ],
+  "vdef": 0,
+  "options": [
+   {
+    "id": "montage",
+    "label": "Montage",
+    "devis": true
+   },
+   {
+    "id": "demontage",
+    "label": "Démontage",
+    "devis": true
+   },
+   {
+    "id": "lestage",
+    "label": "Sacs de lestage",
+    "price": 45
+   },
+   {
+    "id": "eclairage",
+    "label": "Éclairage néon",
+    "price": 20
+   },
+   {
+    "id": "guirlande10",
+    "label": "Guirlande 10 m",
+    "price": 9
+   },
+   {
+    "id": "guirlande20",
+    "label": "Guirlande 20 m",
+    "price": 18
+   }
+  ]
+ },
+ {
+  "id": "p31",
+  "cat": "Photobooth et Vidéobooth",
+  "cats": [
+   "Photobooth et Vidéobooth",
+   "Animations"
+  ],
+  "name": "Cabine téléphonique (décor seul)",
+  "price": 80,
+  "desc": "Vraie cabine en bois sur mesure (2,60 m de haut), blanche ou rouge, en décor. Livraison et montage obligatoires, selon la distance. Pour les messages vidéo et l'écran tactile : le Vidéobooth premium, 290 € avec la cabine.",
+  "img": "cabine-decor-blanche.webp",
+  "page": "produit-cabine-telephonique.html",
+  "variants": [
+   {
+    "label": "Décor seul · blanche",
+    "price": 80,
+    "nom": "Cabine téléphonique (blanche)",
+    "img": "cabine-decor-blanche.webp"
+   },
+   {
+    "label": "Décor seul · rouge",
+    "price": 80,
+    "nom": "Cabine téléphonique (rouge)",
+    "img": "cabine-decor-rouge.webp"
+   },
+   {
+    "label": "Avec livre d'or audio · blanche",
+    "price": 115,
+    "nom": "Cabine téléphonique avec livre d'or audio (blanche)",
+    "img": "cabine-decor-blanche.webp"
+   },
+   {
+    "label": "Avec livre d'or audio · rouge",
+    "price": 115,
+    "nom": "Cabine téléphonique avec livre d'or audio (rouge)",
+    "img": "cabine-decor-rouge.webp"
+   },
+   {
+    "label": "Avec vidéobooth · blanche",
+    "price": 290,
+    "nom": "Cabine téléphonique avec vidéobooth (blanche)",
+    "img": "cabine-decor-blanche.webp"
+   },
+   {
+    "label": "Avec vidéobooth · rouge",
+    "price": 290,
+    "nom": "Cabine téléphonique avec vidéobooth (rouge)",
+    "img": "cabine-decor-rouge.webp"
+   }
+  ],
+  "vdef": 0,
+  "options": [
+   {
+    "id": "neon",
+    "label": "Néon lumineux",
+    "price": 20
+   }
+  ]
+ },
+ {
+  "id": "p2a",
+  "cat": "Animations",
+  "cats": [
+   "Animations",
+   "Jeux en bois"
+  ],
+  "name": "Cornhole",
+  "price": 15,
+  "desc": "Cornhole : lancez les sacs dans le trou, un classique convivial pour toutes les générations.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmwewq30c-bc28563b-5fce-4f1d-8bb6-ce7697f8e0b0-jeux-en-bois-herbe.webp&w=900&fm=webp&q=92",
+  "page": "produit-cornhole.html",
+  "variants": [
+   {
+    "label": "Cornhole",
+    "price": 15,
+    "nom": "Jeux en bois — Cornhole"
+   }
+  ],
+  "vdef": 0
+ },
+ {
+  "id": "p42",
+  "cat": "Son, lumière et vidéo",
+  "cats": [
+   "Son, lumière et vidéo"
+  ],
+  "name": "Micro Shure SM58",
+  "price": 10,
+  "desc": "Le micro de scène de référence, à ajouter à votre sonorisation. Filaire 10 €, sans fil 20 €, 2 micros conseillés.",
+  "img": "micro-shure-sm58.webp",
+  "page": "produit-micro-shure-sm58.html",
+  "variants": [
+   {
+    "label": "Micro filaire",
+    "price": 10,
+    "page": "produit-micro-shure-sm58.html"
+   },
+   {
+    "label": "Micro sans fil",
+    "price": 20,
+    "page": "produit-micro-shure-sm58.html"
+   }
+  ],
+  "options": []
+ },
+ {
+  "id": "p2c",
+  "cat": "Animations",
+  "cats": [
+   "Animations",
+   "Jeux en bois"
+  ],
+  "name": "Puissance 4 géant",
+  "price": 15,
+  "desc": "Puissance 4 géant en bois : alignez quatre jetons, en duel ou en équipes.",
+  "img": "jeux-puissance4.webp",
+  "page": "produit-puissance-4-geant.html",
+  "variants": [
+   {
+    "label": "Puissance 4 géant",
+    "price": 15,
+    "nom": "Jeux en bois — Puissance 4 géant"
+   }
+  ],
+  "vdef": 0
+ },
+ {
+  "id": "p20",
+  "cat": "Son, lumière et vidéo",
+  "cats": [
+   "Son, lumière et vidéo"
+  ],
+  "name": "Vidéoprojecteur",
+  "price": 20,
+  "desc": "Vidéoprojecteur HD pour diffuser vos contenus lors de mariages et soirées.",
+  "img": "videoprojecteur.webp",
+  "page": "produit-videoprojecteur.html",
+  "variants": [
+   {
+    "label": "Vidéoprojecteur seul (sans écran)",
+    "price": 20,
+    "page": "produit-videoprojecteur.html",
+    "img": "videoprojecteur.webp"
+   },
+   {
+    "label": "Vidéoprojecteur + écran de projection",
+    "price": 30,
+    "page": "produit-videoprojecteur.html",
+    "img": "videoprojecteur-ecran.webp"
+   }
+  ]
+ },
+ {
+  "id": "p19",
+  "cat": "Son, lumière et vidéo",
+  "cats": [
+   "Son, lumière et vidéo"
+  ],
+  "name": "Caisson de basse",
+  "price": 40,
+  "desc": "Caisson de basse actif pour renforcer votre sonorisation. Compatible avec tous nos packs sono.",
+  "img": "caisson-basse.webp",
+  "page": "produit-caisson-basse.html"
+ },
+ {
+  "id": "p11",
+  "cat": "Animations",
+  "cats": [
+   "Animations",
+   "Restauration"
+  ],
+  "name": "Machine à Pop Corn",
+  "price": 20,
+  "desc": "Machine à pop-corn professionnelle sur chariot avec vitrine chauffante. Maïs et pots en option.",
+  "img": "popcorn-situation.webp",
+  "page": "produit-popcorn.html",
+  "options": [
+   {
+    "id": "mais",
+    "label": "Maïs à éclater",
+    "price": 10,
+    "note": "Environ 40 personnes"
+   },
+   {
+    "id": "pots",
+    "label": "Pots à popcorn",
+    "price": 0,
+    "devis": true
+   }
+  ]
+ },
+ {
+  "id": "p47",
+  "cat": "Son, lumière et vidéo",
+  "cats": [
+   "Son, lumière et vidéo"
+  ],
+  "name": "Écran de projection",
+  "price": 10,
+  "desc": "Écran de projection sur pied, à associer au vidéoprojecteur pour une image nette et lumineuse.",
+  "img": "ecran-projection.webp",
+  "page": "produit-ecran-projection.html",
+  "variants": []
+ },
+ {
+  "id": "p32",
+  "cat": "Photobooth et Vidéobooth",
+  "cats": [
+   "Photobooth et Vidéobooth",
+   "Décoration"
+  ],
+  "name": "Néon lumineux",
+  "price": 20,
+  "desc": "Néon lumineux avec le message de votre choix, seul ou dans une cabine téléphonique.",
+  "img": "neon-lumineux.webp",
+  "page": "produit-neon-lumineux.html",
+  "options": [
+   {
+    "id": "cabine",
+    "label": "Cabine téléphonique blanche",
+    "price": 120
+   },
+   {
+    "id": "cabineR",
+    "label": "Cabine téléphonique rouge",
+    "price": 120
+   }
+  ]
+ },
+ {
+  "id": "p2b",
+  "cat": "Animations",
+  "cats": [
+   "Animations",
+   "Jeux en bois"
+  ],
+  "name": "Palet breton",
+  "price": 10,
+  "desc": "Palet breton : le jeu traditionnel de précision, simple à prendre en main.",
+  "img": "jeux-palet-breton.webp",
+  "page": "produit-palet-breton.html",
+  "variants": [
+   {
+    "label": "Palet breton",
+    "price": 10,
+    "nom": "Jeux en bois — Palet breton"
+   }
+  ],
+  "vdef": 0
+ },
+ {
+  "id": "p2d",
+  "cat": "Animations",
+  "cats": [
+   "Animations",
+   "Jeux en bois"
+  ],
+  "name": "Passe-trappe",
+  "price": 15,
+  "desc": "Passe-trappe : faites passer les palets par les trappes, fous rires garantis.",
+  "img": "jeux-passe-trappe.webp",
+  "page": "produit-passe-trappe.html",
+  "variants": [
+   {
+    "label": "Passe-trappe",
+    "price": 15,
+    "nom": "Jeux en bois — Passe-trappe"
+   }
+  ],
+  "vdef": 0
+ },
+ {
+  "id": "p23",
+  "cat": "Effets spéciaux et artifices",
+  "cats": [
+   "Effets spéciaux et artifices"
+  ],
+  "name": "Machine à bulles",
+  "price": 10,
+  "desc": "Une animation de bulles pour créer un moment féerique lors de vos événements.",
+  "img": "/.netlify/images?url=%2Fmachine-bulles.webp&w=900&fm=webp&q=92",
+  "page": "produit-machines-effets.html"
+ },
+ {
+  "id": "p7",
+  "qteMax": 4,
+  "qteNom": "ventilateurs",
+  "cat": "Chauffage et ventilation",
+  "cats": [
+   "Chauffage et ventilation",
+   "Mobilier, réception et barnums"
+  ],
+  "name": "Ventilateur événementiel",
+  "price": 10,
+  "desc": "Ventilateur industriel grand diamètre pour garder la fraîcheur sous vos barnums et tentes de réception.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmwj452hf-addfc5da-8ae6-4934-b4bd-1d0d3c1f2b3c-VENTILATEUR.webp&w=900&fm=webp&q=92",
+  "page": "produit-mega-ventilateur.html"
+ },
+ {
+  "id": "p53",
+  "qteNom": "appareils",
+  "cat": "Chauffage et ventilation",
+  "cats": [
+   "Chauffage et ventilation",
+   "Mobilier, réception et barnums"
+  ],
+  "name": "Chauffage fioul pour barnum",
+  "price": 0,
+  "devis": true,
+  "desc": "Chauffage à fioul 30 kW à combustion indirecte, installé par nos soins avec gaine d'air chaud, pour barnum et tente. 2 appareils disponibles. Tarif sur devis.",
+  "img": "chauffage-fioul.webp",
+  "qteMax": 2
+ },
+ {
+  "id": "p21",
+  "cat": "Effets spéciaux et artifices",
+  "cats": [
+   "Effets spéciaux et artifices"
+  ],
+  "name": "Machine à fumée légère",
+  "price": 10,
+  "desc": "Une fumée légère pour révéler les faisceaux lumineux et renforcer l'ambiance.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmwewmide-bed825e2-d716-4096-b240-8538e94d2b4c-6.png&w=900&fm=webp&q=92",
+  "page": "produit-machines-effets.html?v=1",
+  "options": [
+   {
+    "id": "mfog",
+    "label": "Machine à fumée puissante M-Fog 1500",
+    "price": 20
+   },
+   {
+    "id": "fbrou",
+    "label": "Fumée lourde — effet brouillard",
+    "price": 60
+   },
+   {
+    "id": "fnuage",
+    "label": "Fumée lourde — effet nuage",
+    "price": 150
+   }
+  ]
+ },
+ {
+  "id": "p59",
+  "qteNom": "appareils",
+  "cat": "Chauffage et ventilation",
+  "cats": [
+   "Chauffage et ventilation",
+   "Mobilier, réception et barnums",
+   "Restauration"
+  ],
+  "name": "Chauffage pyramide à gaz",
+  "price": 50,
+  "desc": "Chauffage pyramide à gaz pour l'extérieur : terrasse, cocktail, mariage. Avec ou sans bouteille de gaz. Usage extérieur uniquement.",
+  "img": "chauffage-pyramide.webp",
+  "page": "produit-chauffage-pyramide.html",
+  "qteMax": 2,
+  "variants": [
+   {
+    "label": "Sans bouteille de gaz",
+    "price": 50,
+    "page": "produit-chauffage-pyramide.html",
+    "img": "chauffage-pyramide.webp"
+   },
+   {
+    "label": "Avec bouteille de gaz",
+    "price": 80,
+    "page": "produit-chauffage-pyramide.html",
+    "img": "chauffage-pyramide.webp"
+   }
+  ]
+ },
+ {
+  "id": "p60",
+  "qteNom": "appareils",
+  "cat": "Chauffage et ventilation",
+  "cats": [
+   "Chauffage et ventilation",
+   "Mobilier, réception et barnums",
+   "Restauration"
+  ],
+  "name": "Chauffage parasol à gaz",
+  "price": 40,
+  "desc": "Chauffage parasol à gaz pour l'extérieur : terrasse, cocktail, mariage. Avec ou sans bouteille de gaz. Usage extérieur uniquement.",
+  "img": "chauffage-parasol.webp",
+  "page": "produit-chauffage-parasol.html",
+  "qteMax": 2,
+  "variants": [
+   {
+    "label": "Sans bouteille de gaz",
+    "price": 40,
+    "page": "produit-chauffage-parasol.html",
+    "img": "chauffage-parasol.webp"
+   },
+   {
+    "label": "Avec bouteille de gaz",
+    "price": 70,
+    "page": "produit-chauffage-parasol.html",
+    "img": "chauffage-parasol.webp"
+   }
+  ]
+ },
+ {
+  "id": "p58",
+  "cat": "Effets spéciaux et artifices",
+  "cats": [
+   "Effets spéciaux et artifices"
+  ],
+  "name": "Machine à fumée",
+  "price": 20,
+  "desc": "Machine à fumée professionnelle de 1500 W, environ 320 m³/min : beaucoup plus puissante que la petite machine, pour bien révéler les faisceaux lumineux.",
+  "img": "/.netlify/images?url=%2Fapi%2Fmedia%2Fuploads%252Fmww7pj2b-5d0bdc44-970b-4e9f-9c42-7859d020060b-1000079773.webp&w=900&fm=webp&q=92",
+  "page": "produit-fumee-m-fog-1500.html",
+  "options": [
+   {
+    "id": "fumee",
+    "label": "Machine à fumée",
+    "price": 10
+   },
+   {
+    "id": "fbrou",
+    "label": "Fumée lourde — effet brouillard",
+    "price": 60
+   },
+   {
+    "id": "fnuage",
+    "label": "Fumée lourde — effet nuage",
+    "price": 150
+   }
+  ]
+ }
+]
