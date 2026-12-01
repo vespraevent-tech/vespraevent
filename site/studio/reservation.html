@@ -2458,11 +2458,12 @@ function acSearch(val){
   if(!val||val.length<2){list.classList.remove('open');return;}
   var clients=getClients().filter(function(c){return !c._deleted;});
   var q=val.toLowerCase();
-  var matches=clients.filter(function(c){return c.fullName.toLowerCase().indexOf(q)>=0;}).slice(0,6);
+  var matches=clients.filter(function(c){return c.fullName.toLowerCase().indexOf(q)>=0||String(c.societe||'').toLowerCase().indexOf(q)>=0||String(c.siret||'').replace(/\s/g,'').indexOf(q.replace(/\s/g,''))>=0;}).slice(0,6);
   if(!matches.length){list.classList.remove('open');return;}
   list.innerHTML=matches.map(function(c){
     return '<div class="ac-item" onclick="acSelect(this.dataset.cid)" data-cid="'+escAttr(c.id)+'">'
-      +'<b>'+escHtmlBo(c.fullName)+'</b>'
+      +'<b>'+(c.societe?escHtmlBo(c.societe)+' <span style="font-weight:500;color:#8a5a00">· Pro</span>':escHtmlBo(c.fullName))+'</b>'
+      +(c.societe?'<small>Interlocuteur : '+escHtmlBo(c.fullName)+'</small>':'')
       +'<small>'+escHtmlBo(c.phone?c.phone:'')+(c.email&&c.phone?' · ':'' )+escHtmlBo(c.email?c.email:'')+(c.reservations?' · '+escHtmlBo(c.reservations)+' résa':'')+'</small>'
       +'</div>';
   }).join('');
@@ -2476,6 +2477,16 @@ window.acSelect=function(id){
   document.getElementById('client').value=c.fullName;
   if(c.phone) document.getElementById('phone').value=c.phone;
   if(c.email) document.getElementById('email').value=c.email;
+  /* client professionnel : le nom saisi est l'interlocuteur ; l'entreprise, le SIRET, le RNA, la TVA et l'adresse de facturation reviennent seuls.
+     Un particulier remet ces champs à zéro (rien de l'entreprise précédente ne reste dans le formulaire). */
+  try{
+    var pro=!!(c.pro||c.societe||c.siret||c.rna||c.tva);
+    var set=function(i,v){var e=document.getElementById(i);if(e)e.value=v||'';};
+    set('clientType',pro?'pro':'');
+    set('societe',pro?c.societe:'');set('siret',pro?c.siret:'');set('rna',pro?c.rna:'');set('tvaClient',pro?c.tva:'');set('adresseFact',pro?(c.billAdresse||c.adresse):'');
+    window._typeTouche=true;   /* choix fait depuis la fiche du client : enregistré tel quel */
+    if(window.majTypeClient)majTypeClient();
+  }catch(e){}
   document.getElementById('ac-list').classList.remove('open');
 };
 
@@ -6240,7 +6251,7 @@ document.getElementById('saveM').onclick=function(){
     var _rp=_sv, _fc=(_rp&&_rp.factureClient)||{};
     if(_rp&&(/entreprise|association|mairie|collectivit/i.test(String(_rp.clientType||''))||_fc.pro===true)){
       var _cls=getClients(), _kk=clefClient(_rp.client,_rp.phone), _ci=_cls.findIndex(function(x){return !x._deleted&&clefClient(x.fullName,x.phone)===_kk;});
-      if(_ci>=0){ var _c=_cls[_ci]; _c.pro=true; ['societe','siret','rna','tva'].forEach(function(k){ var v=String(_rp[k]||'').trim(); if(v)_c[k]=v; }); _c._maj=Date.now(); saveClients(_cls); }
+      if(_ci>=0){ var _c=_cls[_ci]; _c.pro=true; ['societe','siret','rna','tva'].forEach(function(k){ var v=String(_rp[k]||'').trim(); if(v)_c[k]=v; }); var _ad=String(_rp.adresseFact||_fc.adresse||'').trim(); if(_ad)_c.billAdresse=_ad; _c._maj=Date.now(); saveClients(_cls); }
     }
   }catch(e){}
   editMode=false;currentDetailId=null;
