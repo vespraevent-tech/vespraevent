@@ -4575,6 +4575,10 @@ window.VESPRA_MEDIAS = {
       {
         "s": "citroen-traction.webp",
         "a": "Citroën Traction"
+      },
+      {
+        "s": "citroen-traction-mariage-fleurs.webp",
+        "a": "Citroën Traction blanche décorée de bouquets pour un mariage"
       }
     ],
     "options": {},
@@ -4621,6 +4625,18 @@ window.VESPRA_MEDIAS = {
       {
         "s": "ford-mustang.webp",
         "a": "Ford Mustang"
+      },
+      {
+        "s": "ford-mustang-coupe-profil.webp",
+        "a": "Ford Mustang coupé blanc, vue de profil"
+      },
+      {
+        "s": "ford-mustang-coupe-face.webp",
+        "a": "Ford Mustang coupé blanc, vue de face"
+      },
+      {
+        "s": "ford-mustang-mariee-lunettes.webp",
+        "a": "Mariée souriante à l’arrière d’une voiture de collection, bouquet à la main"
       }
     ],
     "options": {},
