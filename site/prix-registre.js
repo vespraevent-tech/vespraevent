@@ -2410,7 +2410,7 @@ window.VESPRA_PRODUITS = [
       "Son, lumière et vidéo",
       "Décoration"
     ],
-    "desc": "Spot LED sur batterie Starville BEL4 (4 × 15 W) : 15 h d'autonomie, changement de couleur, DMX. 20 € l'unité, 12 disponibles.",
+    "desc": "Spot LED sur batterie Stairville BEL6 (6 × 15 W) : jusqu'à 20 h d'autonomie, changement de couleur, DMX. 20 € l'unité, 12 disponibles.",
     "img": "spot-led-batterie-ambiance.webp",
     "imgCat": "spot-led-batterie-ambiance.webp",
     "page": "produit-spot-led-batterie.html",
