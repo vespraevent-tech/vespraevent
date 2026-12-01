@@ -4091,6 +4091,14 @@ window.VESPRA_MEDIAS = {
       {
         "s": "barnum-3x3-buvette.webp",
         "a": "Barnum 3×3 m monté en jardin, avec son stand boissons"
+      },
+      {
+        "s": "barnum-3x3-fond-blanc.webp",
+        "a": "Barnum 3×3 m avec ses parois blanches"
+      },
+      {
+        "s": "barnum-3x3-parois.webp",
+        "a": "Barnum 3×3 m — schéma des parois"
       }
     ],
     "options": {
