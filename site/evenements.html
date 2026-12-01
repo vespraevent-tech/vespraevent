@@ -1071,7 +1071,7 @@ window.addEventListener('load',function(){more()});
 /* titres, textes et photos modifiables depuis le back-office */
 try{fetch('/api/site',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
   if(!j||!Array.isArray(j.prestations)||!j.prestations.length)return;
-  PR=j.prestations.filter(function(p){return p&&p.nom}).map(function(p){return {id:p.id,nom:p.nom,court:p.court||'',img:p.img||'',photo:!/\.svg(\?|$)/i.test(p.img||''),titre:p.nom+(/^([^\s]+)$/.test(p.court||'')?' : '+RegExp.$1:''),accroche:p.accroche||'',service:p.service||[],infos:p.infos||[],champs:p.champs==='parts'?'parts':'heures'}});
+  PR=j.prestations.filter(function(p){return p&&p.nom}).map(function(p){return {id:p.id,nom:p.nom,court:p.court||'',img:p.img||'',photo:!/\.svg(\?|$)/i.test(p.img||''),titre:p.nom+(/^([^\s]+)$/.test(p.court||'')?' : '+RegExp.$1:''),accroche:p.accroche||'',service:p.service||[],infos:p.infos||[],rdv:p.rdv||'',champs:p.champs==='parts'?'parts':'heures'}});
   cur=0;ancre();tabs();fiche();
 }).catch(function(){})}catch(e){}
 })();
