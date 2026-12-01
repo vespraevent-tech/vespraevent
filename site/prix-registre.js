@@ -408,6 +408,16 @@ window.VESPRA_PRIX_REGISTRE = [
     "cvi": -1
   },
   {
+    "i": "par-led-rgbwa-uv",
+    "n": "Projecteur PAR LED RGBWA + UV",
+    "v": "",
+    "p": 20,
+    "pg": "produit-par-led-rgbwa-uv.html",
+    "vi": -1,
+    "ci": "p61",
+    "cvi": -1
+  },
+  {
     "i": "mange-debout",
     "n": "Mange-debout housse blanche",
     "v": "",
@@ -2411,6 +2421,25 @@ window.VESPRA_PRODUITS = [
     "options": []
   },
   {
+    "id": "p61",
+    "ref": "p61",
+    "nom": "Projecteur PAR LED RGBWA + UV",
+    "cat": "Son, lumière et vidéo",
+    "cats": [
+      "Son, lumière et vidéo",
+      "Décoration"
+    ],
+    "desc": "Projecteur PAR LED RGBWA + UV : 18 LED de 10 W, 6 couleurs dont l'UV, puissance réglable de 0 à 100 %, DMX et modes autonomes. 20 € l'unité.",
+    "img": "par-led-rgbwa-uv.webp",
+    "imgCat": "par-led-rgbwa-uv.webp",
+    "page": "produit-par-led-rgbwa-uv.html",
+    "prix": 20,
+    "prixId": "par-led-rgbwa-uv",
+    "variantes": [],
+    "notices": [],
+    "options": []
+  },
+  {
     "id": "p45",
     "ref": "p45",
     "nom": "Mange-debout housse blanche",
@@ -3638,6 +3667,16 @@ window.VESPRA_MEDIAS = {
       "",
       ""
     ]
+  },
+  "produit-par-led-rgbwa-uv.html": {
+    "photos": [
+      {
+        "s": "par-led-rgbwa-uv.webp",
+        "a": "Projecteur PAR LED RGBWA + UV allumé"
+      }
+    ],
+    "options": {},
+    "subs": []
   },
   "produit-spot-led-batterie.html": {
     "photos": [

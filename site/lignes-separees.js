@@ -34,6 +34,7 @@
     [/^livre d['’]or audio$/i, { id: 'p10', name: "Livre d'or audio", img: 'telephone-vintage.webp' }],
     [/^micro shure sm58$/i, { id: 'p42', name: 'Micro Shure SM58', img: 'micro-shure-sm58.webp' }],
     [/^mange-debout( housse blanche)?$/i, { id: 'p45', name: 'Mange-debout housse blanche', img: 'mange-debout.webp' }],
+    [/^projecteur par led(\s+rgbwa\s*\+?\s*uv)?$/i, { id: 'p61', name: 'Projecteur PAR LED RGBWA + UV', img: 'par-led-rgbwa-uv.webp' }],
     [/^spot led sur batterie$/i, { id: 'p43', name: 'Spot LED sur batterie', img: 'spot-led-batterie-ambiance.webp' }],
     [/^machine à fumée$/i, { id: 'p21', name: 'Machine à fumée', img: 'machine-fumee.webp' }],
     [/^machine à fumée puissante m-fog 1500$/i, { id: 'p58', name: 'Machine à fumée puissante M-Fog 1500', img: 'fumee-m-fog-1500.webp' }],
