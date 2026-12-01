@@ -4,8 +4,7 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Animations",
-   "Photobooth et Vidéobooth"
+   "Animations"
   ],
   "name": "Photobooth",
   "price": 130,
@@ -70,8 +69,7 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Animations",
-   "Photobooth et Vidéobooth"
+   "Animations"
   ],
   "name": "Vidéobooth",
   "price": 190,
@@ -207,8 +205,7 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Décoration",
-   "Photobooth et Vidéobooth"
+   "Décoration"
   ],
   "name": "Panneau de bienvenue",
   "price": 190,
@@ -945,8 +942,7 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Animations",
-   "Photobooth et Vidéobooth"
+   "Animations"
   ],
   "name": "Livre d'or audio",
   "price": 35,
@@ -1321,8 +1317,7 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Animations",
-   "Photobooth et Vidéobooth"
+   "Animations"
   ],
   "name": "Cabine téléphonique (décor seul)",
   "price": 80,
@@ -1563,8 +1558,7 @@
   "cat": "Photobooth et Vidéobooth",
   "cats": [
    "Photobooth et Vidéobooth",
-   "Décoration",
-   "Photobooth et Vidéobooth"
+   "Décoration"
   ],
   "name": "Néon lumineux",
   "price": 20,
