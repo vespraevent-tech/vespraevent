@@ -1636,6 +1636,11 @@ addEventListener('keydown',e=>{
 
   /* ——— les couleurs ——— */
   var SUPPLEMENT_PREMIUM = 5;           /* € par canon premium */
+  /* tarif des couleurs premium modifié dans le back-office (« Couleur premium ») */
+  document.addEventListener('vespra-prix', function (e) {
+    var v = e && e.detail && e.detail.couleurpremium;
+    if (v > 0) { SUPPLEMENT_PREMIUM = v; if (window.VESPRA_CANONS) window.VESPRA_CANONS.SUPPLEMENT_PREMIUM = v; }
+  });
   var COULEURS = [
     { nom: 'Rose',   hex: '#EC4899', premium: false },
     { nom: 'Bleu',   hex: '#2563EB', premium: false },
@@ -1978,12 +1983,17 @@ addEventListener('keydown',e=>{
     var pret = false, lancer = function () { if (pret) return; pret = true; hote.innerHTML = ''; creer(hote, {}); };
     if (typeof window.VESPRA_DONNEES === 'function') {
       window.VESPRA_DONNEES('produits').then(function (items) {
-        var anciens = FORMULES.map(function (f) { return f.prix; });
+        var anciens = FORMULES.map(function (f) { return f.prix; }), anciennePrime = 5;   /* montant écrit dans le texte de la page */
         (Array.isArray(items) ? items : []).forEach(function (it) {
+          if (it && it.type === 'prix' && it.id === 'couleurpremium') { var pv = parseFloat(String(it.prix).replace(',', '.')); if (pv > 0) { SUPPLEMENT_PREMIUM = pv; window.VESPRA_CANONS.SUPPLEMENT_PREMIUM = pv; } }
           var m = it && it.type === 'prix' && /^canons-poudre-(\d)$/.exec(String(it.id || '')), n = m && parseFloat(String(it.prix).replace(',', '.'));
           if (m && n > 0 && FORMULES[+m[1] - 1]) FORMULES[+m[1] - 1].prix = n;
         });
         PRIX_MINI = FORMULES[0].prix; window.VESPRA_CANONS.PRIX_MINI = PRIX_MINI;
+        if (anciennePrime !== SUPPLEMENT_PREMIUM) [document.body].forEach(function (el) {
+          var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: function (t) { return /^(SCRIPT|STYLE)$/.test(t.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), n;
+          while ((n = w.nextNode())) n.textContent = n.textContent.replace(new RegExp('\\b' + anciennePrime + '(\\s?€ par canon)', 'g'), SUPPLEMENT_PREMIUM + '$1');
+        });
         /* prix affiché en haut de fiche et dans la FAQ */
         document.querySelectorAll('#prodPriceDisplay, .faq-a-inner').forEach(function (el) {
           var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;

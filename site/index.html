@@ -2885,6 +2885,11 @@ html body .powder-picker.open .powder-picker-card{transform:translateY(0);}
 
   /* ——— les couleurs ——— */
   var SUPPLEMENT_PREMIUM = 5;           /* € par canon premium */
+  /* tarif des couleurs premium modifié dans le back-office (« Couleur premium ») */
+  document.addEventListener('vespra-prix', function (e) {
+    var v = e && e.detail && e.detail.couleurpremium;
+    if (v > 0) { SUPPLEMENT_PREMIUM = v; if (window.VESPRA_CANONS) window.VESPRA_CANONS.SUPPLEMENT_PREMIUM = v; }
+  });
   var COULEURS = [
     { nom: 'Rose',   hex: '#EC4899', premium: false },
     { nom: 'Bleu',   hex: '#2563EB', premium: false },
