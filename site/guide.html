@@ -236,7 +236,7 @@ function majPrix(prix){
  const L=i=>{const v=prix[i];return (typeof v==='number'&&v>0)?v:(reg[i]!=null?reg[i]:null)};
  Object.keys(MAP).forEach(id=>{const m=MAP[id],p=P[id];if(!p)return;
   if(Array.isArray(m)){m.forEach((r,k)=>{const v=L(r);if(v!=null&&p.vars[k])p.vars[k].p=v})}
-  else{const v=L(m);if(v!=null){if(id==='mange'){p.unit=v;p.vars.forEach(x=>x.p=v*x.n)}else p.p=v}}
+  else{const v=L(m);if(v!=null){if(id==='mange'){p.unit=v+3;p.vars.forEach(x=>x.p=p.unit*x.n)}else p.p=v}}
  });
  FEUX.forEach((f,k)=>{const v=L('canons-poudre-'+(k+1));if(v!=null)f[1]=v});P.feux.p=FEUX[0][1];
  const c=L('photobooth-opt-1'),d=L('photobooth-opt-2');if(c!=null)OPT.cadre=c;if(d!=null)OPT.deg=d;

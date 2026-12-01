@@ -1232,12 +1232,13 @@ let _qte=1;
 const MAX_SPOTS=10;
 function mdRows(){return [].slice.call(document.querySelectorAll('#mdMulti .md-row'));}
 function mdTotal(){return mdRows().reduce(function(t,r){return t+(+r.querySelector('output').textContent||0);},0);}
+function mdBase(){return +window.VESPRA_PRIX_BASE||10;}
 function majQte(){
   var prix=0;
-  mdRows().forEach(function(r){var n=+r.querySelector('output').textContent||0;prix+=n*(10+(+r.dataset.x||0));r.querySelector('.mm').disabled=!n;});
-  document.getElementById('prodPriceDisplay').innerHTML=(prix||10)+' € <small>/ événement</small>';
+  mdRows().forEach(function(r){var n=+r.querySelector('output').textContent||0;prix+=n*(mdBase()+(+r.dataset.x||0));r.querySelector('.mm').disabled=!n;});
+  document.getElementById('prodPriceDisplay').innerHTML=(prix||mdBase())+' € <small>/ événement</small>';
 }
-window.majPrixPrincipalHook=majQte;
+window.majPrixPrincipalHook=majQte;document.addEventListener('vespra-prix',function(){majQte()});
 document.addEventListener('DOMContentLoaded',function(){
   document.getElementById('mdMulti').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;

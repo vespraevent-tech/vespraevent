@@ -419,7 +419,7 @@ window.VESPRA_PRIX_REGISTRE = [
   },
   {
     "i": "mange-debout",
-    "n": "Mange-debout housse blanche",
+    "n": "Mange-debout sans housse",
     "v": "",
     "p": 10,
     "pg": "produit-mange-debout.html",
@@ -1324,16 +1324,6 @@ window.VESPRA_PRIX_REGISTRE = [
         0
       ]
     ]
-  },
-  {
-    "i": "jeux-en-bois-4",
-    "n": "Jeux en bois",
-    "v": "Baby-foot",
-    "p": 90,
-    "pg": "produit-jeux-bois.html",
-    "vi": 3,
-    "ci": "p2",
-    "cvi": 3
   },
   {
     "i": "jeux-en-bois-5",

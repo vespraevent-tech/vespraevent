@@ -1003,15 +1003,20 @@ function switchImg(src,el){document.getElementById('prodMainImg').src=src;docume
 function toggleFaq(btn){var item=btn.closest('.faq-item');var a=item.querySelector('.faq-a');var open=item.classList.toggle('open');a.style.maxHeight=open?a.scrollHeight+40+'px':'0';}
 
 var JX=[
- {k:'cornhole',n:'Cornhole',p:10,max:2,u:true,img:'jeux-cornhole.webp',idx:0},
- {k:'puissance4',n:'Puissance 4 géant',p:10,max:2,u:true,img:'jeux-puissance4.webp',idx:1},
+ {k:'cornhole',n:'Cornhole',p:15,max:2,u:true,img:'jeux-cornhole.webp',idx:0},
+ {k:'puissance4',n:'Puissance 4 géant',p:15,max:2,u:true,img:'jeux-puissance4.webp',idx:1},
  {k:'palet',n:'Palet breton',p:10,max:2,u:true,img:'jeux-palet-breton.webp',idx:2},
- {k:'babyfoot',n:'Baby-foot',p:90,max:1,u:false,img:'baby-foot-dessus.webp',idx:3},
- {k:'passe',n:'Passe-trappe',p:10,max:2,u:true,img:'jeux-passe-trappe.webp',idx:4}
+ {k:'babyfoot',n:'Baby-foot',p:50,max:1,u:false,img:'baby-foot-dessus.webp',idx:3},
+ {k:'passe',n:'Passe-trappe',p:15,max:2,u:true,img:'jeux-passe-trappe.webp',idx:4}
 ];
 var jxSel={};   /* jeu -> quantité (hors pack) */
 var jxExtra={}; /* avec le pack : jeu -> exemplaire en plus (0 ou 1) */
 var JX_EXTRAS=['cornhole','puissance4','palet','passe'];
+/* prix modifiés dans le back-office : les jeux du sélecteur suivent (cornhole, palet, puissance 4, passe-trappe, baby-foot) */
+(function(){var ID={cornhole:'jeux-en-bois-1',palet:'jeux-en-bois-2',puissance4:'jeux-en-bois-3',passe:'jeux-en-bois-5',babyfoot:'baby-foot'};
+function ap(prix){if(!prix)return;var ch=false;JX.forEach(function(j){var v=prix[ID[j.k]];if(v&&v!==j.p){j.p=v;ch=true;}});if(ch&&typeof jxMaj==='function')jxMaj();}
+document.addEventListener('vespra-prix',function(e){ap(e.detail)});if(window.VESPRA_PRIX_BO)ap(window.VESPRA_PRIX_BO);})();
+
 function jxGet(k){return JX.filter(function(j){return j.k===k;})[0];}
 function jxPack(){return !!jxSel.pack;}
 function jxMenu(force){

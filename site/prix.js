@@ -65,9 +65,11 @@
           nouveaux.push(it);
         }
       });
+      window.VESPRA_PRIX_BO = prix;
       if (window.PRODUCTS && Array.isArray(window.PRODUCTS)) appliquerCatalogue(prix, fiches, nouveaux);
       else { appliquerFiche(prix); appliquerFicheInfos(fiches); }
       appliquerMentions(prix);
+      try { document.dispatchEvent(new CustomEvent('vespra-prix', { detail: prix })); } catch (e0) {}
     })
     .catch(function () { /* silencieux : les prix d'origine restent affichés */ });
 
