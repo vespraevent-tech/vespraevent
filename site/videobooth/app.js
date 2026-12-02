@@ -100,7 +100,7 @@
     appliquerTheme(); appliquerOrientation();
     $('t-accueil').textContent = cfg.titre || CFG0.titre; $('p-accueil').textContent = (cfg.sous && cfg.sous !== 'Laissez un petit message vidéo de 30 secondes') ? cfg.sous : ''; $('b-commencer').textContent = T('go');
     $('t-qui').textContent = cfg.qui || 'Qui êtes-vous ?'; $('p-qui').textContent = cfg.quiSous == null ? (cfg.type === 'entreprise' ? 'Pour retrouver votre vidéo' : 'Pour que les organisateurs sachent qui a laissé ce message') : cfg.quiSous; $('f-suite').textContent = T('quiB');
-    if (!garder) { $('form').reset(); formatInvite = null; majFormat(); } $('f-err').textContent = ''; rendreModes(); montrer('s-accueil'); majEtat(); libererCamera();   /* plus de préchauffage : caméra et micro éteints sur l'accueil, ouverts seulement à « Commencer » */
+    if (!garder) { $('form').reset(); formatInvite = null; majFormat(); } $('f-err').textContent = ''; rendreModes(); montrer('s-accueil'); majEtat(); setTimeout(prechauffer, 400);
   }
   var sessionMaj = null;
 
