@@ -59,7 +59,7 @@ select option{color:#000}
 #pin-in{width:min(360px,100%);text-align:center;letter-spacing:.4em;font-size:34px}
 @media (orientation:portrait){h1{font-size:clamp(40px,12vw,90px)}}
 
-.cadenas{position:absolute;top:0;left:0;width:96px;height:96px;background:transparent;border:0;z-index:5;opacity:0}
+.cadenas{position:absolute;top:0;right:0;width:56px;height:56px;background:transparent;border:0;z-index:5;opacity:0}
 .marque{position:absolute;bottom:5vh;left:0;right:0;font:400 clamp(16px,2vw,22px) 'Bebas Neue',Impact,sans-serif;letter-spacing:.3em;color:rgba(255,255,255,.4)}
 .etat{bottom:1.6vh}
 .petit{font-size:clamp(14px,1.9vw,19px);color:#9fb0c6}
