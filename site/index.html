@@ -3026,7 +3026,7 @@ html body .powder-picker.open .powder-picker-card{transform:translateY(0);}
         '<span class="cn-f-mot">' + f.mot + '</span>' +
         '<span class="cn-f-prix">' + f.prix + ' €</span>';
       if (f.nb === 12) {
-        if (!document.getElementById('cn-pop-css')) { var st = document.createElement('style'); st.id = 'cn-pop-css'; st.textContent = ".cn-f-pop{display:inline-flex;align-items:center;gap:4px;margin:0 0 4px;padding:2px 9px;border-radius:999px;background:#B8893B;color:#fff;font:700 10px/1.3 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.cn-f-pop svg{width:10px;height:10px;fill:currentColor}"; document.head.appendChild(st); }
+        if (!document.getElementById('cn-pop-css')) { var st = document.createElement('style'); st.id = 'cn-pop-css'; st.textContent = ".cn-f{position:relative}.cn-formules{padding-top:10px}.cn-f-pop{position:absolute;top:-11px;right:12px;display:inline-flex;align-items:center;gap:4px;margin:0;padding:3px 10px;border-radius:999px;background:#B8893B;color:#fff;font:700 10px/1.3 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(120,85,25,.5)}.cn-f-pop svg{width:10px;height:10px;fill:currentColor}"; document.head.appendChild(st); }
         b.insertAdjacentHTML('afterbegin', '<span class="cn-f-pop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg> Le plus choisi</span>');
       }
       b.addEventListener('click', function () {
