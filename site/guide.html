@@ -56,7 +56,7 @@ h2{font-size:clamp(34px,7vw,52px)}
 .card{position:relative;text-align:left;background:var(--g1);border:1.5px solid var(--g3);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
 .card:hover{border-color:#4a5568}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--g2)}
-.card img[src^="tente-etoile-situation"]{object-position:center 78%}.card img[src^="photobooth-lifestyle"]{object-position:center 45%}.card img[src^="brasero-situation"]{object-position:center 60%}
+.card img[src^="tente-etoile-situation"]{object-position:center 78%}.card img[src^="photobooth-reel"]{object-position:center 45%}.card img[src^="brasero-situation"]{object-position:center 60%}
 .card .t{padding:11px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card b{font-size:14.5px;font-weight:600;line-height:1.25}
 .card p{font-size:12.8px;color:#AEB6C4;line-height:1.4;flex:1}
@@ -146,7 +146,7 @@ etin:{n:'Étincelles froides',hook:'Une pluie d\'étincelles qui ne brûle pas, 
 nuage:{n:'Fumée lourde nuage',img:'fumee-lourde-nuage',hook:'Une machine à fumée lourde dépose un film nuageux au sol : vous dansez à travers les nuages.',p:120,star:1},
 feux:{opt:1,n:'Feux d\'artifice de jour',img:'canon-poudre-arc-en-ciel',hook:'Des canons à poudre colorée : un nuage de couleurs en plein jour, pour l\'annonce, la sortie de l\'église ou un gender reveal.',p:179,dès:1,v:'4 à 12 canons',star:1},
 bulles:{n:'Machine à bulles',img:'machine-bulles',hook:'Des centaines de bulles pour les enfants (et les grands). Des photos magnifiques à la clé.',p:10},
-photo:{opt:1,n:'Photobooth',hook:'Le coin photo où tout le monde passe. Des souvenirs immédiats, des invités qui se prennent au jeu.',star:1,def:()=>0,vars:[{l:'Numérique',p:130,img:'photobooth-lifestyle'},{l:'200 photos imprimées',p:190,img:'photobooth-lifestyle'},{l:'300 photos imprimées',p:240,img:'photobooth-lifestyle'},{l:'400 photos imprimées',p:290,img:'photobooth-lifestyle'},{l:'Formule illimitée',p:420,img:'photobooth'}]},
+photo:{opt:1,n:'Photobooth',hook:'Le coin photo où tout le monde passe. Des souvenirs immédiats, des invités qui se prennent au jeu.',star:1,def:()=>0,vars:[{l:'Numérique',p:130,img:'photobooth-reel'},{l:'200 photos imprimées',p:190,img:'photobooth-reel'},{l:'300 photos imprimées',p:240,img:'photobooth-reel'},{l:'400 photos imprimées',p:290,img:'photobooth-reel'},{l:'Formule illimitée',p:420,img:'photobooth'}]},
 livre:{n:'Livre d\'or audio',img:'telephone-vintage',hook:'Un téléphone vintage où chacun laisse un message vocal. Vous le réécouterez dans dix ans.',p:35},
 panneau:{opt:1,n:'Panneau de bienvenue',img:'panneau-bienvenue',hook:'Vos prénoms et votre date derrière une paroi vitrée où l\'eau ruisselle. L\'entrée qui impressionne.',p:190,star:1},
 neon:{n:'Néon lumineux',img:'neon-lumineux',hook:'Votre message en lettres lumineuses : le décor photo de la soirée.',p:20},
@@ -380,11 +380,11 @@ etin:x=>({id:'p35',name:'Machine à étincelles froides',label:x.v,img:'etincell
 nuage:x=>({id:'p41',name:'Machine à fumée lourde effet nuage',img:'fumee-lourde-nuage-couple-enlaces.webp',options:[{id:'fumee',label:'Machine à fumée',price:10},{id:'mfog',label:'Machine à fumée puissante M-Fog 1500',price:20}]}),
 feux:x=>{const c=C('feux');return{id:'p22_'+Date.now(),name:'Feux d\'artifice de jour',label:c.nb+' canons — '+COUL.filter(k=>c.col[k[0]]).map(k=>c.col[k[0]]+' '+k[0]+(k[2]?' (premium)':'')).join(', '),formule:c.nb+' canons',detail:COUL.filter(k=>c.col[k[0]]).map(k=>c.col[k[0]]+' '+k[0]+(k[2]?' (premium)':'')).join(', '),img:'canon-poudre-arc-en-ciel.webp'}},
 bulles:x=>({id:'p23',name:'Machine à bulles',img:'machine-bulles-situation.webp'}),
-photo:x=>{const c=C('photo'),L=['Photobooth Digital (numérique)','200 tirages papier','300 tirages papier','400 tirages papier','Formule illimitée'][x.k];return{id:'p3',name:'Photobooth en bois',label:L+(c.cadre?' + Cadre personnalisé +'+OPT.cadre+'€':'')+(c.deg?' + Déguisements +'+OPT.deg+'€':''),img:'photobooth-lifestyle.webp'}},
+photo:x=>{const c=C('photo'),L=['Photobooth Digital (numérique)','200 tirages papier','300 tirages papier','400 tirages papier','Formule illimitée'][x.k];return{id:'p3',name:'Photobooth en bois',label:L+(c.cadre?' + Cadre personnalisé +'+OPT.cadre+'€':'')+(c.deg?' + Déguisements +'+OPT.deg+'€':''),img:'photobooth-reel.webp'}},
 livre:x=>({id:'p10',name:'Livre d\'or audio',img:'telephone-vintage.webp'}),
 panneau:x=>{const c=C('panneau'),m=[['Ligne d\'accueil',c.accroche],['Prénoms',c.noms],['Phrase',c.phrase],['Date',c.date]].filter(y=>y[1]&&y[1].trim()).map(y=>y[0]+' : '+y[1].trim()).join(' · ');return{id:'p24_'+Date.now(),name:'Panneau de bienvenue',label:m||'Texte à préciser',perso:m,img:'panneau-bienvenue.webp'}},
 neon:x=>({id:'p32',name:'Néon lumineux',img:'neon-lumineux.webp'}),
-cabine:x=>({id:'p46',name:'Vidéobooth Premium (cabine rouge)',img:'cabine-telephonique-audio.webp'}),
+cabine:x=>({id:'p46',name:'Vidéobooth Premium (cabine rouge)',img:'cabine-rouge-3.webp'}),
 mange:x=>({id:'p45',name:'Mange-debout housse blanche',price:P.mange.unit,qty:[2,4,6,10][x.k],img:'mange-debout.webp'}),
 brasero:x=>({id:'p1',name:'Brasero',img:'brasero-situation.webp'}),
 popcorn:x=>({id:'p11',name:'Machine à Pop Corn',img:'popcorn-situation.webp'}),

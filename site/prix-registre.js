@@ -1397,8 +1397,8 @@ window.VESPRA_PRODUITS = [
       "Animations"
     ],
     "desc": "Photobooth professionnel pour immortaliser tous les moments forts de votre soirée.",
-    "img": "photobooth-lifestyle.webp",
-    "imgCat": "photobooth-lifestyle.webp",
+    "img": "photobooth-reel.webp",
+    "imgCat": "photobooth-reel.webp",
     "page": "produit-photobooth.html",
     "prix": 130,
     "prixId": null,
@@ -2675,8 +2675,8 @@ window.VESPRA_PRODUITS = [
       "Décoration"
     ],
     "desc": "Cabine à portes vitrées, blanche ou rouge, en décor. Pour les messages vidéo et l'écran tactile : le Vidéobooth premium, 290 € avec la cabine.",
-    "img": "cabine-decor-blanche.webp",
-    "imgCat": "cabine-decor-blanche.webp",
+    "img": "cabine-rouge-1.webp",
+    "imgCat": "cabine-rouge-1.webp",
     "page": "produit-cabine-telephonique.html",
     "prix": 60,
     "prixId": "cabine-telephonique",
@@ -3459,7 +3459,7 @@ window.VESPRA_MEDIAS = {
         "a": "Photobooth — vue de face"
       },
       {
-        "s": "photobooth-lifestyle.webp",
+        "s": "photobooth-reel.webp",
         "a": "Photobooth en situation"
       }
     ],
@@ -3668,7 +3668,7 @@ window.VESPRA_MEDIAS = {
         "a": "Livre d'or audio — téléphone vintage"
       },
       {
-        "s": "cabine-telephonique-audio.webp",
+        "s": "cabine-rouge-3.webp",
         "a": "Version cabine téléphonique du livre d'or audio"
       }
     ],
@@ -3683,11 +3683,11 @@ window.VESPRA_MEDIAS = {
   "produit-cabine-telephonique.html": {
     "photos": [
       {
-        "s": "cabine-decor-blanche.webp",
+        "s": "cabine-rouge-1.webp",
         "a": "Cabine téléphonique rouge, vue d’ensemble"
       },
       {
-        "s": "cabine-decor-rouge.webp",
+        "s": "cabine-rouge-1.webp",
         "a": "Cabine téléphonique rouge, vue intérieure"
       }
     ],
@@ -3773,7 +3773,7 @@ window.VESPRA_MEDIAS = {
         "a": "Néon lumineux « Laisser un message »"
       },
       {
-        "s": "cabine-telephonique.webp",
+        "s": "cabine-rouge-4.webp",
         "a": "Le néon se pose au fond de la cabine téléphonique"
       }
     ],
@@ -4392,7 +4392,7 @@ window.VESPRA_MEDIAS = {
         "a": "Vidéobooth Standard"
       },
       {
-        "s": "cabine-telephonique-audio.webp",
+        "s": "cabine-rouge-3.webp",
         "a": "Vidéobooth Premium dans la cabine téléphonique"
       }
     ],

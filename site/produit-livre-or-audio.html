@@ -1050,7 +1050,7 @@ window.selectVariant=function(btn,label,price){
   document.querySelectorAll('.prod-vbtn').forEach(function(b){b.classList.remove('active');});
   btn.classList.add('active');
   CAB = /cabine/i.test(label);
-  var im=document.getElementById('prodMainImg'); if(im){ im.src = CAB ? 'cabine-telephonique-audio.webp' : 'telephone-vintage.webp'; }
+  var im=document.getElementById('prodMainImg'); if(im){ im.src = CAB ? 'cabine-rouge-3.webp' : 'telephone-vintage.webp'; }
   window.majOptions();
 };
 (function(){
@@ -1139,7 +1139,7 @@ if(form)form.addEventListener('submit',function(e){
 })();
 
 /* — galerie produit — */
-const PG_IMGS=[{"s": "telephone-vintage.webp", "a": "Livre d'or audio posé sur une table, lors d'un mariage", "t": "telephone-vintage-t.webp"}, {"s": "telephone-vintage-2.webp", "a": "Livre d'or audio — téléphone vintage", "t": "telephone-vintage-2-t.webp"}, {"s": "cabine-telephonique-audio.webp", "a": "Version cabine téléphonique du livre d'or audio", "t": "cabine-telephonique-audio-t.webp"}];
+const PG_IMGS=[{"s": "telephone-vintage.webp", "a": "Livre d'or audio posé sur une table, lors d'un mariage", "t": "telephone-vintage-t.webp"}, {"s": "telephone-vintage-2.webp", "a": "Livre d'or audio — téléphone vintage", "t": "telephone-vintage-2-t.webp"}, {"s": "cabine-rouge-3.webp", "a": "Version cabine téléphonique du livre d'or audio", "t": "cabine-rouge-3-t.webp"}];
 let _pgI=0;
 function pgThumbs(){
   const wrap=document.getElementById('prodThumbs');
