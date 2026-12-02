@@ -2674,7 +2674,7 @@ window.VESPRA_PRODUITS = [
       "Animations",
       "Décoration"
     ],
-    "desc": "Cabine à portes vitrées, blanche ou rouge, en décor. Pour les messages vidéo et l'écran tactile : le Vidéobooth premium, 290 € avec la cabine.",
+    "desc": "Cabine rouge en bois, en décor. Pour les messages vidéo et l'écran tactile : le Vidéobooth premium, 290 € avec la cabine.",
     "img": "cabine-decor-seul-1.webp",
     "imgCat": "cabine-decor-seul-1.webp",
     "page": "produit-cabine-telephonique.html",
@@ -2708,7 +2708,7 @@ window.VESPRA_PRODUITS = [
       "Photobooth et Vidéobooth",
       "Animations"
     ],
-    "desc": "Livre d'or vidéo avec écran tactile. Standard 190 € (sans cabine) ou Premium 290 € dans une cabine téléphonique rouge ou blanche.",
+    "desc": "Livre d'or vidéo avec écran tactile. Standard 190 € (sans cabine) ou Premium 290 € dans une cabine téléphonique rouge.",
     "img": "videobooth-premium-1.webp",
     "imgCat": "videobooth-premium-1.webp",
     "page": "produit-videobooth.html",
