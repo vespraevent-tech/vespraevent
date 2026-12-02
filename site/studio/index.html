@@ -6173,15 +6173,22 @@ function qteMaxProduit(nom){
     }
     if(st >= 1) return st;
   }catch(e){}
+  /* Quantités possibles par produit (reprises du site : spots, projecteurs, fontaines, ventilateurs, chauffages…).
+     Un produit unique reste à 1 ; pour tous les autres le menu de quantité est proposé (jusqu'à 10 si le stock n'est pas connu),
+     le stock exact se règle dans « Personnaliser le produit ». */
   if(/photobooth/.test(n)) return 4;
   if(/^barnum/.test(n)) return 2;
   if(/mange.?debout|housses?\b/.test(n)) return 40;
   if(/spot led/.test(n)) return 12;
+  if(/projecteur|par led/.test(n)) return 4;
   if(/guirlande/.test(n)) return 10;
   if(/fontaine/.test(n)) return 3;
   if(/ventilateur/.test(n)) return 4;
   if(/chauffage/.test(n)) return 2;
-  return 1;
+  if(/cornhole|palet|puissance 4|passe.?trappe/.test(n)) return 2;
+  if(/micro/.test(n)) return 10;
+  if(/traction|mustang|chateau|tente etoile|buvette|baby.?foot|boite de nuit|brasero|panneau|cabine|livre d.or|neon|karaoke|pack /.test(n)) return 1;
+  return 10;
 }
 function mdOrga(i, v){ if(!mdLignes[i]) return; const n = Number(String(v||'').replace(',', '.').replace(/[^\d.]/g, '')); mdLignes[i].orga = (isFinite(n) && n > 0) ? Math.min(5000, Math.round(n*100)/100) : ''; mdRendre(); }
 function mdDesc(i, v){ if(mdLignes[i]) mdLignes[i].desc = String(v||''); }
