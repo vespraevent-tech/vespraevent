@@ -72,7 +72,11 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         FrameLayout racine = new FrameLayout(this);
         racine.addView(web, new FrameLayout.LayoutParams(-1, -1));
-        /* plus de zone secrète native : la sortie se fait uniquement par le cadenas de la page (code), puis « Quitter » dans les réglages */
+        /* zone cachée en haut à gauche : 5 appuis rapides ouvrent la sortie (réservée au personnel) */
+        View coin = new View(this);
+        int t = (int) (110 * getResources().getDisplayMetrics().density);
+        racine.addView(coin, new FrameLayout.LayoutParams(t, t));
+        coin.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { toucheCoin(); } });
         setContentView(racine);
 
         WebSettings s = web.getSettings();
