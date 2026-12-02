@@ -2675,8 +2675,8 @@ window.VESPRA_PRODUITS = [
       "Décoration"
     ],
     "desc": "Cabine rouge en bois, en décor. Pour les messages vidéo et l'écran tactile : le Vidéobooth premium, 290 € avec la cabine.",
-    "img": "cabine-decor-v2-1.webp",
-    "imgCat": "cabine-decor-v2-1.webp",
+    "img": "cabine-decor-v3-1.webp",
+    "imgCat": "cabine-decor-v3-1.webp",
     "page": "produit-cabine-telephonique.html",
     "prix": 60,
     "prixId": "cabine-telephonique",
@@ -3683,23 +3683,15 @@ window.VESPRA_MEDIAS = {
   "produit-cabine-telephonique.html": {
     "photos": [
       {
-        "s": "cabine-decor-v2-1.webp",
-        "a": "Cabine téléphonique rouge, décor seul"
-      },
-      {
-        "s": "cabine-decor-v2-2.webp",
-        "a": "Cabine téléphonique rouge, décor seul"
-      },
-      {
-        "s": "cabine-decor-v2-3.webp",
-        "a": "Cabine téléphonique rouge, décor seul"
-      },
-      {
-        "s": "cabine-decor-v2-4.webp",
+        "s": "cabine-decor-v3-1.webp",
         "a": "Cabine téléphonique rouge, décor seul"
       },
       {
         "s": "cabine-decor-v2-5.webp",
+        "a": "Cabine téléphonique rouge, décor seul"
+      },
+      {
+        "s": "cabine-decor-v2-4.webp",
         "a": "Cabine téléphonique rouge, décor seul"
       }
     ],
