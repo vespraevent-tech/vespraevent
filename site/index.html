@@ -875,7 +875,7 @@ html body #hero .hero-content,html body #hero .hero-dots{transition:opacity .35s
       </div>
     </div>
   </div>
-  <div class="hero-slide hs-droite hs-haut" data-bg="pack-mariage.webp" aria-hidden="true" style="--pos:center 58%">
+  <div class="hero-slide hs-droite hs-haut" data-alt="pack" data-bg="soiree-guirlandes-danse.webp" aria-hidden="true" style="--pos:center 50%">
     <div class="hs-bg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
@@ -907,7 +907,7 @@ html body #hero .hero-content,html body #hero .hero-dots{transition:opacity .35s
       </div>
     </div>
   </div>
-    <div class="hero-slide" data-bg="nous-organisons.webp" aria-hidden="true" style="--pos:center 62%">
+    <div class="hero-slide" data-alt="orga" data-bg="soiree-copains-fete.webp" aria-hidden="true" style="--pos:44% 42%">
     <div class="hs-bg"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
@@ -960,6 +960,10 @@ html body #hero .hero-content,html body #hero .hero-dots{transition:opacity .35s
   </div>
   <div class="hero-dots" role="group" aria-label="Choisir une diapositive"><button type="button" class="hd hd-on" aria-label="Diapositive 1"></button><button type="button" class="hd" aria-label="Diapositive 2"></button><button type="button" class="hd" aria-label="Diapositive 3"></button><button type="button" class="hd" aria-label="Diapositive 4"></button><button type="button" class="hd" aria-label="Diapositive 5"></button><button type="button" class="hd" aria-label="Diapositive 6"></button><button type="button" class="hd" aria-label="Diapositive 7"></button><button type="button" class="hd" aria-label="Diapositive 8"></button><button type="button" class="hd" aria-label="Diapositive 9"></button><button type="button" class="hd" aria-label="Diapositive 10"></button><button type="button" class="hd" aria-label="Diapositive 11"></button><button type="button" class="hd" aria-label="Diapositive 12"></button><button type="button" class="hd" aria-label="Diapositive 13"></button><span class="hd-sep" aria-hidden="true"></span><span class="hd-bar" aria-hidden="true"><i></i></span><button type="button" class="hd-pp" aria-label="Mettre en pause le défilement" aria-pressed="false"><svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path class="pp-pause" d="M2.2 1.5h1.8v7H2.2zM6 1.5h1.8v7H6z"/><path class="pp-play" d="M2.6 1.4 8.4 5 2.6 8.6z"/></svg></button></div>
 </section>
+<script>/* photos de fête : « Composez votre pack » et « Nous organisons votre événement » alternent à chaque visite (une fois l'une, une fois l'autre) */
+(function(){var P=[['soiree-guirlandes-danse.webp','center 50%'],['soiree-copains-fete.webp','44% 42%']],n=0;try{n=(parseInt(localStorage.getItem('vespra_alt')||'0',10)||0)%2;localStorage.setItem('vespra_alt',String(n+1));}catch(e){}
+var a=document.querySelector('.hero-slide[data-alt="pack"]'),b=document.querySelector('.hero-slide[data-alt="orga"]');
+function pose(el,p){if(el){el.setAttribute('data-bg',p[0]);el.style.setProperty('--pos',p[1]);}}pose(a,P[n]);pose(b,P[1-n]);})();</script>
 
 <section class="evs" id="evenements">
   <div class="evs-head"><div><div class="sec-tag">Par où commencer</div><h2 class="sec-h">QUEL ÉVÉNEMENT<br><em class="ac">préparez-vous ?</em></h2></div></div>
