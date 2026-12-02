@@ -459,3 +459,6 @@ html body .ev-logos{max-width:1080px;margin-left:auto!important;margin-right:aut
 @media(max-width:1440px){html body .trust-marquee-wrap{margin-left:64px;margin-right:64px}}@media(max-width:1024px){html body .trust-marquee-wrap{margin-left:32px;margin-right:32px}}
 @media(max-width:1130px){html body .ev-logos{margin-left:0!important;margin-right:0!important}}
 @media(max-width:600px){html body .trust-marquee-wrap{margin-left:20px;margin-right:20px}}
+
+/* texte « Retrait possible… » : jamais collé à ce qui suit (formules, boutons) */
+html body .prod-duree{margin-bottom:14px!important}
