@@ -88,7 +88,7 @@
   var inactif = null;
   function veille() { clearTimeout(inactif); inactif = setTimeout(function () { /* jamais d'accueil invité sans session ouverte : les écrans d'accès, de choix de session et de réglages restent affichés (sinon les vidéos filmées ne pourraient pas partir) */
       var sansSession = !(cfg.jeton || cfg.cle), ecransTech = ['s-admin', 's-pin', 's-acces', 's-sessions', 's-sess-mdp', 's-appli', 'adm-edit'].some(function (id) { var z = $(id); return z && z.classList.contains('on'); });
-      if (!$('s-accueil').classList.contains('on') && !ecransTech && !sansSession && !enregistrement) { arreterCam(); accueil(); } }, $('s-livraison').classList.contains('on') ? 45000 : 120000); }
+      if (!$('s-accueil').classList.contains('on') && !ecransTech && !sansSession && !enregistrement) { arreterCam(); accueil(); } }, $('s-cam').classList.contains('on') ? 20000 : ($('s-livraison').classList.contains('on') ? 45000 : 120000)); }   /* écran « Êtes-vous prêts ? » laissé seul : retour à l'accueil après 20 s */
   ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, veille, { passive: true }); });
   function accueil(garder) {
     /* aucune session ouverte : on ne laisse pas filmer des invités dont les vidéos ne pourraient pas partir */
