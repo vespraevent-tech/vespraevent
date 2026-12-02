@@ -822,7 +822,7 @@ textarea.pr-i{resize:vertical;min-height:96px}
 </div></section>
 <section class="ev-sec"><div class="ev-in ev-bur">
   <div class="ev-bur-h"><p class="ev-k">Venez nous voir</p><h2 class="ev-t">UN PROJET ? <em>PARLONS-EN DANS NOS BUREAUX</em></h2></div>
-  <div class="ev-bur-img" data-evfade><img src="nous-organisons.webp" alt="Mariés qui se promènent devant un château"  decoding="async" width="1700" height="1133" class="on"><img src="anniversaire-groupe-gateau.webp" alt="Groupe d'amis qui fête un anniversaire autour du gâteau" loading="lazy" decoding="async" width="1700" height="1133"><img src="mariage-gateau-maries.webp" alt="Mariés qui coupent leur wedding cake" loading="lazy" decoding="async" width="1700" height="1133"><img src="anniversaire-ballons-etincelles.webp" alt="Jeune fille surprise par son gâteau d'anniversaire" loading="lazy" decoding="async" width="1700" height="1133"></div>
+  <div class="ev-bur-img" data-evfade><img src="nous-organisons.webp" alt="Mariés qui se promènent devant un château" decoding="async" width="1700" height="1133" class="on"><img src="soiree-copains-fete.webp" alt="Invités qui s’amusent et soulèvent un ami pendant une soirée" loading="lazy" decoding="async" width="1700" height="1133"><img src="anniversaire-groupe-gateau.webp" alt="Groupe d’amis qui fête un anniversaire autour du gâteau" loading="lazy" decoding="async" width="1700" height="1133"><img src="soiree-guirlandes-danse.webp" alt="Invités qui dansent sous des guirlandes lumineuses" loading="lazy" decoding="async" width="1700" height="1133"><img src="anniversaire-ballons-etincelles.webp" alt="Jeune fille surprise par son gâteau d’anniversaire" loading="lazy" decoding="async" width="1700" height="1133"></div><script>(function(){var w=document.querySelector('[data-evfade]');if(!w)return;var im=w.querySelectorAll('img'),n=0;try{n=(parseInt(localStorage.getItem('vespra_alt')||'0',10)||0)%im.length;}catch(e){}if(n){for(var k=0;k<im.length;k++)im[k].classList.remove('on');im[n].classList.add('on');im[n].loading='eager';}})();</script>
   <div class="ev-bur-t">
     <p>Passez dans nos bureaux : vous voyez le matériel, vous posez toutes vos questions et nous préparons ensemble votre événement et votre devis. Sans engagement.</p>
     <ul class="ev-liste"><li><b>Adresse :</b> 1 bis allée de la Haute Gasniais, 35500 Vitré</li><li><b>Particuliers et professionnels</b> bienvenus</li><li><b>Disponible</b> du lundi au samedi</li></ul>
@@ -907,7 +907,7 @@ textarea.pr-i{resize:vertical;min-height:96px}
 </script>
 <script>
 /* Diaporama de la section « bureaux » : les photos se fondent l'une dans l'autre */
-(function(){var w=document.querySelector('[data-evfade]');if(!w)return;var im=w.querySelectorAll('img'),k=0;if(im.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+(function(){var w=document.querySelector('[data-evfade]');if(!w)return;var im=w.querySelectorAll('img'),k=0;for(var q=0;q<im.length;q++)if(im[q].classList.contains('on'))k=q;if(im.length<2||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
 setInterval(function(){if(document.hidden)return;im[k].classList.remove('on');k=(k+1)%im.length;im[k].classList.add('on')},4200)})();
 </script>
 <script>
