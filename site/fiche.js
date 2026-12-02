@@ -107,7 +107,7 @@
 })();
 
 
-/* Photo principale : le cadre épouse la forme de la photo (de 3:4 à 4:3),
+/* Photo principale : le cadre épouse la forme de la photo (de 2:3 à 4:3),
    elle occupe donc toute la largeur sans être rognée ni entourée de blanc. */
 (function () {
   function init() {
@@ -117,7 +117,7 @@
     function fit() {
       if (!im.naturalWidth || !im.naturalHeight) return;
       var r = im.naturalWidth / im.naturalHeight;
-      fr.style.aspectRatio = String(Math.max(0.75, Math.min(1.34, r)));
+      fr.style.aspectRatio = String(Math.max(0.66, Math.min(1.34, r)));
     }
     im.addEventListener('load', fit);
     fit();
