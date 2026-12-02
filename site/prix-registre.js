@@ -1616,8 +1616,8 @@ window.VESPRA_PRODUITS = [
       "Animations"
     ],
     "desc": "Grand château gonflable multi-activités sur le thème des dinosaures : toboggan en façade, obstacles et filets. Jusqu'à 12 enfants en même temps.",
-    "img": "chateau-dinoworld-2.webp",
-    "imgCat": "chateau-dinoworld-2.webp",
+    "img": "chateau-dinoworld-2b.webp",
+    "imgCat": "chateau-dinoworld-2b.webp",
     "page": "produit-chateau-dinoworld.html",
     "prix": 150,
     "prixId": "chateau-gonflable-3",
@@ -4433,7 +4433,7 @@ window.VESPRA_MEDIAS = {
         "a": "Mini château gonflable crocodile"
       },
       {
-        "s": "chateau-mini-bounce-crocodile-2.webp",
+        "s": "chateau-mini-bounce-crocodile-2b.webp",
         "a": "Mini château gonflable crocodile — gros plan sur la gueule et le toboggan"
       },
       {
@@ -4441,11 +4441,11 @@ window.VESPRA_MEDIAS = {
         "a": "Mini château gonflable crocodile — vue de face"
       },
       {
-        "s": "chateau-mini-bounce-crocodile-4.webp",
+        "s": "chateau-mini-bounce-crocodile-4b.webp",
         "a": "Mini château gonflable crocodile — l'aire de saut vue du dessus"
       },
       {
-        "s": "chateau-mini-bounce-crocodile-5.webp",
+        "s": "chateau-mini-bounce-crocodile-5b.webp",
         "a": "Mini château gonflable crocodile — l'intérieur : parois et filets"
       }
     ],
@@ -4467,23 +4467,23 @@ window.VESPRA_MEDIAS = {
         "a": "Château gonflable Safari — vue de l'autre côté"
       },
       {
-        "s": "chateau-bouncedome-amazone-safari-4.webp",
+        "s": "chateau-bouncedome-amazone-safari-4b.webp",
         "a": "Château gonflable Safari — le décor : l'explorateur"
       },
       {
-        "s": "chateau-bouncedome-amazone-safari-5.webp",
+        "s": "chateau-bouncedome-amazone-safari-5b.webp",
         "a": "Château gonflable Safari — l'enseigne Amazone Safari"
       },
       {
-        "s": "chateau-bouncedome-amazone-safari-6.webp",
+        "s": "chateau-bouncedome-amazone-safari-6b.webp",
         "a": "Château gonflable Safari — l'intérieur du dôme"
       },
       {
-        "s": "chateau-bouncedome-amazone-safari-7.webp",
+        "s": "chateau-bouncedome-amazone-safari-7b.webp",
         "a": "Château gonflable Safari — le décor intérieur : la jeep"
       },
       {
-        "s": "chateau-bouncedome-amazone-safari-8.webp",
+        "s": "chateau-bouncedome-amazone-safari-8b.webp",
         "a": "Château gonflable Safari — le toboggan"
       }
     ],
@@ -4497,39 +4497,39 @@ window.VESPRA_MEDIAS = {
         "a": "Château gonflable Dino World"
       },
       {
-        "s": "chateau-dinoworld-2.webp",
+        "s": "chateau-dinoworld-2b.webp",
         "a": "Château gonflable Dino World — installé en extérieur"
       },
       {
-        "s": "chateau-dinoworld-3.webp",
+        "s": "chateau-dinoworld-3b.webp",
         "a": "Château gonflable Dino World — vue de face en extérieur"
       },
       {
-        "s": "chateau-dinoworld-4.webp",
+        "s": "chateau-dinoworld-4b.webp",
         "a": "Château gonflable Dino World — le dinosaure en façade"
       },
       {
-        "s": "chateau-dinoworld-5.webp",
+        "s": "chateau-dinoworld-5b.webp",
         "a": "Château gonflable Dino World — le décor : dinosaure"
       },
       {
-        "s": "chateau-dinoworld-6.webp",
+        "s": "chateau-dinoworld-6b.webp",
         "a": "Château gonflable Dino World — l'intérieur : décor de jungle"
       },
       {
-        "s": "chateau-dinoworld-7.webp",
+        "s": "chateau-dinoworld-7b.webp",
         "a": "Château gonflable Dino World — l'entrée intérieure"
       },
       {
-        "s": "chateau-dinoworld-8.webp",
+        "s": "chateau-dinoworld-8b.webp",
         "a": "Château gonflable Dino World — les obstacles"
       },
       {
-        "s": "chateau-dinoworld-9.webp",
+        "s": "chateau-dinoworld-9b.webp",
         "a": "Château gonflable Dino World — les obstacles gonflables"
       },
       {
-        "s": "chateau-dinoworld-10.webp",
+        "s": "chateau-dinoworld-10b.webp",
         "a": "Château gonflable Dino World — le toboggan vu de dessus"
       }
     ],
@@ -4551,19 +4551,19 @@ window.VESPRA_MEDIAS = {
         "a": "Château gonflable Summer Party — vue de côté"
       },
       {
-        "s": "chateau-summer-party-4.webp",
+        "s": "chateau-summer-party-4b.webp",
         "a": "Château gonflable Summer Party — les personnages du toit"
       },
       {
-        "s": "chateau-summer-party-5.webp",
+        "s": "chateau-summer-party-5b.webp",
         "a": "Château gonflable Summer Party — l'aire de jeu vue du dessus"
       },
       {
-        "s": "chateau-summer-party-6.webp",
+        "s": "chateau-summer-party-6b.webp",
         "a": "Château gonflable Summer Party — les obstacles colorés"
       },
       {
-        "s": "chateau-summer-party-7.webp",
+        "s": "chateau-summer-party-7b.webp",
         "a": "Château gonflable Summer Party — le toboggan"
       }
     ],
