@@ -121,7 +121,8 @@ function lireCookie(request, nom) {
   for (const c of (request.headers.get('cookie') || '').split(/;\s*/)) { const i = c.indexOf('='); if (i > 0 && c.slice(0, i) === nom) return c.slice(i + 1); }
   return '';
 }
-const appareilConnu = (request, m, type) => { const sec = lireCookie(request, nomCookie(m.id, type)); return !!sec && (m[APPAREILS[type].champ] || []).includes(sha(sec)); };
+/* protection par appareil désactivée (décision du 02/12/2026) : tout détenteur du lien ouvre la vidéo */
+const appareilConnu = (request, m, type) => true || (() => { const sec = lireCookie(request, nomCookie(m.id, type)); return !!sec && (m[APPAREILS[type].champ] || []).includes(sha(sec)); })();
 /* nouvel appareil : accepté s'il reste une place ; renvoie l'en-tête Set-Cookie à poser, ou null */
 /* Écriture de la fiche après une opération longue (e-mail) : on reprend d'abord les appareils reconnus et le scan, qui ont pu être enregistrés pendant ce temps
    (sinon l'invité qui ouvre sa vidéo pendant l'envoi de l'e-mail perdrait sa reconnaissance et verrait « Vidéo protégée »). */
