@@ -112,6 +112,7 @@ a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button{cur
 .prod-variants{margin-bottom:24px}
 .prod-variants-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1);margin-bottom:10px}
 .prod-vbtn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border:2px solid var(--g3);border-radius:var(--r);background:var(--white);cursor:pointer;transition:border-color .18s,background .18s;text-align:left;font-family:'Inter',sans-serif;margin-bottom:8px}
+.prod-vbtn.pop{position:relative;margin-top:14px}.prod-vbtn-pop{position:absolute;top:-10px;right:14px;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;background:#B8893B;color:#fff;font:700 10.5px/1.2 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(120,85,25,.5)}.prod-vbtn-pop svg{width:11px;height:11px;fill:currentColor}
 .prod-vbtn:last-child{margin-bottom:0}
 .prod-vbtn:hover,.prod-vbtn.active{border-color:var(--navy);background:rgba(43,74,107,.04)}
 .prod-vbtn-name{font-size:14px;font-weight:600;color:var(--black)}
@@ -705,7 +706,8 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
           <span class="prod-vbtn-name">Formule 200 tirages papier</span>
           <span class="prod-vbtn-price">190 €</span>
         </button>
-        <button class="prod-vbtn" onclick="selectVariant(this,'Formule 300 tirages',240)" data-price="240">
+        <button class="prod-vbtn pop" onclick="selectVariant(this,'Formule 300 tirages',240)" data-price="240">
+          <span class="prod-vbtn-pop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>Le plus choisi</span>
           <span class="prod-vbtn-name">Formule 300 tirages papier</span>
           <span class="prod-vbtn-price">240 €</span>
         </button>
