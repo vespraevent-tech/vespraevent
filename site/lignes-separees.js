@@ -25,7 +25,7 @@
     [/^palet breton$/i, { id: 'p2', name: 'Jeux en bois', label: 'Palet breton', img: 'jeux-palet-breton.webp' }],
     [/^puissance 4 géant$/i, { id: 'p2', name: 'Jeux en bois', label: 'Puissance 4 géant', img: 'jeux-puissance4.webp' }],
     [/^passe-trappe$/i, { id: 'p2', name: 'Jeux en bois', label: 'Passe-trappe', img: 'jeux-passe-trappe.webp' }],
-    [/^vid[ée]o ?booth standard$/i, { id: 'p46', name: 'Vidéobooth Standard', label: 'Standard', img: 'videobooth-standard.webp' }],
+    [/^vid[ée]o ?booth standard$/i, { id: 'p46', name: 'Vidéobooth Standard', label: 'Standard', img: 'cabine-rouge-3.webp' }],
     [/^vid[ée]o ?booth premium \(cabine blanche\)$/i, { id: 'p46', name: 'Vidéobooth Premium (cabine blanche)', label: 'Premium · cabine blanche', img: 'cabine-rouge-3.webp' }],
     [/^vid[ée]o ?booth premium \(cabine rouge\)$/i, { id: 'p46', name: 'Vidéobooth Premium (cabine rouge)', label: 'Premium · cabine rouge', img: 'cabine-rouge-3.webp' }],
     [/^cabine téléphonique (audio|vidéo|video)/i, { id: 'p46', name: 'Vidéobooth Premium (cabine rouge)', label: 'Premium · cabine rouge', img: 'cabine-rouge-3.webp' }],
