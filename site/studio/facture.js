@@ -721,7 +721,7 @@
             if (window.majBadgesNumeros) window.majBadgesNumeros();
           });
         });
-        proposerEnvoiMail(devis, f.nom, (r && r.email) || '');
+        /* plus de fenêtre « envoyer par e-mail » après le téléchargement (demande du 02/12/2026) */
       })
       .catch(function (e) {
         bouton.disabled = false;
