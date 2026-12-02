@@ -82,10 +82,10 @@ a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button{cur
 .cat-grid-wrap{padding:48px 64px 88px}
 .prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .prod-card{background:var(--white);cursor:pointer;border-radius:var(--rl);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.05);transition:box-shadow .25s,transform .22s;display:flex;flex-direction:column}
-.prod-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.08),0 16px 40px rgba(0,0,0,.1);transform:translateY(-4px)}
+@media (hover:hover){.prod-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.08),0 16px 40px rgba(0,0,0,.1);transform:translateY(-4px)}}
 .prod-img-wrap{width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--white);flex-shrink:0}
 .prod-img{width:100%;height:100%;object-fit:cover;object-position:center;padding:0;display:block;transition:transform .38s cubic-bezier(.4,0,.2,1)}
-.prod-card:hover .prod-img{transform:scale(1.06)}
+@media (hover:hover){.prod-card:hover .prod-img{transform:scale(1.06)}}
 .prod-img-placeholder{display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:48px;color:#fff;background:linear-gradient(135deg,var(--navy),#F59E0B)}
 .prod-body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
 .prod-cat{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:5px;opacity:.8}
