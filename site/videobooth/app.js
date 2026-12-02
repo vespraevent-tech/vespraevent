@@ -244,13 +244,21 @@
   }
   /* ── surveillance du micro et de la caméra ──
      niveau du micro (jauge + détection d'un enregistrement silencieux), perte de la caméra ou du micro, image figée */
-  var audioCtx = null, analyseur = null, niveau = 0, niveauMax = 0, tNiveau = 0, camEtat = 'inconnu', micEtat = 'inconnu', derniereImage = 0, tFige = 0;
+  var pisteTraitee = null, pisteSource = null, audioCtx = null, analyseur = null, niveau = 0, niveauMax = 0, tNiveau = 0, camEtat = 'inconnu', micEtat = 'inconnu', derniereImage = 0, tFige = 0;
   function brancherMicro(s) {
     try {
       var a = s.getAudioTracks()[0]; if (!a) { micEtat = 'absent'; return; }
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       if (!audioCtx) audioCtx = new AC(); if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
-      analyseur = audioCtx.createAnalyser(); analyseur.fftSize = 2048; audioCtx.createMediaStreamSource(new MediaStream([a])).connect(analyseur);
+      analyseur = audioCtx.createAnalyser(); analyseur.fftSize = 2048;
+      /* voix mise en avant : coupe-grave (bruit sourd), compresseur (relève les voix douces, tasse les éclats), gain, puis limiteur anti-saturation ; l'enregistrement utilise cette piste */
+      var src = audioCtx.createMediaStreamSource(new MediaStream([a])), hp = audioCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 110;
+      var comp = audioCtx.createDynamicsCompressor(); comp.threshold.value = -45; comp.knee.value = 24; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.22;
+      var gain = audioCtx.createGain(); gain.gain.value = 2.6;
+      var lim = audioCtx.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.1;
+      var dest = audioCtx.createMediaStreamDestination();
+      src.connect(hp); hp.connect(comp); comp.connect(gain); gain.connect(lim); lim.connect(dest); lim.connect(analyseur);
+      pisteTraitee = dest.stream.getAudioTracks()[0] || null; pisteSource = a;
       micEtat = 'ok'; niveauMax = 0;
     } catch (e) {}
   }
@@ -289,7 +297,7 @@
     if (flux || fluxGarde || prechauffeP || testCam || !(cfg.jeton || cfg.cle) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
     prechauffeP = resoudreCam().then(function (id) {
       var v = Object.assign(id ? { deviceId: { exact: id } } : { facingMode: 'user' }, paysage() ? { width: { min: 1280, ideal: 1920 }, height: { min: 720, ideal: 1440 } } : { width: { min: 720, ideal: 1440 }, height: { min: 1280, ideal: 1920 } });
-      var a = { echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: { ideal: 1 }, sampleRate: { ideal: 48000 } }; if (cfg.mic) a.deviceId = { exact: cfg.mic };
+      var a = { echoCancellation: false, noiseSuppression: true, autoGainControl: true, channelCount: { ideal: 1 }, sampleRate: { ideal: 48000 } }; if (cfg.mic) a.deviceId = { exact: cfg.mic };
       return navigator.mediaDevices.getUserMedia({ audio: a, video: v });
     }).then(function (st) {
       if (flux || fluxGarde) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
@@ -313,7 +321,7 @@
     attenteCam.hidden = false;
     if (prechauffeP) { var pp = prechauffeP; pp.then(function () { ouvrirCam(); }); return; } $('s-cam').classList.remove('flou'); $('cam-err').hidden = true; $('compte').hidden = true; $('rec').hidden = true; $('barre').hidden = true;
     $('b-go').hidden = true; $('b-stop').hidden = true; $('fmt').hidden = true; enregistrement = false;
-    var contraintes = { audio: Object.assign({ echoCancellation: false, noiseSuppression: false, autoGainControl: true, channelCount: { ideal: 1 }, sampleRate: { ideal: 48000 } }, cfg.mic ? { deviceId: { exact: cfg.mic } } : {}), video: Object.assign(cfg.cam ? { deviceId: { exact: cfg.cam } } : { facingMode: 'user' }, (paysage() ? { width: { ideal: 1920 }, height: { ideal: 1440 }, aspectRatio: { ideal: 4 / 3 }, frameRate: { ideal: 30 } } : { width: { ideal: 1440 }, height: { ideal: 1920 }, aspectRatio: { ideal: 3 / 4 }, frameRate: { ideal: 30 } })) };   /* 4:3 : tout le capteur, donc le champ de vision le plus large */
+    var contraintes = { audio: Object.assign({ echoCancellation: false, noiseSuppression: true, autoGainControl: true, channelCount: { ideal: 1 }, sampleRate: { ideal: 48000 } }, cfg.mic ? { deviceId: { exact: cfg.mic } } : {}), video: Object.assign(cfg.cam ? { deviceId: { exact: cfg.cam } } : { facingMode: 'user' }, (paysage() ? { width: { ideal: 1920 }, height: { ideal: 1440 }, aspectRatio: { ideal: 4 / 3 }, frameRate: { ideal: 30 } } : { width: { ideal: 1440 }, height: { ideal: 1920 }, aspectRatio: { ideal: 3 / 4 }, frameRate: { ideal: 30 } })) };   /* 4:3 : tout le capteur, donc le champ de vision le plus large */
     arreterCam();
     var garde = !camSuspecte && fluxGarde && fluxGarde.getTracks().length && fluxGarde.getTracks().every(function (t) { return t.readyState === 'live'; }) ? fluxGarde : null;
     if (garde) { fluxGarde = null; clearTimeout(minuteurGarde); } else libererCamera();
@@ -448,7 +456,8 @@
     var pisteV = cv.captureStream(30).getVideoTracks();
     /* « detail » : l'encodeur garde la finesse de l'image (visages, textes) plutôt que de la sacrifier */
     pisteV.forEach(function (t) { try { t.contentHint = 'detail'; } catch (e) {} });
-    var flot = new MediaStream(pisteV.concat(flux.getAudioTracks()));
+    var pistesA = flux.getAudioTracks(); if (pisteTraitee && pisteSource && pistesA[0] === pisteSource && pisteTraitee.readyState === 'live' && audioCtx && audioCtx.state === 'running') pistesA = [pisteTraitee];   /* son traité si disponible, sinon son brut */
+    var flot = new MediaStream(pisteV.concat(pistesA));
     try { rec = mime ? new MediaRecorder(flot, { mimeType: mime, videoBitsPerSecond: debitVideo(), audioBitsPerSecond: 256000 }) : new MediaRecorder(flot); } catch (e) { rec = new MediaRecorder(flot); }
     mime = rec.mimeType || mime || 'video/webm';
     rec.ondataavailable = function (e) { if (e.data && e.data.size) morceaux.push(e.data); };
