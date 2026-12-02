@@ -2709,8 +2709,8 @@ window.VESPRA_PRODUITS = [
       "Animations"
     ],
     "desc": "Livre d'or vidéo avec écran tactile. Standard 190 € (sans cabine) ou Premium 290 € dans une cabine téléphonique rouge ou blanche.",
-    "img": "cabine-rouge-3.webp",
-    "imgCat": "cabine-rouge-3.webp",
+    "img": "videobooth-standard.webp",
+    "imgCat": "videobooth-standard.webp",
     "page": "produit-videobooth.html",
     "prix": 190,
     "prixId": null,
@@ -4388,7 +4388,7 @@ window.VESPRA_MEDIAS = {
   "produit-videobooth.html": {
     "photos": [
       {
-        "s": "cabine-rouge-3.webp",
+        "s": "videobooth-standard.webp",
         "a": "Vidéobooth Standard"
       },
       {
