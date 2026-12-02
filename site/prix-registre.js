@@ -2675,8 +2675,8 @@ window.VESPRA_PRODUITS = [
       "Décoration"
     ],
     "desc": "Cabine à portes vitrées, blanche ou rouge, en décor. Pour les messages vidéo et l'écran tactile : le Vidéobooth premium, 290 € avec la cabine.",
-    "img": "cabine-rouge-1.webp",
-    "imgCat": "cabine-rouge-1.webp",
+    "img": "cabine-decor-1.webp",
+    "imgCat": "cabine-decor-1.webp",
     "page": "produit-cabine-telephonique.html",
     "prix": 60,
     "prixId": "cabine-telephonique",
@@ -2709,8 +2709,8 @@ window.VESPRA_PRODUITS = [
       "Animations"
     ],
     "desc": "Livre d'or vidéo avec écran tactile. Standard 190 € (sans cabine) ou Premium 290 € dans une cabine téléphonique rouge ou blanche.",
-    "img": "videobooth-standard.webp",
-    "imgCat": "videobooth-standard.webp",
+    "img": "cabine-rouge-3.webp",
+    "imgCat": "cabine-rouge-3.webp",
     "page": "produit-videobooth.html",
     "prix": 190,
     "prixId": null,
@@ -3683,12 +3683,24 @@ window.VESPRA_MEDIAS = {
   "produit-cabine-telephonique.html": {
     "photos": [
       {
-        "s": "cabine-rouge-1.webp",
-        "a": "Cabine téléphonique rouge, vue d’ensemble"
+        "s": "cabine-decor-1.webp",
+        "a": "Cabine téléphonique rouge, décor seul, vue d’ensemble"
       },
       {
-        "s": "cabine-rouge-1.webp",
-        "a": "Cabine téléphonique rouge, vue intérieure"
+        "s": "cabine-decor-4.webp",
+        "a": "Cabine téléphonique rouge, décor seul, vue de face"
+      },
+      {
+        "s": "cabine-decor-3.webp",
+        "a": "Cabine téléphonique rouge, décor seul"
+      },
+      {
+        "s": "cabine-decor-2.webp",
+        "a": "Cabine téléphonique rouge, décor seul, vue intérieure"
+      },
+      {
+        "s": "cabine-decor-5.webp",
+        "a": "Cabine téléphonique rouge, décor seul"
       }
     ],
     "options": {
@@ -4388,12 +4400,24 @@ window.VESPRA_MEDIAS = {
   "produit-videobooth.html": {
     "photos": [
       {
-        "s": "videobooth-standard.webp",
-        "a": "Vidéobooth Standard"
+        "s": "cabine-rouge-3.webp",
+        "a": "Formule Premium — Vidéobooth dans la cabine rouge"
       },
       {
-        "s": "cabine-rouge-3.webp",
-        "a": "Vidéobooth Premium dans la cabine téléphonique"
+        "s": "cabine-rouge-4.webp",
+        "a": "Formule Premium — cabine rouge, vue de face"
+      },
+      {
+        "s": "cabine-rouge-1.webp",
+        "a": "Formule Premium — cabine rouge, vue d’ensemble"
+      },
+      {
+        "s": "cabine-rouge-2.webp",
+        "a": "Formule Premium — tablette et téléphone"
+      },
+      {
+        "s": "videobooth-standard.webp",
+        "a": "Formule Standard — Vidéobooth blanc et fleurs"
       }
     ],
     "options": {},
