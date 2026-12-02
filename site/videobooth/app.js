@@ -244,7 +244,7 @@
   }
   /* ── surveillance du micro et de la caméra ──
      niveau du micro (jauge + détection d'un enregistrement silencieux), perte de la caméra ou du micro, image figée */
-  var pisteTraitee = null, pisteSource = null, audioCtx = null, analyseur = null, niveau = 0, niveauMax = 0, tNiveau = 0, camEtat = 'inconnu', micEtat = 'inconnu', derniereImage = 0, tFige = 0;
+  var minuteurPorte = null, pisteTraitee = null, pisteSource = null, audioCtx = null, analyseur = null, niveau = 0, niveauMax = 0, tNiveau = 0, camEtat = 'inconnu', micEtat = 'inconnu', derniereImage = 0, tFige = 0;
   function brancherMicro(s) {
     try {
       var a = s.getAudioTracks()[0]; if (!a) { micEtat = 'absent'; return; }
@@ -252,12 +252,26 @@
       if (!audioCtx) audioCtx = new AC(); if (audioCtx.state === 'suspended') audioCtx.resume().catch(function () {});
       analyseur = audioCtx.createAnalyser(); analyseur.fftSize = 2048;
       /* voix mise en avant : coupe-grave (bruit sourd), compresseur (relève les voix douces, tasse les éclats), gain, puis limiteur anti-saturation ; l'enregistrement utilise cette piste */
-      var src = audioCtx.createMediaStreamSource(new MediaStream([a])), hp = audioCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 110;
-      var comp = audioCtx.createDynamicsCompressor(); comp.threshold.value = -45; comp.knee.value = 24; comp.ratio.value = 6; comp.attack.value = 0.004; comp.release.value = 0.22;
-      var gain = audioCtx.createGain(); gain.gain.value = 2.6;
+      var src = audioCtx.createMediaStreamSource(new MediaStream([a])), hp = audioCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 140;
+      var lp = audioCtx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7000;
+      var comp = audioCtx.createDynamicsCompressor(); comp.threshold.value = -30; comp.knee.value = 20; comp.ratio.value = 3; comp.attack.value = 0.004; comp.release.value = 0.2;
+      var porte = audioCtx.createGain(); porte.gain.value = 1;   /* porte anti-brouhaha : se referme quand personne ne parle près du micro */
+      var gain = audioCtx.createGain(); gain.gain.value = 2.2;
       var lim = audioCtx.createDynamicsCompressor(); lim.threshold.value = -4; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.1;
-      var dest = audioCtx.createMediaStreamDestination();
-      src.connect(hp); hp.connect(comp); comp.connect(gain); gain.connect(lim); lim.connect(dest); lim.connect(analyseur);
+      var dest = audioCtx.createMediaStreamDestination(), mes = audioCtx.createAnalyser(); mes.fftSize = 1024;
+      src.connect(hp); hp.connect(lp); lp.connect(comp); comp.connect(mes); comp.connect(porte); porte.connect(gain); gain.connect(lim); lim.connect(dest); lim.connect(analyseur);
+      /* le plancher de bruit (brouhaha) est suivi en continu ; la porte s'ouvre quand le niveau le dépasse nettement (voix proche), sinon le brouhaha est atténué de ~14 dB */
+      var buf = new Float32Array(mes.fftSize), plancher = 0.01, ouverte = 0, t = audioCtx.currentTime;
+      if (minuteurPorte) clearInterval(minuteurPorte);
+      minuteurPorte = setInterval(function () {
+        try {
+          mes.getFloatTimeDomainData(buf); var e = 0; for (var k = 0; k < buf.length; k++) e += buf[k] * buf[k]; var rms = Math.sqrt(e / buf.length);
+          if (rms < plancher) plancher = plancher * 0.9 + rms * 0.1; else plancher = Math.min(0.2, plancher * 1.002 + 0.00002);
+          var seuil = Math.max(0.006, plancher * 2.4);
+          if (rms > seuil) ouverte = 12; else if (ouverte > 0) ouverte--;   /* maintien ~0,35 s entre deux mots */
+          porte.gain.setTargetAtTime(ouverte > 0 ? 1 : 0.2, audioCtx.currentTime, ouverte > 0 ? 0.015 : 0.12);
+        } catch (er) {}
+      }, 30);
       pisteTraitee = dest.stream.getAudioTracks()[0] || null; pisteSource = a;
       micEtat = 'ok'; niveauMax = 0;
     } catch (e) {}
