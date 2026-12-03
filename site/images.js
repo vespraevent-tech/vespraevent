@@ -26,6 +26,8 @@
     var ANCIENNES={p3:1,p8:1,p13:1,p15:1,p38:1,p39:1,p44:1,p56:1,p58:1};
     (Array.isArray(produits)?produits:[]).forEach(function(it){
       if(it&&it.type==='produit'&&it.id&&it.imgcarte)carte[it.id]=cleanUrl(it.imgcarte);
+      /* p61 : l'ancienne fiche du back-office cite des fichiers supprimés (ancien projecteur) → ignorée ; une fiche refaite avec les nouvelles photos est respectée */
+      if(it&&it.type==='produit'&&it.id==='p61'&&(String(it.image||'')+' '+String(it.photos||'')).indexOf('par-led-rgbwa-uv')>=0)return;
       if(it&&it.type==='produit'&&ANCIENNES[it.id]&&String(it.vimg)!=='2'
          &&(String(it.image||'')+' '+String(it.photos||'')+' '+String(it.imgcarte||'')).indexOf('/api/media/')<0)return;
          /* ancienne liste d'avant le remaniement ; une photo envoyée depuis le back-office est toujours respectée */
