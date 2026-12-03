@@ -316,3 +316,5 @@ http://www.vespraevent.com/*   https://www.vespraevent.fr/:splat   301!
 /produit-cabine-telephonique-audio-video.html   /produit-videobooth   301
 /article-neon-lumineux /blog 301
 /article-neon-lumineux.html /blog 301
+/produit-par-led-rgbwa-uv  /produit-projecteur-led-rgb-blanc-chaud  301!
+/produit-par-led-rgbwa-uv.html  /produit-projecteur-led-rgb-blanc-chaud  301!
