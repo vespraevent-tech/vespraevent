@@ -329,7 +329,18 @@ html body .ft > *{min-width:0}
 @media (max-width:1100px) and (min-width:761px){html body .ft{grid-template-columns:repeat(4,minmax(0,1fr))}html body .ft > :first-child{grid-column:1 / -1}html body .ft-desc{max-width:560px}}
 @media (max-width:760px){html body .ft{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}html body .ft > :first-child{grid-column:1 / -1}}
 @media (max-width:359px){html body .ft{grid-template-columns:minmax(0,1fr)}html body .ft > *{grid-column:1 !important;grid-row:auto !important}}
-#loginView .lg>.logo,.lg>a.logo{display:none}body:has(#loginView[hidden]) #siteHead,body:has(#loginView[hidden]) #siteFoot{display:none}</style><link rel="stylesheet" href="/boutons-petits.css?v=2"><link rel="stylesheet" href="/bandeau.css">
+#loginView .lg>.logo,.lg>a.logo{display:none}#siteHead{display:contents}
+/* connecté : on reste dans le site (en-tête et pied de page du site), le menu de l'espace se place en dessous */
+#appView .top{display:flex;top:66px;z-index:30;height:52px}
+#appView .top .logo,#appView .top .back,#appView .top .tr{display:none}
+#appView .top .tl::after{content:"Mon espace client";font:600 15px/1 Inter,sans-serif;color:var(--navy)}
+#appView .side{z-index:130}#appView .veil{z-index:120}
+@media (min-width:900px){
+ #appView .top{display:none}
+ #appView .shell{display:flex;align-items:flex-start;min-height:60vh}
+ #appView .side{position:sticky;top:68px;height:calc(100vh - 68px);flex:none;z-index:20;width:var(--sw)}
+ #appView .shell main{margin-left:0;flex:1;min-width:0}
+}</style><link rel="stylesheet" href="/boutons-petits.css?v=2"><link rel="stylesheet" href="/bandeau.css">
 </head>
 <body>
 <div id="siteHead"><div class="ticker">
@@ -457,7 +468,7 @@ $('fCo').onsubmit=function(e){e.preventDefault();var b=$('goCo');msg('msgCo');b.
  post('/login',{email:$('em2').value.trim(),password:$('pw').value,rester:$('rest2').checked}).then(charger).catch(function(x){msg('msgCo',x.message)}).then(function(){b.disabled=false})};
 
 /* ── menu ── */
-function menu(){$('nv').innerHTML=NAV.map(function(n){return '<a href="#/'+n[0]+'" class="'+(page===n[0]?'on':'')+'">'+ic(n[2])+n[1]+'</a>'}).join('')+'<hr><a href="/" class="mret">'+ic('back')+'Retour au site</a><button type="button" class="sortie" id="deco">'+ic('out')+'Se déconnecter</button>';
+function menu(){$('nv').innerHTML=NAV.map(function(n){return '<a href="#/'+n[0]+'" class="'+(page===n[0]?'on':'')+'">'+ic(n[2])+n[1]+'</a>'}).join('')+'<hr><button type="button" class="sortie" id="deco">'+ic('out')+'Se déconnecter</button>';
  $('deco').onclick=function(){post('/logout').then(function(){location.hash='';location.reload()})}}
 function ouvrir(o){$('side').classList.toggle('on',o);$('veil').hidden=!o}
 $('burger').onclick=function(){ouvrir(true)};$('fermer').onclick=function(){ouvrir(false)};$('veil').onclick=function(){ouvrir(false)};
