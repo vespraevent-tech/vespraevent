@@ -185,6 +185,8 @@
     (window.VESPRA_PRODUITS || []).forEach(function (pr) { if (pr.page === page) idFiche = pr.id; });
     var f = fiches[idFiche];
     if (!f) return;
+    /* p61 : l'ancienne fiche du back-office cite des fichiers supprimés (ancien projecteur) → ignorée, les nouvelles photos du code s'appliquent seules */
+    if (idFiche === 'p61' && (String(f.image||'') + ' ' + String(f.photos||'')).indexOf('par-led-rgbwa-uv') >= 0) return;
 
     /* titre modifié depuis l'admin */
     if (f.titre) {
