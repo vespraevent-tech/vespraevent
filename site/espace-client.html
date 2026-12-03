@@ -475,7 +475,7 @@ window.addEventListener('hashchange',route);
 function charger(){return api('/me').then(function(d){D=d;$('loginView').hidden=true;$('appView').hidden=false;
   $('whoN').textContent=court(d.compte.nom);$('acN').textContent=complet(d.compte.nom)||d.compte.email;
   document.title='Espace client | Vespra Event';
-  menu();rendu();if(page==='parrainage'&&!P)chargerPar()}).catch(function(x){if(x.status!==401){msg('msgId',x.message)}$('loginView').hidden=false;$('appView').hidden=true})}
+  menu();rendu();try{window.scrollTo(0,0)}catch(e){}if(page==='parrainage'&&!P)chargerPar()}).catch(function(x){if(x.status!==401){msg('msgId',x.message)}$('loginView').hidden=false;$('appView').hidden=true})}
 function chargerPar(){return api('/parrainage').then(function(d){P=d;if(page==='parrainage')rendu()}).catch(function(){})}
 var auj=function(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
 function classe(d){if(d.kind==='demande')return 'demande';var t=auj(),a=d.dateDebut||'',z=d.dateFin||a;if(d.statut==='Terminée'||(z&&z<t))return 'passee';if(a&&a<=t&&z>=t)return 'cours';return 'venir'}
