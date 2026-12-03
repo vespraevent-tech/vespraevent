@@ -178,16 +178,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "opt": 1,
     "champ": "optionCaissonPack"
   },
-  {
-    "i": "pack-vespra-opt-fumee",
-    "n": "Pack Vespra",
-    "v": "Option : M-Fog 1500 (remplace la machine à fumée Eurolite du pack)",
-    "p": 10,
-    "pg": "produit-pack-vespra.html",
-    "opt": 1,
-    "champ": "optionFumeePack"
-  },
-  {
+{
     "i": "barnums-1",
     "n": "Barnums",
     "v": "3×3 m — 8 à 12 pers. assises",
@@ -877,29 +868,14 @@ window.VESPRA_PRIX_REGISTRE = [
     "v": "",
     "p": 120,
     "pg": "produit-machines-effets.html",
-    "vi": 3,
+    "vi": 2,
     "ci": "p41",
     "cvi": -1,
     "pgs": [
-      "produit-fumee-lourde-nuage.html",
-      "produit-fumee-m-fog-1500.html"
+      "produit-fumee-lourde-nuage.html"
     ]
   },
-  {
-    "i": "machine-fumee-m-fog-1500",
-    "n": "Machine à fumée puissante M-Fog 1500",
-    "v": "",
-    "p": 20,
-    "pg": "produit-machines-effets.html",
-    "vi": 2,
-    "ci": "p58",
-    "cvi": -1,
-    "pgs": [
-      "produit-fumee-lourde-nuage.html",
-      "produit-fumee-m-fog-1500.html"
-    ]
-  },
-  {
+{
     "i": "etincelles-froides-1",
     "n": "Machine à étincelles froides",
     "v": "1 machine",
@@ -1316,8 +1292,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "ci": "p21",
     "cvi": -1,
     "pgs": [
-      "produit-fumee-lourde-nuage.html",
-      "produit-fumee-m-fog-1500.html"
+      "produit-fumee-lourde-nuage.html"
     ]
   },
   {
@@ -1330,8 +1305,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "ci": "p23",
     "cvi": -1,
     "pgs": [
-      "produit-fumee-lourde-nuage.html",
-      "produit-fumee-m-fog-1500.html"
+      "produit-fumee-lourde-nuage.html"
     ]
   },
   {
@@ -1863,13 +1837,6 @@ window.VESPRA_PRODUITS = [
         "devis": false,
         "champ": "optionMicroSF",
         "id": "pack-vespra-opt-3"
-      },
-      {
-        "nom": "M-Fog 1500",
-        "prix": 10,
-        "devis": false,
-        "champ": "optionFumeePack",
-        "id": "pack-vespra-opt-fumee"
       }
     ]
   },
@@ -3286,25 +3253,7 @@ window.VESPRA_PRODUITS = [
     "notices": [],
     "options": []
   },
-  {
-    "id": "p58",
-    "ref": "p58",
-    "nom": "Machine à fumée puissante M-Fog 1500",
-    "cat": "Effets spéciaux et artifices",
-    "cats": [
-      "Effets spéciaux et artifices"
-    ],
-    "desc": "Machine à fumée professionnelle de 1500 W, environ 320 m³/min : beaucoup plus puissante que la petite machine, pour bien révéler les faisceaux lumineux.",
-    "img": "fumee-m-fog-1500.webp",
-    "imgCat": "fumee-m-fog-1500.webp",
-    "page": "produit-fumee-m-fog-1500.html",
-    "prix": 20,
-    "prixId": "machine-fumee-m-fog-1500",
-    "variantes": [],
-    "notices": [],
-    "options": []
-  },
-  {
+{
     "id": "p23",
     "ref": "p23",
     "nom": "Machine à bulles",
@@ -4630,33 +4579,7 @@ window.VESPRA_MEDIAS = {
     "options": {},
     "subs": []
   },
-  "produit-fumee-m-fog-1500.html": {
-    "photos": [
-      {
-        "s": "fumee-m-fog-1500.webp",
-        "a": "Machine à fumée Stairville M-Fog 1500"
-      },
-      {
-        "s": "fumee-m-fog-1500-5.webp",
-        "a": "Machine à fumée M-Fog 1500, vue de face"
-      },
-      {
-        "s": "fumee-m-fog-1500-2.webp",
-        "a": "Machine à fumée M-Fog 1500 vue de côté"
-      },
-      {
-        "s": "fumee-m-fog-1500-3.webp",
-        "a": "Sortie de fumée de la M-Fog 1500"
-      },
-      {
-        "s": "fumee-m-fog-1500-4.webp",
-        "a": "Panneau de commande de la M-Fog 1500"
-      }
-    ],
-    "options": {},
-    "subs": []
-  },
-  "produit-palet-breton.html": {
+"produit-palet-breton.html": {
     "photos": [
       {
         "s": "jeux-cornhole.webp",
