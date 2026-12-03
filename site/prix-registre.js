@@ -2366,10 +2366,10 @@ window.VESPRA_PRODUITS = [
       "Décoration"
     ],
     "desc": "Projecteur LED RGB blanc chaud : couleurs vives pour la fête ou lumière douce et chaleureuse pour le repas. 15 € l'unité, 4 disponibles.",
-    "img": "par-led-rgbwa-uv.webp",
-    "imgCat": "par-led-rgbwa-uv.webp",
+    "img": "led-cx30-rose-bleu.webp",
+    "imgCat": "led-cx30-rose-bleu.webp",
     "page": "produit-projecteur-led-rgb-blanc-chaud.html",
-    "prix": 20,
+    "prix": 15,
     "prixId": "par-led-rgbwa-uv",
     "variantes": [],
     "notices": [],
@@ -3579,31 +3579,35 @@ window.VESPRA_MEDIAS = {
       ""
     ]
   },
-  "produit-par-led-rgbwa-uv.html": {
+  "produit-projecteur-led-rgb-blanc-chaud.html": {
     "photos": [
       {
-        "s": "par-led-rgbwa-uv.webp",
-        "a": "Projecteur LED RGBWA UV allumé en bleu"
+        "s": "led-cx30-rose-bleu.webp",
+        "a": "Projecteur LED RGB blanc chaud en blanc chaud, sur fond rose et bleu"
       },
       {
-        "s": "par-led-rgbwa-uv-vert.webp",
-        "a": "Projecteur LED RGBWA UV allumé en vert"
+        "s": "led-cx30-face-vert.webp",
+        "a": "Face du projecteur LED RGB blanc chaud : 18 LEDs allumées en vert"
       },
       {
-        "s": "par-led-rgbwa-uv-faisceaux.webp",
-        "a": "Faisceaux de projecteurs LED RGB blanc chaud bleu et rose en ambiance"
+        "s": "led-cx30-faisceaux.webp",
+        "a": "Quatre projecteurs LED RGB blanc chaud : faisceaux jaune, rouge, violet et bleu"
       },
       {
-        "s": "par-led-rgbwa-uv-blanc-chaud.webp",
-        "a": "Deux projecteurs LED en blanc chaud sur scène"
+        "s": "led-cx30-blanc-chaud-froid.webp",
+        "a": "Quatre projecteurs LED en blanc chaud et blanc froid sur un mur"
       },
       {
-        "s": "par-led-rgbwa-uv-rouge-rose.webp",
-        "a": "Détail des LED d'un projecteur LED RGB blanc chaud en rouge et rose"
+        "s": "led-cx30-multicolore.webp",
+        "a": "Quatre projecteurs LED en bleu, vert, orange et rose sur un mur"
       },
       {
-        "s": "par-led-rgbwa-uv-dos.webp",
-        "a": "Projecteur LED RGBWA UV, vue arrière : connectiques secteur et DMX"
+        "s": "led-cx30-face-violet.webp",
+        "a": "Face du projecteur LED RGB blanc chaud : 18 LEDs allumées en violet"
+      },
+      {
+        "s": "led-cx30-dos.webp",
+        "a": "Projecteur LED RGB blanc chaud, vue arrière : connectiques secteur et DMX"
       }
     ],
     "options": {},
