@@ -57,6 +57,8 @@
               && !envoiClient(it)) {   /* une photo envoyée depuis le back-office est toujours respectée */
             it = Object.assign({}, it); delete it.image; delete it.photos;
           }
+          /* fiche obsolète : elle cite des fichiers que le code ne sert plus (ancien produit remplacé) → ignorée partout (fiche, catalogue, accueil) */
+          if (it.id === 'p61' && (String(it.image||'') + ' ' + String(it.photos||'') + ' ' + String(it.imgcarte||'')).indexOf('par-led-rgbwa-uv') >= 0) { it = Object.assign({}, it); delete it.image; delete it.photos; delete it.imgcarte; }
           fiches[it.id] = it;
           /* publiées pour les fiches à variantes : chaque variante a ses photos
              dans la page, mais le choix du back-office doit rester prioritaire */
@@ -185,8 +187,6 @@
     (window.VESPRA_PRODUITS || []).forEach(function (pr) { if (pr.page === page) idFiche = pr.id; });
     var f = fiches[idFiche];
     if (!f) return;
-    /* p61 : l'ancienne fiche du back-office cite des fichiers supprimés (ancien projecteur) → ignorée, les nouvelles photos du code s'appliquent seules */
-    if (idFiche === 'p61' && (String(f.image||'') + ' ' + String(f.photos||'')).indexOf('par-led-rgbwa-uv') >= 0) return;
 
     /* titre modifié depuis l'admin */
     if (f.titre) {
