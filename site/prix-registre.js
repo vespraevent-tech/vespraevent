@@ -2365,7 +2365,7 @@ window.VESPRA_PRODUITS = [
       "Son, lumière et vidéo",
       "Décoration"
     ],
-    "desc": "Projecteur LED RGB blanc chaud : couleurs vives pour la fête ou lumière douce et chaleureuse pour le repas. 15 € l'unité, 4 disponibles.",
+    "desc": "Projecteur LED RGB blanc chaud : couleurs vives pour la fête ou lumière douce et chaleureuse pour le repas. 15 € l'unité avec volets coupe-flux, 4 disponibles.",
     "img": "led-cx30-rose-bleu.webp",
     "imgCat": "led-cx30-rose-bleu.webp",
     "page": "produit-projecteur-led-rgb-blanc-chaud.html",
@@ -3608,6 +3608,10 @@ window.VESPRA_MEDIAS = {
       {
         "s": "led-cx30-dos.webp",
         "a": "Projecteur LED RGB blanc chaud, vue arrière : connectiques secteur et DMX"
+      },
+      {
+        "s": "led-cx30-volets.webp",
+        "a": "Volets coupe-flux (barn doors) fournis avec le projecteur"
       }
     ],
     "options": {},
