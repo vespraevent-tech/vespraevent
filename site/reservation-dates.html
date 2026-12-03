@@ -95,8 +95,8 @@ h1 em{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--gold);tex
 .pc{border:1px solid rgba(12,15,20,.08);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
 .pc img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--g4);display:block}
 .pc-b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.pc-c{font-size:11px;color:var(--g2)}
-.pc-n{font-size:13.5px;font-weight:800;text-transform:uppercase;color:var(--navy);line-height:1.25}
+.pc-c{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);opacity:.8}
+.pc-n{font-size:15px;font-weight:700;color:var(--black,#0c0f14);line-height:1.3}
 .pc-p{font-size:12.5px;color:var(--g1);margin-top:auto}
 .pc-bas{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
 .pc-bas .pc-p{margin:0}
@@ -108,7 +108,7 @@ h1 em{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--gold);tex
 .fen-x svg{width:14px;height:14px}
 .fen-h{display:flex;gap:14px;align-items:center;margin:0 34px 18px 0}
 .fen-h img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--g4)}
-.fen-n{font-size:15px;font-weight:800;text-transform:uppercase;color:var(--navy);line-height:1.25}
+.fen-n{font-size:15px;font-weight:700;color:var(--black,#0c0f14);line-height:1.3}
 .fen-t{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin:16px 0 8px}
 .fen-l{display:flex;flex-direction:column;gap:6px}
 .fen-o{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(12,15,20,.12);border-radius:12px;font-size:13.5px;cursor:pointer}
@@ -169,7 +169,7 @@ h1 em{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--gold);tex
 }
 @media(max-width:560px){h1{font-size:34px}.sub{font-size:13.5px;margin-bottom:18px}.top{padding:12px 16px}.logo{font-size:22px}.top small{display:none}.steps{margin-bottom:22px}.cherche{height:40px;font-size:13.5px}.ch{height:30px;font-size:11.5px}}
 @media(max-width:960px){.grid{grid-template-columns:1fr}.rec{position:static}.mois{grid-template-columns:1fr}.mois .m2{display:none}}
-@media(max-width:560px){.prods{grid-template-columns:1fr 1fr;gap:8px}.pc{border-radius:14px}.pc img{aspect-ratio:4/3}.pc-b{padding:8px 10px 10px;gap:3px}.pc-c{font-size:10px}.pc-n{font-size:11px}.pc-p{font-size:11px}.pc-bas{flex-direction:column;align-items:stretch;gap:6px}.pc-add{height:26px;font-size:11px}.modes,.f,.dates{grid-template-columns:1fr}.card{padding:18px}.st{font-size:11.5px}.st span{display:none}.st.on span{display:inline}}
+@media(max-width:560px){.prods{grid-template-columns:1fr 1fr;gap:8px}.pc{border-radius:14px}.pc img{aspect-ratio:4/3}.pc-b{padding:8px 10px 10px;gap:3px}.pc-c{font-size:9px}.pc-n{font-size:12.5px}.pc-p{font-size:11px}.pc-bas{flex-direction:column;align-items:stretch;gap:6px}.pc-add{height:26px;font-size:11px}.modes,.f,.dates{grid-template-columns:1fr}.card{padding:18px}.st{font-size:11.5px}.st span{display:none}.st.on span{display:inline}}
 /* en-tête du site */
 .logo{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 87.5;font-size:23px;letter-spacing:-.035em;color:var(--navy);flex-shrink:0}
 .nav-links{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--g1)}
@@ -392,7 +392,8 @@ html body .ft > *{min-width:0}
 <script>
 (function(){
   var S={etape:1,deb:null,fin:null,choix:'deb',mode:'',panier:[],cat:'Tout',q:'',mois:null,ouvert:null};
-  var PRODUITS=[];
+  var PRODUITS=[];window.PRODUCTS=PRODUITS;   /* même tableau que le catalogue : prix.js y applique les réglages du back-office */
+  var ORDRE_CAT={},CATS_ORDRE=[];
   var JOURS=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'];
   var auj=new Date();auj.setHours(0,0,0,0);
   S.mois=new Date(auj.getFullYear(),auj.getMonth(),1);
@@ -477,19 +478,47 @@ html body .ft > *{min-width:0}
   }
 
   /* ── étape 2 : mini catalogue ── */
-  function cats(){var c=['Tout'];PRODUITS.forEach(function(p){(p.cats||[p.cat]).forEach(function(x){if(x&&c.indexOf(x)<0)c.push(x)})});return c}
+  var CAT_ANC={'Photobooth et accessoires':'Photobooth et Vidéobooth','Confort':'Chauffage et ventilation','Décoration et signalétique':'Décoration','Photobooth':'Photobooth et Vidéobooth','Animation':'Animations','Son et vidéo':'Son, lumière et vidéo','Lumière':'Son, lumière et vidéo','Lumières':'Son, lumière et vidéo','Effets':'Effets spéciaux et artifices','Barnums':'Mobilier, réception et barnums'};
+  var LIB_CAT={'Décoration':'Panneau de bienvenue et décoration'};
+  var ncat=function(c){return CAT_ANC[c]||c},lib=function(c){return LIB_CAT[c]||c};
+  var cp=function(p){return (p.cats||[p.cat]).map(ncat)};
+  /* mêmes catégories, dans le même ordre que le catalogue ; mêmes produits, dans l'ordre choisi dans le back-office */
+  function cats(){var c=['Tout'];CATS_ORDRE.forEach(function(x){if(PRODUITS.some(function(p){return cp(p).indexOf(x)>=0}))c.push(x)});PRODUITS.forEach(function(p){cp(p).forEach(function(x){if(x&&c.indexOf(x)<0)c.push(x)})});return c}
+  function classer(l,cat){
+    var o=cat!=='Tout'&&ORDRE_CAT[cat];if(!o||!o.length)return l;
+    var pos=function(id){var k=o.indexOf(String(id));return k<0?100000:k};
+    return l.map(function(p,k){return [p,k]}).sort(function(x,y){return (pos(x[0].id)-pos(y[0].id))||(x[1]-y[1])}).map(function(x){return x[0]});
+  }
+  function reglages(d,noms){
+    var cfg=Array.isArray(d&&d.categoriesCatalogue)?d.categoriesCatalogue.slice():[];
+    CATS_ORDRE=noms.slice();ORDRE_CAT={};
+    if(!cfg.length)return;
+    cfg.sort(function(a,b){return (a.ordre||0)-(b.ordre||0)});
+    cfg.forEach(function(c){c.nom=ncat(c.nom)});
+    cfg.forEach(function(c){var pr=c.produits;if(typeof pr==='string'){try{pr=JSON.parse(pr)}catch(e){pr=[]}}c.produits=Array.isArray(pr)?pr:[];ORDRE_CAT[c.nom]=c.produits.map(String)});
+    var supp=(d.categoriesSupprimees||[]).map(ncat);
+    noms.forEach(function(n){if(!cfg.some(function(c){return c.nom===n})&&supp.indexOf(n)<0)cfg.push({nom:n,produits:[]})});
+    CATS_ORDRE=cfg.map(function(c){return c.nom});
+    var assoc={};cfg.forEach(function(c){c.produits.forEach(function(id){(assoc[String(id)]||(assoc[String(id)]=[])).push(c.nom)})});
+    var connus={};(d.categoriesConnus||[]).forEach(function(x){connus[String(x)]=1});
+    if(Object.keys(assoc).length)PRODUITS.forEach(function(p){var a=assoc[String(p.id)];if(a&&a.length){p.cats=a;p.cat=a[0]}else if(connus[String(p.id)]){p.cats=[]}});
+    var MOB='Mobilier, réception et barnums',RES='Restauration',EXTRA={p7:[MOB],p53:[MOB],p59:[MOB,RES],p60:[MOB,RES]};
+    PRODUITS.forEach(function(p){var e=EXTRA[p.id];if(e){var cs=(p.cats||[]).slice();e.forEach(function(c){if(cs.indexOf(c)<0)cs.push(c)});p.cats=cs}});
+  }
   function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
   function etape2(){
-    var l=PRODUITS.filter(function(p){return (S.cat==='Tout'||(p.cats||[p.cat]).indexOf(S.cat)>=0)&&(!S.q||norm(p.name+' '+p.cat).indexOf(norm(S.q))>=0)});
+    var l=classer(PRODUITS.filter(function(p){return (S.cat==='Tout'||cp(p).indexOf(S.cat)>=0)&&(!S.q||norm(p.name+' '+p.cat).indexOf(norm(S.q))>=0)}),S.cat);
     return '<p class="kick">Étape 2 sur 3</p><h1>VOTRE <em>matériel</em></h1><p class="sub">Du '+fmt(S.deb,1)+' au '+fmt(S.fin,1)+'. <span class="pc-sub-d">Ajoutez ce dont vous avez besoin : le total se met à jour à droite.</span></p>'+
     '<input class="cherche" id="q" type="search" placeholder="Rechercher un produit" value="'+esc(S.q)+'">'+
-    '<div class="filtres">'+cats().map(function(c){return '<button type="button" class="ch'+(c===S.cat?' on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div>'+
+    '<div class="filtres">'+cats().map(function(c){return '<button type="button" class="ch'+(c===S.cat?' on':'')+'" data-cat="'+esc(c)+'">'+esc(lib(c))+'</button>'}).join('')+'</div>'+
     (PRODUITS.length?'<div class="prods">'+l.map(carte).join('')+'</div>':'<p class="aide">Chargement du catalogue…</p>')+
     '<div class="actions"><button type="button" class="lien" data-go="1">← Modifier les dates</button><button type="button" class="btn" id="suiv2"'+(S.panier.length?'':' disabled')+'>Continuer</button></div>';
   }
+  function src(u){u=String(u||'');return esc(/^(\/|https?:)/.test(u)?u:'/'+u)}
+  function titre(p){return (window.VESPRA_TITRES||{})[p.id]||p.name}
   function carte(p){
     var n=S.panier.filter(function(x){return x.pid===p.id}).reduce(function(a,x){return a+x.qty},0);
-    return '<div class="pc"><img src="/'+esc(p.img)+'" alt="" loading="lazy"><div class="pc-b"><div class="pc-c">'+esc(p.cat)+'</div><div class="pc-n">'+esc(p.name)+'</div>'+
+    return '<div class="pc"><img src="'+src(p.img)+'" alt="" loading="lazy"><div class="pc-b"><div class="pc-c">'+esc(lib(ncat(p.cat)))+'</div><div class="pc-n">'+esc(titre(p))+'</div>'+
       '<div class="pc-bas"><div class="pc-p">'+(p.devis||!weekend()?'Sur devis':((p.variants||[]).length>1?'Dès ':'')+eur(p.price))+'</div>'+
       '<button type="button" class="pc-add'+(n?' ok':'')+'" data-add="'+esc(p.id)+'" aria-label="Ajouter '+esc(p.name)+'">'+(n?'✓ '+n:'+ Ajouter')+'</button></div>'+
     '</div></div>';
@@ -516,7 +545,7 @@ html body .ft > *{min-width:0}
     var X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
     f.innerHTML='<div class="fen-b"><button type="button" class="fen-x" aria-label="Fermer">'+X+'</button>'+
-      '<div class="fen-h"><img src="/'+esc(p.img)+'" alt=""><div><div class="pc-c">'+esc(p.cat)+'</div><div class="fen-n">'+esc(p.name)+'</div></div></div>'+
+      '<div class="fen-h"><img src="'+src(p.img)+'" alt=""><div><div class="pc-c">'+esc(lib(ncat(p.cat)))+'</div><div class="fen-n">'+esc(titre(p))+'</div></div></div>'+
       (avecF&&avecO?'<div class="fen-pas"><i class="on"></i><i></i></div>':'')+
       '<div class="fen-p" data-page="1">'+(avecF?
         '<div class="fen-t">'+esc(p.varTitre||'Formule')+'</div>'+
@@ -691,8 +720,20 @@ html body .ft > *{min-width:0}
   fetch('/catalogue.html',{credentials:'omit'}).then(function(r){return r.text()}).then(function(t){
     var d=t.indexOf('const PRODUCTS=[');if(d<0)return;var fin=t.indexOf('\n];',d);
     /* lecture sans eval : la politique de sécurité du site (CSP) interdit new Function en ligne */
-    try{PRODUITS=litJS(t.slice(d+'const PRODUCTS='.length,fin+2))}catch(x){PRODUITS=[]}
-    if(S.etape===2)rendre();
+    var lu=[];try{lu=litJS(t.slice(d+'const PRODUCTS='.length,fin+2))}catch(x){lu=[]}
+    PRODUITS.splice(0,PRODUITS.length);lu.forEach(function(p){PRODUITS.push(p)});
+    var noms=[],a=t.indexOf('let P=[[');if(a>=0){var b=t.indexOf(']];',a);try{noms=litJS(t.slice(a+6,b+2)).map(function(c){return c[0]})}catch(x){}}
+    function synchro(){
+      return Promise.resolve(typeof window.VESPRA_DONNEES==='function'?window.VESPRA_DONNEES():null).catch(function(){return null}).then(function(dd){
+        try{reglages(dd||{},noms)}catch(e){}
+        try{if(window.VESPRA_APPLIQUER_CATALOGUE)window.VESPRA_APPLIQUER_CATALOGUE()}catch(e){}
+        /* le back-office peut avoir changé le classement après le rechargement des prix */
+        try{reglages(dd||{},noms)}catch(e){}
+        if(S.etape===2)rendre();
+      });
+    }
+    synchro();
+    document.addEventListener('vespra-prix',synchro);
   }).catch(function(){});
 })();
 </script>
@@ -770,7 +811,7 @@ html body .ft > *{min-width:0}
   </div>
 </footer>
 <script src="/nav-actif.js" defer></script>
-<script src="/prix-registre.js" defer></script><script src="/textes.js" defer></script><script src="/entete.js" defer></script>
+<script src="/images-registre.js" defer></script><script src="/images.js" defer></script><script src="/prix-registre.js" defer></script><script src="/prix.js" defer></script><script src="/textes.js" defer></script><script src="/entete.js" defer></script>
 <script src="/panier-sync.js" defer></script>
 <link rel="stylesheet" href="/mobile.css?v=627"><link rel="stylesheet" href="/fluide.css?v=627"><link rel="stylesheet" href="/boutons.css?v=688"><link rel="stylesheet" href="/coherence.css?v=40">
 <script src="/coherence.js?v=11" defer></script>

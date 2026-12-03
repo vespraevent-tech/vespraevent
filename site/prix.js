@@ -69,6 +69,7 @@
       try { appliquerCartesLiees(prix); } catch (eC) { if (window.console) console.error('cartes liées', eC); }
       /* les cartes peuvent être reconstruites plus tard par complementaires.js : on réapplique ensuite */
       [600, 1800].forEach(function (d) { setTimeout(function () { try { appliquerCartesLiees(prix); } catch (eC) {} }, d); });
+      window.VESPRA_APPLIQUER_CATALOGUE = function () { if (window.PRODUCTS && Array.isArray(window.PRODUCTS)) appliquerCatalogue(prix, fiches, nouveaux); };   /* la page de réservation charge le catalogue après coup et le réapplique */
       if (window.PRODUCTS && Array.isArray(window.PRODUCTS)) appliquerCatalogue(prix, fiches, nouveaux);
       else { appliquerFiche(prix); appliquerFicheInfos(fiches); }
       appliquerMentions(prix);
