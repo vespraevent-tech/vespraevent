@@ -2414,8 +2414,10 @@ async function _fusionnerResa(opts){
     const liste = await rep.json();
     const ligne = (liste||[]).find(x => x && String(x.id) === id);
     if(!ligne || !ligne.d) return opts;
-    const frais = JSON.parse(ligne.d);
+    let frais = JSON.parse(ligne.d);
     const J = JSON.stringify;
+    /* le serveur peut encore montrer l'état d'avant notre dernière écriture : c'est notre écriture qui fait foi */
+    { const m = _ecrits.resa[id]; if(m && Date.now() - m.t < _FENETRE_ECRIT && m.d !== ligne.d){ try{ frais = JSON.parse(m.d); }catch(e){} } }
     if(J(frais) === J(base)) return opts;                      /* personne d'autre n'y a touché */
     Object.keys(local).forEach(k => { if(J(local[k]) !== J(base[k])) frais[k] = local[k]; });
     Object.keys(base).forEach(k => { if(!(k in local)) delete frais[k]; });
@@ -2436,11 +2438,44 @@ async function verifierSurServeur(lire, estBon, texteOk, texteAlerte){
   }
   return ok;
 }
+/* Ce que vous venez d'écrire fait foi quelques secondes : la liste du serveur peut avoir un léger retard,
+   et une relecture automatique ne doit jamais remettre l'ancien prix à l'écran (sinon il faut saisir deux fois). */
+const _ecrits = {resa:{}, dem:{}}, _FENETRE_ECRIT = 45000;
+function _retenirEcrit(path, opts){
+  try{
+    const b = JSON.parse(opts.body || '{}'), t = Date.now();
+    if(path === '/data' && b.collection === 'reservations' && b.item && b.item.id) { _ecrits.resa[String(b.item.id)] = {d: b.item.d, t}; return ['resa', String(b.item.id)]; }
+    if(path === '/demandes' && b.id) { _ecrits.dem[String(b.id)] = {o: b, t}; return ['dem', String(b.id)]; }
+  }catch(e){}
+  return null;
+}
+function _appliquerEcrits(path, data){
+  try{
+    const now = Date.now();
+    if(path.indexOf('/data?collection=reservations') === 0 && Array.isArray(data)){
+      data.forEach(row => { const m = row && _ecrits.resa[String(row.id)]; if(!m) return;
+        if(now - m.t > _FENETRE_ECRIT || row.d === m.d) { if(row.d === m.d || now - m.t > _FENETRE_ECRIT) delete _ecrits.resa[String(row.id)]; return; }
+        row.d = m.d; });
+    }else if(path === '/demandes' && Array.isArray(data)){
+      data.forEach(row => { const m = row && _ecrits.dem[String(row.id)]; if(!m) return;
+        if(now - m.t > _FENETRE_ECRIT) { delete _ecrits.dem[String(row.id)]; return; }
+        const pareil = Object.keys(m.o).every(k => JSON.stringify(row[k]) === JSON.stringify(m.o[k]));
+        if(pareil) { delete _ecrits.dem[String(row.id)]; return; }
+        Object.assign(row, m.o); });
+    }
+  }catch(e){}
+  return data;
+}
 async function api(path, opts){
   if(opts && opts.method === 'POST' && path === '/data') opts = await _fusionnerResa(opts);
-  const r = await fetch(API + path, Object.assign({credentials:'same-origin', headers:{'content-type':'application/json'}}, opts||{}));
+  const retenu = (opts && opts.method === 'POST') ? _retenirEcrit(path, opts) : null;
+  let r;
+  try{ r = await fetch(API + path, Object.assign({credentials:'same-origin', headers:{'content-type':'application/json'}}, opts||{})); }
+  catch(e){ if(retenu) delete _ecrits[retenu[0]][retenu[1]]; throw e; }
   let data = null;
   try{ data = await r.json(); }catch(e){}
+  if(r.ok && (!opts || !opts.method || opts.method === 'GET')) data = _appliquerEcrits(path, data);
+  if(!r.ok && retenu) delete _ecrits[retenu[0]][retenu[1]];
   if(!r.ok){
     /* Le message brut du serveur ne dit pas toujours quoi faire. On garde
        son texte, mais on y ajoute le code et, pour les causes connues, la
