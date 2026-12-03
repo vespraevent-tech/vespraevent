@@ -343,6 +343,25 @@ html body .ft > *{min-width:0}
 }</style><link rel="stylesheet" href="/boutons-petits.css?v=2"><link rel="stylesheet" href="/bandeau.css">
 <link rel="stylesheet" href="/renvois.css?v=627"><link rel="stylesheet" href="/mobile.css?v=627"><link rel="stylesheet" href="/fluide.css?v=627"><link rel="stylesheet" href="/boutons.css?v=688">
 <script src="/donnees.js"></script><script src="/mise-en-page.js"></script><script src="/theme.js"></script>
+<style id="espace-site">
+/* l'espace client suit exactement le design du site : fond, titres, cartes, boutons, champs */
+html body{background:#fff;color:var(--black);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html body h1{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.03em;color:#173858;line-height:1.15;margin:0 0 6px}
+html body h1:after{content:'';display:block;width:88px;height:5px;border-radius:4px;background:#2b5b89;margin-top:13px}
+html body #loginView h1{text-align:left!important;font-size:clamp(24px,2.8vw,34px)!important;margin-bottom:18px!important}
+html body .card h3{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;color:#173858}
+html body .card,html body .li,html body .cnt div{border:1px solid var(--g4);border-radius:var(--rl);box-shadow:0 2px 14px rgba(12,15,20,.05)}
+html body .btn{height:44px;padding:0 24px;border-radius:var(--pill);font-size:14px;font-weight:600;background:var(--navy);border:2px solid var(--navy);color:#fff}
+html body .btn:hover{background:var(--navy-h);border-color:var(--navy-h)}
+html body .btn.s{background:transparent;color:var(--navy)}
+html body .btn.s:hover{background:var(--g4);color:var(--navy)}
+html body .btn.sm{height:38px;padding:0 18px;font-size:13px}
+html body input[type=text],html body input[type=email],html body input[type=tel],html body input[type=password],html body textarea{border:2px solid var(--g3);border-radius:var(--r);font-size:14px}
+html body input:focus,html body textarea:focus{outline:none;border-color:var(--navy)}
+html body .seg{border-radius:var(--pill)}html body .seg button{border-radius:var(--pill);font-weight:600}
+html body .lg{max-width:460px;padding:44px 16px 70px}
+html body nav.nv a,html body nav.nv button{border-radius:var(--pill)}
+</style>
 </head>
 <body>
 <div id="siteHead"><div class="ticker">
@@ -664,7 +683,7 @@ route();charger();
   </div>
 </footer></div>
 <script src="/nav-actif.js" defer></script>
-<script src="/prix-registre.js" defer></script><script src="/textes.js" defer></script><script src="/entete.js" defer></script><script src="/ambiance.js" defer></script>
+<script src="/prix-registre.js" defer></script><script src="/textes.js" defer></script><script src="/entete.js" defer></script><script src="/ambiance.js" defer></script><script src="/contact-bloc.js" defer></script>
 <script src="/panier-sync.js" defer></script>
 </body>
 </html>
