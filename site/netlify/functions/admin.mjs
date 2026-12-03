@@ -1469,15 +1469,17 @@ async function espace(request, url, secret, gestionnaire) {
   if (!compte) return json({ error: 'Connexion requise' }, 401);
 
   if (path === '/me' && request.method === 'GET') {
-    if (!compte.nomManuel) {
+    /* le nom à jour se cherche en même temps que les dossiers (au lieu d'avant) : le compte s'ouvre plus vite */
+    const majNom = compte.nomManuel ? Promise.resolve() : (async () => {
       const nn = await nomActuel(emailCle(compte.email), request, secret, gestionnaire);
       if (nn && (nn.nom !== compte.nom || nn.src !== compte.nomSource)) { compte.nom = texte(nn.nom, 80); compte.nomSource = nn.src; try { await ecrireCompte(compte); } catch {} }
-    }
+    })().catch(() => {});
     const [dossiers, modifs, ent] = await Promise.all([
       dossiersDuClient(compte, request, secret, gestionnaire),
       demandesModif(emailCle(compte.email)),
       lireEntreprise().catch(() => null),
     ]);
+    await majNom;
     const b = ent && ent.emetteur && ent.emetteur.banque || {};
     return json({
       compte: { nom: texte(compte.nom, 80), email: compte.email, motDePasse: !!compte.passwordRecord,

@@ -335,6 +335,9 @@ html body input[type=text],html body input[type=email],html body input[type=tel]
 html body input:focus,html body textarea:focus{outline:none;border-color:var(--navy)}
 html body .seg{border-radius:var(--pill)}html body .seg button{border-radius:var(--pill);font-weight:600}
 html body .lg{max-width:460px;padding:44px 16px 70px}
+/* ouverture du compte */
+.spin{width:34px;height:34px;margin:0 auto;border:3px solid var(--g4,#f0f2f5);border-top-color:var(--navy,#2b4a6b);border-radius:50%;animation:espin .8s linear infinite}@keyframes espin{to{transform:rotate(360deg)}}
+
 html body nav.nv a,html body nav.nv button{border-radius:var(--pill)}
 </style>
 </head>
@@ -364,6 +367,7 @@ html body nav.nv a,html body nav.nv button{border-radius:var(--pill)}
     <a href="/reserver" class="reserver-btn">Réserver</a>
   </div>
 </nav><script>function toggleNav(){var nl=document.getElementById('navLinks');if(!nl)return;var open=nl.classList.toggle('open');var bt=document.querySelector('.nav-toggle');if(bt){bt.classList.toggle('open',open);bt.setAttribute('aria-expanded',open)}document.body.style.overflow=open?'hidden':'';}</script></div>
+<div id="chargement" class="lg" role="status" aria-live="polite" style="text-align:center;padding-top:90px;padding-bottom:90px"><div class="spin" aria-hidden="true"></div><p class="note" style="margin-top:18px">Ouverture de votre espace client…</p></div>
 <div id="loginView" class="lg" hidden>
   <a class="logo" href="/">Vespra Event</a>
   <div class="card" style="padding:24px 22px">
@@ -472,10 +476,10 @@ function route(){var h=(location.hash||'').replace(/^#\/?/,'').split('/');var p=
 window.addEventListener('hashchange',route);
 
 /* ── données ── */
-function charger(){return api('/me').then(function(d){D=d;$('loginView').hidden=true;$('appView').hidden=false;
+function charger(){return api('/me').then(function(d){D=d;$('chargement').hidden=true;$('loginView').hidden=true;$('appView').hidden=false;
   $('whoN').textContent=court(d.compte.nom);$('acN').textContent=complet(d.compte.nom)||d.compte.email;
   document.title='Espace client | Vespra Event';
-  menu();rendu();try{window.scrollTo(0,0)}catch(e){}if(page==='parrainage'&&!P)chargerPar()}).catch(function(x){if(x.status!==401){msg('msgId',x.message)}$('loginView').hidden=false;$('appView').hidden=true})}
+  menu();rendu();try{window.scrollTo(0,0)}catch(e){}if(page==='parrainage'&&!P)chargerPar()}).catch(function(x){if(x.status!==401){msg('msgId',x.message)}$('chargement').hidden=true;$('loginView').hidden=false;$('appView').hidden=true})}
 function chargerPar(){return api('/parrainage').then(function(d){P=d;if(page==='parrainage')rendu()}).catch(function(){})}
 var auj=function(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
 function classe(d){if(d.kind==='demande')return 'demande';var t=auj(),a=d.dateDebut||'',z=d.dateFin||a;if(d.statut==='Terminée'||(z&&z<t))return 'passee';if(a&&a<=t&&z>=t)return 'cours';return 'venir'}
