@@ -1179,6 +1179,7 @@ var P=[
   ['Projecteur LED RGBWA UV','lumieres',20,['Standard'],'PAR LED UV'],
   ['Machine à fumée','lumieres',10,['Standard'],'Fumée'],
   ['Machine à bulles','lumieres',10,['Standard'],'Bulles'],
+  ['Machine à fumée puissante M-Fog 1500','lumieres',20,['Standard'],'Fumée M-Fog 1500'],
   ['Machine à fumée lourde effet nuage','lumieres',120,['Standard'],'Fumée lourde nuage'],
   ['Barnum 3x3m','barnum',60,['3x3m'],'Barnum 3x3'],
   ['Barnum 4x6m','barnum',85,['4x6m'],'Barnum 4x6'],
@@ -2073,7 +2074,7 @@ function getProds(){
   if(!saved) return defaults;
   var savedProds=JSON.parse(saved);
   // Migration : déplacer les produits d'éclairage de sono vers lumieres
-  var lightNames=['Jeux de lumières Ibiza','Jeux de lumières Eurolite','Boule à facettes','Spot LED','PAR LED UV','Machine à fumée','Machine à bulles'];
+  var lightNames=['Jeux de lumières Ibiza','Jeux de lumières Eurolite','Boule à facettes','Spot LED','PAR LED UV','Machine à fumée','Machine à fumée puissante M-Fog 1500','Machine à bulles'];
   savedProds.forEach(function(p){
     if(p.cat==='sono'&&lightNames.some(function(n){return p.name.indexOf(n)>=0;})) p.cat='lumieres';
     /* le Vidéobooth se range avec les Photobooths */

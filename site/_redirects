@@ -23,10 +23,6 @@ https://www.vespraevent.com/*  https://www.vespraevent.fr/:splat   301!
 http://vespraevent.com/*       https://www.vespraevent.fr/:splat   301!
 http://www.vespraevent.com/*   https://www.vespraevent.fr/:splat   301!
 
-# ── Machine à fumée M-Fog 1500 retirée du catalogue : redirection vers la fumée lourde effet nuage ──
-/produit-fumee-m-fog-1500        /produit-fumee-lourde-nuage  301!
-/produit-fumee-m-fog-1500.html   /produit-fumee-lourde-nuage  301!
-
 # ── 0. API INTERNE (avis produits) ───────────────────────────
 /api/avis/valider   /.netlify/functions/avis/valider   200
 /api/avis/demande   /.netlify/functions/avis/demande   200
