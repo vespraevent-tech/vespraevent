@@ -3687,11 +3687,15 @@ window.VESPRA_MEDIAS = {
         "a": "Cabine téléphonique rouge, décor seul"
       },
       {
-        "s": "cabine-decor-v2-5.webp",
+        "s": "cabine-decor-v4-1.webp",
         "a": "Cabine téléphonique rouge, décor seul"
       },
       {
-        "s": "cabine-decor-v2-4.webp",
+        "s": "cabine-decor-v4-2.webp",
+        "a": "Cabine téléphonique rouge, décor seul"
+      },
+      {
+        "s": "cabine-decor-v4-3.webp",
         "a": "Cabine téléphonique rouge, décor seul"
       }
     ],
