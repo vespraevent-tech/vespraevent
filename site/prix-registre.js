@@ -903,7 +903,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "etincelles-froides-1",
     "n": "Machine à étincelles froides",
     "v": "1 machine",
-    "p": 65,
+    "p": 89,
     "pg": "produit-etincelles-froides.html",
     "vi": 0,
     "ci": "p35",
@@ -913,7 +913,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "etincelles-froides-2",
     "n": "Machine à étincelles froides",
     "v": "2 machines",
-    "p": 100,
+    "p": 175,
     "pg": "produit-etincelles-froides.html",
     "vi": 1,
     "ci": "p35",
@@ -923,7 +923,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "etincelles-froides-opt-1",
     "n": "Machine à étincelles froides",
     "v": "Option : Sachet supplémentaire",
-    "p": 30,
+    "p": 40,
     "pg": "produit-etincelles-froides.html",
     "opt": 1,
     "champ": "optionSachet"
@@ -2801,27 +2801,27 @@ window.VESPRA_PRODUITS = [
     "img": "etincelles-froides-mariage.webp",
     "imgCat": "etincelles-froides-mariage.webp",
     "page": "produit-etincelles-froides.html",
-    "prix": 85,
+    "prix": 89,
     "prixId": null,
     "variantes": [
       {
         "prixId": "etincelles-froides-1",
         "label": "1 machine",
         "labelCat": "1 machine",
-        "prix": 85
+        "prix": 89
       },
       {
         "prixId": "etincelles-froides-2",
         "label": "2 machines",
         "labelCat": "2 machines",
-        "prix": 130
+        "prix": 175
       }
     ],
     "notices": [],
     "options": [
       {
         "nom": "Sachet supplémentaire",
-        "prix": 30,
+        "prix": 40,
         "devis": false,
         "champ": "optionSachet",
         "id": "etincelles-froides-opt-1"
@@ -3755,7 +3755,7 @@ window.VESPRA_MEDIAS = {
     "options": {
       "optionSachet": {
         "nom": "Sachet supplémentaire",
-        "desc": "Un sachet de consommable en plus : environ 4 à 6 minutes d'étincelles supplémentaires."
+        "desc": "Un sachet de consommable en plus : environ 15 minutes d'étincelles supplémentaires."
       }
     },
     "subs": []
@@ -4762,7 +4762,7 @@ window.VESPRA_PRODUITS.push({id:'p50',ref:'p50',nom:'Citroën Traction',cat:'Voi
   if ((a = p('p41'))) a.prix = 120;                                  /* fumée lourde effet nuage */
   if ((a = p('p22'))) { v(a, '6 canons', 229); v(a, '8 canons', 269); v(a, '12 canons', 359); }
   if ((a = p('p46'))) { v(a, 'Premium · cabine blanche', 290); v(a, 'Premium · cabine rouge', 290); }
-  if ((a = p('p35'))) { v(a, '1 machine', 65); v(a, '2 machines', 100); o(a, 'Sachet supplémentaire', 30); }
+  if ((a = p('p35'))) { v(a, '1 machine', 89); v(a, '2 machines', 175); o(a, 'Sachet supplémentaire', 40); }
   ['p12', 'p15'].forEach(function(i){ o(p(i), 'Fumée lourde — effet nuage', 120); });
   function V(pre, n, lab, prix){ return { prixId: pre + '-' + n, label: lab, labelCat: lab, prix: prix }; }
   if ((a = p('p31'))) {                                              /* cabine téléphonique : 6 formules */
