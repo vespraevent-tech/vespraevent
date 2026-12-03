@@ -723,8 +723,22 @@ html body .ft > *{min-width:0}
     var lu=[];try{lu=litJS(t.slice(d+'const PRODUCTS='.length,fin+2))}catch(x){lu=[]}
     PRODUITS.splice(0,PRODUITS.length);lu.forEach(function(p){PRODUITS.push(p)});
     var noms=[],a=t.indexOf('let P=[[');if(a>=0){var b=t.indexOf(']];',a);try{noms=litJS(t.slice(a+6,b+2)).map(function(c){return c[0]})}catch(x){}}
+    /* ordre général « Tout » : même règle que le catalogue (ordre enregistré dans le back-office, sinon Photobooth puis Feux d'artifice de jour, étincelles en 4e) */
+    function ordreGeneral(items){
+      var base={};PRODUITS.forEach(function(p,i){base[p.id]=i});
+      var liste=function(v){if(Array.isArray(v))return v;if(typeof v==='string'&&v.trim()){try{var q=JSON.parse(v);if(Array.isArray(q))return q}catch(e){}return v.split(',').map(function(x){return x.trim()}).filter(Boolean)}return[]};
+      var o=Array.isArray(items)?items.find(function(x){return x&&x.type==='ordre'&&liste(x.ordre).length}):null;
+      var pos={};if(o)liste(o.ordre).forEach(function(id,i){pos[id]=i});
+      var fixe={p3:0,p22:1};
+      if(o){PRODUITS.sort(function(a,b){return (pos[a.id]===undefined?100000+base[a.id]:pos[a.id])-(pos[b.id]===undefined?100000+base[b.id]:pos[b.id])});return}
+      PRODUITS.sort(function(a,b){var fa=fixe[a.id],fb=fixe[b.id];if(fa!==undefined||fb!==undefined){if(fa===undefined)return 1;if(fb===undefined)return -1;return fa-fb}
+        return (pos[a.id]===undefined?100000+base[a.id]:10+pos[a.id])-(pos[b.id]===undefined?100000+base[b.id]:10+pos[b.id])});
+      var k=PRODUITS.findIndex(function(x){return x&&x.id==='p35'});if(k>=0){var e=PRODUITS.splice(k,1)[0];PRODUITS.splice(Math.min(3,PRODUITS.length),0,e)}
+    }
+    var titresLus=fetch('/vm-popup.js',{credentials:'omit'}).then(function(r){return r.text()}).then(function(s){var m=/VESPRA_TITRES\|\|\{([^}]*)\}/.exec(s);if(m){try{window.VESPRA_TITRES=Object.assign(JSON.parse('{'+m[1]+'}'),window.VESPRA_TITRES||{})}catch(e){}}}).catch(function(){});
     function synchro(){
-      return Promise.resolve(typeof window.VESPRA_DONNEES==='function'?window.VESPRA_DONNEES():null).catch(function(){return null}).then(function(dd){
+      return Promise.all([Promise.resolve(typeof window.VESPRA_DONNEES==='function'?window.VESPRA_DONNEES():null).catch(function(){return null}),Promise.resolve(typeof window.VESPRA_DONNEES==='function'?window.VESPRA_DONNEES('produits'):null).catch(function(){return null}),titresLus]).then(function(r){var dd=r[0];
+        try{ordreGeneral(r[1])}catch(e){}
         try{reglages(dd||{},noms)}catch(e){}
         try{if(window.VESPRA_APPLIQUER_CATALOGUE)window.VESPRA_APPLIQUER_CATALOGUE()}catch(e){}
         /* le back-office peut avoir changé le classement après le rechargement des prix */
