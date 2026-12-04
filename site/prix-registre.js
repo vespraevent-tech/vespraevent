@@ -903,7 +903,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "etincelles-froides-1",
     "n": "Machine à étincelles froides",
     "v": "1 machine",
-    "p": 89,
+    "p": 60,
     "pg": "produit-etincelles-froides.html",
     "vi": 0,
     "ci": "p35",
@@ -913,7 +913,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "etincelles-froides-2",
     "n": "Machine à étincelles froides",
     "v": "2 machines",
-    "p": 175,
+    "p": 100,
     "pg": "produit-etincelles-froides.html",
     "vi": 1,
     "ci": "p35",
@@ -922,8 +922,8 @@ window.VESPRA_PRIX_REGISTRE = [
   {
     "i": "etincelles-froides-opt-1",
     "n": "Machine à étincelles froides",
-    "v": "Option : Sachet supplémentaire",
-    "p": 40,
+    "v": "Option : Poudre (par 100 g)",
+    "p": 30,
     "pg": "produit-etincelles-froides.html",
     "opt": 1,
     "champ": "optionSachet"
@@ -2801,27 +2801,27 @@ window.VESPRA_PRODUITS = [
     "img": "etincelles-froides-mariage.webp",
     "imgCat": "etincelles-froides-mariage.webp",
     "page": "produit-etincelles-froides.html",
-    "prix": 89,
+    "prix": 60,
     "prixId": null,
     "variantes": [
       {
         "prixId": "etincelles-froides-1",
         "label": "1 machine",
         "labelCat": "1 machine",
-        "prix": 89
+        "prix": 60
       },
       {
         "prixId": "etincelles-froides-2",
         "label": "2 machines",
         "labelCat": "2 machines",
-        "prix": 175
+        "prix": 100
       }
     ],
     "notices": [],
     "options": [
       {
-        "nom": "Sachet supplémentaire",
-        "prix": 40,
+        "nom": "Poudre (par 100 g)",
+        "prix": 30,
         "devis": false,
         "champ": "optionSachet",
         "id": "etincelles-froides-opt-1"
@@ -3757,13 +3757,13 @@ window.VESPRA_MEDIAS = {
       },
       {
         "s": "etincelles-froides-lot.webp",
-        "a": "Lot de deux machines avec sachet et flight case"
+        "a": "Lot de deux machines avec flight case"
       }
     ],
     "options": {
       "optionSachet": {
-        "nom": "Sachet supplémentaire",
-        "desc": "Un sachet de consommable en plus : environ 15 minutes d'étincelles supplémentaires."
+        "nom": "Poudre (par 100 g)",
+        "desc": "Poudre non fournie : 30 € les 100 g, environ 5 à 7 minutes d'étincelles."
       }
     },
     "subs": []
@@ -4770,7 +4770,7 @@ window.VESPRA_PRODUITS.push({id:'p50',ref:'p50',nom:'Citroën Traction',cat:'Voi
   if ((a = p('p41'))) a.prix = 120;                                  /* fumée lourde effet nuage */
   if ((a = p('p22'))) { v(a, '6 canons', 229); v(a, '8 canons', 269); v(a, '12 canons', 359); }
   if ((a = p('p46'))) { v(a, 'Premium · cabine blanche', 290); v(a, 'Premium · cabine rouge', 290); }
-  if ((a = p('p35'))) { v(a, '1 machine', 89); v(a, '2 machines', 175); o(a, 'Sachet supplémentaire', 40); }
+  if ((a = p('p35'))) { v(a, '1 machine', 60); v(a, '2 machines', 100); o(a, 'Poudre (par 100 g)', 30); }
   ['p12', 'p15'].forEach(function(i){ o(p(i), 'Fumée lourde — effet nuage', 120); });
   function V(pre, n, lab, prix){ return { prixId: pre + '-' + n, label: lab, labelCat: lab, prix: prix }; }
   if ((a = p('p31'))) {                                              /* cabine téléphonique : 6 formules */
