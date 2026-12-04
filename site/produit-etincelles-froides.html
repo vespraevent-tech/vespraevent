@@ -644,20 +644,31 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
         </button>
       </div>
 
-      <div class="prod-option-install" style="margin:18px 0;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
+      <button type="button" id="btnVersPoudre" class="btn-add-cart" style="margin:18px 0 0" onclick="afficherPoudre()">Continuer →</button>
+
+      <div class="prod-option-install" id="poudreSection" style="display:none;margin:18px 0;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
   <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1);margin-bottom:10px">Poudre à étincelles (non fournie)</div>
-  <div id="poudreBloc" style="display:flex;align-items:center;gap:14px;padding:12px 14px;border:2px solid var(--g3);border-radius:var(--r);font-size:14px;transition:border-color .18s">
-    <span style="flex:1;min-width:0"><strong>39&nbsp;€ le sachet de 200&nbsp;g</strong><br><span style="color:var(--g2);font-size:12px">Un sachet de 200&nbsp;g, c'est environ 10 à 15 minutes d'effet, à répartir entre vos machines. Choisissez le nombre de sachets selon la durée de votre show.</span></span>
-    <span style="display:flex;align-items:center;gap:10px;flex-shrink:0">
-      <button type="button" aria-label="Retirer un sachet" onclick="poudreQte(-1)" style="width:34px;height:34px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:18px;line-height:1;cursor:pointer">&minus;</button>
-      <span id="poudreVal" style="min-width:74px;text-align:center;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums">0 sachet</span>
-      <button type="button" aria-label="Ajouter un sachet" onclick="poudreQte(1)" style="width:34px;height:34px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:18px;line-height:1;cursor:pointer">+</button>
-    </span>
+  <div id="poudreBloc" class="poudre-row">
+    <div class="poudre-txt"><strong>39&nbsp;€ le sachet de 200&nbsp;g</strong><br><span style="color:var(--g2);font-size:12px">Un sachet de 200&nbsp;g, c'est environ 10 à 15 minutes d'effet, à répartir entre vos machines. Choisissez le nombre de sachets selon la durée de votre show.</span></div>
+    <div class="poudre-stepper">
+      <button type="button" aria-label="Retirer un sachet" onclick="poudreQte(-1)" style="width:38px;height:38px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:19px;line-height:1;cursor:pointer;flex-shrink:0">&minus;</button>
+      <span id="poudreVal" style="min-width:84px;text-align:center;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums">0 sachet</span>
+      <button type="button" aria-label="Ajouter un sachet" onclick="poudreQte(1)" style="width:38px;height:38px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:19px;line-height:1;cursor:pointer;flex-shrink:0">+</button>
+    </div>
   </div>
 </div>
-<div class="prod-ctas">
+<div class="prod-ctas" id="poudreCtas" style="display:none">
         <button class="btn-add-cart" id="addToCartBtn" data-product-id="p35" onclick="addToCartProduct()">Ajouter au devis</button>
       </div>
+      <style>
+      .poudre-row{display:flex;align-items:center;gap:14px;padding:14px;border:2px solid var(--g3);border-radius:var(--r);font-size:14px;transition:border-color .18s;flex-wrap:wrap}
+      .poudre-txt{flex:1 1 200px;min-width:0}
+      .poudre-stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;margin-left:auto}
+      @media(max-width:480px){
+        .poudre-row{flex-direction:column;align-items:stretch;text-align:center}
+        .poudre-stepper{margin:4px auto 0}
+      }
+      </style>
       <p class="prod-short-desc">Des <strong>jets d'étincelles froides spectaculaires</strong>, réglables <strong>jusqu'à 5 mètres de hauteur</strong>. Idéal pour une entrée des mariés, une ouverture de bal, un gâteau ou une soirée dansante. Sans fumée, sans odeur, sans étincelle brûlante.</p>
 
       
@@ -1006,6 +1017,15 @@ window.poudreQte = function(d){
   var v = document.getElementById('poudreVal'); if (v) v.textContent = _poudreQte + (_poudreQte>1?' sachets':' sachet');
   var bl = document.getElementById('poudreBloc'); if (bl) bl.style.borderColor = _poudreQte > 0 ? 'var(--navy)' : 'var(--g3)';
   majOptions();
+};
+window.afficherPoudre = function(){
+  var sec = document.getElementById('poudreSection');
+  var btn = document.getElementById('btnVersPoudre');
+  var ctas = document.getElementById('poudreCtas');
+  if (sec) sec.style.display = 'block';
+  if (ctas) ctas.style.display = '';
+  if (btn) btn.style.display = 'none';
+  if (sec) sec.scrollIntoView({behavior:'smooth', block:'center'});
 };
 function prixOpt(champ, defaut){ return (window.VESPRA_OPT ? window.VESPRA_OPT(champ, defaut) : defaut); }
 function optionsLO(){
