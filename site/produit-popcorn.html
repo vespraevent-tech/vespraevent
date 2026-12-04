@@ -729,9 +729,8 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
     <span><strong>Maïs à éclater</strong><br><span style="color:var(--g2);font-size:12px">Environ 40 personnes. Pour plus d'invités, ajoutez plusieurs fois l'option.</span></span>
     <span style="font-weight:700;color:var(--navy);margin-left:auto;flex-shrink:0;white-space:nowrap">+&nbsp;10&nbsp;€</span>
   </label>
-  <label class="prod-option-check" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:2px solid var(--g3);border-radius:var(--r);cursor:pointer;font-size:14px;transition:border-color .18s;margin-top:8px" onmouseover="this.style.borderColor='var(--navy)'" onmouseout="updateOptionBorder(this)">
-    <input type="checkbox" id="optionPots" style="width:18px;height:18px;accent-color:var(--navy);flex-shrink:0" onchange="updateInstallOption()">
-    <img src="popcorn-situation-t.webp" alt="Pots à popcorn rouge et blanc" width="56" height="56" loading="lazy" style="flex:none;width:56px;height:56px;object-fit:cover;border-radius:10px">
+  <label class="prod-option-check" style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:2px solid var(--g3);border-radius:var(--r);cursor:pointer;font-size:14px;transition:border-color .18s;margin-top:8px" onmouseover="this.style.borderColor='var(--navy)'" onmouseout="updateOptionBorder(this)">
+    <input type="checkbox" id="optionPots" style="width:18px;height:18px;margin-top:2px;accent-color:var(--navy);flex-shrink:0" onchange="updateInstallOption()">
     <span><strong>Pots à popcorn</strong><br><span style="color:var(--g2);font-size:12px">Design standard (rayé rouge et blanc) ou design personnalisable : logo, motif, design intégral. Quantité au choix.</span></span>
     <span style="font-weight:700;color:var(--navy);margin-left:auto;flex-shrink:0;white-space:nowrap">Sur&nbsp;devis</span>
   </label>
@@ -1270,7 +1269,13 @@ function updateInstallOption(){
   const cb=document.getElementById('optionMais');
   _maisOpt=!!(cb&&cb.checked);
   if(cb)updateOptionBorder(cb.closest('label'));
-  const cp=document.getElementById('optionPots');_potsOpt=!!(cp&&cp.checked);if(cp)updateOptionBorder(cp.closest('label'));
+  const cp=document.getElementById('optionPots');const _potsAvant=_potsOpt;_potsOpt=!!(cp&&cp.checked);if(cp)updateOptionBorder(cp.closest('label'));
+  /* cocher les pots affiche la photo des pots ; décocher revient à la machine (si la photo des pots est encore à l'écran) */
+  if(_potsOpt!==_potsAvant){
+    const _ip=PG_IMGS.findIndex(x=>x.s==='popcorn-situation.webp');
+    if(_potsOpt){if(_ip>=0)pgShow(_ip)}
+    else if(_ip>=0&&_pgI===_ip)pgShow(0);
+  }
   document.getElementById('prodPriceDisplay').innerHTML=(_selectedVariant.price+(_maisOpt?(window.VESPRA_OPT?window.VESPRA_OPT('optionMais',10):10)*(window._maisQte||1):0))+' € <small>/ événement</small>';
 }
 function selectVariant(btn,label,price){
