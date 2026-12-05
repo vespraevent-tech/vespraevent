@@ -632,7 +632,8 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
       <div class="prod-price-main" id="prodPriceDisplay">59 € <small>/ événement</small></div><div class="prod-duree" style="font-size:12px;color:var(--g2);margin-top:4px">Retrait possible le vendredi, retour le lundi.</div>
       <p class="prod-price-note" id="notePrixSachet">Poudre non fournie : à ajouter ci-dessous selon la durée de votre show.</p>
 
-<div class="prod-variants">
+<div id="etapeMachine">
+      <div class="prod-variants">
         <div class="prod-variants-label">Une ou deux machines</div>
         <button class="prod-vbtn active" onclick="selectVariant(this,'1 machine',59,'etincelles-froides.webp')" data-price="59">
           <span class="prod-vbtn-name">1 machine</span>
@@ -645,8 +646,12 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
       </div>
 
       <button type="button" id="btnVersPoudre" class="btn-add-cart" style="margin:18px 0 0" onclick="afficherPoudre()">Continuer →</button>
+      </div>
 
-      <div class="prod-option-install" id="poudreSection" style="display:none;margin:18px 0;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
+      <div id="etapePoudre" style="display:none">
+      <button type="button" onclick="retourMachine()" style="background:none;border:none;color:var(--navy);font-weight:700;font-size:13px;padding:0 0 14px;cursor:pointer;display:flex;align-items:center;gap:6px">&larr; <span id="recapMachine">1 machine</span>, modifier</button>
+
+      <div class="prod-option-install" id="poudreSection" style="margin:0 0 18px;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
   <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1);margin-bottom:10px">Poudre à étincelles (non fournie)</div>
   <div id="poudreBloc" class="poudre-row">
     <div class="poudre-txt"><strong>39&nbsp;€ le sachet de 200&nbsp;g</strong><br><span style="color:var(--g2);font-size:12px">Un sachet de 200&nbsp;g, c'est environ 10 à 15 minutes d'effet, à répartir entre vos machines. Choisissez le nombre de sachets selon la durée de votre show.</span></div>
@@ -657,8 +662,9 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
     </div>
   </div>
 </div>
-<div class="prod-ctas" id="poudreCtas" style="display:none">
+<div class="prod-ctas">
         <button class="btn-add-cart" id="addToCartBtn" data-product-id="p35" onclick="addToCartProduct()">Ajouter au devis</button>
+      </div>
       </div>
       <style>
       .poudre-row{display:flex;align-items:center;gap:14px;padding:14px;border:2px solid var(--g3);border-radius:var(--r);font-size:14px;transition:border-color .18s;flex-wrap:wrap}
@@ -1020,13 +1026,20 @@ window.poudreQte = function(d){
   majOptions();
 };
 window.afficherPoudre = function(){
-  var sec = document.getElementById('poudreSection');
-  var btn = document.getElementById('btnVersPoudre');
-  var ctas = document.getElementById('poudreCtas');
-  if (sec) sec.style.display = 'block';
-  if (ctas) ctas.style.display = '';
-  if (btn) btn.style.display = 'none';
-  if (sec) sec.scrollIntoView({behavior:'smooth', block:'center'});
+  var e1 = document.getElementById('etapeMachine');
+  var e2 = document.getElementById('etapePoudre');
+  var recap = document.getElementById('recapMachine');
+  if (recap) recap.textContent = _selectedVariant.label;
+  if (e1) e1.style.display = 'none';
+  if (e2) e2.style.display = 'block';
+  (e2 || document.body).scrollIntoView({behavior:'smooth', block:'start'});
+};
+window.retourMachine = function(){
+  var e1 = document.getElementById('etapeMachine');
+  var e2 = document.getElementById('etapePoudre');
+  if (e2) e2.style.display = 'none';
+  if (e1) e1.style.display = 'block';
+  (e1 || document.body).scrollIntoView({behavior:'smooth', block:'start'});
 };
 function prixOpt(champ, defaut){ return (window.VESPRA_OPT ? window.VESPRA_OPT(champ, defaut) : defaut); }
 function optionsLO(){
