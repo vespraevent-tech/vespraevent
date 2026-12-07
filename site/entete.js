@@ -747,7 +747,7 @@
     '.vm-lien{color:inherit;text-decoration:none}.vm-lien:hover h3,.vm-lien:hover #vmName{text-decoration:underline;text-underline-offset:3px}' +
     '.vm-cls{position:absolute!important;top:-6px;right:-6px;width:28px!important;height:28px!important;background:transparent!important;border:0!important;opacity:.55}.vm-cls:hover{opacity:1}' +
     '.vm-cls::before,.vm-cls::after{width:14px!important}' +
-    '#vmLink{display:none!important}#vmOv #vmSelect{display:none!important}' +
+    '#vmLink{display:none!important}' +
     '#vmVariants label{font-size:11px!important;letter-spacing:.08em!important;color:#5b6170!important}' +
     '.vm-choix{display:grid;gap:8px}' +
     '.vm-choix button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:13px 16px;border:1.5px solid #e3e5ea;border-radius:12px;background:#fff;font:500 14px Inter,system-ui,sans-serif;color:#1b1f27;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}' +
@@ -764,8 +764,9 @@
       if (!el || el.parentNode.classList.contains('vm-lien')) return;
       var a = document.createElement('a'); a.className = 'vm-lien'; el.parentNode.insertBefore(a, el); a.appendChild(el);
     });
+    /* une seule liste de formules : la liste déroulante (les cartes en double sont supprimées) */
     var sel = ov.querySelector('#vmSelect');
-    if (sel) {
+    if (sel && false) {
       var z = document.createElement('div'); z.className = 'vm-choix'; sel.parentNode.insertBefore(z, sel); sel.style.display = 'none';
       var dessiner = function () {
         z.innerHTML = '';
