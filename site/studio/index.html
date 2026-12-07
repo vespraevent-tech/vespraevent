@@ -4206,7 +4206,7 @@ async function loadDemandes(silencieux){
         /* le chiffrage de la réservation : modifiable depuis la fiche */
         livraisonPrix: (r.livraisonPrice === undefined || r.livraisonPrice === null || r.livraisonPrice === '') ? null : Number(r.livraisonPrice) || 0,
         montagePrix: (r.montage === undefined || r.montage === null || r.montage === '') ? null : Number(r.montage) || 0,
-        livraisonRetour: r.livraisonRetour === undefined ? true : !!r.livraisonRetour
+        livraisonRetour: r.livraisonRetour === undefined ? retourParDefaut(null, r) : !!r.livraisonRetour
       }));
 
     cache.demandes = base.concat(planningSeules);
@@ -5430,7 +5430,7 @@ function lignesChiffrageLecture(d, r){
     livre = livraisonOui(r.livraison);
     liv = (livre || Number(r.livraisonPrice) > 0) ? (Number(r.livraisonPrice) || 0) : null;
     mon = Number(r.montage) > 0 ? Number(r.montage) : null;
-    retour = r.livraisonRetour !== false;
+    retour = r.livraisonRetour === undefined || r.livraisonRetour === null ? retourParDefaut(null, r) : r.livraisonRetour !== false;
   }else{
     livre = livraisonOui(d.livraison);
     liv = (d.livraisonPrix === null || d.livraisonPrix === undefined || d.livraisonPrix === '') ? null : (Number(d.livraisonPrix) || 0);
@@ -5652,7 +5652,7 @@ function modifierDemande(id){
   const iniMontPrix = resa
     ? (Number(resa.montage) > 0 ? Number(resa.montage) : (d.montagePrix === null || d.montagePrix === undefined || d.montagePrix === '' ? null : 0))
     : ((d.montagePrix === null || d.montagePrix === undefined || d.montagePrix === '') ? null : (Number(d.montagePrix) || 0));
-  const iniRetour = resa ? (resa.livraisonRetour !== false) : (d.livraisonRetour !== false);
+  const iniRetour = resa ? (resa.livraisonRetour === undefined || resa.livraisonRetour === null ? retourParDefaut(null, resa) : resa.livraisonRetour !== false) : (d.livraisonRetour === undefined || d.livraisonRetour === null ? retourParDefaut(d) : d.livraisonRetour !== false);
   /* un client déjà connu (compte créé par une demande précédente) est reconnu : ses numéros se remplissent tout seuls */
   const fp = ficheClientPro(d.nom, d.telephone) || {};
   const pro0 = proInfosDe(Object.assign({}, resa || {}, d));
@@ -5919,6 +5919,13 @@ function feuxSuppDefaut(){
 }
 function feuxSupp(l){ return (l && l.suppPremium != null) ? Number(l.suppPremium) : feuxSuppDefaut(); }
 const FEUX_PREMIUM_GEN = /couleurs?\s+premium/i;
+/* « Livraison et reprise » : la reprise n'est cochée d'office que pour les feux d'artifice (lancement par nos soins = reprise directe) */
+function retourParDefaut(d, r){
+  try{
+    const noms = r ? (r.products || []).map(p => p && (p.name || p.short)) : materielListe(d).map(i => i.nom);
+    return noms.some(n => RE_FEUX.test(String(n || '')));
+  }catch(e){ return false; }
+}
 function estFeux(l){ return RE_FEUX.test(String(l.produit||'')); }
 function feuxNb(l){ const m = /(\d+)\s*canons?/i.exec(String(l.formule||'')); return m ? Number(m[1]) : 0; }
 function feuxCompte(l){ return Object.keys(l.couleurs||{}).reduce((t,k) => t + (l.couleurs[k]||0), 0); }
