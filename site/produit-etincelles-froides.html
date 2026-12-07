@@ -653,7 +653,7 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
 
       <div class="prod-option-install" id="poudreSection" style="margin:0 0 18px;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
   <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1);margin-bottom:10px">Poudre à étincelles (non fournie)</div>
-  <p style="font-size:12px;color:var(--g2);margin:0 0 12px">39&nbsp;€ le sachet de 200&nbsp;g. La durée dépend du nombre de machines utilisées en même temps<span id="poudreDureeQui"></span>.</p>
+  <p style="font-size:12px;color:var(--g2);margin:0 0 12px">39&nbsp;€ le sachet de 200&nbsp;g, soit <strong>10 à 15 minutes d'effet</strong>.<span id="poudreDureeQui"></span></p>
   <div class="poudre-cards" id="poudreCards"></div>
   <button type="button" class="poudre-custom" id="poudreCustomBtn" onclick="poudreCustom()">Personnalisé — autre quantité</button>
   <div class="poudre-stepper-row" id="poudreStepperRow" style="display:none">
@@ -795,7 +795,7 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">Combien de sachets faut-il prévoir ?<span class="faq-icon">+</span></button>
-        <div class="faq-a"><div class="faq-a-inner">Un sachet de 200 g donne environ 10 à 15 minutes de show en intérieur (jets de 2 à 3 m) et 6 à 8 minutes à pleine hauteur (5 m), selon la fréquence d'utilisation. Vous pouvez répartir ce sachet entre vos deux machines. Comme vous gérez le débit à la télécommande, vous ne déclenchez que sur les temps forts (ouverture de bal, gâteau, entrée des mariés) : un ou deux sachets suffisent souvent pour une soirée.</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Sur une seule machine, un sachet de 200 g donne environ 10 à 15 minutes de show en intérieur (jets de 2 à 3 m) et 6 à 8 minutes à pleine hauteur (5 m), selon la fréquence d'utilisation. Si vous allumez vos deux machines en même temps, la poudre se vide deux fois plus vite : divisez ces durées par deux pour ce même sachet réparti sur les deux. Comme vous gérez le débit à la télécommande, vous ne déclenchez que sur les temps forts (ouverture de bal, gâteau, entrée des mariés) : un ou deux sachets suffisent souvent pour une soirée.</div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">Comment déclenche-t-on les machines ?<span class="faq-icon">+</span></button>
@@ -1055,7 +1055,7 @@ function renderPoudreCards(){
   var stepRow = document.getElementById('poudreStepperRow');
   if (stepRow) stepRow.style.display = _poudreCustom ? 'flex' : 'none';
   var v = document.getElementById('poudreVal'); if (v) v.textContent = _poudreQte + (_poudreQte > 1 ? ' sachets' : ' sachet');
-  var qui = document.getElementById('poudreDureeQui'); if (qui) qui.textContent = poudreDeuxMachines() ? ' (réparties sur vos 2 machines en même temps)' : '';
+  var qui = document.getElementById('poudreDureeQui'); if (qui) qui.textContent = poudreDeuxMachines() ? ' Avec vos 2 machines allumées en même temps, la poudre se vide deux fois plus vite : la durée est divisée par deux.' : '';
 }
 window.poudreCustom = function(){
   _poudreCustom = true;
