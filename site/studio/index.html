@@ -6645,7 +6645,7 @@ function resumePanier(d){
       if(!a) return;
       const nom = a.produit || a.name || '';
       if(!nom) return;
-      const detail = [a.formule, a.options].filter(Boolean).join(', ');
+      const detail = [a.formule, a.options].filter(Boolean).filter(sansParasite).join(', ');
       const prix = a.prix || (a.price ? a.price + ' €' : '');
       /* le nom actuel du produit, même si la demande date d'avant un renommage */
       bouts.push(nomActuel(nom) + (detail ? ' — ' + detail : '') + (prix ? ' (' + prix + ')' : ''));
@@ -7026,7 +7026,9 @@ function materielListe(d){
   };
   lire(d.panier);
   lire(d.categories);
-  return items;
+  /* filet de sécurité : jamais de texte parasite dans le matériel, quel que soit le chemin */
+  items.forEach(it => { it.options = (it.options || []).filter(sansParasite); if(!sansParasite(it.formule)) it.formule = ''; });
+  return items.filter(it => sansParasite(it.nom));
 }
 
 /* même présentation pour une réservation du planning */
