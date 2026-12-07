@@ -203,6 +203,9 @@
     if (f.photos) {
       try {
         var ph = JSON.parse(f.photos);
+        /* photos renommées : une galerie enregistrée avec l'ancien nom de fichier pointe vers la nouvelle photo */
+        var RENOMMEES = {'etincelles-froides.webp':'evo-spark-600-machine.webp','etincelles-froides-lot.webp':'evo-spark-600-lot.webp','etincelles-froides-t.webp':'evo-spark-600-machine-t.webp','etincelles-froides-lot-t.webp':'evo-spark-600-lot-t.webp'};
+        if (Array.isArray(ph)) ph = ph.map(function (x) { if (x && RENOMMEES[x.s]) { x = Object.assign({}, x, {s: RENOMMEES[x.s]}); if (/machine à étincelles froides professionnelle/i.test(x.a || '')) x.a = 'Machines à étincelles froides Evo Spark 600 et leur flight case'; if (/lot de deux machines/i.test(x.a || '')) x.a = 'Deux machines Evo Spark 600 dans leur flight case ouvert'; } return x; });
         if (Array.isArray(ph) && ph.length && typeof PG_IMGS !== 'undefined' && Array.isArray(PG_IMGS)) {
           /* les boutons de variante de la page (taille, formule…) affichent leur
              photo d'origine : avec une galerie modifiée dans le back-office, ils
