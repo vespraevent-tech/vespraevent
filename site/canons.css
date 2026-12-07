@@ -49,15 +49,15 @@
 .cn-etape.on{color:var(--navy,#2B4A6B)}
 .cn-trait{flex:1; height:1px; background:var(--g4,#F0F2F5)}
 
-/* ——— le glissement entre les deux vues ——— */
+/* ——— le glissement entre les trois vues ——— */
 .cn-fenetre{overflow:hidden}
 .cn-piste{
-  display:flex; align-items:flex-start; width:200%;
+  display:flex; align-items:flex-start; width:300%;
   transition:transform .32s cubic-bezier(.4,0,.2,1);
 }
 /* la vue masquée se replie : la hauteur du bloc suit l'étape affichée */
 .cn-vue{
-  width:50%; flex:0 0 50%; padding:1px 2px;
+  width:33.3334%; flex:0 0 33.3334%; padding:1px 2px;
   max-height:1200px; opacity:1;
   transition:opacity .25s, max-height .32s cubic-bezier(.4,0,.2,1);
 }
@@ -103,6 +103,21 @@
   letter-spacing:.05em; text-transform:uppercase; color:var(--g2,#7B8493);
 }
 .cn-c-prem .cn-c-nom em{color:var(--gold-d,#B45309)}
+
+/* ——— le mode de tir ——— */
+.cn-tirs{display:flex; flex-direction:column; gap:10px}
+.cn-tir{
+  display:flex; flex-direction:column; align-items:flex-start; gap:3px;
+  padding:14px 15px; text-align:left; cursor:pointer;
+  border:2px solid var(--g4,#F0F2F5); border-radius:var(--r,14px);
+  background:var(--white,#fff); font:inherit;
+  transition:border-color .18s, background .18s;
+}
+.cn-tir:hover{border-color:var(--g3,#C8CDD8)}
+.cn-tir.on{border-color:var(--navy,#2B4A6B); background:var(--g4,#F0F2F5)}
+.cn-tir-nom{font-size:14px; font-weight:700; color:var(--black,#0C0F14)}
+.cn-tir-mot{font-size:11.5px; color:var(--g2,#7B8493); line-height:1.5}
+.cn-tir-prix{font-size:13px; font-weight:700; color:var(--navy,#2B4A6B); margin-top:4px}
 
 .cn-cpt{display:flex; align-items:center; gap:2px; flex-shrink:0}
 .cn-cpt button{

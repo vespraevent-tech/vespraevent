@@ -348,7 +348,8 @@
     var montantAcompte = avecAcompte ? Math.round(totalDe(r) * pct0) / 100 : 0;
     if (depuisDemande) montantAcompte = 0;
 
-    var retourCoche = (r && r.livraisonRetour != null) ? r.livraisonRetour === true : false;
+    /* comprise par défaut (comme partout ailleurs dans le BO) : seul un « non » explicite la décoche */
+    var retourCoche = !(r && r.livraisonRetour === false);
     var lignes = depuisDemande ? lignesDeDemande(r) : [];
     var total = depuisDemande
       ? lignes.reduce(function (t, l) { return t + l.montantTTC; }, 0)

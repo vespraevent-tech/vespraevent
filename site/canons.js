@@ -26,8 +26,15 @@
     { nb: 4,  prix: 179, mot: '4 tirs — effet dispersé' },
     { nb: 6,  prix: 229, mot: '6 tirs — plus fourni' },
     { nb: 8,  prix: 269, mot: '8 tirs — dense' },
-    { nb: 12, prix: 359, mot: '12 tirs — effet maximal' },
+    { nb: 12, prix: 359, mot: '12 tirs — effet maximal · buzzer inclus' },
   ];
+
+  /* ——— mode de tir ——— : standard (télécommande, gratuit) ou buzzer (les mariés déclenchent eux-mêmes) */
+  function supplementBuzzer(nb) {
+    if (nb === 4) return 20;
+    if (nb === 6 || nb === 8) return 15;
+    return 0;   /* 12 canons : le buzzer est offert */
+  }
 
   /* ——— les couleurs ——— */
   var SUPPLEMENT_PREMIUM = 5;           /* € par canon premium */
@@ -71,9 +78,9 @@
     return n;
   }
   function supplement(choix) { return canonsPremium(choix) * SUPPLEMENT_PREMIUM; }
-  function total(nb, choix) {
+  function total(nb, choix, tir) {
     var f = formulePour(nb);
-    return (f ? f.prix : 0) + supplement(choix || {});
+    return (f ? f.prix : 0) + supplement(choix || {}) + (tir === 'buzzer' ? supplementBuzzer(nb) : 0);
   }
   function comptees(choix) {
     var n = 0;
@@ -105,12 +112,33 @@
          affiche la formule d'un côté et les couleurs de l'autre */
       formule: nb + ' canons',
       detail: bouts.join(', '),
+      /* les couleurs restent reconnues comme telles : affichageMateriel() les
+         replace en gris sous le titre, à côté du nombre de canons, au lieu
+         d'une ligne séparée à 0 € sur le devis */
+      options: bouts.slice(),
       price: total(nb, choix),
       img: IMAGE,
     };
   }
 
-  /* ───────────── une instance du choix en deux temps ───────────── */
+  /* applique le mode de tir choisi à l'article déjà construit (prix, libellé, détail) */
+  function appliquerTir(item, nb, tir) {
+    if (tir === 'buzzer') {
+      var sup = supplementBuzzer(nb);
+      var mention = 'Déclenchement par buzzer' + (sup > 0 ? ' (+' + sup + ' €)' : ' — offert avec ce pack');
+      item.label += ' · ' + mention;
+      item.detail = (item.detail ? item.detail + ' · ' : '') + mention;
+      item.options = (item.options || []).concat([mention]);
+      item.price += sup;
+    } else {
+      item.label += ' · Tir standard avec télécommande';
+      item.detail = (item.detail ? item.detail + ' · ' : '') + 'Tir standard avec télécommande';
+      item.options = (item.options || []).concat(['Tir standard avec télécommande']);
+    }
+    return item;
+  }
+
+  /* ───────────── une instance du choix en trois temps ───────────── */
 
   function corps(enFenetre) {
     return (enFenetre
@@ -119,7 +147,8 @@
           '<h2 class="cn-titre">Feux d\'artifice de jour</h2>'
         : '') +
       '<div class="cn-etapes"><span class="cn-etape" data-e="1">1. La formule</span>' +
-      '<span class="cn-trait"></span><span class="cn-etape" data-e="2">2. Les couleurs</span></div>' +
+      '<span class="cn-trait"></span><span class="cn-etape" data-e="2">2. Les couleurs</span>' +
+      '<span class="cn-trait"></span><span class="cn-etape" data-e="3">3. Le tir</span></div>' +
       '<div class="cn-fenetre"><div class="cn-piste">' +
         '<section class="cn-vue" data-e="1">' +
           '<p class="cn-sub">Un canon = un tir. Vous choisissez la couleur de chacun.</p>' +
@@ -139,6 +168,20 @@
           '<em>Nous déclenchons les canons au moment voulu et reprenons le matériel. À ajouter à la livraison et installation.</em></span>' +
           '<span class="cn-devis">Sur devis</span></label>' +
         '</section>' +
+        '<section class="cn-vue" data-e="3">' +
+          '<p class="cn-sub">Qui déclenche le tir ?</p>' +
+          '<div class="cn-tirs">' +
+            '<button type="button" class="cn-tir" data-tir="standard">' +
+              '<span class="cn-tir-nom">Tir standard avec télécommande</span>' +
+              '<span class="cn-tir-mot">Vous, votre photographe, ou nous — télécommande filaire au moment voulu</span>' +
+              '<span class="cn-tir-prix">Inclus</span></button>' +
+            '<button type="button" class="cn-tir" data-tir="buzzer">' +
+              '<span class="cn-tir-nom">Système de tir par buzzer</span>' +
+              '<span class="cn-tir-mot">Les mariés (ou les futurs parents) déclenchent eux-mêmes en appuyant sur le buzzer</span>' +
+              '<span class="cn-tir-prix"></span></button>' +
+          '</div>' +
+          '<p class="cn-note">Le déclenchement par buzzer est offert avec la formule 12 canons.</p>' +
+        '</section>' +
       '</div></div>' +
       '<div class="cn-bilan"><span class="cn-bilan-t">Votre effet</span><strong class="cn-bilan-p">—</strong></div>' +
       '<div class="cn-actions">' +
@@ -152,7 +195,7 @@
     opts = opts || {};
     hote.innerHTML = corps(!!opts.enFenetre);
 
-    var etat = { nb: 0, choix: {}, etape: 1 };
+    var etat = { nb: 0, choix: {}, etape: 1, tir: null };
     var q = function (s) { return hote.querySelector(s); };
 
     /* les formules */
@@ -207,14 +250,23 @@
     var lanc = q('.cn-lanc');
     if (lanc) lanc.addEventListener('click', function () { rendre(); });
 
-    q('.cn-suivant').addEventListener('click', function () {
-      if (etat.nb) { etat.etape = 2; rendre(); }
-      else signaler(q('.cn-formules'));
+    hote.querySelectorAll('.cn-tir').forEach(function (b) {
+      b.addEventListener('click', function () { etat.tir = b.dataset.tir; rendre(); });
     });
-    q('.cn-retour').addEventListener('click', function () { etat.etape = 1; rendre(); });
+
+    q('.cn-suivant').addEventListener('click', function () {
+      if (etat.etape === 1) {
+        if (etat.nb) { etat.etape = 2; rendre(); } else signaler(q('.cn-formules'));
+      } else if (etat.etape === 2) {
+        if (etat.nb && comptees(etat.choix) === etat.nb) { etat.etape = 3; rendre(); } else signaler(q('.cn-couleurs'));
+      }
+    });
+    q('.cn-retour').addEventListener('click', function () { etat.etape = Math.max(1, etat.etape - 1); rendre(); });
     q('.cn-ajouter').addEventListener('click', function () {
-      if (!etat.nb || comptees(etat.choix) !== etat.nb) { signaler(q(etat.nb ? '.cn-couleurs' : '.cn-formules')); return; }
+      if (!etat.nb || comptees(etat.choix) !== etat.nb) { etat.etape = etat.nb ? 2 : 1; rendre(); signaler(q(etat.nb ? '.cn-couleurs' : '.cn-formules')); return; }
+      if (!etat.tir) { signaler(q('.cn-tirs')); return; }
       var item = article(etat.nb, etat.choix);
+      appliquerTir(item, etat.nb, etat.tir);
       var coche = hote.querySelector('.cn-lanc');
       if (coche && coche.checked) {
         item.label += ' · Lancement par nos soins (sur devis)';
@@ -222,7 +274,7 @@
         /* toujours un tableau : le panier de la page devis fait un
            .map() dessus, une chaîne le faisait planter et la page
            de récapitulatif s'affichait vide */
-        item.options = ['Lancement par nos soins'];
+        item.options = (item.options || []).concat(['Lancement par nos soins']);
         item.livraisonObligatoire = true;
       }
       if (typeof opts.surAjout === 'function') opts.surAjout(item);
@@ -245,7 +297,8 @@
       hote.querySelectorAll('.cn-etape').forEach(function (s) {
         s.classList.toggle('on', Number(s.dataset.e) === etat.etape);
       });
-      q('.cn-piste').style.transform = etat.etape === 2 ? 'translateX(-50%)' : 'translateX(0)';
+      var dep = { 1: '0%', 2: '-33.3334%', 3: '-66.6668%' }[etat.etape] || '0%';
+      q('.cn-piste').style.transform = 'translateX(' + dep + ')';
       hote.querySelectorAll('.cn-vue').forEach(function (v) {
         v.classList.toggle('cn-vue-on', Number(v.dataset.e) === etat.etape);
       });
@@ -266,35 +319,44 @@
         l.querySelector('.cn-plus').disabled = n >= etat.nb;
       });
 
+      /* mode de tir : le prix du buzzer dépend de la formule choisie */
+      hote.querySelectorAll('.cn-tir').forEach(function (b) {
+        b.classList.toggle('on', etat.tir === b.dataset.tir);
+        var pz = b.querySelector('.cn-tir-prix');
+        if (b.dataset.tir === 'buzzer') {
+          var sup = supplementBuzzer(etat.nb);
+          pz.textContent = !etat.nb ? '' : (sup > 0 ? '+' + sup + ' €' : 'Offert');
+        }
+      });
+
       var p = q('.cn-bilan-p'), t = q('.cn-bilan-t');
       if (!etat.nb) { t.textContent = 'Votre effet'; p.textContent = '—'; }
       else {
         var prem = canonsPremium(etat.choix);
-        t.textContent = etat.nb + ' canons' + (prem ? ' · dont ' + prem + ' premium' : '');
-        p.textContent = total(etat.nb, etat.choix) + ' €';
+        t.textContent = etat.nb + ' canons' + (prem ? ' · dont ' + prem + ' premium' : '') + (etat.tir === 'buzzer' ? ' · buzzer' : '');
+        p.textContent = total(etat.nb, etat.choix, etat.tir) + ' €';
       }
 
-      q('.cn-retour').hidden = etat.etape !== 2;
+      q('.cn-retour').hidden = etat.etape === 1;
       var su = q('.cn-suivant');
-      su.hidden = etat.etape !== 1;
-      su.classList.toggle('grise', !etat.nb); su.setAttribute('aria-disabled', !etat.nb ? 'true' : 'false');
+      su.hidden = etat.etape === 3;
+      var suGris = etat.etape === 1 ? !etat.nb : !(etat.nb && n === etat.nb);
+      su.classList.toggle('grise', suGris); su.setAttribute('aria-disabled', suGris ? 'true' : 'false');
       if (etat.nb) { var f0 = q('.cn-formules'); if (f0) f0.classList.remove('cn-rouge'); }
+      if (n === etat.nb) { var c0 = q('.cn-couleurs'); if (c0) c0.classList.remove('cn-rouge'); }
       var aj = q('.cn-ajouter');
-      aj.hidden = etat.etape !== 2;
-      var ajGris = !etat.nb || n !== etat.nb;
+      aj.hidden = etat.etape !== 3;
+      var ajGris = !etat.tir;
       aj.classList.toggle('grise', ajGris); aj.setAttribute('aria-disabled', ajGris ? 'true' : 'false');
-      if (!ajGris) { var c0 = q('.cn-couleurs'); if (c0) c0.classList.remove('cn-rouge'); }
-      aj.textContent = (etat.nb && n !== etat.nb)
-        ? 'Placez les ' + etat.nb + ' canons'
-        : 'Ajouter au devis';
+      if (etat.tir) { var t0 = q('.cn-tirs'); if (t0) t0.classList.remove('cn-rouge'); }
 
-      if (typeof opts.surChangement === 'function') opts.surChangement(etat, total(etat.nb, etat.choix));
+      if (typeof opts.surChangement === 'function') opts.surChangement(etat, total(etat.nb, etat.choix, etat.tir));
     }
 
     rendre();
     return {
       hote: hote,
-      remettre: function () { etat = { nb: 0, choix: {}, etape: 1 }; rendre(); },
+      remettre: function () { etat = { nb: 0, choix: {}, etape: 1, tir: null }; rendre(); },
     };
   }
 
@@ -362,7 +424,7 @@
     SUPPLEMENT_PREMIUM: SUPPLEMENT_PREMIUM,
     PRIX_MINI: PRIX_MINI, NB_MAX: NB_MAX, NOM: NOM_PRODUIT,
     ouvrir: ouvrir, fermer: fermer,
-    total: total, libelle: libelle,
+    total: total, libelle: libelle, supplementBuzzer: supplementBuzzer,
     deroule: function (hote, opts) { return creer(hote, opts || {}); },
   };
 

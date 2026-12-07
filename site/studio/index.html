@@ -5148,9 +5148,10 @@ function demanderMontantVirement(defaut, quandOk){
 function basculerVirementRecu(id, mode, val, montantChoisi){
   const r0 = (cache.resas||[]).find(x => String(x.id) === String(id));
   if(!r0) return;
+  /* validation directe, sans fenêtre : le montant par défaut est le total de la fiche, modifiable ensuite via demanderMontantVirement */
   if(val && montantChoisi === undefined){
-    const tf = window._totalFiche, defaut = (tf && tf.id === String(r0.id) && tf.total > 0) ? tf.total : 0;
-    return demanderMontantVirement(defaut, m => basculerVirementRecu(id, mode, true, m));
+    const tf = window._totalFiche;
+    montantChoisi = (tf && tf.id === String(r0.id) && tf.total > 0) ? tf.total : 0;
   }
   return basculerVirementRecuOk(id, mode, val, montantChoisi);
 }
@@ -6456,6 +6457,8 @@ async function enregistrerDemande(id, bouton){
     if(proNouveau !== proAvant || (corrections.siret || '') !== String(d.siret || '') || (corrections.rna || '') !== String(d.rna || '') || (corrections.tva || '') !== String(d.tva || '')){
       d.devisPro = proNouveau; d.devisSiret = corrections.siret; d.devisRna = corrections.rna; d.devisTva = corrections.tva;
     }
+    /* repassage explicite en Particulier sur la fiche : la réservation du planning doit le suivre aussi */
+    chg.proVersParticulier = proAvant && !proNouveau;
     try{ await enregistrerSuivi(d, { corrections }); }
     catch(err){ d.optsRetirees = retiresAvant; Object.assign(d, avantSuivi); throw err; }
     const avantD = Object.assign({}, d, { optsRetirees: retiresAvant }, avantSuivi);
@@ -6534,6 +6537,10 @@ async function reporterAuPlanning(d, avant, chg){
           const v = String(d[k] || '').trim(); if (v) { r[k] = v; fc[fk] = v; } else if (r[k] && !fc[fk]) fc[fk] = r[k];
         }
         fc.pro = true; r.factureClient = fc;
+      } else if (chg && chg.proVersParticulier) {
+        /* repassage explicite en Particulier sur la fiche : la case doit suivre sur le devis */
+        r.clientType = '';
+        if (r.factureClient) r.factureClient = Object.assign({}, r.factureClient, { pro: false });
       }
     }
 
@@ -7026,6 +7033,16 @@ function affichageMateriel(nom, formule, options){
   const CAP = /pers\.?\s*assises|personnes?\b/i, DIM = /(^|\s)(Ø\s*\d|\d+([,.]\d+)?\s*[×x]\s*\d)/i;
   const mots = x => String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   let opts = (options || []).slice();
+  /* Feux d'artifice de jour : la ou les couleurs restent à côté du nombre de
+     canons, en gris sous le titre — pas en ligne séparée à 0 € sur le devis. */
+  if(/feux?\s*d.artifice|canons?\s*(a|à)?\s*poudre/i.test(String(nom||''))){
+    const estCouleur = o => /^\s*\d+\s*(rose|bleu|blanc|rouge|jaune|orange|vert|violet)\b/i.test(String(o||''));
+    const couleurs = opts.filter(estCouleur);
+    if(couleurs.length){
+      opts = opts.filter(o => !estCouleur(o));
+      return {titre: nom, sous: [formule, couleurs.join(', ')].filter(Boolean).join(' · '), opts: opts};
+    }
+  }
   let parts = String(formule || '').split(/\s+[—–]\s+/).map(x => x.trim()).filter(Boolean);
   let cap = '', size = '', reste = [];
   parts.forEach(x => { if(CAP.test(x) && !cap) cap = x; else if(DIM.test(x) && !size) size = x; else reste.push(x); });
