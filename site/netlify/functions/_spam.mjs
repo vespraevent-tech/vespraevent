@@ -16,9 +16,14 @@ function motsLongs(t) {
   return (String(t || '').replace(/https?:\/\/\S+|\S+@\S+/g, ' ').match(/[A-Za-zÀ-ÿ]{12,}/g) || []).length;
 }
 
+/* une balise HTML ou un gestionnaire d'évènement tapé dans un champ : jamais un vrai client,
+   signature d'un robot qui teste les failles du formulaire (y compris dans le panier envoyé en JSON) */
+const RE_INJECTION = /<\s*[a-z!/]|on(?:error|load|click|mouseover|focus|pointerover)\s*=|javascript\s*:/i;
+
 export function estSpam(data) {
   const d = data || {};
   const val = (k) => String(d[k] == null ? '' : d[k]).trim();
+  if (Object.values(d).some((v) => typeof v === 'string' && RE_INJECTION.test(v))) return "tentative d'injection";
   const noms = [val('nom'), val('prenom'), val('name'), val('client')].filter(Boolean);
   /* signature d'un robot très répandu : un prénom anglais collé à « sap » (Jasonsap, Robertsap…) */
   if (noms.some((n) => /^[A-Z][a-z]{2,}sap$/.test(n))) return 'nom de robot';
