@@ -302,6 +302,8 @@ a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button{cur
 .success-card h2{font-family:'Bebas Neue',sans-serif;font-size:40px;margin-bottom:12px;color:var(--navy);letter-spacing:.02em}
 .success-card p{font-size:15.5px;color:var(--g1);max-width:380px;margin:0 auto 28px;line-height:1.7}
 @media(max-width:540px){.success-card{padding:38px 24px 32px}.success-card h2{font-size:34px}.sc-check{width:72px;height:72px}}
+.sc-urgent{font-size:13px!important;color:var(--g2)!important;margin-top:-16px!important;margin-bottom:24px!important}
+.sc-urgent a{color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .btn-p{background:var(--navy);color:var(--white);padding:12px 26px;border-radius:var(--pill);font-size:13.5px;font-weight:600;transition:background .2s;display:inline-block}
 .btn-p:hover{background:var(--navy-h)}
 
@@ -1148,7 +1150,8 @@ transform:none!important;stroke-dashoffset:0!important}}
         <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7.5 7.5L38 19"/></svg>
       </div>
       <h2 id="successTitle">Demande envoyée</h2>
-      <p id="successMsg">Merci pour votre confiance. Nous revenons vers vous sous 24 h avec votre devis personnalisé.</p>
+      <p id="successMsg">Merci pour votre confiance. Vous recevez un e-mail de confirmation à l'instant, puis votre devis personnalisé sous 24 h.</p>
+      <p class="sc-urgent">Besoin d'une réponse plus vite&nbsp;? <a href="tel:+33650836828">Appelez-nous au 06 50 83 68 28</a>.</p>
       <a href="index.html" class="btn-p">Retour à l'accueil</a>
     </div>
   </div>
@@ -1175,22 +1178,6 @@ transform:none!important;stroke-dashoffset:0!important}}
       </ul>
     </div>
     <div class="ft-col">
-      <h4>Informations</h4>
-      <ul>
-        <li><a href="evenements.html">Événements clé en main</a></li>
-        <li><a href="organisation-evenements-particuliers.html">Événements de particuliers</a></li>
-        <li><a href="organisation-mariage.html">Organisation de mariage</a></li>
-        <li><a href="organisation-anniversaire.html">Organisation d'anniversaire</a></li>
-        <li><a href="organisation-evenements-entreprises.html">Événements d'entreprise</a></li>
-        <li class="pk-on"><a href="pack-mariage.html">Pack −10 %</a></li>
-        <li><a href="nos-recommandations.html">Les lieux de réception</a></li>
-        <li><a href="nos-prestataires.html">Prestataires recommandés</a></li>
-        
-        <li><a href="faq.html">Questions fréquentes</a></li>
-        <li><a href="parrainage.html">Parrainage — 10 € offerts</a></li>
-      </ul>
-    </div>
-    <div class="ft-col">
       <h4>Société</h4>
       <ul>
         <li><a href="mentions-legales.html">Mentions légales</a></li>
@@ -1200,22 +1187,11 @@ transform:none!important;stroke-dashoffset:0!important}}
       </ul>
     </div>
     <div class="ft-col">
-      <h4>Les locations favorites</h4>
+      <h4>Votre demande</h4>
       <ul>
-        <li><a href="produit-photobooth.html">Location photobooth (borne photo)</a></li>
-        <li><a href="produit-canons-poudre.html">Location feux d'artifice de jour</a></li>
-        <li><a href="produit-barnum-4x8.html">Location barnums</a></li>
-        <li><a href="catalogue.html"><strong>Voir le catalogue &rarr;</strong></a></li>
-      </ul>
-    </div>
-    <div class="ft-col">
-      <h4>Zone desservie</h4>
-      <ul>
-        <li><a href="vitre.html">Vitr&eacute; &mdash; livraison offerte</a></li>
-        <li><a href="rennes.html">Rennes</a></li>
-        <li><a href="fougeres.html">Foug&egrave;res</a></li>
-        <li><a href="guipry-messac.html">Guipry-Messac</a></li>
-        <li><a href="zones-livraison.html"><strong>Voir les 21 villes &rarr;</strong></a></li>
+        <li>Réponse sous 24 h</li>
+        <li>Devis gratuit et sans engagement</li>
+        <li><a href="faq.html">Questions fréquentes</a></li>
       </ul>
     </div>
   </div>
@@ -1224,11 +1200,14 @@ transform:none!important;stroke-dashoffset:0!important}}
     <span>Une création de <a href="https://vespracom.fr" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px solid currentColor">Vespra Com</a></span>
   </div>
 </footer>
+<!-- Pied de page volontairement allégé sur cette page : on garde les mentions
+     obligatoires et le contact, on retire les liens catalogue/organisation/villes
+     qui invitent à quitter le formulaire en cours de remplissage. -->
 <style id="ft-grid">
-html body .ft{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,1.15fr) minmax(0,1fr);gap:36px 28px}
+html body .ft{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:36px 28px}
 html body .ft > *{min-width:0}
-@media (max-width:1100px) and (min-width:761px){html body .ft{grid-template-columns:repeat(4,minmax(0,1fr))}html body .ft > :first-child{grid-column:1 / -1}html body .ft-desc{max-width:560px}}
-@media (max-width:760px){html body .ft{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}html body .ft > :first-child{grid-column:1 / -1}}
+@media (max-width:1100px) and (min-width:761px){html body .ft{grid-template-columns:repeat(2,minmax(0,1fr))}html body .ft > :first-child{grid-column:1 / -1}html body .ft-desc{max-width:560px}}
+@media (max-width:760px){html body .ft{grid-template-columns:1fr;gap:24px 16px}}
 @media (max-width:359px){html body .ft{grid-template-columns:minmax(0,1fr)}html body .ft > *{grid-column:1 !important;grid-row:auto !important}}
 </style>
 
@@ -2444,8 +2423,8 @@ function submitRes(e){
     const dispo=currentIntent().indexOf('Disponibilit')===0;
     const sm=document.getElementById('successMsg');
     if(sm) sm.textContent = dispo
-      ? "Merci ! Nous vérifions la disponibilité du matériel à votre date et nous vous répondons sous 24 h."
-      : "Merci pour votre confiance. Nous revenons vers vous sous 24 h avec votre devis personnalisé.";
+      ? "Merci ! Vous recevez un e-mail de confirmation à l'instant. Nous vérifions la disponibilité du matériel à votre date et nous vous répondons sous 24 h."
+      : "Merci pour votre confiance. Vous recevez un e-mail de confirmation à l'instant, puis votre devis personnalisé sous 24 h.";
     const ov=document.getElementById('successCard');
     ov.classList.add('on');
     document.body.style.overflow='hidden';
