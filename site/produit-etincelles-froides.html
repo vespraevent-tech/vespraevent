@@ -653,13 +653,13 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
 
       <div class="prod-option-install" id="poudreSection" style="margin:0 0 18px;padding:16px;background:#f7f9fc;border-radius:12px;border:1px solid var(--g3)">
   <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--g1);margin-bottom:10px">Poudre à étincelles (non fournie)</div>
-  <div id="poudreBloc" class="poudre-row">
-    <div class="poudre-txt"><strong>39&nbsp;€ le sachet de 200&nbsp;g</strong><br><span style="color:var(--g2);font-size:12px">Un sachet de 200&nbsp;g, c'est environ 10 à 15 minutes d'effet, à répartir entre vos machines. Choisissez le nombre de sachets selon la durée de votre show.</span></div>
-    <div class="poudre-stepper">
-      <button type="button" aria-label="Retirer un sachet" onclick="poudreQte(-1)" style="width:38px;height:38px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:19px;line-height:1;cursor:pointer;flex-shrink:0">&minus;</button>
-      <span id="poudreVal" style="min-width:84px;text-align:center;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums">0 sachet</span>
-      <button type="button" aria-label="Ajouter un sachet" onclick="poudreQte(1)" style="width:38px;height:38px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:19px;line-height:1;cursor:pointer;flex-shrink:0">+</button>
-    </div>
+  <p style="font-size:12px;color:var(--g2);margin:0 0 12px">39&nbsp;€ le sachet de 200&nbsp;g. La durée dépend du nombre de machines utilisées en même temps<span id="poudreDureeQui"></span>.</p>
+  <div class="poudre-cards" id="poudreCards"></div>
+  <button type="button" class="poudre-custom" id="poudreCustomBtn" onclick="poudreCustom()">Personnalisé — autre quantité</button>
+  <div class="poudre-stepper-row" id="poudreStepperRow" style="display:none">
+    <button type="button" aria-label="Retirer un sachet" onclick="poudreQte(-1)" class="poudre-step-btn">&minus;</button>
+    <span id="poudreVal" class="poudre-step-val">0 sachet</span>
+    <button type="button" aria-label="Ajouter un sachet" onclick="poudreQte(1)" class="poudre-step-btn">+</button>
   </div>
 </div>
 <div class="prod-ctas">
@@ -667,14 +667,20 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
       </div>
       </div>
       <style>
-      .poudre-row{display:flex;align-items:center;gap:14px;padding:14px;border:2px solid var(--g3);border-radius:var(--r);font-size:14px;transition:border-color .18s;flex-wrap:wrap}
-      .poudre-txt{flex:1 1 220px;min-width:0}
-      .poudre-stepper{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto;margin-left:auto}
-      @media(max-width:560px){
-        .poudre-row{flex-direction:column;align-items:stretch;text-align:center}
-        .poudre-txt{flex:none;width:100%}
-        .poudre-stepper{flex:none;width:100%;margin:2px 0 0}
-      }
+      .poudre-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+      .poudre-card{border:1.5px solid var(--g3);border-radius:var(--r);padding:12px 8px;text-align:center;cursor:pointer;background:#fff;transition:border-color .18s,background .18s}
+      .poudre-card:hover{border-color:var(--navy)}
+      .poudre-card.active{border-color:var(--navy);background:rgba(43,74,107,.06)}
+      .poudre-card-nom{font-size:13px;font-weight:700;color:var(--black)}
+      .poudre-card-dur{font-size:11px;color:var(--g2);margin:4px 0;line-height:1.4}
+      .poudre-card-prix{font-size:13px;font-weight:700;color:var(--navy)}
+      .poudre-custom{display:block;width:100%;border:1.5px dashed var(--g3);border-radius:var(--r);background:none;padding:10px;font-size:12.5px;color:var(--g2);cursor:pointer;transition:border-color .18s,color .18s}
+      .poudre-custom:hover{border-color:var(--navy)}
+      .poudre-custom.active{border-style:solid;border-color:var(--navy);color:var(--navy);font-weight:700}
+      .poudre-stepper-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+      .poudre-step-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:19px;line-height:1;cursor:pointer;flex-shrink:0}
+      .poudre-step-val{min-width:84px;text-align:center;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+      @media(max-width:480px){.poudre-cards{grid-template-columns:1fr}}
       </style>
       <p class="prod-short-desc">Des <strong>jets d'étincelles froides spectaculaires</strong>, réglables <strong>jusqu'à 5 mètres de hauteur</strong>. Idéal pour une entrée des mariés, une ouverture de bal, un gâteau ou une soirée dansante. Sans fumée, sans odeur, sans étincelle brûlante.</p>
 
@@ -1019,10 +1025,46 @@ window.addToCart=function(item){var cart=getCart();var idx=cart.findIndex(functi
 function flashBtn(id){document.querySelectorAll('[data-product-id="'+id+'"]').forEach(function(btn){btn.textContent='✓ Ajouté au devis !';btn.style.background='#22c55e';setTimeout(function(){btn.textContent='Ajouter au devis';btn.style.background='';},1800);});}
 var _selectedVariant = {label:'1 machine', price:59};
 var _poudreQte = 0;
+var _poudreCustom = false;
+/* Un sachet consommé par 2 machines en même temps se vide deux fois plus vite
+   qu'avec une seule : la durée est donc moindre à nombre de sachets égal
+   (confirmé par Thomas — ne pas annoncer la même durée quel que soit le nombre de machines). */
+var POUDRE_FORMULES = [
+  {nom:'Léger', sachets:1, desc:'un temps fort'},
+  {nom:'Standard', sachets:2, desc:'ouverture de bal + photos'},
+  {nom:'Intense', sachets:3, desc:'toute la soirée'}
+];
+function poudreDeuxMachines(){ return _selectedVariant.label === '2 machines'; }
+function poudreDuree(sachets){
+  var deux = poudreDeuxMachines();
+  return (sachets * (deux ? 5 : 10)) + ' à ' + (sachets * (deux ? 8 : 15)) + ' min';
+}
+function renderPoudreCards(){
+  var c = document.getElementById('poudreCards'); if (!c) return;
+  c.innerHTML = '';
+  POUDRE_FORMULES.forEach(function(f){
+    var actif = !_poudreCustom && _poudreQte === f.sachets;
+    var div = document.createElement('div');
+    div.className = 'poudre-card' + (actif ? ' active' : '');
+    div.innerHTML = '<div class="poudre-card-nom">' + f.nom + '</div><div class="poudre-card-dur">' + f.sachets + (f.sachets > 1 ? ' sachets' : ' sachet') + ' · ' + poudreDuree(f.sachets) + '</div><div class="poudre-card-prix">' + (f.sachets * prixOpt('optionSachet', 39)) + ' €</div>';
+    div.onclick = function(){ _poudreQte = f.sachets; _poudreCustom = false; renderPoudreCards(); majOptions(); };
+    c.appendChild(div);
+  });
+  var customBtn = document.getElementById('poudreCustomBtn');
+  if (customBtn) customBtn.classList.toggle('active', _poudreCustom);
+  var stepRow = document.getElementById('poudreStepperRow');
+  if (stepRow) stepRow.style.display = _poudreCustom ? 'flex' : 'none';
+  var v = document.getElementById('poudreVal'); if (v) v.textContent = _poudreQte + (_poudreQte > 1 ? ' sachets' : ' sachet');
+  var qui = document.getElementById('poudreDureeQui'); if (qui) qui.textContent = poudreDeuxMachines() ? ' (réparties sur vos 2 machines en même temps)' : '';
+}
+window.poudreCustom = function(){
+  _poudreCustom = true;
+  renderPoudreCards();
+  majOptions();
+};
 window.poudreQte = function(d){
   _poudreQte = Math.max(0, Math.min(20, _poudreQte + d));
-  var v = document.getElementById('poudreVal'); if (v) v.textContent = _poudreQte + (_poudreQte>1?' sachets':' sachet');
-  var bl = document.getElementById('poudreBloc'); if (bl) bl.style.borderColor = _poudreQte > 0 ? 'var(--navy)' : 'var(--g3)';
+  renderPoudreCards();
   majOptions();
 };
 window.afficherPoudre = function(){
@@ -1065,6 +1107,7 @@ window.selectVariant = function(btn, label, price, img){
   btn.classList.add('active');
   _selectedVariant = {label:label, price:price, img:img||'etincelles-froides-mariage.webp'};
   majOptions();
+  renderPoudreCards();
   var el = document.getElementById('prodMainImg');
   if (el && img && !el.src.endsWith(img)) { el.src = img; el.alt = 'Machine à étincelles froides — ' + label + ' — Location Vespra Event'; }
 };
@@ -1085,6 +1128,7 @@ window.addToCartProduct=function(){
 };
 
 updateBadge();
+renderPoudreCards();
 })();
 
 (function(){
