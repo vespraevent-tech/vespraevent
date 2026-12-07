@@ -4864,6 +4864,7 @@ function acompteBlocHTML(d, r, modeForce){
       const prix = Number(p.price) || 0;
       if(opt && cartes.length){
         const on = String(p.short || p.name || 'Option');
+        if(!sansParasite(on)) return;
         const c0 = cartes[cartes.length-1];
         /* la capacité se lit sous le titre, l'installation a sa propre ligne en bas : ni l'une ni l'autre en pastille */
         if(/installation|d[ée]montage|^\s*montage/i.test(on)) installation = true;
@@ -4874,7 +4875,7 @@ function acompteBlocHTML(d, r, modeForce){
         const f = String(p.variant||'').replace(/\btirages?\b/ig,'photos').replace(/^formule\s+(?=\d|illimit)/i,'');
         const q0 = qteNomBO(p.name || 'Produit');
         let aff = null;
-        try{ aff = affichageMateriel(q0.base, (f && f !== 'Standard' && f !== 'Option') ? f : '', []); }catch(e){}
+        try{ aff = affichageMateriel(q0.base, (f && f !== 'Standard' && f !== 'Option' && sansParasite(f)) ? f : '', []); }catch(e){}
         cartes.push({nom: aff ? aff.titre : q0.base, qteHtml: caseQteResa(r, i, p), sous: aff ? aff.sous : '', total: prix, opts: [], idx: i, avant: (p.prixInitial != null && Number(p.prixInitial) > prix) ? Number(p.prixInitial) : null});
       }
     });
@@ -7081,7 +7082,7 @@ function formuleRedondante(nom, formule){
 function materielDeResa(r){
   return (r.products || []).filter(Boolean).map(p => ({
     nom: p.name || p.short || '',
-    formule: p.variant && p.variant !== 'Standard' ? p.variant : '',
+    formule: p.variant && p.variant !== 'Standard' && sansParasite(p.variant) ? p.variant : '',
     options: [],
     prix: montantLu(p.price),
   })).filter(x => x.nom);
@@ -7110,6 +7111,7 @@ function listeMaterielHTML(items, extra, ctx){
   const total = location + (extra || 0) + montage;
 
   const puceOption = (nomProduit, o) => {
+    if(!sansParasite(o)) return '';
     const cle = cleOption(nomProduit, o);
     const off = !!hors[cle];
     if(!id) return '<span class="mt-opt">' + esc(o) + '</span>';
