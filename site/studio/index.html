@@ -6691,9 +6691,12 @@ function nomActuel(nom){
   return nom;
 }
 
+/* texte parasite (balise HTML, gestionnaire d'évènement) glissé par un robot dans une option : jamais affiché ni facturé */
+const RE_PARASITE = /<\s*[a-z!/]|on(?:error|load|click|mouseover|focus|pointerover)\s*=|javascript\s*:/i;
+const sansParasite = x => !RE_PARASITE.test(String(x == null ? '' : x));
 function optionsListe(v){
   if(!v) return [];
-  if(Array.isArray(v)) return v.map(x => String(x).trim()).filter(Boolean);
+  if(Array.isArray(v)) return v.map(x => String(x).trim()).filter(Boolean).filter(sansParasite);
   /* une virgule à l'intérieur d'une parenthèse fait partie du nom de l'option
      (« Couleur premium (jaune, orange, vert ou violet) ») : on la met à l'abri */
   const abri = [];
@@ -6701,7 +6704,8 @@ function optionsListe(v){
   return protege
     .split(/\s*[,;·\u2014\u2013]\s*|\s+\+\s+|\s+et\s+(?=[^,;]*$)/i)
     .map(x => x.trim().replace(/\u0001(\d+)\u0002/g, (_, i) => abri[Number(i)]))
-    .filter(Boolean);
+    .filter(Boolean)
+    .filter(sansParasite);
 }
 
 /* Les prix envoyés par le site sont des textes : « 290 € », « 1 250 € »,
@@ -6795,6 +6799,7 @@ function materielListe(d){
       let nom = String(a.produit || a.name || '').replace(/\\'/g, "'");
       if(!nom) return;
       /* ligne « option » d'une réservation du planning : elle se range avec son produit */
+      if(a.estOption && !sansParasite(nom)) return;
       if(a.estOption && items.length){
         const parent = items[items.length-1];
         parent.options.push(nom);
@@ -7032,7 +7037,7 @@ function materielListe(d){
 function affichageMateriel(nom, formule, options){
   const CAP = /pers\.?\s*assises|personnes?\b/i, DIM = /(^|\s)(Ø\s*\d|\d+([,.]\d+)?\s*[×x]\s*\d)/i;
   const mots = x => String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
-  let opts = (options || []).slice();
+  let opts = (options || []).slice().filter(sansParasite);
   /* Feux d'artifice de jour : la ou les couleurs restent à côté du nombre de
      canons, en gris sous le titre — pas en ligne séparée à 0 € sur le devis. */
   if(/feux?\s*d.artifice|canons?\s*(a|à)?\s*poudre/i.test(String(nom||''))){
