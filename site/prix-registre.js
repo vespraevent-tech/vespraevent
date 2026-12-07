@@ -3752,16 +3752,16 @@ window.VESPRA_MEDIAS = {
         "a": "Étincelles froides lors d'une première danse"
       },
       {
-        "s": "evo-spark-600-effet.webp",
-        "a": "Deux gerbes d'étincelles froides devant une façade"
-      },
-      {
         "s": "evo-spark-600-machine.webp",
         "a": "Machines à étincelles froides Evo Spark 600 et leur flight case"
       },
       {
         "s": "evo-spark-600-lot.webp",
         "a": "Deux machines Evo Spark 600 dans leur flight case ouvert"
+      },
+      {
+        "s": "evo-spark-600-effet.webp",
+        "a": "Deux gerbes d'étincelles froides devant une façade"
       }
     ],
     "options": {
