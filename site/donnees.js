@@ -194,8 +194,10 @@
   var RENOMMEES = {
     'etincelles-froides-lot-t.webp': 'evo-spark-600-lot-t.webp',
     'etincelles-froides-lot.webp': 'evo-spark-600-lot.webp',
-    'etincelles-froides-t.webp': 'evo-spark-600-machine-t.webp',
-    'etincelles-froides.webp': 'evo-spark-600-machine.webp'
+    'etincelles-froides-t.webp': 'evo-spark-600-solo-t.webp',
+    'etincelles-froides.webp': 'evo-spark-600-solo.webp',
+    'evo-spark-600-machine-t.webp': 'evo-spark-600-solo-t.webp',
+    'evo-spark-600-machine.webp': 'evo-spark-600-solo.webp'
   };
   function renommer(d) {
     try {
