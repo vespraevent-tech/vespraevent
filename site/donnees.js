@@ -188,7 +188,26 @@
     if (!Array.isArray(liste)) return [];
     return liste.filter(function (x) { return !x || !x.page || x.page === page; });
   }
+  /* Photos renommées : tout ce que le back-office a enregistré avec l'ancien nom de fichier
+     (galeries, photos de cartes, remplacements…) est relu avec le nouveau, pour qu'aucune
+     image ne casse après un renommage. À chaque remplacement de photo : ajouter ici « ancien: nouveau ». */
+  var RENOMMEES = {
+    'etincelles-froides-lot-t.webp': 'evo-spark-600-lot-t.webp',
+    'etincelles-froides-lot.webp': 'evo-spark-600-lot.webp',
+    'etincelles-froides-t.webp': 'evo-spark-600-machine-t.webp',
+    'etincelles-froides.webp': 'evo-spark-600-machine.webp'
+  };
+  function renommer(d) {
+    try {
+      var j = JSON.stringify(d);
+      Object.keys(RENOMMEES).forEach(function (ancien) {
+        j = j.split(ancien).join(RENOMMEES[ancien]);
+      });
+      return JSON.parse(j);
+    } catch (e) { return d; }
+  }
   function normaliser(d) {
+    d = renommer(d);
     return {
       theme: (d && d.theme) || {},
       offres: (d && d.offres) || {},
