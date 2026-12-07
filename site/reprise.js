@@ -13,7 +13,9 @@
   function textes() { return panier().map(function (i) { return (i.label || '') + ' ' + (i.name || ''); }); }
 
   window.vcMontageDejaPris = function () { return textes().some(function (t) { return RE_MONTAGE.test(t); }); };
-  window.vcDemontagePris = function () { return textes().some(function (t) { return (RE_DEMONTAGE.test(t) && RE_MONTAGE.test(t)) || /lancement\s*par\s*nos\s*soins/i.test(t); }); };
+  /* la reprise n'est cochée d'office que pour les feux d'artifice lancés par nos soins : pour le reste, c'est le client qui choisit */
+  var RE_ARTIFICE = /feux?\s*d.artifice|canons?\s*(a|à)?\s*poudre/i;
+  window.vcDemontagePris = function () { return textes().some(function (t) { return /lancement\s*par\s*nos\s*soins/i.test(t) || (RE_DEMONTAGE.test(t) && RE_MONTAGE.test(t) && RE_ARTIFICE.test(t)); }); };
   window.vcReprise = function () { try { return localStorage.getItem('vespra_reprise') || ''; } catch (e) { return ''; } };
   window.vcSetReprise = function (v) {
     try { localStorage.setItem('vespra_reprise', v); } catch (e) {}
@@ -41,8 +43,10 @@
     var r = assurer(); if (!r) return;
     var cb = document.getElementById('vc-livr');
     var livr = (cb && cb.checked) || window.vcMontageDejaPris();
-    r.style.display = livr ? 'flex' : 'none';
     var dem = window.vcDemontagePris();
+    /* la case vient d'apparaître (livraison tout juste cochée) : elle repart décochée, sauf lancement d'artifice */
+    if (livr && r.style.display === 'none' && !dem) { try { localStorage.setItem('vespra_reprise', ''); } catch (e) {} }
+    r.style.display = livr ? 'flex' : 'none';
     var box = document.getElementById('vc-rep'), note = document.getElementById('vc-rep-note');
     if (dem) {
       box.checked = true; box.disabled = true; r.classList.add('on', 'locked'); r.removeAttribute('for');
