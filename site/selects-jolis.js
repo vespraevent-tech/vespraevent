@@ -25,7 +25,7 @@
   var CH='<svg viewBox="0 0 16 16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>';
   function esc(t){return String(t).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
   function equiper(sel){
-    if(sel.id==='vmSelect'||sel.sjPret||sel.multiple||sel.hasAttribute('data-native')||sel.size>1)return;
+    if(sel.sjPret||sel.multiple||sel.hasAttribute('data-native')||sel.size>1)return;
     sel.sjPret=true;
     var w=document.createElement('span');w.className='sj-wrap';
     sel.parentNode.insertBefore(w,sel);w.appendChild(sel);
