@@ -3638,6 +3638,21 @@ const gestionnaire = async (request) => {
   if (path === '/documents') {
     try {
       const store = await blobStore(MEDIA_STORE);
+      /* rangement en dossiers : un seul petit fichier d'index (liste des dossiers + dossier de chaque document) */
+      const CLE_IDX = 'documents-meta/index.json';
+      const lireIdx = async () => { let x = null; try { x = await store.get(CLE_IDX, { type: 'json', consistency: 'strong' }); } catch {} return { dossiers: Array.isArray(x && x.dossiers) ? x.dossiers : [], assign: (x && typeof x.assign === 'object' && x.assign) || {} }; };
+      const ecrireIdx = (x) => store.setJSON(CLE_IDX, x);
+      const nomDossier = (v) => String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').trim().slice(0, 60);
+      if (request.method === 'GET' && url.searchParams.get('meta')) return json(await lireIdx());
+      if (request.method === 'POST' && String(request.headers.get('content-type') || '').includes('application/json')) {
+        const d = await request.json().catch(() => ({})); const idx = await lireIdx(); const nom = nomDossier(d.nom);
+        if (d.action === 'creer') { if (!nom) return json({ error: 'Nom du dossier manquant' }, 400); if (idx.dossiers.includes(nom)) return json({ error: 'Ce dossier existe déjà' }, 400); if (idx.dossiers.length >= 60) return json({ error: '60 dossiers au maximum' }, 400); idx.dossiers.push(nom); }
+        else if (d.action === 'renommer') { const anc = nomDossier(d.ancien); if (!nom || !idx.dossiers.includes(anc)) return json({ error: 'Dossier introuvable' }, 400); if (nom !== anc && idx.dossiers.includes(nom)) return json({ error: 'Ce nom existe déjà' }, 400); idx.dossiers = idx.dossiers.map((x) => (x === anc ? nom : x)); for (const k of Object.keys(idx.assign)) if (idx.assign[k] === anc) idx.assign[k] = nom; }
+        else if (d.action === 'supprimer') { idx.dossiers = idx.dossiers.filter((x) => x !== nom); for (const k of Object.keys(idx.assign)) if (idx.assign[k] === nom) delete idx.assign[k]; }   /* les fichiers reviennent à la racine */
+        else if (d.action === 'classer') { const id = String(d.id || '').slice(0, 300); if (!id) return json({ error: 'Document manquant' }, 400); if (nom && !idx.dossiers.includes(nom)) return json({ error: 'Dossier introuvable' }, 400); if (nom) idx.assign[id] = nom; else delete idx.assign[id]; }
+        else return json({ error: 'Action inconnue' }, 400);
+        await ecrireIdx(idx); return json({ ok: true, ...idx });
+      }
       if (request.method === 'GET' && !url.searchParams.get('key')) {
         const { blobs } = await store.list({ prefix: 'documents/' });
         const liste = [];

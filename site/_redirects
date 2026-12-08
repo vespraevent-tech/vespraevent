@@ -292,13 +292,13 @@ http://www.vespraevent.com/*   https://www.vespraevent.fr/:splat   301!
 /code-parrainage                /parrainage.html              301
 /parrain                        /parrainage.html              301
 
-# ── REDIRECTION PAGE NOTICES ───────────────────────────────
-/notice                         /                             301
-/notice/                        /                             301
-/notice.html                    /                             301
-/notices                        /                             301
-/notices/                       /                             301
-/notices.html                   /                             301
+# ── PAGE NOTICES SUPPRIMÉE : l'adresse ne doit plus exister (404) ──
+/notice                         /404.html                     404!
+/notice/                        /404.html                     404!
+/notice.html                    /404.html                     404!
+/notices                        /404.html                     404!
+/notices/                       /404.html                     404!
+/notices.html                   /404.html                     404!
 
 
 # ── 9. FICHES PRODUIT CRÉÉES DEPUIS LE BACK-OFFICE ────────────

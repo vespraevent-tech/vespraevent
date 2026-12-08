@@ -5365,117 +5365,141 @@ function migrateDocsFromLS(){
 
 function docs(){
   migrateDocsFromLS();
+  var ST={dossier:'',idx:{dossiers:[],assign:{}},items:[]};   /* dossier ouvert ('' = racine) */
+  var FONT='font-family:Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;';
+  var BTN='border:1px solid #ddd5c6;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:12px Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--navy);text-decoration:none;display:inline-block';
+  function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function api(corps){return _docApi('',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(corps)}).then(function(r){return r.json().then(function(d){if(!r.ok||d.error)throw new Error(d.error||'Erreur');return d;});});}
+  function lireIdx(){return _docApi('?meta=1').then(function(r){return r.ok?r.json():{dossiers:[],assign:{}};}).catch(function(){return {dossiers:[],assign:{}};}).then(function(x){ST.idx=x;});}
+
   main.innerHTML='<div class="page"><div class="pt">Documents</div>'
-    +'<div class="ps">Le catalogue est celui publi\u00e9 sur le site, toujours \u00e0 jour. Les documents que vous ajoutez ici (contrats, attestations\u2026) sont enregistr\u00e9s sur le serveur : vous les retrouvez sur tous vos appareils.</div>'
-    +'<div style="display:flex;justify-content:flex-end;margin-bottom:16px">'
-    +'<button class="btn primary" id="addDoc">\uff0b Ajouter un document</button>'
+    +'<div class="ps">Tous vos documents au même endroit : catalogue, contrat, notices, fichiers ajoutés. Rangez-les par dossier. Ils sont enregistrés sur le serveur et retrouvés sur tous vos appareils.</div>'
+    +'<div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:16px;flex-wrap:wrap">'
+    +'<button class="btn" id="newDos">＋ Nouveau dossier</button>'
+    +'<button class="btn primary" id="addDoc">＋ Ajouter un document</button>'
     +'<input id="docInput" type="file" accept=".pdf,.doc,.docx,.jpg,.png,.jpeg" style="display:none"></div>'
-    +'<div class="docs" id="docList"><div class="vp-body" style="color:var(--ink);font-size:13px">Chargement\u2026</div></div></div>';
+    +'<div id="docFil" style="margin-bottom:12px"></div>'
+    +'<div class="docs" id="docList"><div class="vp-body" style="color:var(--ink);font-size:13px">Chargement…</div></div></div>';
 
-  function draw(items){
-    var list=document.getElementById('docList');
-    if(!list)return;
-    list.innerHTML='';
+  function dossierDe(it){return ST.idx.assign[it.id]||'';}
+  function fermerMenu(){var m=document.getElementById('docMenu');if(m)m.remove();}
+  document.addEventListener('click',function(e){if(!e.target.closest||!e.target.closest('#docMenu,[data-ranger]'))fermerMenu();});
 
-    /* le catalogue publié avec le site : toujours la dernière version,
-       donc ni à redéposer ni supprimable */
-    var siteCard=document.createElement('div');siteCard.className='doc';
-    siteCard.style.borderColor='#c9d4e2';
-    var siteIcon=document.createElement('div');siteIcon.className='doc-icon';siteIcon.textContent='\ud83d\udcc4';
-    var siteName=document.createElement('div');
-    siteName.style.cssText='font:500 13px Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--char);word-break:break-word;margin-bottom:4px';
-    siteName.textContent='Catalogue Vespra Event';
-    var siteNote=document.createElement('div');
-    siteNote.style.cssText='font:11px Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);margin-bottom:8px';
-    siteNote.textContent='Version publiée sur le site';/* la date du fichier réellement en ligne, pour vérifier d'un coup d'œil
-   qu'on regarde bien la dernière version */
-try{fetch('/Vespra_Event_Catalogue.pdf',{method:'HEAD'}).then(function(r){var d=r.headers.get('last-modified');if(!d)return;var j=new Date(d);if(isNaN(j))return;siteNote.textContent='Version publiée sur le site · mise à jour le '+('0'+j.getDate()).slice(-2)+'/'+('0'+(j.getMonth()+1)).slice(-2)+'/'+j.getFullYear();}).catch(function(){});}catch(e){}
-    var siteBtn=document.createElement('a');
-    siteBtn.style.cssText='display:inline-block;border:1px solid #ddd5c6;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:12px Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--navy);text-decoration:none';
-    siteBtn.textContent='\u2b07 T\u00e9l\u00e9charger';
-    siteBtn.href='/Vespra_Event_Catalogue.pdf';
-    siteBtn.setAttribute('download','Vespra_Event_Catalogue.pdf');
-    siteCard.append(siteIcon,siteName,siteNote,siteBtn);
-    list.appendChild(siteCard);
-
-    /* contrat de location : fichiers du back-office uniquement (non publiés sur le site) */
-    var ctCard=document.createElement('div');ctCard.className='doc';
-    ctCard.style.borderColor='#c9d4e2';
-    var ctIcon=document.createElement('div');ctIcon.className='doc-icon';ctIcon.textContent='\ud83d\udcc4';
-    var ctName=document.createElement('div');
-    ctName.style.cssText=siteName.style.cssText;ctName.textContent='Contrat de location';
-    var ctNote=document.createElement('div');
-    ctNote.style.cssText=siteNote.style.cssText;ctNote.textContent='Modèle à imprimer ou à modifier · le Word suit Paramètres › Entreprise';
-    ctCard.append(ctIcon,ctName,ctNote);
-    [['PDF','/studio/Contrat_de_Location_Vespra_Event.pdf'],['Word','/api/admin/contrat']].forEach(function(f,i){
-      var bt=document.createElement('a');
-      bt.style.cssText=siteBtn.style.cssText+(i?';margin-left:6px':'');
-      bt.textContent='\u2b07 '+f[0];bt.href=f[1];bt.setAttribute('download','Contrat_de_Location_Vespra_Event.'+(i?'docx':'pdf'));
-      ctCard.appendChild(bt);
-    });
-    list.appendChild(ctCard);
-
-    /* notices des produits : retirées du site public, consultables uniquement ici */
-    (function(){
-      var ancre=ctCard, vus={};
-      function carte(nom,note,url){
-        var c=document.createElement('div');c.className='doc';c.style.borderColor='#c9d4e2';
-        var ic=document.createElement('div');ic.className='doc-icon';ic.textContent='\ud83d\udcc4';
-        var n=document.createElement('div');n.style.cssText=siteName.style.cssText;n.textContent=nom;
-        var no=document.createElement('div');no.style.cssText=siteNote.style.cssText;no.textContent=note;
-        var b=document.createElement('a');b.style.cssText=siteBtn.style.cssText;b.textContent='\u2b07 T\u00e9l\u00e9charger';b.href=url;b.target='_blank';b.rel='noopener';
-        c.append(ic,n,no,b);ancre.after(c);ancre=c;
-      }
-      Promise.all([
-        fetch('/notices-registre.js').then(function(r){return r.text();}).then(function(t){var w={};try{new Function('window',t)(w);}catch(e){}return w.VESPRA_NOTICES||[];}).catch(function(){return [];}),
-        fetch('/api/admin/data?collection=notices',{credentials:'same-origin'}).then(function(r){return r.json();}).catch(function(){return [];})
-      ]).then(function(r){
-        var reg=r[0]||[], dyn=Array.isArray(r[1])?r[1]:[], masques={};
-        dyn.forEach(function(x){if(x&&x.action==='masquer')masques[x.id]=1;});
-        reg.concat(dyn.filter(function(x){return x&&x.action!=='masquer'&&x.pdf;})).forEach(function(x){
-          var u=x.pdf; if(!u||vus[u])return; vus[u]=1;
-          if(!/^https?:/.test(u)&&u.charAt(0)!=='/')u='/'+u;
-          carte('Notice \u00b7 '+(x.nom||u),(x.cat?x.cat+' \u00b7 ':'')+'Non publi\u00e9e sur le site',u);
-        });
-      });
-    })();
-
-    if(!items||!items.length) return;
-    items.forEach(function(d){
-      var card=document.createElement('div');card.className='doc';
-      var del=document.createElement('button');del.className='doc-del';del.textContent='\u00d7';del.title='Supprimer';
-      del.onclick=function(){
-        idbDelete(d.id,function(){
-          idbGetAll(draw);
-        });
-      };
-      var icon=document.createElement('div');icon.className='doc-icon';
-      icon.textContent=d.type&&d.type.includes('pdf')?'\ud83d\udcc4':(d.type&&d.type.includes('image')?'\ud83d\uddbc\ufe0f':'\ud83d\udcc1');
-      var nameEl=document.createElement('div');
-      nameEl.style.cssText='font:500 13px Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--char);word-break:break-word;margin-bottom:8px';
-      nameEl.textContent=d.name;
-      var dlBtn=document.createElement('button');
-      dlBtn.style.cssText='border:1px solid #ddd5c6;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;font:12px Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--navy)';
-      dlBtn.textContent='\u2b07 T\u00e9l\u00e9charger';
-      dlBtn.onclick=function(){
-        var a=document.createElement('a');
-        a.href=d.url;a.download=d.name;
-        document.body.appendChild(a);a.click();document.body.removeChild(a);
-      };
-      card.append(del,icon,nameEl,dlBtn);list.appendChild(card);
-    });
+  function menuRanger(btn,it){
+    fermerMenu();
+    var m=document.createElement('div');m.id='docMenu';
+    m.style.cssText='position:fixed;z-index:9999;background:#fff;border:1px solid #e3ddd0;border-radius:12px;box-shadow:0 12px 32px rgba(15,34,55,.18);padding:6px;min-width:210px;max-height:320px;overflow:auto;'+FONT;
+    var cur=dossierDe(it);
+    function ligne(txt,val,actif){
+      var b=document.createElement('button');b.type='button';
+      b.style.cssText='display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:'+(actif?'#f3efe6':'transparent')+';padding:9px 12px;border-radius:8px;cursor:pointer;font:13px Inter,system-ui,sans-serif;color:#1f2a37';
+      b.innerHTML='<span>'+(val?'📁':'📄')+'</span><span>'+esc(txt)+'</span>'+(actif?'<span style="margin-left:auto;color:#b8862f">✓</span>':'');
+      b.onclick=function(){fermerMenu();api({action:'classer',id:it.id,nom:val}).then(function(x){ST.idx=x;rendre();}).catch(function(e){alert(e.message);});};
+      m.appendChild(b);
+    }
+    ligne('Documents (sans dossier)','',!cur);
+    ST.idx.dossiers.forEach(function(d){ligne(d,d,cur===d);});
+    var r=btn.getBoundingClientRect();document.body.appendChild(m);
+    m.style.left=Math.max(8,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';
+    m.style.top=(r.bottom+6+m.offsetHeight>innerHeight?Math.max(8,r.top-m.offsetHeight-6):r.bottom+6)+'px';
   }
 
-  // Envoyer d'abord d'éventuels anciens fichiers du navigateur, puis afficher la liste du serveur
-  _migrerDocsLocaux(function(){idbGetAll(function(l,err){draw(l);if(err){var li=document.getElementById('docList');if(li){var m=document.createElement('div');m.style.cssText='font:12px Inter,system-ui,sans-serif;color:#B91C1C;margin-top:8px';m.textContent='Liste des documents indisponible pour le moment : rechargez la page.';li.appendChild(m);}}});});
+  function carteDoc(it){
+    var card=document.createElement('div');card.className='doc';
+    if(it.fixe)card.style.borderColor='#c9d4e2';
+    if(it.supprimer){var del=document.createElement('button');del.className='doc-del';del.textContent='×';del.title='Supprimer';del.onclick=function(){if(!confirm('Supprimer « '+it.name+' » ?'))return;idbDelete(it.supprimer,function(){chargerTout();});};card.appendChild(del);}
+    var icon=document.createElement('div');icon.className='doc-icon';
+    icon.textContent=it.type&&it.type.includes('image')?'🖼️':'📄';
+    var nameEl=document.createElement('div');nameEl.style.cssText='font:500 13px Inter,system-ui,sans-serif;color:var(--char);word-break:break-word;margin-bottom:4px';nameEl.textContent=it.name;
+    card.append(icon,nameEl);
+    if(it.note){var no=document.createElement('div');no.style.cssText='font:11px Inter,system-ui,sans-serif;color:var(--ink);margin-bottom:8px';no.textContent=it.note;card.appendChild(no);}
+    else nameEl.style.marginBottom='8px';
+    (it.liens||[]).forEach(function(l,i){
+      var a=document.createElement('a');a.style.cssText=BTN+(i?';margin-left:6px':'');a.textContent='⬇ '+l[0];a.href=l[1];
+      if(l[2])a.setAttribute('download',l[2]);else{a.target='_blank';a.rel='noopener';}
+      card.appendChild(a);
+    });
+    var rg=document.createElement('button');rg.type='button';rg.setAttribute('data-ranger','1');rg.style.cssText=BTN+';margin-left:6px';rg.title='Ranger dans un dossier';rg.innerHTML='📁 Ranger';
+    rg.onclick=function(e){e.stopPropagation();menuRanger(rg,it);};card.appendChild(rg);
+    return card;
+  }
 
+  function carteDossier(nom,nb){
+    var card=document.createElement('div');card.className='doc';card.style.cssText+=';cursor:pointer;background:#faf7f0;border-color:#e3d9c3';
+    var ic=document.createElement('div');ic.className='doc-icon';ic.textContent='📁';
+    var n=document.createElement('div');n.style.cssText='font:600 13.5px Inter,system-ui,sans-serif;color:var(--char);word-break:break-word;margin-bottom:4px';n.textContent=nom;
+    var c=document.createElement('div');c.style.cssText='font:11px Inter,system-ui,sans-serif;color:var(--ink);margin-bottom:8px';c.textContent=nb+' document'+(nb>1?'s':'');
+    var ren=document.createElement('button');ren.type='button';ren.style.cssText=BTN;ren.textContent='✎ Renommer';
+    ren.onclick=function(e){e.stopPropagation();var v=prompt('Nouveau nom du dossier',nom);if(v==null)return;api({action:'renommer',ancien:nom,nom:v}).then(function(x){ST.idx=x;if(ST.dossier===nom)ST.dossier=v.trim();rendre();}).catch(function(er){alert(er.message);});};
+    var sup=document.createElement('button');sup.type='button';sup.style.cssText=BTN+';margin-left:6px;color:#b03a2a';sup.textContent='Supprimer';
+    sup.onclick=function(e){e.stopPropagation();if(!confirm('Supprimer le dossier « '+nom+' » ?\n\nSes documents ne sont pas supprimés : ils retournent dans Documents.'))return;api({action:'supprimer',nom:nom}).then(function(x){ST.idx=x;rendre();}).catch(function(er){alert(er.message);});};
+    card.append(ic,n,c,ren,sup);
+    card.onclick=function(){ST.dossier=nom;rendre();};
+    return card;
+  }
+
+  function rendre(){
+    var list=document.getElementById('docList'),fil=document.getElementById('docFil');if(!list)return;
+    list.innerHTML='';
+    if(ST.dossier&&ST.idx.dossiers.indexOf(ST.dossier)<0)ST.dossier='';
+    fil.innerHTML=ST.dossier?'<button type="button" id="docRetour" style="'+BTN+'">← Documents</button> <span style="'+FONT+'font-size:15px;font-weight:600;margin-left:10px;color:var(--char)">📁 '+esc(ST.dossier)+'</span>':'';
+    if(ST.dossier)document.getElementById('docRetour').onclick=function(){ST.dossier='';rendre();};
+    if(!ST.dossier)ST.idx.dossiers.forEach(function(d){
+      var nb=ST.items.filter(function(it){return dossierDe(it)===d;}).length;list.appendChild(carteDossier(d,nb));
+    });
+    var visibles=ST.items.filter(function(it){return dossierDe(it)===ST.dossier;});
+    visibles.forEach(function(it){list.appendChild(carteDoc(it));});
+    if(!visibles.length&&ST.dossier){var v=document.createElement('div');v.className='vp-body';v.style.cssText='color:var(--ink);font-size:13px';v.textContent='Dossier vide : ouvrez un document ailleurs, cliquez sur « Ranger » et choisissez ce dossier.';list.appendChild(v);}
+  }
+
+  /* tous les documents : fixes (catalogue, contrat, CGL, fiches), notices des produits, fichiers ajoutés */
+  function fixes(){
+    var f=[
+      {id:'site:catalogue',name:'Catalogue Vespra Event',note:'Version publiée sur le site',liens:[['Télécharger','/Vespra_Event_Catalogue.pdf','Vespra_Event_Catalogue.pdf']],fixe:1},
+      {id:'site:contrat',name:'Contrat de location',note:'Modèle à imprimer ou à modifier · le Word suit Paramètres › Entreprise',liens:[['PDF','/studio/Contrat_de_Location_Vespra_Event.pdf','Contrat_de_Location_Vespra_Event.pdf'],['Word','/api/admin/contrat','Contrat_de_Location_Vespra_Event.docx']],fixe:1},
+      {id:'site:cgl',name:'Conditions générales de location',note:'Version publiée sur le site',liens:[['Télécharger','/conditions-generales-location-vespra-event.pdf','Vespra-Event-CGL.pdf']],fixe:1},
+      {id:'site:sono',name:'Fiches sonorisation',note:'Fiches des packs son',liens:[['Télécharger','/vespra-fiches-sono.pdf','vespra-fiches-sono.pdf']],fixe:1}
+    ];
+    return f;
+  }
+  function notices(){
+    return Promise.all([
+      fetch('/notices-registre.js').then(function(r){return r.text();}).then(function(t){var w={};try{new Function('window',t)(w);}catch(e){}return w.VESPRA_NOTICES||[];}).catch(function(){return [];}),
+      fetch('/api/admin/data?collection=notices',{credentials:'same-origin'}).then(function(r){return r.json();}).catch(function(){return [];})
+    ]).then(function(r){
+      var reg=r[0]||[],dyn=Array.isArray(r[1])?r[1]:[],vus={},out=[];
+      reg.concat(dyn.filter(function(x){return x&&x.action!=='masquer'&&x.pdf;})).forEach(function(x){
+        var u=x.pdf;if(!u||vus[u])return;vus[u]=1;
+        if(!/^https?:/.test(u)&&u.charAt(0)!=='/')u='/'+u;
+        out.push({id:'notice:'+u,name:'Notice · '+(x.nom||u),note:(x.cat?x.cat+' · ':'')+'Non publiée sur le site',liens:[['Télécharger',u]],fixe:1});
+      });
+      return out;
+    });
+  }
+  function chargerTout(){
+    Promise.all([lireIdx(),notices(),new Promise(function(ok){idbGetAll(function(l,err){ok({l:l,err:err});});})]).then(function(r){
+      var perso=(r[2].l||[]).map(function(d){return {id:d.id,name:d.name,type:d.type,liens:[['Télécharger',d.url,d.name]],supprimer:d.id};});
+      ST.items=fixes().concat(r[1],perso);
+      rendre();
+      if(r[2].err){var li=document.getElementById('docList');if(li){var m=document.createElement('div');m.style.cssText='font:12px Inter,system-ui,sans-serif;color:#B91C1C;margin-top:8px';m.textContent='Lecture de vos documents ajoutés momentanément impossible : rechargez la page.';li.appendChild(m);}}
+    });
+  }
+  _migrerDocsLocaux(chargerTout);
+
+  document.getElementById('newDos').onclick=function(){
+    var v=prompt('Nom du nouveau dossier');if(v==null||!v.trim())return;
+    api({action:'creer',nom:v}).then(function(x){ST.idx=x;rendre();}).catch(function(e){alert(e.message);});
+  };
   document.getElementById('addDoc').onclick=function(){document.getElementById('docInput').click();};
   document.getElementById('docInput').onchange=function(e){
     var f=e.target.files[0];if(!f)return;
-    var champ=e.target;
+    var champ=e.target,dossier=ST.dossier;
     if(f.size>5*1024*1024){alert('Fichier trop volumineux (5 Mo maximum).');champ.value='';return;}
-    _docEnvoyer(f,f.name,f.type).then(function(){champ.value='';idbGetAll(draw);})
-      .catch(function(err){champ.value='';alert('Document non enregistr\u00e9 : '+err.message);});
+    _docEnvoyer(f,f.name,f.type).then(function(d){
+      champ.value='';
+      /* le fichier est rangé dans le dossier actuellement ouvert */
+      return (dossier&&d&&d.key?api({action:'classer',id:d.key,nom:dossier}).catch(function(){}):Promise.resolve()).then(chargerTout);
+    }).catch(function(err){champ.value='';alert('Document non enregistré : '+err.message);});
   };
 }
 
