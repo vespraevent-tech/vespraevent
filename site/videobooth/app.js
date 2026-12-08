@@ -25,7 +25,7 @@
   function lireCfg() { try { return Object.assign({}, CFG0, JSON.parse(localStorage.getItem('vb-cfg') || '{}')); } catch (e) { return Object.assign({}, CFG0); } }
   function ecrireCfg(c) { try { localStorage.setItem('vb-cfg', JSON.stringify(c)); } catch (e) {} }
   /* textes de chaque écran : ceux du back-office (session.textes) remplacent ces valeurs par défaut ; « {heure} » = heure de déblocage */
-  var DEF = { go: 'Commencer', m1n: 'Vidéo souvenir', m1d: 'Filmez un message, un vœu ou un souvenir', m2n: 'Boîte à questions', m2d: 'Répondez face caméra aux questions préparées pour l’événement', m3n: 'Questions piquantes', m3d: 'Des questions plus osées, pour les plus audacieux', m3b: 'Débloqué à {heure}',
+  var DEF = { compteMsg: 'Vous avez {secondes} secondes maximum', go: 'Commencer', m1n: 'Vidéo souvenir', m1d: 'Filmez un message, un vœu ou un souvenir', m2n: 'Boîte à questions', m2d: 'Répondez face caméra aux questions préparées pour l’événement', m3n: 'Questions piquantes', m3d: 'Des questions plus osées, pour les plus audacieux', m3b: 'Débloqué à {heure}',
     pretT: 'Êtes-vous prêts ?', pretB: 'C’est parti !', plaitT: 'La vidéo vous plaît ?', plaitNon: 'Non, on recommence', plaitOui: 'Oui, c’est parfait', quiB: 'Continuer',
     livT: 'Récupérer votre vidéo', livQr: 'QR code', livQrT: 'Scannez ce code avec l’appareil photo de votre téléphone', livMail: 'Par e-mail', livMailT: 'Votre adresse e-mail', livAutreQ: 'Voulez-vous l’envoyer à quelqu’un ?', livOui: 'Oui', livNon: 'Non', livPrenom: 'Prénom de la personne', livEmail2: 'Son adresse e-mail', livFin: 'Terminé', merciT: 'Merci !', merciD: 'Votre vidéo a bien été enregistrée.' };
   var SUITE_ORGA = ' Le QR code et l’e-mail sont uniquement pour vous, si vous souhaitez garder la vôtre.';
@@ -453,8 +453,8 @@
   }
   $('b-go').onclick = function () {
     if (!flux) return; $('fmt').hidden = true; $('cadrage').hidden = true; $('b-go').hidden = true; $('pret').hidden = true; $('compte').hidden = false; $('s-cam').classList.add('flou');
-    $('compte-msg').textContent = 'Vous avez ' + dureeMax() + ' secondes maximum';
-    var n = 3; $('compte-n').textContent = n; decompte = setInterval(function () { n--; if (n > 0) { $('compte-n').textContent = n; } else { clearInterval(decompte); decompte = null; $('compte').hidden = true; $('s-cam').classList.remove('flou'); demarrer(); } }, 1000);
+    $('compte-msg').textContent = T('compteMsg').replace(/\{secondes\}/g, dureeMax());
+    var n = Math.min(10, Math.max(1, Number(cfg.compte) || 3)); $('compte-n').textContent = n; decompte = setInterval(function () { n--; if (n > 0) { $('compte-n').textContent = n; } else { clearInterval(decompte); decompte = null; $('compte').hidden = true; $('s-cam').classList.remove('flou'); demarrer(); } }, 1000);
   };
   /* qualité choisie sur la session : haute 3,5 Mbit/s, standard 2,5, économique 1,8 (vidéos plus légères, moins de stockage et de données mobiles) */
   /* débit vidéo : standard 10 Mbit/s (net en 1080 × 1920), haute 16, économique 5 */
@@ -807,7 +807,7 @@ $('b-stop').onclick = arreterRec;
     cfg.titre = (s && s.titre) || CFG0.titre; cfg.sous = s ? (s.sous || '') : CFG0.sous; cfg.max = (s && Number(s.max)) || 30;
     cfg.ori = (s && s.ori) || 'auto'; cfg.police = (s && s.police) || 'elegante'; cfg.amb = (s && s.amb) || 'blanc'; cfg.fond = (s && s.fond) || ''; cfg.accent = (s && s.accent) || ''; cfg.textes = (s && s.textes) || {}; appliquerTheme(); appliquerOrientation();
     $('f-ok-txt').textContent = 'L’adresse e-mail sert uniquement à vous envoyer la vidéo. Selon son poids, elle est jointe à l’e-mail ou envoyée par un lien actif 7 jours : téléchargez-la rapidement.';
-    cfg.type = (s && s.type) || 'autre'; cfg.modeQ = !!(s && s.modeQ); cfg.modeP = !!(s && s.modeP); cfg.heureP = (s && s.heureP) || '23:00'; cfg.qs = (s && s.qs) || []; cfg.qp = (s && s.qp) || []; cfg.secQ = (s && Number(s.secQ)) || 0; cfg.merciOrga = (s && s.merciOrga) || ''; cfg.orgaOn = s && (s.orgaOn === true || s.orgaOn === false) ? s.orgaOn : null;
+    cfg.compte = (s && Number(s.compte)) || 3; cfg.type = (s && s.type) || 'autre'; cfg.modeQ = !!(s && s.modeQ); cfg.modeP = !!(s && s.modeP); cfg.heureP = (s && s.heureP) || '23:00'; cfg.qs = (s && s.qs) || []; cfg.qp = (s && s.qp) || []; cfg.secQ = (s && Number(s.secQ)) || 0; cfg.merciOrga = (s && s.merciOrga) || ''; cfg.orgaOn = s && (s.orgaOn === true || s.orgaOn === false) ? s.orgaOn : null;
     cfg.noel = !!(s && s.noel); cfg.format = (s && s.format) || 'auto';
     cfg.qui = (s && s.qui) || ''; cfg.quiSous = s ? (s.quiSous == null || s.quiSous === '' ? null : s.quiSous) : null; cfg.qualite = (s && s.qualite) || 'standard'; cfg.garde = (s && Number(s.garde)) || 14; cfg.choixFormat = !s || s.choixFormat !== false;
     cfg.cadrage = (s && s.cadrage != null && s.cadrage !== '') ? s.cadrage : (s ? '' : 'Vous pouvez incliner doucement la tablette pour vous cadrer');

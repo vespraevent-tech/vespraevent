@@ -180,7 +180,7 @@ const AMBIANCES = ['blanc', 'ivoire', 'rose', 'sauge', 'perle', 'noir'];
 const ORIENTATIONS = ['auto', 'paysage', 'portrait'];
 const POLICES = ['elegante', 'manuscrite', 'moderne', 'festive'];
 const hexOk = (x) => (/^#[0-9a-fA-F]{6}$/.test(String(x || '')) ? String(x).toUpperCase() : '');
-const TEXTES_CLES = ['go', 'm1n', 'm1d', 'm2n', 'm2d', 'm3n', 'm3d', 'm3b', 'pretT', 'pretB', 'plaitT', 'plaitNon', 'plaitOui', 'quiB', 'livT', 'livQr', 'livQrT', 'livMail', 'livMailT', 'livAutreQ', 'livOui', 'livNon', 'livPrenom', 'livEmail2', 'livFin', 'merciT', 'merciD'];
+const TEXTES_CLES = ['compteMsg', 'go', 'm1n', 'm1d', 'm2n', 'm2d', 'm3n', 'm3d', 'm3b', 'pretT', 'pretB', 'plaitT', 'plaitNon', 'plaitOui', 'quiB', 'livT', 'livQr', 'livQrT', 'livMail', 'livMailT', 'livAutreQ', 'livOui', 'livNon', 'livPrenom', 'livEmail2', 'livFin', 'merciT', 'merciD'];
 const textesPropres = (t) => { const o = {}; const src = t && typeof t === 'object' ? t : {}; for (const k of TEXTES_CLES) { const v = String(src[k] == null ? '' : src[k]).replace(/[\r\n]+/g, ' ').trim().slice(0, 200); if (v) o[k] = v; } return o; };
 const lignes = (a, n = 8, m = 140) => (Array.isArray(a) ? a : String(a || '').split(/\r?\n/)).map((x) => String(x == null ? '' : x).replace(/[\s|]+/g, ' ').trim().slice(0, m)).filter(Boolean).slice(0, n);
 async function sessionsEcrire(st, liste) {
@@ -200,6 +200,7 @@ async function sessionsEcrire(st, liste) {
     heureP: /^([01]\d|2[0-3]):[0-5]\d$/.test(String(e.heureP || '')) ? String(e.heureP) : '23:00',
     qs: lignes(e.qs), qp: lignes(e.qp),
     secQ: Math.min(60, Math.max(0, Math.round(Number(e.secQ)) || 0)),
+    compte: Math.min(10, Math.max(1, Math.round(Number(e.compte)) || 3)),
     merciOrga: String(e.merciOrga || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 300),
     /* phrase au-dessus des boutons de récupération : affichée ou non (non choisi = affichée, sauf pour un événement d'entreprise) */
     orgaOn: e.orgaOn === true || e.orgaOn === false ? e.orgaOn : null,
@@ -220,7 +221,7 @@ const visible = (e) => e.actif !== false && (!e.fin || e.fin >= aujourdhuiParis(
 const carte = (e) => ({ id: e.id, nom: e.nom, date: e.date, prot: !!e.mdp });
 /* ce que la tablette reçoit d'une session (à l'ouverture, puis régulièrement : une modification du back-office arrive seule sur la tablette) */
 const vueSession = (ses) => ({ id: ses.id, nom: ses.nom, date: ses.date, label: labelSession(ses), titre: ses.titre, sous: ses.sous, max: ses.max, format: ses.format, noel: ses.noel, cadrage: ses.cadrage, qui: ses.qui, quiSous: ses.quiSous, qualite: ses.qualite, garde: ses.garde, choixFormat: ses.choixFormat !== false,
-  conserv: ses.conserv || GARDE_DEFAUT, type: ses.type || 'autre', modeQ: !!ses.modeQ, modeP: !!ses.modeP, heureP: ses.heureP || '23:00', qs: ses.qs || [], qp: ses.qp || [], secQ: ses.secQ || 0, merciOrga: ses.merciOrga || '', orgaOn: ses.orgaOn === true || ses.orgaOn === false ? ses.orgaOn : null, amb: AMBIANCES.includes(ses.amb) ? ses.amb : (ses.amb === 'nuit' ? 'noir' : 'blanc'), fond: ses.fond || '', accent: ses.accent || '', ori: ORIENTATIONS.includes(ses.ori) ? ses.ori : 'auto', police: POLICES.includes(ses.police) ? ses.police : 'elegante', textes: ses.textes || {} });
+  conserv: ses.conserv || GARDE_DEFAUT, type: ses.type || 'autre', modeQ: !!ses.modeQ, modeP: !!ses.modeP, heureP: ses.heureP || '23:00', qs: ses.qs || [], qp: ses.qp || [], secQ: ses.secQ || 0, compte: ses.compte || 3, merciOrga: ses.merciOrga || '', orgaOn: ses.orgaOn === true || ses.orgaOn === false ? ses.orgaOn : null, amb: AMBIANCES.includes(ses.amb) ? ses.amb : (ses.amb === 'nuit' ? 'noir' : 'blanc'), fond: ses.fond || '', accent: ses.accent || '', ori: ORIENTATIONS.includes(ses.ori) ? ses.ori : 'auto', police: POLICES.includes(ses.police) ? ses.police : 'elegante', textes: ses.textes || {} });
 export { envoyerMail, jeton, jetonMail, jetonEvt, GARDE_JOURS, gardeJours, visible, galLire, galEcrire, genMdp, accesLire, accesEcrire, sessionsLire, sessionsEcrire, labelSession };
 
 const SECURITE = {
