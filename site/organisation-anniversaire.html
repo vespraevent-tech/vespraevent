@@ -883,7 +883,7 @@ textarea.pr-i{resize:vertical;min-height:96px}
     var ck=f.querySelector('[name=louer_materiel]'), ms=f.querySelector('[name=message]'); if(ck&&ck.checked&&ms&&!/louer du matériel/i.test(ms.value.replace(/Bonjour.*louer du matériel/i,''))){ ms.value=ms.value.trim()+'\n\nJe souhaite aussi louer du matériel pour cet événement.'; }
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})
       .then(function(r){ if(!r.ok) throw 0; location.href='/merci.html'; })
-      .catch(function(){ b.disabled=false; b.textContent=t; alert('Envoi impossible. Réessayez ou appelez le 06 50 83 68 28.'); });
+      .catch(function(){ b.disabled=false; b.textContent=t; alert('Envoi impossible. Réessayez ou appelez le 06 50 83 68 28 ou le 06 67 87 46 42.'); });
   });
 })();
 </script>
@@ -1040,7 +1040,7 @@ card.addEventListener('submit',function(e){
  if(btn){btn.disabled=true;btn.textContent='Envoi en cours…'}
  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()})
   .then(function(r){if(!r.ok)throw 0;location.href='/merci.html'})
-  .catch(function(){if(btn){btn.disabled=false;btn.textContent='Envoyer ma demande'}if(msg){msg.style.color='#b03a2a';msg.textContent='Envoi impossible. Réessayez ou appelez le 06 50 83 68 28.'}});
+  .catch(function(){if(btn){btn.disabled=false;btn.textContent='Envoyer ma demande'}if(msg){msg.style.color='#b03a2a';msg.textContent='Envoi impossible. Réessayez ou appelez le 06 50 83 68 28 ou le 06 67 87 46 42.'}});
 });
 function ancre(){var h=(location.hash||'').slice(1);PR.forEach(function(p,i){if(p.id===h)cur=i})}
 ancre();if(!location.hash&&window.__prDefaut)PR.forEach(function(p,i){if(p.id===window.__prDefaut)cur=i});tabs();fiche();
@@ -1067,6 +1067,7 @@ try{fetch('/api/site',{cache:'no-store'}).then(function(r){return r.ok?r.json():
       <p class="ft-desc">Vespra Event, spécialiste de l'événementiel, organise vos événements de A à Z : mariage, anniversaire, événements pro, association, etc.</p>
       <ul class="ft-contact">
         <li><a href="tel:+33650836828">06 50 83 68 28</a></li>
+        <li><a href="tel:+33667874642">06 67 87 46 42</a></li>
         <li><a href="mailto:contact@vespraevent.com">contact@vespraevent.com</a></li>
       </ul>
       <div class="ft-social">

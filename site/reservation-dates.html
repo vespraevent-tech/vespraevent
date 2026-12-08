@@ -685,7 +685,7 @@ html body .ft > *{min-width:0}
     var b=$('#envoyer');b.disabled=true;b.textContent='Envoi en cours…';
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()})
       .then(function(r){if(!r.ok)throw 0;S.panier=[];S.etape=4;rendre();try{localStorage.removeItem('vespra_cart');localStorage.removeItem('vespra_parcours')}catch(x){}window.scrollTo(0,0)})
-      .catch(function(){b.disabled=false;b.textContent='Envoyer ma demande';$('#err').textContent='Envoi impossible pour le moment. Réessayez ou appelez le 06 50 83 68 28.'});
+      .catch(function(){b.disabled=false;b.textContent='Envoyer ma demande';$('#err').textContent='Envoi impossible pour le moment. Réessayez ou appelez le 06 50 83 68 28 ou le 06 67 87 46 42.'});
   });
   $('#zone').addEventListener('click',function(e){var p=e.target.closest('[data-puce]');if(!p)return;var nom=p.parentNode.dataset.nom;
     S[nom]=(S[nom]===p.dataset.puce&&nom==='type')?'':p.dataset.puce;
@@ -766,6 +766,7 @@ html body .ft > *{min-width:0}
       <p class="ft-desc">Vespra Event, spécialiste de l'événementiel, organise vos événements de A à Z : mariage, anniversaire, événements pro, association, etc.</p>
       <ul class="ft-contact">
         <li><a href="tel:+33650836828">06 50 83 68 28</a></li>
+        <li><a href="tel:+33667874642">06 67 87 46 42</a></li>
         <li><a href="mailto:contact@vespraevent.com">contact@vespraevent.com</a></li>
       </ul>
       <div class="ft-social">

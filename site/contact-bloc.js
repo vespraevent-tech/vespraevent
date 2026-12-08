@@ -33,6 +33,7 @@
  var s=document.createElement('section'); s.className='vcb'; s.id='vcb'; s.setAttribute('aria-label','Contact');
  s.innerHTML='<div class="vcb-in"><div class="vcb-tx"><h2>Nous <em>contacter</em></h2><ul>'+
  '<li><i>'+ic.tel+'</i><a href="tel:+33650836828">06 50 83 68 28</a><small>Appel, SMS ou WhatsApp</small></li>'+
+    '<li><i>'+ic.tel+'</i><a href="tel:+33667874642">06 67 87 46 42</a><small>Appel, SMS ou WhatsApp</small></li>'+
  '<li><i>'+ic.mail+'</i><a href="mailto:contact@vespraevent.com">contact@vespraevent.com</a><small>Réponse sous 24 h</small></li>'+
  '<li><i>'+ic.clock+'</i><span>Tous les jours, de 9 h à 20 h</span><small>Service client 7j/7</small></li>'+
  '<li><i>'+ic.pin+'</i><span>1 bis allée de la Haute Gasniais, 35500 Vitré</span><small>Livraison et installation</small></li></ul>'+
