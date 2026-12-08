@@ -657,10 +657,15 @@
     c.innerHTML = '<div class="pb-bloc"><h3>Compte à rebours</h3><p class="aide">Après le choix de la mise en page : un compte à rebours avant la première photo, puis un plus court entre les poses suivantes.</p><div class="pb-champs">'
       + champ('pbk-1', 'Avant la 1re photo (secondes)', k.premier, '7', 'number', ' min="1" max="30"') + champ('pbk-n', 'Entre les poses suivantes (secondes)', k.suivants, '3', 'number', ' min="1" max="30"') + '</div></div>'
       + '<div class="pb-bloc"><h3>Message avant la première photo</h3><p class="aide">Affiché pendant que l’invité se voit en direct dans la case, avant le compte à rebours.</p><div class="pb-champs">' + champ('pbk-txt', 'Message', k.texteAvant, 'Placez-vous dans le cadre') + '</div></div>'
+      + '<div class="pb-bloc"><h3>Pendant la prise de vue</h3>'
+      + ligne('Bouton Annuler', 'Une petite croix en haut à gauche pour revenir à l’accueil pendant le compte à rebours', sw('pbk-ann', k.annuler !== false))
+      + ligne('Flash blanc', 'L’écran devient blanc un instant au moment de la photo', sw('pbk-fl', k.flash !== false))
+      + ligne('Retourner la photo', 'Enregistre et imprime la photo en miroir, comme dans la vue en direct', sw('pbk-ret', !!k.retourner))
+      + '<div class="pb-champs" style="margin-top:10px">' + champ('pbk-ch', 'Texte à la fin du compte à rebours (facultatif)', k.cheese, 'Souriez !') + '</div></div>'
       + '<div class="pb-bloc"><h3>Appareil photo</h3><p class="aide" style="margin:0">Les réglages du Canon à distance (ISO, ouverture, vitesse, balance des blancs) arriveront à l’étape 2, une fois l’appli installée sur le mini-PC avec l’appareil branché.</p></div>'
       + '<div class="pb-pied"><button class="btn" onclick="pbCaptureSauver()">Enregistrer</button></div>';
   }
-  window.pbCaptureSauver = function () { PB.evt.capture = { premier: +val('pbk-1') || 7, suivants: +val('pbk-n') || 3, texteAvant: val('pbk-txt').trim() }; enregistrer('Compte à rebours enregistré').then(rendre); };
+  window.pbCaptureSauver = function () { PB.evt.capture = { premier: +val('pbk-1') || 7, suivants: +val('pbk-n') || 3, texteAvant: val('pbk-txt').trim(), cheese: val('pbk-ch').trim(), annuler: coche('pbk-ann'), flash: coche('pbk-fl'), retourner: coche('pbk-ret') }; enregistrer('Compte à rebours enregistré').then(rendre); };
 
 
   /* ── outils d'alignement (par rapport à l'écran) ── */

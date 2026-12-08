@@ -326,10 +326,20 @@
     clearTimeout(commencer.t); commencer.t = setTimeout(function () { if (etat.ecran === 's-cadres') afficherAccueil(); }, 60000);
   }
   $('k-retour').onclick = function () { afficherAccueil(); };
-  function compteARebours(s) {
-    return new Promise(function (ok) {
-      var c = $('p-compte'), i = s; c.textContent = i;
-      var t = setInterval(function () { i--; if (i <= 0) { clearInterval(t); c.textContent = ''; ok(); } else c.textContent = i; }, 1000);
+  /* compte à rebours : s'interrompt si l'invité touche Annuler ; texte facultatif (« Souriez ! ») à la fin */
+  var priseAnnulee = false;
+  function compteARebours(s, fin) {
+    return new Promise(function (ok, ko) {
+      var c = $('p-compte'), i = s; c.textContent = i; c.classList.remove('mot');
+      var t = setInterval(function () {
+        if (priseAnnulee) { clearInterval(t); c.textContent = ''; return ko(new Error('annule')); }
+        i--;
+        if (i > 0) { c.textContent = i; return; }
+        clearInterval(t);
+        if (!fin) { c.textContent = ''; return ok(); }
+        c.textContent = fin; c.classList.add('mot');
+        setTimeout(function () { c.textContent = ''; c.classList.remove('mot'); priseAnnulee ? ko(new Error('annule')) : ok(); }, 700);
+      }, 1000);
     });
   }
   /* la vue en direct s'affiche DANS les cases 1, 2, 3… du cadre : les invités se voient déjà dans la photo finale */
@@ -357,6 +367,8 @@
     ecran('s-prise'); var cases = (m.cases || []).slice().sort(function (a, b) { return a.n - b.n; });
     $('s-prise').style.background = (etat.evt.accueil && etat.evt.accueil.couleur) || '#fff';
     var sc = bâtirScene(m), actif = 1, vivant = true;
+    priseAnnulee = false; var bAnn = $('p-annuler'); bAnn.hidden = (etat.evt.capture || {}).annuler === false;
+    bAnn.onclick = function () { priseAnnulee = true; bAnn.hidden = true; };
     var poses = Math.max(1, cases.reduce(function (t, c) { return Math.max(t, c.n); }, 0)), photos = [], cap = etat.evt.capture || { premier: 7, suivants: 3 };
     var source = function () { return reflex() ? $('p-live') : $('p-video'); };
     (function boucle() {                                           /* ~30 images/s : le flux vivant dans la case en cours */
@@ -369,10 +381,12 @@
       actif = i + 1; $('p-pose').textContent = i === 0 ? (cap.texteAvant || 'Placez-vous dans le cadre') : 'Photo ' + (i + 1) + ' / ' + poses;
       var o = (sc.cvs[actif] || [])[0], cp = $('p-compte');
       if (o) { cp.style.left = (o.cs.x + o.cs.w / 2) * sc.k + 'px'; cp.style.top = (o.cs.y + o.cs.h / 2) * sc.k + 'px'; cp.style.fontSize = Math.max(60, Math.min(o.cs.w, o.cs.h) * sc.k * 0.55) + 'px'; }
-      return compteARebours(i === 0 ? cap.premier : cap.suivants).then(function () {
-        var f = $('p-flash'); f.classList.add('on'); setTimeout(function () { f.classList.remove('on'); }, 80);
+      return compteARebours(i === 0 ? cap.premier : cap.suivants, cap.cheese).then(function () {
+        if (cap.flash !== false) { var f = $('p-flash'); f.classList.add('on'); setTimeout(function () { f.classList.remove('on'); }, 80); }
         return Camera.photo();
       }).then(function (c) {
+        if (priseAnnulee) throw new Error('annule');
+        if (cap.retourner) c = retourner(c);
         photos.push(c);
         (sc.cvs[actif] || []).forEach(function (o) { dessinerCase(o.cv, c, false); });     /* la photo prise reste figée dans sa case */
         actif = 0;                                                                         /* plus de flux jusqu'à la pose suivante */
@@ -380,9 +394,11 @@
       });
     };
     for (var i = 0; i < poses; i++) (function (i) { suite = suite.then(function () { return une(i); }); })(i);
-    suite.then(function () { vivant = false; Camera.arreter(); return composer(m, photos); }).then(function (res) { valider(m, res, photos); })
-      .catch(function (e) { vivant = false; if (e.message !== 'cam') toast('Erreur : ' + e.message); afficherAccueil(); });
+    suite.then(function () { vivant = false; $('p-annuler').hidden = true; Camera.arreter(); return composer(m, photos); }).then(function (res) { valider(m, res, photos); })
+      .catch(function (e) { vivant = false; $('p-annuler').hidden = true; priseAnnulee = false; if (e.message === 'annule') Camera.arreter(); else if (e.message !== 'cam') toast('Erreur : ' + e.message); afficherAccueil(); });
   }
+  /* « Retourner la photo » : miroir horizontal du résultat enregistré et imprimé */
+  function retourner(src) { var c = document.createElement('canvas'); c.width = src.width; c.height = src.height; var x = c.getContext('2d'); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(src, 0, 0); return c; }
   /* photo finale : fond, photos dans les cases (recadrées sans déformation), cadre PNG par-dessus */
   function composer(m, photos) {
     var c = document.createElement('canvas'); c.width = m.w; c.height = m.h; var x = c.getContext('2d');

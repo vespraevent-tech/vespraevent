@@ -243,3 +243,9 @@ label.champ{display:block;margin:.9em 0 .3em;font-weight:600;color:var(--navy);f
 #s-menu .reg-fleche svg{transform:none}
 #s-menu.menu-ferme .reg-fleche svg{transform:rotate(180deg)}
 #s-menu .barre .icone{color:#fff!important;background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.28)!important}#s-menu .barre .icone svg{stroke:#fff!important;fill:none}
+
+/* écran Capture : croix Annuler discrète, texte de fin du compte à rebours */
+.p-annuler{position:fixed;top:18px;left:18px;z-index:30;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.86);box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.p-annuler svg{width:22px;height:22px;fill:none;stroke:#2a2a2a;stroke-width:1.8;stroke-linecap:round}
+.p-annuler[hidden]{display:none}
+.compte.mot{font-size:min(9vw,120px)!important;letter-spacing:.01em}

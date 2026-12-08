@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#FFFFFF">
 <title>Vespra Event Photobooth</title>
 <link rel="icon" type="image/png" sizes="32x32" href="/videobooth/icones/favicon-32.png?v=3">
-<link rel="stylesheet" href="app.css?v=103">
+<link rel="stylesheet" href="app.css?v=104">
 </head>
 <body>
 <!-- 0. hors du logiciel Windows -->
@@ -69,6 +69,7 @@
   <video id="p-video" playsinline muted autoplay></video>
   <img id="p-live" alt="">
   <div id="p-pose" class="pose"></div>
+  <button id="p-annuler" class="p-annuler" aria-label="Annuler" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div id="p-stage" class="pstage"><div id="p-compte" class="compte"></div><div id="p-flash" class="flash"></div></div>
 </section>
 
@@ -157,6 +158,6 @@
 <iframe id="impr" title="impression" aria-hidden="true"></iframe>
 
 <script src="/videobooth/qr.js?v=1"></script>
-<script src="app.js?v=28"></script>
+<script src="app.js?v=29"></script>
 </body>
 </html>
