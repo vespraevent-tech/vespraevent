@@ -109,6 +109,12 @@ export default async (request) => {
   return r;
 };
 
+/* tests réels autorisés par Thomas : la clé de test du back-office (variable Netlify VESPRA_TEST_TOKEN) ouvre aussi l'accès des bornes ; supprimer la variable coupe cet accès */
+function cleTestOk(request) {
+  const t = String(process.env.VESPRA_TEST_TOKEN || ''), b = (/^Bearer\s+(.+)$/i.exec(request.headers.get('authorization') || '') || [])[1] || '';
+  return t.length >= 32 && b.length === t.length && egal(b, t);
+}
+
 async function traiter(request) {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   const url = new URL(request.url), chemin = url.pathname.replace(/^\/api\/photobooth\//, ''), parts = chemin.split('/');
@@ -121,7 +127,7 @@ async function traiter(request) {
     if (chemin === 'acces') {
       const a = await accesLire((await import('./_blobs.mjs')).getStore('videobooth'));
       if (!a || (!a.h && !a.libre)) return rep({ ok: false, erreur: 'Aucun mot de passe d’accès n’est défini (back-office, onglet Vidéobooth).' }, 409);
-      if (!a.libre && !egal(createHmac('sha256', process.env.VIDEOBOOTH_CLE || '').update('acces:' + String(d.mdp || '').trim()).digest('hex'), a.h)) { await pause(900); return rep({ ok: false, erreur: 'Mot de passe incorrect.' }, 401); }
+      if (!a.libre && !cleTestOk(request) && !egal(createHmac('sha256', process.env.VIDEOBOOTH_CLE || '').update('acces:' + String(d.mdp || '').trim()).digest('hex'), a.h)) { await pause(900); return rep({ ok: false, erreur: 'Mot de passe incorrect.' }, 401); }
       /* jeton « appareil » longue durée : la borne se reconnecte seule au démarrage du PC */
       return rep({ ok: true, code: await codeLire(blobStore('videobooth')), libre: !!a.libre, appareil: signer({ t: 'pba', exp: Date.now() + 365 * 86400e3 }), evenements: await listeBorne() });
     }

@@ -2586,7 +2586,9 @@ const gestionnaire = async (request) => {
   if (path === '/photobooth' && request.method === 'GET') {
     const l = await pbLister();
     const cs = await Promise.all(l.map((e) => pbCompteurs(e.id).catch(() => ({ photos: 0, imprimees: 0, scans: 0 }))));
-    return json({ formats: PB_FORMATS, evenements: l.map((e, i) => ({ id: e.id, nom: e.nom, date: e.date, fin: e.fin, actif: e.actif, auto: e.auto || null, misesEnPage: (e.misesEnPage || []).length, mps: (e.misesEnPage || []).map((m) => ({ id: m.id, nom: m.nom, format: m.format, cadre: m.cadre || '' })), ...cs[i] })) });
+    /* vignette de la liste : la dernière photo encadrée de l'événement */
+    const ap = await Promise.all(l.map((e) => pbPrises(e.id).then((ps) => (ps.filter((x) => x.fichiers && x.fichiers.final).sort((x, y) => String(y.cree).localeCompare(String(x.cree)))[0] || {}).id || '').catch(() => '')));
+    return json({ formats: PB_FORMATS, evenements: l.map((e, i) => ({ id: e.id, nom: e.nom, date: e.date, fin: e.fin, actif: e.actif, auto: e.auto || null, misesEnPage: (e.misesEnPage || []).length, mps: (e.misesEnPage || []).map((m) => ({ id: m.id, nom: m.nom, format: m.format, cadre: m.cadre || '' })), apercu: ap[i], ...cs[i] })) });
   }
   /* tableau de bord : photos d'un événement (encadrées + brutes), compteurs, lien de la galerie */
   if (path === '/photobooth/photos' && request.method === 'GET') {
