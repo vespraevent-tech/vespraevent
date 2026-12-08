@@ -14,6 +14,8 @@
 (function () {
   var REGISTRE = window.VESPRA_NOTICES;
   if (!REGISTRE) return;
+  /* Les notices ne s'affichent plus sur le site public : elles se consultent uniquement dans le back-office > Documents. */
+  return;
 
   var page = (location.pathname.split('/').pop() || 'index.html');
   if (page.indexOf('.') === -1) page += '.html';

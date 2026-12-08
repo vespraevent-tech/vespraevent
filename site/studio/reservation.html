@@ -5415,6 +5415,31 @@ try{fetch('/Vespra_Event_Catalogue.pdf',{method:'HEAD'}).then(function(r){var d=
     });
     list.appendChild(ctCard);
 
+    /* notices des produits : retirées du site public, consultables uniquement ici */
+    (function(){
+      var ancre=ctCard, vus={};
+      function carte(nom,note,url){
+        var c=document.createElement('div');c.className='doc';c.style.borderColor='#c9d4e2';
+        var ic=document.createElement('div');ic.className='doc-icon';ic.textContent='\ud83d\udcc4';
+        var n=document.createElement('div');n.style.cssText=siteName.style.cssText;n.textContent=nom;
+        var no=document.createElement('div');no.style.cssText=siteNote.style.cssText;no.textContent=note;
+        var b=document.createElement('a');b.style.cssText=siteBtn.style.cssText;b.textContent='\u2b07 T\u00e9l\u00e9charger';b.href=url;b.target='_blank';b.rel='noopener';
+        c.append(ic,n,no,b);ancre.after(c);ancre=c;
+      }
+      Promise.all([
+        fetch('/notices-registre.js').then(function(r){return r.text();}).then(function(t){var w={};try{new Function('window',t)(w);}catch(e){}return w.VESPRA_NOTICES||[];}).catch(function(){return [];}),
+        fetch('/api/admin/data?collection=notices',{credentials:'same-origin'}).then(function(r){return r.json();}).catch(function(){return [];})
+      ]).then(function(r){
+        var reg=r[0]||[], dyn=Array.isArray(r[1])?r[1]:[], masques={};
+        dyn.forEach(function(x){if(x&&x.action==='masquer')masques[x.id]=1;});
+        reg.concat(dyn.filter(function(x){return x&&x.action!=='masquer'&&x.pdf;})).forEach(function(x){
+          var u=x.pdf; if(!u||vus[u])return; vus[u]=1;
+          if(!/^https?:/.test(u)&&u.charAt(0)!=='/')u='/'+u;
+          carte('Notice \u00b7 '+(x.nom||u),(x.cat?x.cat+' \u00b7 ':'')+'Non publi\u00e9e sur le site',u);
+        });
+      });
+    })();
+
     if(!items||!items.length) return;
     items.forEach(function(d){
       var card=document.createElement('div');card.className='doc';
