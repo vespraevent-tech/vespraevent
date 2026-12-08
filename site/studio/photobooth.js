@@ -65,6 +65,16 @@
       '#pbZone .pb-carte .pbx-puce{position:absolute;top:18px;right:18px;margin:0;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600}',
       '.pbx-puce.on{background:#E8F5EC;color:#15803D}.pbx-puce.av{background:#EEF2F7;color:var(--n)}.pbx-puce.pa{background:#F0F2F5;color:#8a94a3}',
       '#pbZone .pb-tete .btn{border-radius:999px;font-size:13px;padding:8px 16px;font-weight:600}',
+      '.pbl-tete{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pbl-tete .pbx-cherche input{width:240px}',
+      '#pbZone .pb-titre-g span{font-weight:500;letter-spacing:0;color:#b0b7c2;margin-left:4px}',
+      '#pbZone .pbl-c{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;background:#fff;cursor:pointer}',
+      '#pbZone .pbl-im{position:relative;display:flex;align-items:center;justify-content:center;height:150px;margin:0;background:#F4F5F7;border-bottom:1px solid var(--l)}',
+      '#pbZone .pbl-im img{max-width:88%;max-height:84%;object-fit:contain;filter:drop-shadow(0 6px 14px rgba(12,15,20,.12))}',
+      '#pbZone .pbl-im svg{width:34px;height:34px;fill:none;stroke:#b6bcc6;stroke-width:1.4;stroke-linejoin:round}',
+      '#pbZone .pbl-c .pbx-puce{top:12px;right:12px}',
+      '#pbZone .pbl-t{display:block;margin:0;padding:14px 18px 16px}#pbZone .pbl-t b{display:block;padding:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pbZone .pbl-t span{display:block;margin-top:3px;font-size:12.5px}',
+      '#pbZone .pbl-t .pbl-n{color:#9aa1ad;font-size:12px}',
+      '#pbZone .pbl-new{border-style:dashed;border-color:#cfd5dd;box-shadow:none;background:transparent}#pbZone .pbl-new .pbl-im{background:transparent;border-bottom:1px dashed #dfe3e9}#pbZone .pbl-new .pbl-im svg{stroke:var(--n);width:30px;height:30px;stroke-width:1.6}#pbZone .pbl-new:hover{border-color:var(--n)}',
       /* un événement : barre du haut */
       '.pbx-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--t);padding:0 0 4px;margin-bottom:18px}',
       '.pbx-retour{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px 0 10px;border:1px solid rgba(12,15,20,.12);border-radius:999px;background:#fff;color:#3D4452;font:600 13px Inter,sans-serif;cursor:pointer;transition:border-color .2s}.pbx-retour:hover{border-color:var(--n)}',
@@ -99,14 +109,14 @@
       '.pbx-main{min-width:0}',
       '.pbx-titre{font:700 22px Inter,sans-serif;letter-spacing:-.01em;color:var(--t);margin:2px 0 16px}',
       /* tableau de bord */
-      '.pbx-haut{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-bottom:16px}',
+      '.pbx-haut{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:16px}',
       '.pbx-carte{background:#fff;border:1px solid var(--l);border-radius:18px;padding:20px 22px;box-shadow:0 6px 22px rgba(12,15,20,.04);margin-bottom:16px}',
       '.pbx-haut .pbx-carte{margin-bottom:0}',
       '.pbx-carte h3{margin:0 0 12px;font:700 15px Inter,sans-serif;color:var(--t)}',
       '#pbCompteurs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:0}',
-      '#pbCompteurs div{background:none!important;border:0!important;padding:0!important;text-align:left}',
-      '#pbCompteurs b{display:block;font:700 34px Inter,sans-serif;letter-spacing:-.02em;color:var(--n);line-height:1.1}',
-      '#pbCompteurs span{display:block;margin-top:4px;font-size:12.5px;color:var(--g)}',
+      '#pbCompteurs div{background:#F7F8FA!important;border:1px solid rgba(12,15,20,.05)!important;border-radius:12px;padding:12px 14px!important;text-align:left}',
+      '#pbCompteurs b{display:block;font:700 28px Inter,sans-serif;letter-spacing:-.02em;color:var(--n);line-height:1.1}',
+      '#pbCompteurs span{display:block;margin-top:4px;font-size:11.5px;color:var(--g)}',
       '.pbx-lien-l{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.pbx-lien-l h3{margin:0}',
       '.pbx-url{display:flex;gap:8px}.pbx-url input{flex:1;min-width:0;height:42px;border:1px solid rgba(12,15,20,.12);border-radius:12px;padding:0 14px;font:13px Inter,sans-serif;color:#3D4452;background:#F7F8FA}',
       '.pbx-url button{flex:none;height:42px;padding:0 18px;border:0;border-radius:12px;background:var(--n);color:#fff;font:600 13px Inter,sans-serif;cursor:pointer}.pbx-url button:hover{background:#1e3650}',
@@ -157,12 +167,16 @@
     /* ordre chronologique : à venir du plus proche au plus lointain, passés du plus récent au plus ancien, sans date à la fin */
     var parDate = function (e) { return e.date || e.fin || ''; }, croiss = function (a, b) { return !parDate(a) ? 1 : !parDate(b) ? -1 : parDate(a).localeCompare(parDate(b)); };
     var auj0 = aujourdhui(), actifs = PB.liste.filter(function (e) { return !termine(e); }).sort(croiss), enCours = actifs.filter(function (e) { var d0 = e.date || '', f0 = e.fin || e.date || ''; return d0 && d0 <= auj0 && f0 >= auj0; }), aVenir = actifs.filter(function (e) { return enCours.indexOf(e) < 0; }), passes = PB.liste.filter(termine).sort(function (a, b) { return -croiss(a, b) || 0; });
-    var carte = function (e) { var d0 = e.date || '', f0 = e.fin || e.date || '', j = aujourdhui(), etat = termine(e) ? ['pa', 'Terminé'] : (d0 && d0 <= j && f0 >= j) ? ['on', 'En cours'] : ['av', 'À venir']; return '<button type="button" class="pb-carte" onclick="pbEvt(\'' + e.id + '\')"><span class="pbx-puce ' + etat[0] + '">' + etat[1] + '</span><b>' + esc(e.nom) + '</b><span>' + (e.date ? dateFr(e.date) : 'Date à préciser') + '</span><span>' + e.misesEnPage + ' mise' + (e.misesEnPage > 1 ? 's' : '') + ' en page · ' + e.photos + ' photo' + (e.photos > 1 ? 's' : '') + '</span></button>'; };
-    z.innerHTML = '<div class="pb-tete"><h2>Photobooth</h2><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn btn-ghost" style="padding:5px 12px;font-size:12.5px" onclick="pbNouveau()">+ Créer un événement</button></span></div>'
+    var vignette = function (e) { var m = (e.mps || []).filter(function (x) { return x.cadre; })[0]; return m ? '<img loading="lazy" alt="" src="/api/admin/photobooth/image?evt=' + e.id + '&id=' + m.cadre + '">' : '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>'; };
+    var carte = function (e) { var d0 = e.date || '', f0 = e.fin || e.date || '', j = aujourdhui(), etat = termine(e) ? ['pa', 'Terminé'] : (d0 && d0 <= j && f0 >= j) ? ['on', 'En cours'] : ['av', 'À venir']; return '<button type="button" class="pb-carte pbl-c" onclick="pbEvt(\'' + e.id + '\')"><span class="pbl-im">' + vignette(e) + '<span class="pbx-puce ' + etat[0] + '">' + etat[1] + '</span></span><span class="pbl-t"><b>' + esc(e.nom) + '</b><span>' + (e.date ? dateFr(e.date) : 'Date à préciser') + '</span><span class="pbl-n">' + e.photos + ' photo' + (e.photos > 1 ? 's' : '') + ' · ' + e.misesEnPage + ' mise' + (e.misesEnPage > 1 ? 's' : '') + ' en page</span></span></button>'; };
+    var q = sansAccent(PB.q || ''), filtre = function (l) { return q ? l.filter(function (e) { return sansAccent(e.nom).indexOf(q) >= 0; }) : l; };
+    var actuels = filtre(enCours.concat(aVenir)), anciens = filtre(passes);
+    var creer = '<button type="button" class="pb-carte pbl-c pbl-new" onclick="pbNouveau()"><span class="pbl-im"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="pbl-t"><b>Créer un nouvel événement</b><span>Réglages par défaut ou copie d’un événement</span></span></button>';
+    z.innerHTML = '<div class="pb-tete pbl-tete"><h2>Événements</h2><div class="pbx-cherche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="pblQ" placeholder="Rechercher un événement" value="' + esc(PB.q || '') + '" autocomplete="off" oninput="pbListeChercher(this.value)"></div></div>'
       + (PB.nouveau ? '<div class="pb-bloc"><h3>Nouvel événement</h3><div class="pb-champs" style="margin-bottom:10px"><label>Réglages de départ<select id="pbn-modele"><option value="">Réglages par défaut</option>' + PB.liste.slice().sort(function (a, b) { return String(b.date || b.cree || '').localeCompare(String(a.date || a.cree || '')); }).map(function (x) { return '<option value="' + esc(x.id) + '">Copier « ' + esc(x.nom) + ' »' + (x.date ? ' · ' + dateFr(x.date) : '') + '</option>'; }).join('') + '</select></label></div><p class="aide" style="font-size:12px;color:#8a8f98;margin:-4px 0 12px">Copier un événement reprend ses mises en page, écrans, partage, impression et galerie (sans les photos).</p><div class="pb-champs">' + champ('pbn-q', 'Nom de la cliente', '', 'Tapez un nom : recherche dans les réservations du planning', 'text', ' autocomplete="off" oninput="pbFiltrer()"') + '</div><div id="pbn-res" style="margin-top:12px"></div><p class="aide" style="font-size:12.5px;color:#6b7280;margin:10px 0 0">Pas dans le planning ? <a href="#" onclick="pbManuel();return false" style="color:#14304f">Créer sans réservation</a></p>' + (PB.manuel ? '<div class="pb-champs" style="margin-top:8px">' + champ('pbn-nom', 'Nom de l’événement', '', 'Mariage de Sylvie & Paul') + champ('pbn-date', 'Date', '', '', 'date') + '</div><div class="pb-actions" style="margin-top:10px"><button class="btn" onclick="pbCreer()">Créer l’événement</button></div>' : '') + '<div class="pb-actions" style="margin-top:10px"><button class="btn btn-ghost" onclick="pbNouveau(false)">Annuler</button></div></div>' : '')
       + (PB.liste.some(function (e) { return e.auto; }) ? '<div class="pb-actions" style="margin:0 0 10px"><button class="btn btn-ghost" style="color:#b03a2a" onclick="pbAutoSuppr()">Supprimer les événements créés automatiquement (' + PB.liste.filter(function (e) { return e.auto; }).length + ')</button></div>' : '') + '<div class="pb-titre-g">À venir</div>' + (aVenir.length ? '<div class="pb-grille">' + aVenir.map(carte).join('') + '</div>' : '<div class="pb-vide">Aucun événement à venir. Créez-en un avec « Créer un événement ».</div>')
-      + '<div class="pb-titre-g">En cours</div>' + (enCours.length ? '<div class="pb-grille">' + enCours.map(carte).join('') + '</div>' : '<div class="pb-vide">Aucun événement en cours aujourd’hui.</div>')
-      + '<div class="pb-titre-g">Événements passés</div>' + (passes.length ? '<div class="pb-grille">' + passes.map(carte).join('') + '</div>' : '<div class="pb-vide">Aucun événement passé.</div>');
+      + '<div class="pb-titre-g">En cours et à venir <span>' + actuels.length + '</span></div><div class="pb-grille">' + (q ? '' : creer) + actuels.map(carte).join('') + '</div>' + (q && !actuels.length ? '<div class="pb-vide">Aucun événement à venir ne correspond.</div>' : '')
+      + '<div class="pb-titre-g">Terminés <span>' + anciens.length + '</span></div>' + (anciens.length ? '<div class="pb-grille">' + anciens.map(carte).join('') + '</div>' : '<div class="pb-vide">' + (q ? 'Aucun événement terminé ne correspond.' : 'Aucun événement terminé.') + '</div>');
     if (PB.nouveau) { setTimeout(function () { var n = $('pbn-q'); if (n) n.focus(); }, 50); pbFiltrer(); }
     pbStockage();
   }
@@ -189,6 +203,7 @@
       PB.clientes = l;
     } catch (e) { PB.clientes = []; }
   }
+  window.pbListeChercher = function (v) { PB.q = v; rendre(); var i = $('pblQ'); if (i) { i.focus(); i.setSelectionRange(v.length, v.length); } };
   window.pbManuel = function () { PB.manuel = true; rendre(); setTimeout(function () { var n = $('pbn-nom'); if (n) n.focus(); }, 50); };
   window.pbFiltrer = function () {
     var z = $('pbn-res'); if (!z) return; var q = ($('pbn-q') ? $('pbn-q').value : '').trim().toLowerCase();
