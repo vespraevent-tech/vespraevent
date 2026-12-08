@@ -161,6 +161,12 @@ a{text-decoration:none;color:inherit}img{display:block;max-width:100%}button{cur
 .form-cat input:focus-visible{outline:2px solid #143A60;outline-offset:2px}
 .form-cats-aide{margin:8px 2px 0;font:600 12.5px Inter,sans-serif;color:#B5533C}
 .trust-marquee-wrap{overflow:hidden;width:100%}
+/* défilement automatique ET navigation au doigt / à la souris (voir le script sous le bandeau) */
+.trust-marquee-wrap.trust-js{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;cursor:grab;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.trust-marquee-wrap.trust-js::-webkit-scrollbar{display:none}
+.trust-marquee-wrap.trust-js.trust-glisse{cursor:grabbing}
+.trust-marquee-wrap.trust-js .trust-marquee{animation:none}
+.trust-marquee-img{-webkit-user-drag:none;user-select:none}
 .trust-marquee{display:flex;align-items:center;animation:tm 32s linear infinite;width:max-content}
 .trust-marquee:hover{animation-play-state:paused}
 @keyframes tm{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
@@ -999,6 +1005,28 @@ var el=document.querySelector('.hero-slide[data-bg="vous-hesitez-disco.webp"]');
     </div>
   </div>
 </section>
+<script>/* « Ils nous ont fait confiance » : défile tout seul, mais on peut le faire glisser au doigt ou à la souris (revoir un logo) ; il repart tout seul 2,5 s après */
+(function(){var w=document.querySelector('.trust-marquee-wrap'),m=w&&w.querySelector('.trust-marquee');if(!w||!m)return;
+w.classList.add('trust-js');
+var calme=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,pause=0,survol=false,drag=false,x0=0,s0=0,pos=0,t=0;
+function moitie(){return m.scrollWidth/2;}
+function boucle(){var h=moitie();if(h>0){if(w.scrollLeft>=h)w.scrollLeft-=h;else if(w.scrollLeft<=0)w.scrollLeft+=h;}}
+function pose(){pause=Date.now()+2500;}
+function tick(ts){var dt=t?Math.min(60,ts-t):16;t=ts;
+ if(!calme&&!survol&&!drag&&Date.now()>pause){pos=w.scrollLeft+dt*0.035;w.scrollLeft=pos;boucle();}
+ requestAnimationFrame(tick);}
+['touchstart','wheel','scroll'].forEach(function(e){w.addEventListener(e,function(){pose();boucle();},{passive:true});});
+w.addEventListener('touchend',pose,{passive:true});
+w.addEventListener('mouseenter',function(){survol=true;});
+w.addEventListener('mouseleave',function(){survol=false;pose();});
+w.addEventListener('dragstart',function(e){e.preventDefault();});
+w.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;drag=true;x0=e.clientX;s0=w.scrollLeft;w.classList.add('trust-glisse');try{w.setPointerCapture(e.pointerId);}catch(x){}});
+w.addEventListener('pointermove',function(e){if(!drag)return;w.scrollLeft=s0-(e.clientX-x0);boucle();});
+function fin(){if(!drag)return;drag=false;w.classList.remove('trust-glisse');pose();}
+w.addEventListener('pointerup',fin);w.addEventListener('pointercancel',fin);
+w.scrollLeft=1;requestAnimationFrame(tick);
+})();</script>
+
 
 <section class="evs" id="evenements">
   <div class="evs-head"><div><div class="sec-tag">Par où commencer</div><h2 class="sec-h">QUEL ÉVÉNEMENT<br><em class="ac">préparez-vous ?</em></h2></div></div>
