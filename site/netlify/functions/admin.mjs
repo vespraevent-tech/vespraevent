@@ -3643,31 +3643,47 @@ const gestionnaire = async (request) => {
       const lire = async () => { let x = null; try { x = await store.get(CLE_IDX, { type: 'json', consistency: 'strong' }); } catch {} return { groupes: Array.isArray(x && x.groupes) ? x.groupes : [] }; };
       const nomPropre = (v) => String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').trim().slice(0, 80);
       const slugDe = (n) => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 36) || 'notice';
-      const vue = async (idx) => {
-        const out = [];
-        for (const g of idx.groupes) {
-          let m = null; try { m = await store.getMetadata(`notices-qr/${g.slug}.pdf`, { consistency: 'strong' }); } catch {}
-          out.push({ slug: g.slug, nom: g.nom, pdf: !!m, at: m ? Number(m.metadata?.at) || 0 : 0, taille: m ? Number(m.metadata?.taille) || 0 : 0 });
-        }
-        return { groupes: out };
-      };
-      if (request.method === 'GET') return json(await vue(await lire()));
-      if (request.method === 'POST' && String(request.headers.get('content-type') || '').includes('multipart/form-data')) {
-        const form = await request.formData(); const slug = String(form.get('slug') || ''); const fichier = form.get('fichier');
-        const idx = await lire(); const g = idx.groupes.find((x) => x.slug === slug);
+      const vue = async (idx) => ({ groupes: idx.groupes.map((g) => ({ slug: g.slug, nom: g.nom, pdf: !!g.at, at: g.at || 0, taille: g.taille || 0 })) });
+      /* Les PDF sont stockés dans Cloudflare R2 (aucune limite de taille) ; la page /n/<nom> renvoie vers le fichier */
+      const cleR2 = (slug) => `notices-qr/${slug}.pdf`;
+      const etape = url.searchParams.get('etape');
+      if (etape && request.method === 'POST') {
+        if (!r2Actif()) return json({ error: 'Cloudflare R2 n’est pas configuré' }, 400);
+        const slug = String(url.searchParams.get('slug') || ''); const idx = await lire(); const g = idx.groupes.find((x) => x.slug === slug);
         if (!g) return json({ error: 'Notice introuvable' }, 404);
-        if (!(fichier instanceof File)) return json({ error: 'Fichier absent' }, 400);
-        if (fichier.size > 5 * 1024 * 1024) return json({ error: 'Fichier trop volumineux (5 Mo maximum)' }, 400);
-        const octets = new Uint8Array(await fichier.arrayBuffer());
-        if (String.fromCharCode(...octets.slice(0, 5)) !== '%PDF-') return json({ error: 'Ce fichier n’est pas un PDF' }, 400);
-        let ok = false, derniere = null;
-        for (let essai = 1; essai <= 3 && !ok; essai++) {
-          try { await store.set(`notices-qr/${slug}.pdf`, octets.buffer, { metadata: { nom: g.nom, at: String(Date.now()), taille: String(fichier.size) } }); ok = true; }
-          catch (e) { derniere = e; if (essai < 3) await new Promise((r) => setTimeout(r, 400 * essai)); }
+        const cle = cleR2(slug), id = String(url.searchParams.get('id') || '');
+        if (etape === 'debut') return json({ id: await r2MultiDebut(cle, 'application/pdf') });
+        if (etape === 'morceau') {
+          const n = Number(url.searchParams.get('n'));
+          if (!id || !(n >= 1 && n <= 1000)) return json({ error: 'Morceau invalide' }, 400);
+          /* chaque envoi est limité à ~4,5 Mo côté Netlify, Cloudflare exige 5 Mo par part (sauf la dernière) : morceaux de 3 Mo assemblés deux par deux */
+          const o = Buffer.from(await request.arrayBuffer());
+          if (n === 1 && o.subarray(0, 5).toString('latin1') !== '%PDF-') return json({ error: 'Ce fichier n’est pas un PDF' }, 400);
+          const tmp = 'notices-qr-tmp/' + createHash('sha256').update(id).digest('hex').slice(0, 24) + '/';
+          const dernier = url.searchParams.get('dernier') === '1';
+          if (n % 2 === 1 && !dernier) { await r2Put(tmp + n, o); return json({ attente: true, n }); }
+          let corps = o;
+          if (n % 2 === 0) {
+            const avant = await r2Get(tmp + (n - 1));
+            if (!avant) return json({ error: 'Morceau ' + (n - 1) + ' manquant' }, 409);
+            corps = Buffer.concat([Buffer.from(avant), o]);
+            await r2Delete(tmp + (n - 1)).catch(() => {});
+          }
+          const part = Math.ceil(n / 2);
+          return json({ etag: await r2MultiPart(cle, id, part, corps), n: part });
         }
-        if (!ok) return json({ error: 'Stockage momentanément indisponible : ' + (derniere && derniere.message) }, 503);
-        return json({ ok: true, ...(await vue(idx)) });
+        if (etape === 'fin') {
+          const b = await request.json().catch(() => ({}));
+          const parts = (Array.isArray(b.parts) ? b.parts : []).map((x) => ({ n: Number(x.n), etag: String(x.etag || '').replace(/[^A-Za-z0-9-]/g, '') })).filter((x) => x.n >= 1 && x.etag).sort((a, c) => a.n - c.n);
+          if (!parts.length) return json({ error: 'Aucun morceau' }, 400);
+          await r2MultiFin(cle, id, parts);
+          g.at = Date.now(); g.taille = await r2Taille(cle);
+          await store.setJSON(CLE_IDX, idx);
+          return json({ ok: true, ...(await vue(idx)) });
+        }
+        return json({ error: 'Étape inconnue' }, 400);
       }
+      if (request.method === 'GET') return json(await vue(await lire()));
       if (request.method === 'POST') {
         const d = await request.json().catch(() => ({})); const idx = await lire(); const nom = nomPropre(d.nom);
         if (d.action === 'creer') {
@@ -3678,7 +3694,7 @@ const gestionnaire = async (request) => {
           const g = idx.groupes.find((x) => x.slug === String(d.slug || '')); if (!g || !nom) return json({ error: 'Notice introuvable' }, 404); g.nom = nom;
         } else if (d.action === 'supprimer') {
           const slug = String(d.slug || ''); if (!idx.groupes.some((x) => x.slug === slug)) return json({ error: 'Notice introuvable' }, 404);
-          idx.groupes = idx.groupes.filter((x) => x.slug !== slug); try { await store.delete(`notices-qr/${slug}.pdf`); } catch {}
+          idx.groupes = idx.groupes.filter((x) => x.slug !== slug); try { await r2Delete(cleR2(slug)); } catch {}
         } else return json({ error: 'Action inconnue' }, 400);
         await store.setJSON(CLE_IDX, idx);
         return json({ ok: true, ...(await vue(idx)) });

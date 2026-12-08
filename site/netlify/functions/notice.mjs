@@ -5,7 +5,7 @@
    L'adresse ne change jamais : on remplace le PDF dans le back-office (Documents › Notices)
    et le QR code imprimé, collé sur le matériel, ouvre toujours la dernière version.
    ════════════════════════════════════════════════════ */
-import { getStore } from './_stockage.mjs';
+import { r2Actif, r2Existe, r2LienTemporaire } from './_r2.mjs';
 
 export const config = { path: '/n/*' };
 
@@ -19,19 +19,10 @@ export default async (request) => {
   const slug = decodeURIComponent(new URL(request.url).pathname.replace(/^\/n\//, '').replace(/\/+$/, '')).toLowerCase();
   if (!/^[a-z0-9-]{1,40}$/.test(slug)) return page('Notice introuvable', 'Ce lien n’est pas valide.', 404);
   try {
-    const store = getStore('vespra-media');
     const cle = `notices-qr/${slug}.pdf`;
-    const meta = await store.getMetadata(cle, { consistency: 'strong' });
-    if (!meta) return page('Notice bientôt disponible', 'Le document n’est pas encore en ligne. Merci de réessayer plus tard ou de nous contacter.', 404);
-    const data = await store.get(cle, { type: 'arrayBuffer', consistency: 'strong' });
-    if (!data) return page('Notice bientôt disponible', 'Le document n’est pas encore en ligne.', 404);
-    const nom = String(meta.metadata?.nom || slug).replace(/[^\w .()-]+/g, '').trim() || 'notice';
-    return new Response(data, { headers: {
-      'content-type': 'application/pdf',
-      'content-disposition': `inline; filename*=UTF-8''${encodeURIComponent('Notice ' + nom + '.pdf')}`,
-      'cache-control': 'public, max-age=60',      /* un PDF remplacé est visible en une minute */
-      'x-robots-tag': 'noindex',
-    } });
+    if (!r2Actif() || !(await r2Existe(cle))) return page('Notice bientôt disponible', 'Le document n’est pas encore en ligne. Merci de réessayer plus tard ou de nous contacter.', 404);
+    /* le PDF part directement de Cloudflare R2 (aucune limite de taille, aucun crédit Netlify pour le fichier) */
+    return new Response(null, { status: 302, headers: { Location: r2LienTemporaire(cle, 3600, '', 'application/pdf'), 'Cache-Control': 'public, max-age=60', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex' } });
   } catch {
     return page('Service momentanément indisponible', 'Merci de réessayer dans quelques instants.', 503);
   }

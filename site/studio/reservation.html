@@ -5477,12 +5477,27 @@ function docs(){
     card.onclick=function(){ST.dossier=NOTICES;rendre();};
     return card;
   }
+  /* envoi par morceaux de 3 Mo vers Cloudflare R2 : aucune limite de taille */
+  function envoyerPdf(g,fi,card){
+    var U='/api/admin/notices-qr?slug='+encodeURIComponent(g.slug),TAILLE=3*1024*1024,N=Math.max(1,Math.ceil(fi.size/TAILLE)),parts=[],id;
+    var barre=document.createElement('div');barre.style.cssText='font:11px Inter,system-ui,sans-serif;color:#b8862f;margin:2px 0 8px';barre.textContent='Envoi… 0 %';card.appendChild(barre);
+    function ok(r){return r.json().then(function(d){if(!r.ok||d.error)throw new Error(d.error||'Erreur');return d;});}
+    return fi.slice(0,5).text().then(function(t){if(t!=='%PDF-')throw new Error('ce fichier n’est pas un PDF');})
+    .then(function(){return fetch(U+'&etape=debut',{method:'POST',credentials:'same-origin'}).then(ok);})
+    .then(function(d){id=d.id;var p=Promise.resolve();
+      for(var k=1;k<=N;k++)(function(k){p=p.then(function(){
+        var essai=function(n){return fetch(U+'&etape=morceau&id='+encodeURIComponent(id)+'&n='+k+(k===N?'&dernier=1':''),{method:'POST',credentials:'same-origin',body:fi.slice((k-1)*TAILLE,k*TAILLE)}).then(ok).catch(function(e){if(n<3)return new Promise(function(r){setTimeout(r,800*n);}).then(function(){return essai(n+1);});throw e;});};
+        return essai(1).then(function(r){if(r.etag)parts.push({n:r.n,etag:r.etag});barre.textContent='Envoi… '+Math.round(k*100/N)+' %';});
+      });})(k);
+      return p;})
+    .then(function(){return fetch(U+'&etape=fin&id='+encodeURIComponent(id),{method:'POST',credentials:'same-origin',headers:{'content-type':'application/json'},body:JSON.stringify({parts:parts})}).then(ok);});
+  }
   function creerNotice(){
     var v=prompt('Nom du produit ou du groupe de produits\n(ex. : Photobooth, Sono 40 à 60 personnes)');if(v==null||!v.trim())return;
     napi({action:'creer',nom:v}).then(function(x){ST.notices=x.groupes;rendre();}).catch(function(e){alert(e.message);});
   }
   function rendreNotices(list){
-    if(!ST.notices.length){var v=document.createElement('div');v.className='vp-body';v.style.cssText='color:var(--ink);font-size:13px;max-width:560px;line-height:1.6';v.innerHTML='<b>Une notice par produit, un QR code qui ne change jamais.</b><br>Créez une notice (par exemple « Photobooth »), ajoutez son PDF, imprimez son QR code et collez-le sur le matériel. Quand la notice change, remplacez seulement le PDF : le QR imprimé ouvre toujours la dernière version.';list.appendChild(v);return;}
+    if(!ST.notices.length){var v=document.createElement('div');v.className='vp-body';v.style.cssText='color:var(--ink);font-size:13px;max-width:560px;line-height:1.6';v.innerHTML='<b>Une notice par produit, un QR code qui ne change jamais.</b><br>Créez une notice (par exemple « Photobooth »), ajoutez son PDF, imprimez son QR code et collez-le sur le matériel. Chaque notice a son propre lien internet, qui ne change jamais. Quand la notice change, mettez simplement le PDF à jour : le lien et le QR imprimé ouvrent toujours la dernière version (aucune limite de taille).';list.appendChild(v);return;}
     ST.notices.forEach(function(g){
       var card=document.createElement('div');card.className='doc';card.style.borderColor='#c9d4e2';card.style.minWidth='250px';
       var url=BASE+g.slug;
@@ -5492,14 +5507,13 @@ function docs(){
       var b=function(txt,fn,extra){var x=document.createElement('button');x.type='button';x.style.cssText=BTN+';margin:0 6px 6px 0;'+(extra||'');x.textContent=txt;x.onclick=fn;card.appendChild(x);return x;};
       b('▦ QR code',function(){modalQr(g);});
       var f=document.createElement('input');f.type='file';f.accept='application/pdf,.pdf';f.style.display='none';
-      f.onchange=function(){var fi=f.files[0];if(!fi)return;if(fi.size>5*1024*1024){alert('Fichier trop volumineux (5 Mo maximum).');f.value='';return;}
-        var fd=new FormData();fd.append('slug',g.slug);fd.append('fichier',fi);
-        fetch('/api/admin/notices-qr',{method:'POST',credentials:'same-origin',body:fd}).then(function(r){return r.json().then(function(d){if(!r.ok||d.error)throw new Error(d.error||'Erreur');return d;});}).then(function(x){ST.notices=x.groupes;rendre();}).catch(function(e){alert('PDF non enregistré : '+e.message);f.value='';});};
+      f.onchange=function(){var fi=f.files[0];if(!fi)return;envoyerPdf(g,fi,card).then(function(x){ST.notices=x.groupes;rendre();}).catch(function(e){alert('PDF non enregistré : '+e.message);rendre();});f.value='';};
       card.appendChild(f);
-      b(g.pdf?'⬆ Remplacer le PDF':'⬆ Ajouter le PDF',function(){f.click();});
+      b(g.pdf?'⬆ Mettre à jour le PDF':'⬆ Ajouter le PDF',function(){f.click();});
+      b('🔗 Copier le lien',function(){if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){alert('Lien copié :\n'+url);});});
       if(g.pdf)b('Voir',function(){window.open('/n/'+g.slug,'_blank');});
       b('✎ Renommer',function(){var v=prompt('Nouveau nom (l’adresse du QR code ne change pas)',g.nom);if(v==null||!v.trim())return;napi({action:'renommer',slug:g.slug,nom:v}).then(function(x){ST.notices=x.groupes;rendre();}).catch(function(e){alert(e.message);});});
-      b('Supprimer',function(){if(!confirm('Supprimer la notice « '+g.nom+' » ?\n\nATTENTION : son QR code imprimé ne fonctionnera plus. Pour changer une notice, utilisez plutôt « Remplacer le PDF ».'))return;napi({action:'supprimer',slug:g.slug}).then(function(x){ST.notices=x.groupes;rendre();}).catch(function(e){alert(e.message);});},'color:#b03a2a');
+      b('Supprimer',function(){if(!confirm('Supprimer la notice « '+g.nom+' » ?\n\nATTENTION : son QR code imprimé ne fonctionnera plus. Pour changer une notice, utilisez plutôt « Mettre à jour le PDF » : le lien et le QR restent les mêmes.'))return;napi({action:'supprimer',slug:g.slug}).then(function(x){ST.notices=x.groupes;rendre();}).catch(function(e){alert(e.message);});},'color:#b03a2a');
       list.appendChild(card);
     });
   }
@@ -5510,7 +5524,7 @@ function docs(){
   function modalQr(g){
     var url=BASE+g.slug,svg=qrSvg(url),fond=document.createElement('div');
     fond.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(15,34,55,.55);display:grid;place-items:center;padding:20px;'+FONT;
-    fond.innerHTML='<div style="background:#fff;border-radius:18px;padding:26px;max-width:380px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)"><div style="font:600 16px Inter,system-ui,sans-serif;color:#0f2237;margin-bottom:4px">'+esc(g.nom)+'</div><div style="font:12px Inter,system-ui,sans-serif;color:#6b7280;margin-bottom:16px">QR code permanent : il ne change jamais, même si vous remplacez le PDF.</div><div style="width:260px;max-width:100%;margin:0 auto 14px;border:1px solid #eee;border-radius:10px;overflow:hidden">'+svg+'</div><div style="font:12px Inter,system-ui,sans-serif;color:#8a8478;margin-bottom:16px;word-break:break-all">'+esc(url)+'</div><div id="qrBt"></div></div>';
+    fond.innerHTML='<div style="background:#fff;border-radius:18px;padding:26px;max-width:380px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)"><div style="font:600 16px Inter,system-ui,sans-serif;color:#0f2237;margin-bottom:4px">'+esc(g.nom)+'</div><div style="font:12px Inter,system-ui,sans-serif;color:#6b7280;margin-bottom:16px">QR code permanent : il ne change jamais, même si vous mettez le PDF à jour.</div><div style="width:260px;max-width:100%;margin:0 auto 14px;border:1px solid #eee;border-radius:10px;overflow:hidden">'+svg+'</div><div style="font:12px Inter,system-ui,sans-serif;color:#8a8478;margin-bottom:16px;word-break:break-all">'+esc(url)+'</div><div id="qrBt"></div></div>';
     var bt=fond.querySelector('#qrBt');
     function b(txt,fn,prim){var x=document.createElement('button');x.type='button';x.style.cssText=BTN+';margin:0 4px 6px;'+(prim?'background:#0f2237;color:#fff;border-color:#0f2237':'');x.textContent=txt;x.onclick=fn;bt.appendChild(x);}
     var base='qr-notice-'+g.slug;
