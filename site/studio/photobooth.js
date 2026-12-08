@@ -780,7 +780,7 @@
   /* éléments de l'écran choisi, y compris les textes et icônes ajoutés (indexés par leur identifiant) */
   function ecPos() { var v = PB.evt.partage.ecran[PB.ecVar || 'valid'], o = {}; Object.keys(v).forEach(function (k) { if (k !== 'extras') o[k] = v[k]; }); (v.extras || []).forEach(function (x) { o[x.id] = x; }); return o; }
   function ecSt(cle) { return PB.evt.partage.ecran.styles[cle] || ecPos()[cle]; }
-  function ecNom(cle) { var o = ecPos()[cle]; return EC_NOMS[cle] || (o && o.type === 'icone' ? 'Icône' : 'Texte ajouté'); }
+  function ecNom(cle) { var o = ecPos()[cle]; return EC_NOMS[cle] || (o && o.type === 'icone' ? 'Icône' : o && o.type === 'image' ? 'Image' : 'Texte ajouté'); }
   function ecTexte(k) {
     var pa = PB.evt.partage, im = PB.evt.impression;
     return { titre: PB.ecVar === 'valid' ? (pa.titreValid || 'Cette photo vous plaît ?') : (pa.titre || 'Votre photo est prête !'), legende: pa.legende || 'Scannez pour récupérer votre photo', imprimer: im.txtImprimer || 'Imprimer', recommencer: pa.recommencer || 'Recommencer', suivant: pa.suivant || 'Suivant', terminer: pa.terminer || 'Terminer' }[k];
@@ -794,7 +794,7 @@
     c.innerHTML = '<div class="pb-bloc"><h3>Écrans après la photo</h3><p class="aide">Deux écrans, 1920 × 1080 comme l’accueil : d’abord « Cette photo vous plaît ? » (la photo qui vient d’être prise, Recommencer ou Suivant), puis « Votre photo est prête ! » (QR code et impression). Cliquez sur un élément puis faites-le glisser ; la poignée en bas à droite le redimensionne. Des repères rouges apparaissent quand il est aligné.</p>'
       + '<div class="pb-sous"><button class="' + (PB.ecVar === 'valid' ? 'on' : '') + '" onclick="pbEcVar(\'valid\')">1. Validation de la photo</button><button class="' + (PB.ecVar === 'avec' ? 'on' : '') + '" onclick="pbEcVar(\'avec\')">2. Partage · avec impression</button><button class="' + (PB.ecVar === 'sans' ? 'on' : '') + '" onclick="pbEcVar(\'sans\')">2. Partage · sans impression</button></div>'
       + '<p class="aide" style="font-size:12.5px;margin:0 0 8px">' + (PB.ecVar === 'valid' ? 'L’invité voit sa photo, puis choisit Recommencer ou Suivant.' : (PB.ecVar === 'sans' ? 'Affiché quand le bouton Imprimer est désactivé : le QR code peut alors se mettre au milieu.' : 'Affiché quand l’impression est proposée : QR code à gauche, bouton Imprimer à droite.')) + '</p>'
-      + '<div class="pb-actions" style="margin-bottom:8px"><button class="btn" onclick="pbEcAjouter(\'texte\')">+ Ajouter un texte</button><button class="btn" onclick="pbEcAjouter(\'icone\')">+ Ajouter une icône</button></div>'
+      + '<div class="pb-actions" style="margin-bottom:8px"><button class="btn" onclick="pbEcAjouter(\'texte\')">+ Ajouter un texte</button><button class="btn" onclick="pbEcAjouter(\'icone\')">+ Ajouter une icône</button><label class="btn" style="cursor:pointer">+ Ajouter une image<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="pbEcImage(this)"></label></div>'
       + '<div id="pbEcBarre"></div><div id="pbEcAvec" class="pb-align" style="margin-top:6px"></div>'
       + '<div id="pbEcZone" style="position:relative;margin-top:10px;width:' + Math.round(1920 * eEc) + 'px;height:' + Math.round(1080 * eEc) + 'px;overflow:hidden;box-shadow:0 10px 30px -12px rgba(0,0,0,.35);touch-action:none;user-select:none;background-color:' + esc(ec.couleur) + ';background-size:cover;background-position:center' + (ec.fond ? ';background-image:url(' + urlImage(ec.fond) + ')' : '') + '"></div></div>'
       + '<div class="pb-bloc" id="pbEcProp"></div>'
@@ -809,9 +809,10 @@
     ordre.forEach(function (cle) {
       var o = pos[cle], el = document.createElement('div'); el.dataset.k = cle; el.className = 'pb-ec-el' + ((PB.ecSels || [PB.ecSel]).indexOf(cle) >= 0 ? ' sel' : '');
       el.style.left = o.x * k + 'px'; el.style.top = o.y * k + 'px';
-      if (o.type === 'texte' || o.type === 'icone') {                         /* texte ou icône ajouté librement */
+      if (o.type === 'texte' || o.type === 'icone' || o.type === 'image') {  /* texte, icône ou image ajoutés librement */
         el.style.color = o.couleur; el.style.whiteSpace = 'nowrap';
         if (o.type === 'icone') { el.style.width = o.taille * k + 'px'; el.style.height = o.taille * k + 'px'; el.innerHTML = svgIcone(o.icone, '100%'); }
+        else if (o.type === 'image') { el.style.width = o.taille * k + 'px'; el.innerHTML = '<img alt="" draggable="false" src="' + esc(urlImage(o.image)) + '" style="display:block;width:100%;height:auto;pointer-events:none">'; }
         else { el.textContent = o.texte || 'Votre texte'; el.style.fontSize = o.taille * k + 'px'; el.style.fontFamily = (POLICES[o.police] || POLICES.elegante)[0]; el.style.fontWeight = (POLICES[o.police] || POLICES.elegante)[1]; }
       } else if (cle === 'photo') {
         var cv = document.createElement('canvas'), rat = (m && f) ? f.h / f.w : 2 / 3; el.style.width = Math.min(o.w, 640 / rat) * k + 'px';
@@ -860,7 +861,7 @@
       var dx = (e.clientX - x0) / k, dy = (e.clientY - y0) / k;
       if (redim) {
         if (cle === 'photo') o.w = Math.max(150, Math.round(d.w + 2 * dx));
-        else if (o.type === 'icone') o.taille = Math.max(20, Math.round(d.taille + 2 * dx));
+        else if (o.type === 'icone' || o.type === 'image') o.taille = Math.max(20, Math.round(d.taille + 2 * dx));
         else if (o.type === 'texte') o.taille = Math.max(10, Math.round(d.taille + dx * 0.25));
         else if (cle === 'qr' || cle === 'imprimer') o.taille = Math.max(100, Math.round(d.taille + 2 * dx));
         else if (cle === 'titre' || cle === 'legende') st[cle].taille = Math.max(10, Math.round(s0 + dx * 0.25));
@@ -877,6 +878,10 @@
     var p = $('pbEcProp'); if (!p) return; var cle = PB.ecSel, st = ecSt(cle), o = ecPos()[cle], pa = PB.evt.partage, im = PB.evt.impression;
     var col = function (id, l, v) { return '<label>' + l + '<input type="color" id="' + id + '" value="' + esc(v) + '" style="height:38px;padding:2px" oninput="pbEcProp()"></label>'; };
     var h = '<h3>' + ecNom(cle) + '</h3><div class="pb-champs">';
+    if (o && o.type === 'image') {
+      p.innerHTML = h + champ('pbep-t', 'Largeur de l’image (px)', o.taille, '', 'number', ' min="20" max="1920" oninput="pbEcProp()"') + '</div><div class="pb-actions" style="margin-top:10px"><label class="btn btn-ghost" style="cursor:pointer">Remplacer l’image<input type="file" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="pbEcImage(this, true)"></label><button class="btn btn-ghost" style="color:#b03a2a" onclick="pbEcSupprimerExtra()">Supprimer cet élément</button></div>';
+      return;
+    }
     if (o && (o.type === 'texte' || o.type === 'icone')) {
       var opts = Object.keys(ICONES).map(function (x) { return '<option value="' + x + '"' + (x === o.icone ? ' selected' : '') + '>' + ICONE_NOMS[x] + '</option>'; }).join('');
       h += (o.type === 'texte' ? champ('pbep-txt', 'Texte', o.texte, 'Votre texte', 'text', ' oninput="pbEcProp()"') + '<label>Police<select id="pbep-p" onchange="pbEcProp()">' + Object.keys(POLICES).map(function (x) { return '<option value="' + x + '"' + (x === o.police ? ' selected' : '') + '>' + POLICES[x][2] + '</option>'; }).join('') + '</select></label>' : '<label>Icône<select id="pbep-i" onchange="pbEcProp()">' + opts + '</select></label>')
@@ -892,7 +897,8 @@
   }
   window.pbEcProp = function () {
     var cle = PB.ecSel, st = ecSt(cle), o = ecPos()[cle], pa = PB.evt.partage, im = PB.evt.impression, n = function (id) { return $(id) ? +$(id).value : null; }, t = function (id) { return $(id) ? $(id).value : null; };
-    if (o && (o.type === 'texte' || o.type === 'icone')) { if (o.type === 'texte') { o.texte = t('pbep-txt'); o.police = t('pbep-p') || o.police; } else o.icone = t('pbep-i') || o.icone; o.couleur = t('pbep-c') || o.couleur; o.taille = n('pbep-t') || o.taille; }
+    if (o && o.type === 'image') { o.taille = n('pbep-t') || o.taille; }
+    else if (o && (o.type === 'texte' || o.type === 'icone')) { if (o.type === 'texte') { o.texte = t('pbep-txt'); o.police = t('pbep-p') || o.police; } else o.icone = t('pbep-i') || o.icone; o.couleur = t('pbep-c') || o.couleur; o.taille = n('pbep-t') || o.taille; }
     else if (cle === 'titre') { if (PB.ecVar === 'valid') pa.titreValid = t('pbep-txt').trim(); else pa.titre = t('pbep-txt').trim(); st.couleur = t('pbep-c'); st.taille = n('pbep-t') || st.taille; st.police = t('pbep-p') || st.police; }
     else if (cle === 'legende') { pa.legende = t('pbep-txt').trim(); st.couleur = t('pbep-c'); st.taille = n('pbep-t') || st.taille; }
     else if (cle === 'qr') { o.taille = n('pbep-q') || o.taille; }
@@ -905,6 +911,17 @@
     var id = 'ex' + Array.from(crypto.getRandomValues(new Uint8Array(4))).map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
     v.extras.push({ id: id, type: type, x: 960, y: 560 + (v.extras.length % 6) * 70, texte: type === 'texte' ? 'Votre texte' : '', taille: type === 'texte' ? 56 : 120, couleur: '#1F3B5A', police: 'elegante', icone: 'coeur' });
     PB.ecSels = [id]; PB.ecSel = id; secEcran($('pbContenu'));
+  };
+  window.pbEcImage = async function (inp, remplacer) {   /* image choisie sur l'ordinateur, posée librement sur l'écran (logo, sticker, décor…) */
+    var f = inp.files && inp.files[0]; inp.value = ''; if (!f) return;
+    var v = PB.evt.partage.ecran[PB.ecVar || 'valid']; v.extras = v.extras || [];
+    if (!remplacer && v.extras.length >= 14) return toast('14 éléments ajoutés au maximum', true);
+    try {
+      toast('Envoi de l’image…'); var id = await envoyerImage(f);
+      if (remplacer) { var o = ecPos()[PB.ecSel]; if (o && o.type === 'image') o.image = id; }
+      else { var nid = 'ex' + Array.from(crypto.getRandomValues(new Uint8Array(4))).map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); v.extras.push({ id: nid, type: 'image', x: 960, y: 540, texte: '', taille: 400, couleur: '#1F3B5A', police: 'elegante', icone: 'coeur', image: id }); PB.ecSels = [nid]; PB.ecSel = nid; }
+      toast('Image ajoutée · pensez à enregistrer'); secEcran($('pbContenu'));
+    } catch (e) { toast('Échec : ' + e.message, true); }
   };
   window.pbEcSupprimerExtra = function () {
     var v = PB.evt.partage.ecran[PB.ecVar || 'valid']; v.extras = (v.extras || []).filter(function (x) { return x.id !== PB.ecSel; });

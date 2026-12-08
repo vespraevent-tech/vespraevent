@@ -73,7 +73,7 @@ function extrasPropres(l, def) {
   if (!Array.isArray(l)) l = def || [];
   return l.slice(0, 14).map((x) => (x && typeof x === 'object' ? {
     id: /^ex[0-9a-f]{8}$/.test(String(x.id || '')) ? String(x.id) : 'ex' + randomBytes(4).toString('hex'),
-    type: x.type === 'icone' ? 'icone' : 'texte', x: nb(x.x, -400, 2320, 960), y: nb(x.y, -400, 1480, 540), texte: txt(x.texte, 120), taille: nb(x.taille, 10, 700, 50),
+    type: ['icone', 'image'].includes(x.type) ? x.type : 'texte', x: nb(x.x, -400, 2320, 960), y: nb(x.y, -400, 1480, 540), texte: txt(x.texte, 120), taille: nb(x.taille, 10, x.type === 'image' ? 1920 : 700, 50), image: x.type === 'image' ? idOk(x.image, 'im') : '',
     couleur: hex(x.couleur, '#1F3B5A'), police: POLICES_OK.includes(x.police) ? x.police : 'elegante', icone: ICONES_OK.includes(x.icone) ? x.icone : 'coeur' } : null)).filter(Boolean);
 }
 function ecranPropre(o) {

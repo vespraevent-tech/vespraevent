@@ -66,6 +66,7 @@
     var l = [e.accueil && e.accueil.fond, e.accueil && e.accueil.logo && e.accueil.logo.image, e.accueil && e.accueil.bouton && e.accueil.bouton.image];
     ((e.accueil && e.accueil.calques) || []).forEach(function (c) { if (c && c.type === 'image') l.push(c.image); });
     (e.misesEnPage || []).forEach(function (m) { l.push(m.cadre); });
+    var ec = e.partage && e.partage.ecran; if (ec) ['valid', 'avec', 'sans'].forEach(function (k) { ((ec[k] && ec[k].extras) || []).forEach(function (x) { if (x && x.type === 'image') l.push(x.image); }); });
     return l.filter(Boolean);
   }
 
@@ -180,7 +181,7 @@
       var ph = el(pos.photo, 'width:' + Math.min(pos.photo.w, 640 / (m ? m.h / m.w : 0.66)) + 'px;box-shadow:0 14px 50px rgba(0,0,0,.2)');
       if (m) vignetteCadre(e, m, true, true).then(function (c) { c.style.cssText = 'width:100%;height:auto;display:block'; ph.appendChild(c); }); else ph.style.cssText += ';height:' + pos.photo.w * 0.66 + 'px;background:#d9dde3';
       bouton(pos.recommencer, st.recommencer, pa.recommencer || 'Recommencer'); bouton(pos.suivant, st.suivant, pa.suivant || 'Suivant');
-      rendreExtras(sc, pos.extras);
+      rendreExtras(sc, pos.extras, e, true);
       return;
     }
     if (pa.qr !== false) {
@@ -189,7 +190,7 @@
     }
     if (avecImp) { var si = st.imprimer; el(pos.imprimer, 'width:' + pos.imprimer.taille + 'px;height:' + pos.imprimer.taille + 'px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;box-sizing:border-box;border-radius:' + Math.round(pos.imprimer.taille * 0.09) + 'px;background:' + si.fond + ';color:' + si.texte + ';border:3px solid ' + si.bord + ';font:700 ' + si.taille + 'px Inter,sans-serif;box-shadow:0 10px 36px rgba(31,59,90,.12)', null).innerHTML = (si.icone && si.icone !== 'aucune' ? svgIcone(si.icone || 'imprimante', '38%') : '') + '<span>' + (im.txtImprimer || 'Imprimer') + '</span>'; }
     bouton(pos.terminer, st.terminer, pa.terminer || 'Terminer');
-    rendreExtras(sc, pos.extras);
+    rendreExtras(sc, pos.extras, e, true);
   }
   function miniScene(boite, dessin) {
     var sc = document.createElement('div'); sc.className = 'scene'; sc.style.left = '0'; sc.style.top = '0'; boite.appendChild(sc);
@@ -202,11 +203,12 @@
   /* icônes proposées (24 × 24, trait) et éléments libres (textes, icônes) ajoutés dans le back-office */
   var ICONES = { imprimante: 'M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z', camera: 'M4 8h3l2-3h6l2 3h3v11H4zM12 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z', telecharger: 'M12 3v12M7 11l5 5 5-5M5 21h14', telephone: 'M8 2h8a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 19h2', scan: 'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10', coeur: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z', etoile: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z', fleche: 'M5 12h14M13 6l6 6-6 6', sourire: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM8 14a5 5 0 0 0 8 0M9 9.5h.01M15 9.5h.01', fete: 'M5 21l4-12 8 8-12 4zM14 4l1 3M18 6l-2 2M20 11h-3' };
   var svgIcone = function (nom, taille) { return ICONES[nom] ? '<svg viewBox="0 0 24 24" ' + (taille ? 'width="' + taille + '" height="' + taille + '" ' : '') + 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICONES[nom] + '"/></svg>' : ''; };
-  function rendreExtras(sc, liste) {
+  function rendreExtras(sc, liste, e, viaBorne) {
     sc.querySelectorAll('.ex-el').forEach(function (n) { n.remove(); });
     (liste || []).forEach(function (x) {
       var d = document.createElement('div'); d.className = 'ex-el'; d.style.cssText = 'position:absolute;transform:translate(-50%,-50%);left:' + x.x + 'px;top:' + x.y + 'px;color:' + x.couleur + ';pointer-events:none;line-height:1.15;white-space:nowrap';
       if (x.type === 'icone') { d.innerHTML = svgIcone(x.icone, x.taille); d.style.display = 'flex'; }
+      else if (x.type === 'image') { if (!x.image || !e) return; d.style.width = x.taille + 'px'; chargerImage(e.id, x.image, viaBorne).then(function (im) { if (im) { var i = im.cloneNode(); i.style.cssText = 'display:block;width:100%;height:auto'; d.appendChild(i); } }); }
       else { d.textContent = x.texte; d.style.fontSize = x.taille + 'px'; d.style.fontFamily = POLICES[x.police] || POLICES.elegante; }
       sc.appendChild(d);
     });
@@ -439,7 +441,7 @@
     [['v-recommencer', 'recommencer', pa.recommencer || 'Recommencer'], ['v-suivant', 'suivant', pa.suivant || 'Suivant']].forEach(function (c) {
       var b = $(c[0]), o = pos[c[1]], s2 = st[c[1]]; b.textContent = c[2]; poserV(c[0], o, o.w, o.h); b.style.background = s2.fond; b.style.color = s2.texte; b.style.fontSize = s2.taille + 'px'; b.style.borderRadius = Math.round(o.h * 0.24) + 'px';
     });
-    rendreExtras(sc, pos.extras); ajusterEchelle(sc);
+    rendreExtras(sc, pos.extras, e, false); ajusterEchelle(sc);
     var fin = function () { clearTimeout(minuterieV); ph.src = ''; };
     clearTimeout(minuterieV); minuterieV = setTimeout(function () { fin(); afficherAccueil(); }, 120000);        /* personne devant : retour à l'accueil */
     $('v-recommencer').onclick = function () { fin(); prendre(m); };
@@ -536,7 +538,7 @@
     poser('r-legende', pos.legende); $('r-legende').style.cssText += ';font-size:' + st.legende.taille + 'px;color:' + st.legende.couleur + ';font-family:Inter,system-ui,sans-serif;font-weight:500'; $('r-legende').hidden = pa.qr === false;
     poser('r-imp', pos.imprimer, pos.imprimer.taille, pos.imprimer.taille);
     var bi = $('r-imprimer'), si = st.imprimer; bi.innerHTML = (si.icone && si.icone !== 'aucune' ? svgIcone(si.icone || 'imprimante') : '') + '<span id="r-imprimer-txt">' + esc((e.impression && e.impression.txtImprimer) || 'Imprimer') + '</span>';
-    rendreExtras(sc, pos.extras); bi.style.background = si.fond; bi.style.color = si.texte; bi.style.borderColor = si.bord; bi.style.fontSize = si.taille + 'px'; bi.style.borderRadius = Math.round(pos.imprimer.taille * 0.09) + 'px';
+    rendreExtras(sc, pos.extras, e, false); bi.style.background = si.fond; bi.style.color = si.texte; bi.style.borderColor = si.bord; bi.style.fontSize = si.taille + 'px'; bi.style.borderRadius = Math.round(pos.imprimer.taille * 0.09) + 'px';
     var bt = $('r-terminer'), sb = st.terminer; poser('r-terminer', pos.terminer, pos.terminer.w, pos.terminer.h); bt.style.background = sb.fond; bt.style.color = sb.texte; bt.style.fontSize = sb.taille + 'px'; bt.style.borderRadius = Math.round(pos.terminer.h * 0.24) + 'px';
     ajusterEchelle(sc);
   }
