@@ -3775,6 +3775,8 @@ function getFactAchat(){
     arr.forEach(function(x){x.st='ok';});
     try{localStorage.setItem('vespraFactAchat',JSON.stringify(arr));localStorage.setItem('vespraFactAchatAllOk','1');}catch(e){}
   }
+  /* achat sans TVA (fournisseur étranger…) saisi avec HT = 0 : HT = TTC, rien à déduire */
+  arr.forEach(function(x){if(x&&+x.tva===0&&!(+x.ht)&&+x.ttc)x.ht=x.ttc;});
   return arr;
 }
 function faRaw(){try{return JSON.parse(localStorage.getItem('vespraFactAchat')||'[]')||[];}catch(e){return [];}}
@@ -3844,6 +3846,7 @@ window.faEditSave=function(){
   var d=g('d').value,f=g('f').value.trim();
   if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!f){alert('Date et fournisseur obligatoires.');return;}
   var ht=n('ht'),tva=n('tva'),ttc=n('ttc');if(isNaN(ht)||isNaN(tva))return alert('Montants HT et TVA obligatoires.');if(isNaN(ttc))ttc=Math.round((ht+tva)*100)/100;
+  if(tva===0&&!ht&&ttc)ht=ttc;
   var a=getFactAchat(),i=a.findIndex(function(x){return x.id===faEdit;});
   if(i>=0){a[i].d=d;a[i].f=f;a[i].n=g('n').value.trim();a[i].ht=ht;a[i].tva=tva;a[i].ttc=ttc;a[i].note=g('note').value.trim();var pv=g('p').value;if(/^\d{4}-\d{2}-\d{2}$/.test(pv)&&pv!==d)a[i].p=pv;else delete a[i].p;var mv=g('m').value;if(mv)a[i].m=mv;else delete a[i].m;saveFactAchat(a);}
   faEdit=null;ca();
@@ -4015,6 +4018,7 @@ window.faPendOk=async function(){
     var ttc=+x.ttc||0,ht=x.ht===''?null:+x.ht,tva=x.tva===''?null:+x.tva;
     if(!ttc&&x.ht!==''&&(+x.ht)>0&&(x.tva===''||+x.tva===0)){ttc=+x.ht;if(x.tva==='')x.tva=0;}
     if(!x.d||!ttc){keepIdx[i]=1;continue;}
+    if(tva===0&&!ht)ht=ttc;   /* TVA à 0 et HT à 0 : achat sans TVA, HT = TTC */
     if(ht==null&&tva==null){ht=ttc;tva=0;}   /* ni HT ni TVA saisis (achat à un particulier, Vinted…) : pas de TVA */else if(tva==null)tva=r2(ttc-ht);else if(ht==null)ht=r2(ttc-tva);
     var o={id:'fa'+ts+'_'+i,g:(x.g||'AUTRES').trim(),d:x.d,f:(x.f||'Fournisseur').trim(),n:(x.n||'').trim(),ht:ht,tva:tva,ttc:ttc,st:'ok',note:x.note||''};
     if(x.pT&&x.p&&x.p!==x.d)o.p=x.p;if(x.m)o.m=x.m;
@@ -4239,7 +4243,7 @@ function buildFactAchatHtml(){
         +'<td style="padding:8px;font:12.5px Inter,system-ui,sans-serif;color:var(--char)">'+(x.pj?'<b onclick="faView(\''+x.id+'\')" title="Voir la facture" style="font-weight:600;cursor:pointer;text-decoration:underline;text-decoration-color:#cfc7b6;text-underline-offset:3px">'+x.f+'</b>':'<b style="font-weight:600">'+x.f+'</b>')+' <span style="color:#999">n° '+x.n+'</span>'+(byQ?'<div style="font-size:11px;color:#a0a0a0;margin-top:1px">'+x.g+'</div>':'')+(x.note?'<div style="font-size:11px;color:#8a8a8a;margin-top:1px">'+x.note+'</div>':'')+'</td>'
         +'<td style="padding:8px;text-align:right;white-space:nowrap;font:12px Inter,system-ui,sans-serif">'+eu(x.ht)+'</td>'
         +'<td style="padding:8px;text-align:right;white-space:nowrap;font:600 12px Inter,system-ui,sans-serif">'+(ht0?'\u2014':eu(x.tva))+'</td>'
-        +'<td style="padding:8px;text-align:right;white-space:nowrap;font:12px Inter,system-ui,sans-serif;color:#555">'+(ht0?'\u2014':eu(x.ttc))+'</td>'
+        +'<td style="padding:8px;text-align:right;white-space:nowrap;font:12px Inter,system-ui,sans-serif;color:#555">'+eu(x.ttc)+'</td>'
         +'<td style="padding:4px 6px;white-space:nowrap">'+(x.pj?'<button onclick="faDl(\''+x.id+'\')" title="T\u00e9l\u00e9charger" aria-label="T\u00e9l\u00e9charger" style="border:none;background:none;cursor:pointer;color:#333;font-size:13px;opacity:.5;padding:2px 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></button>':'<label title="Joindre la facture" aria-label="Joindre la facture" style="cursor:pointer;color:#333;font-size:16px;line-height:1;opacity:.5;padding:0 5px">+<input type="file" accept=".pdf,application/pdf,image/*" onchange="faJoindre(\''+x.id+'\',this)" style="display:none"></label>')+'<button onclick="faEditOpen(\''+x.id+'\')" title="Modifier" style="border:none;background:none;cursor:pointer;font-size:13px;opacity:.5">\u270E</button><button onclick="faDelete(\''+x.id+'\')" style="border:none;background:none;cursor:pointer;font-size:13px;opacity:.5">\uD83D\uDDD1</button></td></tr>';
     }).join('');
     var th=function(t,a){return '<th style="text-align:'+a+';padding:6px 8px;font:600 10.5px Inter,system-ui,sans-serif;color:#8a8a8a;text-transform:uppercase;letter-spacing:.04em">'+t+'</th>';};
