@@ -444,15 +444,12 @@
     if (PB.edit) return editeur(c);
     var l = PB.evt.misesEnPage || [];
     c.innerHTML = '<div class="pb-sous"><button class="on">Mises en page</button></div><p class="aide" style="color:#6b7280;font-size:13px;margin:0 0 12px">Utilisées pour les prises de vue et l’impression. L’invité choisit sa mise en page sur l’écran (s’il n’y en a qu’une, la prise de vue démarre directement).</p>'
-      + '<div class="pb-actions" style="margin-bottom:14px"><button class="btn" onclick="pbModeles()">+ Nouvelle mise en page</button>' + (l.length ? '<button class="btn btn-ghost" onclick="pbChangerFormat()">' + (l[0].format === '2x6' ? 'Passer en 10×15' : 'Passer en bandelettes 5×15') + '</button>' : '') + '</div>'
+      + '<div class="pb-actions" style="margin-bottom:14px"><button class="btn" onclick="pbModeles()">+ Nouvelle mise en page</button>' + '</div>'
       + (PB.modeles ? '<div class="pb-bloc"><h3>Choisir un format de base</h3><p class="aide">Posez ensuite votre calque (votre design PNG) par-dessus et ajustez les cases 1, 2, 3, 4 dans ses trous.</p><div class="pb-modeles" id="pbModeles"></div>' + blocMesModeles(l) + '</div>' : '')
       + (l.length ? '<div class="pb-mp" id="pbMpListe"></div>' : '<div class="pb-bloc"><div class="pb-vide">Aucune mise en page pour l’instant.</div></div>');
     if (PB.modeles) {
-      var zm = $('pbModeles'), fam = function (f) { return f === '2x6' ? 'b' : 'p'; }, actuelle = l.length ? fam(l[0].format) : '';
-      /* un événement est soit en 10×15, soit en bandelettes 5×15 : jamais les deux */
-      if (actuelle) zm.insertAdjacentHTML('beforebegin', '<p class="aide" style="color:#6b7280;font-size:13px;margin:0 0 10px">Cet événement est en <b>' + (actuelle === 'b' ? 'bandelettes 5×15' : '10×15') + '</b> : seuls ces formats sont proposés. Pour changer, supprimez d’abord ses mises en page.</p>');
+      var zm = $('pbModeles');   /* tous les formats sont toujours proposés : 10×15 et bandelettes */
       MODELES.forEach(function (mo, i) {
-        if (actuelle && fam(mo.format) !== actuelle) return;
         var b = document.createElement('button'); b.type = 'button'; var cv = document.createElement('canvas');
         dessiner(cv, { format: mo.format, fond: '#f0eee8', cases: mo.cases.map(function (q, j) { return { n: j + 1, x: q[0], y: q[1], w: q[2], h: q[3], r: 0 }; }) }, null, true);
         b.appendChild(cv); b.appendChild(document.createTextNode(mo.nom)); b.onclick = function () { pbCreerMp(i); }; zm.appendChild(b);
@@ -475,9 +472,8 @@
   }
   /* « Mes modèles » : les mises en page des autres événements, à reprendre avec leur calque */
   function blocMesModeles(l) {
-    var fam = function (f) { return f === '2x6' ? 'b' : 'p'; }, actuelle = l.length ? fam(l[0].format) : '';
     var items = [];
-    (PB.liste || []).forEach(function (ev) { if (ev.id === PB.evt.id) return; (ev.mps || []).forEach(function (m) { if (!actuelle || fam(m.format) === actuelle) items.push({ ev: ev, m: m }); }); });
+    (PB.liste || []).forEach(function (ev) { if (ev.id === PB.evt.id) return; (ev.mps || []).forEach(function (m) { items.push({ ev: ev, m: m }); }); });
     if (!items.length) return '';
     return '<h3 style="margin-top:22px">Mes modèles</h3><p class="aide">Reprendre une mise en page d’un autre événement, avec son calque.</p><div class="pb-mesmod">' + items.slice(0, 40).map(function (x) {
       return '<button type="button" onclick="pbImporterMp(\'' + x.ev.id + '\',\'' + x.m.id + '\')"><span class="im">' + (x.m.cadre ? '<img loading="lazy" alt="" src="/api/admin/photobooth/image?evt=' + x.ev.id + '&id=' + x.m.cadre + '">' : '') + '</span><b>' + esc(x.m.nom) + '</b><small>' + esc(x.ev.nom) + '</small></button>';
@@ -501,11 +497,6 @@
   if (!window.__pbMenuDoc) { window.__pbMenuDoc = 1; document.addEventListener('click', function () { pbMenuFermer(); }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') pbMenuFermer(); }); }
   window.pbPlacerMp = function (i, fin) { var l = PB.evt.misesEnPage, x = l.splice(i, 1)[0]; if (fin) l.push(x); else l.unshift(x); enregistrer('Ordre enregistré').then(rendre); };
   window.pbDeplacerMp = function (i, d) { var l = PB.evt.misesEnPage, j = i + d; if (j < 0 || j >= l.length) return; var t = l[i]; l[i] = l[j]; l[j] = t; enregistrer('Ordre enregistré').then(rendre); };
-  window.pbChangerFormat = function () {   /* changement de dernière minute : on vide les mises en page et on propose directement les formats de l'autre famille */
-    var l = PB.evt.misesEnPage || []; if (!l.length) return; var vers = l[0].format === '2x6' ? '10×15' : 'bandelettes 5×15';
-    if (!confirm('Passer cet événement en ' + vers + ' ?\n\nLes ' + l.length + ' mise(s) en page actuelle(s) seront supprimées (un calque 10×15 ne va pas sur une bandelette). Vous choisirez ensuite un nouveau format, puis vous reposerez votre calque.\n\nAstuce : « Dupliquer » l’événement avant, pour garder l’ancienne version.')) return;
-    PB.evt.misesEnPage = []; PB.modeles = true; enregistrer('Format réinitialisé : choisissez le nouveau format').then(rendre);
-  };
   window.pbSupprimerMp = function (i) { if (!confirm('Supprimer la mise en page « ' + PB.evt.misesEnPage[i].nom + ' » ?')) return; PB.evt.misesEnPage.splice(i, 1); enregistrer('Mise en page supprimée').then(rendre); };
 
   /* ── éditeur : calque PNG + cases numérotées à glisser / redimensionner ── */
