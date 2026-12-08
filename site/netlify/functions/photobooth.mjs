@@ -17,7 +17,7 @@
    ════════════════════════════════════════════════════ */
 import { createHmac, createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { binEcrire } from './_r2.mjs';
-import { pbStore, vuEcrire, evenementEcrire, imageAjouter, evenementLire, evenementsLister, imageLire, priseOk, priseEvenement, priseLire, priseEcrire, prisesLister, photoLire, compteurs, NOMS_FICHIERS } from './_photobooth.mjs';
+import { pbStore, vuEcrire, evenementEcrire, imageAjouter, evenementLire, evenementsLister, imageLire, priseOk, priseEvenement, priseSupprimee, priseLire, priseEcrire, prisesLister, photoLire, compteurs, NOMS_FICHIERS } from './_photobooth.mjs';
 import { accesLire } from './videobooth.mjs';
 import { codeLire } from './_appli.mjs';
 import { getStore as blobStore } from './_blobs.mjs';
@@ -252,6 +252,7 @@ async function traiter(request) {
     const evt = await priseEvenement(prise), e = evt ? await evenementLire(evt) : null, m = evt ? await priseLire(evt, prise) : null;
     if (!m || !m.rk || !m.fichiers || !m.fichiers.final) {
       if (m && m.rk && !egal(m.rk, k)) { await pause(900); return refus(e, 'Lien invalide.', 404); }
+      if (!m && await priseSupprimee(prise)) return refus(null, 'Cette photo a été supprimée par l’organisateur.', 410);
       return page(e, 'Vos photos arrivent', '<h1>Vos photos arrivent</h1><i class="filet"></i><p>Elles sont en cours d’envoi depuis le photobooth. Cette page se met à jour toute seule.</p>', { rafraichir: true, status: 202 });
     }
     if (!egal(m.rk, k)) { await pause(900); return refus(e, 'Lien invalide.', 404); }

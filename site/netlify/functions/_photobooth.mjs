@@ -176,7 +176,7 @@ export async function evenementSupprimer(id) {
     const { blobs } = await st.list({ prefix: pre });
     for (const b of blobs) {
       /* index « prise → événement » de chaque photo, sinon il reste orphelin */
-      if (pre === 'prise/' + id + '/') await st.delete('priseevt/' + b.key.slice(pre.length)).catch(() => {});
+      if (pre === 'prise/' + id + '/') await st.setJSON('priseevt/' + b.key.slice(pre.length), { supprime: Date.now() }).catch(() => {});   /* trace : le lien de la photo dit « supprimée » au lieu d'attendre */
       await st.delete(b.key).catch(() => {});
     }
   }
@@ -247,6 +247,11 @@ export async function priseEvenement(prise) {
   const x = await pbStore().get('priseevt/' + prise, { type: 'json' }).catch(() => null);
   return x && x.evt ? x.evt : '';
 }
+export async function priseSupprimee(prise) {
+  if (!priseOk(prise)) return false;
+  const x = await pbStore().get('priseevt/' + prise, { type: 'json' }).catch(() => null);
+  return !!(x && x.supprime);
+}
 export async function priseLire(evt, prise) {
   if (!idOk(evt, 'pb') || !priseOk(prise)) return null;
   return pbStore().get('prise/' + evt + '/' + prise, { type: 'json' }).catch(() => null);
@@ -271,7 +276,7 @@ export async function priseSupprimer(evt, prise) {
   const st = pbStore();
   for (const n of NOMS_FICHIERS) await binSupprimer(st, 'photo/' + evt + '/' + prise + '/' + n);
   await st.delete('prise/' + evt + '/' + prise).catch(() => {});
-  await st.delete('priseevt/' + prise).catch(() => {});
+  await st.setJSON('priseevt/' + prise, { supprime: Date.now() }).catch(() => {});
   return true;
 }
 /* compteurs du tableau de bord : photos prises, imprimées, QR codes scannés */
