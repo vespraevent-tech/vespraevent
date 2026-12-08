@@ -1,10 +1,10 @@
 {
-  "version": "1.3.0",
-  "notes": "Première version avec mise à jour intégrée",
+  "version": "1.3.1",
+  "notes": "Icône Vespra Event dans la barre des tâches",
   "fichiers": [
     {
       "nom": "core.js",
-      "sha256": "c5be7212982e6ebb43259a674352605f71fb263d05c3994256d359be01a1dcdf"
+      "sha256": "021b4b7fff86359bb153db2ef6829e0a6856a9c2112377dbf201308a72c4ad05"
     },
     {
       "nom": "preload.js",
@@ -20,7 +20,7 @@
     },
     {
       "nom": "version.json",
-      "sha256": "1b91dfc7a80a053ef33972c66f4f766d488728c7bd6a5b47d60aae70048814b8"
+      "sha256": "0c80c9503e03117dfa098e85daf8161c294b9227fef359f12a7ec1277361111a"
     }
   ]
 }

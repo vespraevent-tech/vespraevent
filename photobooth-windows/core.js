@@ -12,6 +12,9 @@ const cmpVersion = (a, b) => { const x = String(a).split('.').map(Number), y = S
 const DCC = 'http://localhost:5513';
 
 if (!app.requestSingleInstanceLock()) { app.quit(); process.exit(0); }
+/* icône Vespra dans la barre des tâches (sinon Windows affiche l'atome d'Electron) : l'image est dans l'installation, même quand le code vient d'une mise à jour */
+const ICONE = (() => { for (const f of [path.join(__dirname, 'icone.png'), path.join(app.getAppPath(), 'icone.png')]) { try { if (fs.existsSync(f)) return f; } catch {} } return undefined; })();
+if (process.platform === 'win32') app.setAppUserModelId('com.vespraevent.photobooth');
 
 const fichierReglages = () => path.join(app.getPath('userData'), 'reglages.json');
 let R = { url: URL_BORNE, dossier: 'C:\\VespraEvent\\Photobooth', demarrageAuto: true, imprimante: '', pleinEcran: true };
@@ -40,7 +43,7 @@ function appliquerDemarrage() {
 /* ── fenêtre plein écran, sans barre, qui revient seule si le réseau manque ── */
 function creerFenetre() {
   fen = new BrowserWindow({
-    width: 1920, height: 1080, kiosk: R.pleinEcran !== false, fullscreen: R.pleinEcran !== false, autoHideMenuBar: true, backgroundColor: '#F6F5F2', title: 'Vespra Event Photobooth',
+    icon: ICONE, width: 1920, height: 1080, kiosk: R.pleinEcran !== false, fullscreen: R.pleinEcran !== false, autoHideMenuBar: true, backgroundColor: '#F6F5F2', title: 'Vespra Event Photobooth',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: false, backgroundThrottling: false },
   });
   fen.removeMenu();
