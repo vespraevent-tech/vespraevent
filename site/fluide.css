@@ -112,7 +112,7 @@ html body div.blog-cat{font-size:max(10px, 9.35px, min(calc(9.68px + (100vw - 28
 html body div.blog-excerpt{font-size:max(10.2px, min(calc(10.56px + (100vw - 280px) * 0.024), calc(12px + (100vw - 320px) * 0.001), 13px))!important}
 html body div.blog-hero-tag{font-size:max(9.35px, min(calc(9.68px + (100vw - 280px) * 0.022), 11px))!important}
 html body div.blog-title{font-size:max(11.9px, min(calc(12.32px + (100vw - 280px) * 0.028), calc(14px + (100vw - 320px) * 0.003), 16px))!important}
-html body div.cat-hero-tag{font-size:max(9.35px, min(calc(9.68px + (100vw - 280px) * 0.022), 11px))!important}
+html body div.cat-hero-tag{font-size:max(12px, min(calc(12px + (100vw - 280px) * 0.012), 15px))!important}
 html body div.cat-icon{font-size:max(17px, min(calc(17.6px + (100vw - 280px) * 0.04), 20px))!important}
 html body div.cl-card-n{font-size:max(12.75px, min(calc(13.2px + (100vw - 280px) * 0.03), 15px))!important}
 html body div.cl-card-p{font-size:max(11.9px, min(calc(12.32px + (100vw - 280px) * 0.028), 14px))!important}
