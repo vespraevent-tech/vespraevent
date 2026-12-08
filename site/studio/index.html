@@ -1445,17 +1445,6 @@ html body .modal-actions .btn.btn-corbeille:hover{background:#FEF2F2!important}
       </div>
     </div>
 
-    <!-- ── NOTICES ── -->
-    <div class="panel" id="panel-notices">
-      <div class="toolbar">
-        <div>
-          <h2>Page Notices</h2>
-          <div class="hint">Les notices affichées sur la page <strong>Notices</strong> du site. Pour celles qui apparaissent sur une fiche produit, passez par l'onglet Produits.</div>
-        </div>
-        <button class="btn" onclick="openNoticeModal('notices.html')">+ Ajouter une notice</button>
-      </div>
-      <div id="listNotices"><div class="empty">Chargement…</div></div>
-    </div>
 
 
     <!-- ── SALLES RECOMMANDÉES ── -->
@@ -8910,10 +8899,6 @@ function ouvrirFiche(id, silencieux){
       + '</div>';
   }).join('');
 
-  const nd = noticesDe(p.page);
-  const notices = (nd.ajouts.map(n=>ligneNotice(n,p.page,true,false)).join('')
-    + nd.origine.map(n=>ligneNotice(n,p.page,false,!!nd.masques[n.id])).join(''))
-    || '<div class="aide" style="font-size:12.5px">Aucune notice sur cette fiche.</div>';
 
   document.getElementById('vueFiche').innerHTML =
     '<button class="back" onclick="fermerFiche()">← Tous les produits</button>'
@@ -8961,8 +8946,6 @@ function ouvrirFiche(id, silencieux){
       }).join('')
     + '</div>'
 
-    + '<div class="sec"><div class="sec-t">Notices</div>' + notices
-    + '<button class="btn btn-sm" style="margin-top:10px" onclick="openNoticeModal(\'' + escAttr(p.page) + '\')">+ Ajouter une notice</button></div>'
 
     + '<div class="actions-bar">'
     + '<button class="btn btn-ghost" onclick="reinitFiche(\'' + escAttr(p.id) + '\')">Tout réinitialiser</button>'
