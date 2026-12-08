@@ -29,7 +29,8 @@
 
     /* Sections concernées : contenu statique, jamais le catalogue filtrable, les onglets ni les carrousels. */
     var SEL = '.related,.prod-reviews,.prod-article,.art-cta,.voir-aussi,.art-card,.reviews,.faq,.trust,.evs,' +
-      '.cta-engage,.contact-section,.fin-rdv,.newsletter,.rf,.cat-presta,.blog-main';
+      '.cta-engage,.contact-section,.fin-rdv,.newsletter,.rf,.cat-presta,.blog-main,' +
+      '.v-sec,.ev-sec,.pp-sec,.bests,.cta-section,.reco-section,.reco-partenaire,.zones-section,.tarifs-section,.rdv,.pr,.nf,.why,.prods-section';
     /* Éléments qui apparaissent un par un (cartes, questions, titres) quand une section en contient plusieurs. */
     var ITEM = '.rel-card,.faq-item,.blog-card,.prod-card,.sp-card';
     var TITRES = '.sec-tag,.sec-h,.cta-tag,.evs-head,.prod-reviews-inner>h2';

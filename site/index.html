@@ -768,6 +768,31 @@ transform:none!important;stroke-dashoffset:0!important}}
   </span>
 </div>
 
+<style id="entete-accueil">
+/* En-tête de l'accueil : la barre de navigation se fond dans l'image (transparente en haut de page),
+   puis redevient blanche dès qu'on descend. Sur mobile, le menu déroulant reste blanc et lisible. */
+html body .hero{margin-top:calc(var(--nav-h,66px) * -1);padding-top:var(--nav-h,66px);height:calc(min(calc(100svh - 100px),780px) + var(--nav-h,66px));min-height:calc(480px + var(--nav-h,66px));box-sizing:border-box}
+html body .hero::after{content:"";position:absolute;left:0;right:0;top:0;height:170px;background:linear-gradient(180deg,rgba(8,10,14,.62),rgba(8,10,14,0));pointer-events:none;z-index:2}
+html body .nav{transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease}
+html.nv-over body .nav{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom-color:transparent!important;box-shadow:none!important}
+html.nv-over body .nav .logo{color:#fff!important}
+html.nv-over body .nav .nav-toggle .burger span{background:#fff!important}
+html.nv-over body .nav .nav-right>button.cart-btn,html.nv-over body .nav .cart-btn{color:#fff!important}
+@media (min-width:961px){
+ html.nv-over body .nav .nav-links a{color:rgba(255,255,255,.92)!important}
+ html.nv-over body .nav .nav-links a:hover,html.nv-over body .nav .nav-links a.active{color:#fff!important}
+ html.nv-over body .nav .cart-btn{border-color:rgba(255,255,255,.55)!important;background:transparent!important}
+ html.nv-over body .nav .reserver-btn{background:#fff!important;border-color:#fff!important;color:var(--navy)!important}
+ html.nv-over body .nav .nav-right svg{color:#fff}
+}
+@media (max-width:960px){html body .hero{min-height:calc(min(calc(100svh - 60px),680px) + var(--nav-h,60px))}}
+</style>
+<script>(function(){var h=document.documentElement;function m(){var n=document.querySelector('.nav');if(n&&n.offsetHeight)h.style.setProperty('--nav-h',n.offsetHeight+'px')}
+function s(){var l=document.getElementById('navLinks');var ouvert=l&&l.classList.contains('open');h.classList.toggle('nv-over',(window.pageYOffset||h.scrollTop)<28&&!ouvert)}
+window.__enteteAccueil=function(){m();s()};s();
+window.addEventListener('scroll',s,{passive:true});window.addEventListener('resize',function(){m();s()});
+document.addEventListener('click',function(){setTimeout(s,30)});
+window.addEventListener('load',function(){m();s()});document.addEventListener('DOMContentLoaded',function(){m();s()});})();</script>
 <nav class="nav">
   <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu"><span class="burger" aria-hidden="true"><span></span><span></span><span></span></span></button>
   <a href="index.html" class="logo">VESPRA EVENT</a>
