@@ -132,7 +132,7 @@ html body div.featured-title{font-size:max(23.8px, min(calc(24.64px + (100vw - 2
 html body div.form-subtitle{font-size:max(11.9px, min(calc(12.32px + (100vw - 280px) * 0.028), 14px))!important}
 html body div.form-title{font-size:max(17px, min(calc(17.6px + (100vw - 280px) * 0.04), 20px))!important}
 html body div.ft-brand{font-size:max(18.7px, min(calc(19.36px + (100vw - 280px) * 0.044), 22px))!important}
-html body div.hero-eye{font-size:max(9.35px, min(calc(9.68px + (100vw - 280px) * 0.022), 11px))!important}
+html body div.hero-eye{font-size:max(12px, min(calc(12px + (100vw - 280px) * 0.012), 15px))!important}
 html body div.lg-alert{font-size:max(11.9px, min(calc(12.32px + (100vw - 280px) * 0.028), 14px))!important}
 html body div.lg-box{font-size:max(12.75px, min(calc(13.2px + (100vw - 280px) * 0.03), 15px))!important}
 html body div.lg-date{font-size:max(11.05px, min(calc(11.44px + (100vw - 280px) * 0.026), 13px))!important}
