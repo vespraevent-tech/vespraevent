@@ -226,7 +226,7 @@ async function traiter(request) {
     if (!priseOk(prise) || rk.length < 24) return rep({ ok: false, erreur: 'Paramètres invalides' }, 400);
     if (!/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/.test(email)) return rep({ ok: false, erreur: 'Adresse e-mail invalide' }, 400);
     const e = await evenementLire(jt.evt); if (!e) return rep({ ok: false, erreur: 'Événement introuvable' }, 404);
-    if (!e.partage || !e.partage.email) return rep({ ok: false, erreur: 'Envoi par e-mail désactivé' }, 403);
+    if (e.partage && e.partage.email === false) return rep({ ok: false, erreur: 'Envoi par e-mail désactivé' }, 403);
     const cle = 'pmail/' + e.id + '/' + prise, prec = (await st.get(cle, { type: 'json' }).catch(() => null)) || { n: 0, a: [] };
     const empreinte = sha('pmail:' + email).slice(0, 16);
     if (prec.a.includes(empreinte)) return rep({ ok: true, deja: true });

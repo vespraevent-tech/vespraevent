@@ -995,7 +995,7 @@
     var p = PB.evt.partage;
     c.innerHTML = '<div class="pb-bloc"><h3>QR code</h3>' + ligne('Afficher le QR code', 'Tous les amis présents peuvent le scanner (10 téléphones au plus, dans le quart d’heure) ; un lien transféré plus tard ne s’ouvre pas', sw('pbp-qr', p.qr))
       + ligne('Inclure les photos brutes', 'En plus de la photo encadrée, chaque pose sans cadre', sw('pbp-bruts', p.bruts)) + '</div>'
-      + '<div class="pb-bloc"><h3>E-mail</h3>' + ligne('Envoi par e-mail', 'Un bouton sur l’écran de partage : l’invité tape son adresse et reçoit le lien de sa photo', sw('pbp-mail', p.email))
+      + '<div class="pb-bloc"><h3>E-mail</h3>' + ligne('Envoi par e-mail', 'Un bouton sur l’écran de partage : l’invité tape son adresse et reçoit le lien de sa photo', sw('pbp-mail', p.email !== false))
       + '<div class="pb-champs" style="margin-top:10px">' + champ('pbp-mbt', 'Bouton sur la borne', p.emailBouton, 'Recevoir par e-mail') + champ('pbp-msj', 'Objet de l’e-mail', p.emailSujet, 'Votre photo · ' + PB.evt.nom) + '</div>'
       + '<label style="display:block;margin-top:10px;font-size:13px">Texte de l’e-mail<textarea id="pbp-mtx" rows="3" style="width:100%;margin-top:4px;font:inherit;padding:8px;border:1px solid #dfe3ea;border-radius:8px" placeholder="Merci d’être passé au photobooth ! Retrouvez votre photo en cliquant sur le bouton ci-dessous.">' + esc(p.emailTexte || '') + '</textarea></label></div>'
       + '<div class="pb-bloc"><h3>Écran de partage</h3><div class="pb-champs">' + champ('pbp-titre', 'Titre', p.titre, 'Votre photo est prête !') + champ('pbp-duree', 'Durée d’affichage (secondes)', p.duree, '45', 'number', ' min="10" max="600"')

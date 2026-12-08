@@ -469,7 +469,7 @@
     tic(); minuterie = setInterval(tic, 1000);
     $('r-terminer').onclick = fin;
     /* e-mail : même lien que le QR code ; le compte à rebours est suspendu pendant la saisie */
-    var bm = $('r-mail'); bm.hidden = !pa.email; $('r-mail-txt').textContent = pa.emailBouton || 'Recevoir par e-mail';
+    var bm = $('r-mail'); bm.hidden = pa.email === false;   /* activé par défaut, comme le QR code */ $('r-mail-txt').textContent = pa.emailBouton || 'Recevoir par e-mail';
     bm.onclick = function () { clearInterval(minuterie); $('r-temps').textContent = ''; Mail.ouvrir(prise, rk, function () { reste = Math.max(reste, 20); tic(); minuterie = setInterval(tic, 1000); }); };
   }
 
