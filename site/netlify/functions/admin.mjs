@@ -40,7 +40,7 @@ import { createHmac, timingSafeEqual, createHash, randomUUID, randomBytes, rando
    introuvable au moment de l'exécution et TOUTE modification depuis le
    back-office échouerait. */
 import { getStore, stockageActif, stats as stockStats } from './_stockage.mjs';
-import { evenementLire as pbLire, evenementEcrire as pbEcrire, evenementsLister as pbLister, evenementSupprimer as pbSupprimer, imageAjouter as pbImageAjouter, imageLire as pbImageLire, FORMATS as PB_FORMATS, vuLire as pbVuLire, compteurs as pbCompteurs, evenementDupliquer as pbDupliquer, prisesLister as pbPrises, photoLire as pbPhoto, priseSupprimer as pbPriseSuppr } from './_photobooth.mjs';
+import { evenementLire as pbLire, evenementEcrire as pbEcrire, evenementsLister as pbLister, evenementSupprimer as pbSupprimer, imageAjouter as pbImageAjouter, imageLire as pbImageLire, FORMATS as PB_FORMATS, vuLire as pbVuLire, compteurs as pbCompteurs, evenementDupliquer as pbDupliquer, miseEnPageImporter as pbMpImporter, prisesLister as pbPrises, photoLire as pbPhoto, priseSupprimer as pbPriseSuppr } from './_photobooth.mjs';
 import { jetonGalerie as pbJetonGalerie } from './photobooth.mjs';
 import { binEcrire, binLire, binSupprimer, r2Actif, r2Put, r2Get, r2Delete, r2Lister, r2Plage, r2MultiDebut, r2MultiPart, r2MultiFin, r2Taille } from './_r2.mjs';
 import { appliEtat, appliNouveauMdp } from './appli.mjs';
@@ -2586,7 +2586,7 @@ const gestionnaire = async (request) => {
   if (path === '/photobooth' && request.method === 'GET') {
     const l = await pbLister();
     const cs = await Promise.all(l.map((e) => pbCompteurs(e.id).catch(() => ({ photos: 0, imprimees: 0, scans: 0 }))));
-    return json({ formats: PB_FORMATS, evenements: l.map((e, i) => ({ id: e.id, nom: e.nom, date: e.date, fin: e.fin, actif: e.actif, auto: e.auto || null, misesEnPage: (e.misesEnPage || []).length, ...cs[i] })) });
+    return json({ formats: PB_FORMATS, evenements: l.map((e, i) => ({ id: e.id, nom: e.nom, date: e.date, fin: e.fin, actif: e.actif, auto: e.auto || null, misesEnPage: (e.misesEnPage || []).length, mps: (e.misesEnPage || []).map((m) => ({ id: m.id, nom: m.nom, format: m.format, cadre: m.cadre || '' })), ...cs[i] })) });
   }
   /* tableau de bord : photos d'un événement (encadrées + brutes), compteurs, lien de la galerie */
   if (path === '/photobooth/photos' && request.method === 'GET') {
@@ -2614,6 +2614,11 @@ const gestionnaire = async (request) => {
     let body = {}; try { body = await request.json(); } catch {}
     if (body.id && !(await pbLire(body.id))) return json({ error: 'Événement introuvable' }, 404);
     return json({ ok: true, evenement: await pbEcrire(body) });
+  }
+  if (path === '/photobooth/importer-mp' && request.method === 'POST') {
+    let body = {}; try { body = await request.json(); } catch {}
+    const e = await pbMpImporter(body.dest, body.src, body.mp);
+    return e ? json({ ok: true, evenement: e }) : json({ error: 'Mise en page introuvable' }, 404);
   }
   if (path === '/photobooth/dupliquer' && request.method === 'POST') {
     let body = {}; try { body = await request.json(); } catch {}

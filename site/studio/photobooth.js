@@ -75,6 +75,9 @@
       '.pbx-etat::before{content:"";width:8px;height:8px;border-radius:50%;background:#8a94a3}.pbx-etat.ok::before{background:#34D27B}.pbx-etat.att::before{background:var(--or)}',
       '.pbx-etat[hidden]{display:none}',
       '.pbx-act{margin-left:auto;display:flex;gap:8px}',
+      '.pb-mesmod{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}.pb-mesmod button{border:1px solid #e3e6eb;border-radius:10px;background:#fff;padding:8px;text-align:left;cursor:pointer}.pb-mesmod button:hover{border-color:#b8c0cc}',
+      '.pb-mesmod .im{display:flex;align-items:center;justify-content:center;height:92px;background:#f4f5f7 repeating-conic-gradient(#eceef1 0 25%,transparent 0 50%) 0 0/14px 14px;border-radius:6px;overflow:hidden}.pb-mesmod img{max-width:100%;max-height:100%}',
+      '.pb-mesmod b{display:block;font:600 12.5px Inter,sans-serif;margin-top:6px;color:var(--t)}.pb-mesmod small{display:block;font-size:11.5px;color:#8a94a3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
       '.pbx-cherche{position:relative}.pbx-cherche input{width:210px;padding:7px 10px 7px 30px;border:1px solid var(--b,#e3e6eb);border-radius:8px;font:400 13px Inter,sans-serif;color:var(--t);background:#fff}',
       '.pbx-cherche svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;fill:none;stroke:#9aa1ab;stroke-width:2}',
       '.pbx-cherche kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:500 10.5px Inter,sans-serif;color:#9aa1ab;border:1px solid #e3e6eb;border-radius:4px;padding:1px 4px}',
@@ -424,7 +427,7 @@
     var l = PB.evt.misesEnPage || [];
     c.innerHTML = '<div class="pb-sous"><button class="on">Mises en page</button></div><p class="aide" style="color:#6b7280;font-size:13px;margin:0 0 12px">Utilisées pour les prises de vue et l’impression. L’invité choisit sa mise en page sur l’écran (s’il n’y en a qu’une, la prise de vue démarre directement).</p>'
       + '<div class="pb-actions" style="margin-bottom:14px"><button class="btn" onclick="pbModeles()">+ Nouvelle mise en page</button></div>'
-      + (PB.modeles ? '<div class="pb-bloc"><h3>Choisir un format de base</h3><p class="aide">Posez ensuite votre calque (votre design PNG) par-dessus et ajustez les cases 1, 2, 3, 4 dans ses trous.</p><div class="pb-modeles" id="pbModeles"></div></div>' : '')
+      + (PB.modeles ? '<div class="pb-bloc"><h3>Choisir un format de base</h3><p class="aide">Posez ensuite votre calque (votre design PNG) par-dessus et ajustez les cases 1, 2, 3, 4 dans ses trous.</p><div class="pb-modeles" id="pbModeles"></div>' + blocMesModeles(l) + '</div>' : '')
       + (l.length ? '<div class="pb-mp" id="pbMpListe"></div>' : '<div class="pb-bloc"><div class="pb-vide">Aucune mise en page pour l’instant.</div></div>');
     if (PB.modeles) {
       var zm = $('pbModeles'), fam = function (f) { return f === '2x6' ? 'b' : 'p'; }, actuelle = l.length ? fam(l[0].format) : '';
@@ -452,6 +455,20 @@
       zl.appendChild(d); dessiner(cv, m, null, true); chargerImage(m.cadre, function (img) { if (img) dessiner(cv, m, img, true); });
     });
   }
+  /* « Mes modèles » : les mises en page des autres événements, à reprendre avec leur calque */
+  function blocMesModeles(l) {
+    var fam = function (f) { return f === '2x6' ? 'b' : 'p'; }, actuelle = l.length ? fam(l[0].format) : '';
+    var items = [];
+    (PB.liste || []).forEach(function (ev) { if (ev.id === PB.evt.id) return; (ev.mps || []).forEach(function (m) { if (!actuelle || fam(m.format) === actuelle) items.push({ ev: ev, m: m }); }); });
+    if (!items.length) return '';
+    return '<h3 style="margin-top:22px">Mes modèles</h3><p class="aide">Reprendre une mise en page d’un autre événement, avec son calque.</p><div class="pb-mesmod">' + items.slice(0, 40).map(function (x) {
+      return '<button type="button" onclick="pbImporterMp(\'' + x.ev.id + '\',\'' + x.m.id + '\')"><span class="im">' + (x.m.cadre ? '<img loading="lazy" alt="" src="/api/admin/photobooth/image?evt=' + x.ev.id + '&id=' + x.m.cadre + '">' : '') + '</span><b>' + esc(x.m.nom) + '</b><small>' + esc(x.ev.nom) + '</small></button>';
+    }).join('') + '</div>';
+  }
+  window.pbImporterMp = async function (src, mp) {
+    try { var r = await api('/photobooth/importer-mp', { method: 'POST', body: JSON.stringify({ dest: PB.evt.id, src: src, mp: mp }) }); PB.evt = r.evenement; PB.modeles = false; toast('Mise en page reprise'); await chargerListe(); rendre(); }
+    catch (e) { toast('Échec : ' + e.message, true); }
+  };
   window.pbModeles = function () { PB.modeles = !PB.modeles; rendre(); };
   window.pbCreerMp = function (i) { PB.cadreMode = false;
     var mo = MODELES[i], f = PB.formats[mo.format];

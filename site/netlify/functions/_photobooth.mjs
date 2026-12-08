@@ -202,6 +202,16 @@ export async function evenementDupliquer(id, nom, date, fin) {
   return neuf;
 }
 
+/* « Mes modèles » : reprendre une mise en page (et son calque PNG) d'un autre événement */
+export async function miseEnPageImporter(dest, src, mpId) {
+  const d = await evenementLire(dest), o = await evenementLire(src); if (!d || !o) return null;
+  const m = (o.misesEnPage || []).find((x) => x.id === mpId); if (!m) return null;
+  const copie = JSON.parse(JSON.stringify(m)); copie.id = nouvelId('mp');
+  if (m.cadre) { const im = await imageLire(o.id, m.cadre); if (im) { const st = pbStore(); await st.set('img/' + d.id + '/' + m.cadre, im.octets); await st.setJSON('imginfo/' + d.id + '/' + m.cadre, { ...im.info, evt: d.id }); } else copie.cadre = ''; }
+  d.misesEnPage = (d.misesEnPage || []).concat(copie);
+  return evenementEcrire(d);
+}
+
 /* ── images (cadres PNG, fonds, logos, couverture) ── */
 const TYPES_IMG = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 export const IMG_MAX = 5.5 * 1024 * 1024;
