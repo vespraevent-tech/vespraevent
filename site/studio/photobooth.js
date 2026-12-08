@@ -75,6 +75,12 @@
       '.pbx-etat::before{content:"";width:8px;height:8px;border-radius:50%;background:#8a94a3}.pbx-etat.ok::before{background:#34D27B}.pbx-etat.att::before{background:var(--or)}',
       '.pbx-etat[hidden]{display:none}',
       '.pbx-act{margin-left:auto;display:flex;gap:8px}',
+      '.pbx-cherche{position:relative}.pbx-cherche input{width:210px;padding:7px 10px 7px 30px;border:1px solid var(--b,#e3e6eb);border-radius:8px;font:400 13px Inter,sans-serif;color:var(--t);background:#fff}',
+      '.pbx-cherche svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:14px;height:14px;fill:none;stroke:#9aa1ab;stroke-width:2}',
+      '.pbx-cherche kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);font:500 10.5px Inter,sans-serif;color:#9aa1ab;border:1px solid #e3e6eb;border-radius:4px;padding:1px 4px}',
+      '.pbx-res{position:absolute;top:calc(100% + 4px);left:0;width:320px;max-height:340px;overflow:auto;background:#fff;border:1px solid #e3e6eb;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.12);z-index:50;padding:4px}',
+      '.pbx-res button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:7px;font:500 13px Inter,sans-serif;color:var(--t);cursor:pointer}.pbx-res button span{display:block;font-weight:400;font-size:11.5px;color:#8a94a3}.pbx-res button.on,.pbx-res button:hover{background:#f3f5f8}',
+      '.pbx-flash{animation:pbxFlash 1.6s ease}@keyframes pbxFlash{0%,40%{background:#fff7e0}100%{background:transparent}}',
       '.pbx-b{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border:1px solid rgba(12,15,20,.12);border-radius:999px;background:#fff;color:#3D4452;font:600 13px Inter,sans-serif;cursor:pointer;transition:border-color .2s,background .2s}.pbx-b:hover{border-color:var(--n)}.pbx-b svg{width:16px;height:16px}',
       '.pbx-b.p{background:var(--n);border-color:var(--n);color:#fff}.pbx-b.p:hover{background:#1e3650}',
       /* menu de l'événement */
@@ -262,6 +268,7 @@
     z.innerHTML = '<div class="pbx-bar"><button type="button" class="pbx-retour" onclick="pbRetour()">' + ic('retour') + 'Événements</button>'
       + '<div class="pbx-nom" title="' + esc(e.nom) + '">' + esc(e.nom) + '</div>' + (e.date ? '<div class="pbx-date">' + dateFr(e.date) + '</div>' : '')
       + '<span class="pbx-etat' + (PB.etatSync ? ' ' + PB.etatSync[0] : '') + '" id="pbxEtat"' + (PB.etatSync ? '' : ' hidden') + '>' + (PB.etatSync ? PB.etatSync[1] : '') + '</span>'
+      + '<div class="pbx-cherche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="pbxQ" placeholder="Rechercher un réglage" autocomplete="off" oninput="pbChercher(this.value)" onkeydown="pbChercherTouche(event)" onblur="setTimeout(function(){var r=document.getElementById(\'pbxRes\');if(r)r.remove()},180)"><kbd>Ctrl K</kbd></div>'
       + '<div class="pbx-act"><button type="button" class="pbx-b" onclick="pbDupliquer()" title="Créer un nouvel événement avec les mêmes réglages">' + ic('copie') + 'Dupliquer</button><button type="button" class="pbx-b" onclick="pbLienCopier()">' + ic('partage') + 'Partager</button><button type="button" class="pbx-b p" onclick="pbLienOuvrir()">' + ic('oeil') + 'Prévisualiser</button></div></div>'
       + '<div class="pbx-corps"><nav class="pbx-nav">' + nav + '</nav>'
       /* les trois écrans de la borne réunis : Bienvenue · Capture · Partage */
@@ -269,6 +276,45 @@
     var c = $('pbContenu');
     ({ tableau: secTableau, experience: secExperience, capture: secCapture, accueil: window.pbSecBienvenue || secAccueil, ecran: secEcran, partage: secPartage, impression: secImpression, galerie: secGalerie })[PB.section](c);
   }
+  /* recherche d'un réglage (Ctrl+K) : ouvre la bonne rubrique et fait clignoter la ligne */
+  var REGLAGES = [
+    ['Nom et date de l’événement', 'tableau', 'Informations de l’événement'], ['Mot de passe des photobooths', 'tableau', 'Mot de passe des photobooths'], ['Partager avec un lien', 'tableau', 'Partager avec un lien'], ['Statistiques', 'tableau', 'Statistiques'], ['Supprimer l’événement', 'tableau', 'Supprimer l’événement'],
+    ['Mises en page', 'experience', 'Mises en page'], ['Nouvelle mise en page', 'experience', 'Nouvelle'], ['Cadre (calque PNG)', 'experience', 'Mises en page'],
+    ['Écran d’accueil', 'accueil', ''], ['Bouton appareil photo', 'accueil', ''], ['Logo de l’écran d’accueil', 'accueil', ''],
+    ['Compte à rebours', 'capture', 'Compte à rebours'], ['Message avant la première photo', 'capture', 'Message avant la première photo'], ['Bouton Annuler', 'capture', 'Bouton Annuler'], ['Flash blanc', 'capture', 'Flash blanc'], ['Retourner la photo (miroir)', 'capture', 'Retourner la photo'], ['Texte « Souriez ! »', 'capture', 'Texte à la fin du compte à rebours'],
+    ['Écran de partage (disposition)', 'ecran', ''],
+    ['QR code', 'partage', 'Afficher le QR code'], ['Photos brutes', 'partage', 'Inclure les photos brutes'], ['Envoi par e-mail', 'partage', 'Envoi par e-mail'], ['Texte de l’e-mail', 'partage', 'Texte de l’e-mail'], ['Durée d’affichage du partage', 'partage', 'Durée d’affichage'], ['Bouton Recommencer / Terminer', 'partage', 'Recommencer'],
+    ['Impression automatique', 'impression', ''], ['Bouton Imprimer', 'impression', ''], ['Nombre de copies', 'impression', ''], ['Découpe des bandelettes', 'impression', 'Découpe en deux'], ['Limites d’impression', 'impression', 'Limites d’impression'],
+    ['Galerie en ligne', 'galerie', ''], ['Mot de passe de la galerie', 'galerie', 'Mot de passe'], ['Tout télécharger', 'galerie', 'Tout télécharger'], ['Couleurs de la galerie', 'galerie', 'Couleur de fond'], ['Logo du client (galerie)', 'galerie', 'Logo du client'], ['Message de la galerie', 'galerie', 'Message sous le titre'], ['Image de fond de la galerie', 'galerie', 'Image de fond'], ['Couverture', 'galerie', 'Couverture']
+  ];
+  var NOMS_SEC = { tableau: 'Tableau de bord', experience: 'Expérience photobooth', accueil: 'Écrans › Bienvenue', capture: 'Écrans › Capture', ecran: 'Écrans › Partage', partage: 'Paramètres de partage', impression: 'Paramètres d’impression', galerie: 'Galerie en ligne' };
+  var sansAccent = function (t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  window.pbChercher = function (q) {
+    var old = $('pbxRes'); if (old) old.remove(); q = sansAccent(q.trim()); if (!q) return;
+    var l = REGLAGES.filter(function (r) { return sansAccent(r[0] + ' ' + NOMS_SEC[r[1]]).indexOf(q) >= 0; }).slice(0, 9);
+    var d = document.createElement('div'); d.id = 'pbxRes'; d.className = 'pbx-res';
+    d.innerHTML = l.length ? l.map(function (r, i) { return '<button type="button" class="' + (i ? '' : 'on') + '" onmousedown="pbAllerReglage(' + REGLAGES.indexOf(r) + ')">' + esc(r[0]) + '<span>' + esc(NOMS_SEC[r[1]]) + '</span></button>'; }).join('') : '<div style="padding:10px;font-size:12.5px;color:#8a94a3">Aucun réglage trouvé</div>';
+    $('pbxQ').parentNode.appendChild(d);
+  };
+  window.pbChercherTouche = function (ev) {
+    var d = $('pbxRes'); if (!d) return; var b = [].slice.call(d.querySelectorAll('button')), i = b.findIndex(function (x) { return x.classList.contains('on'); });
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); if (!b.length) return; if (i >= 0) b[i].classList.remove('on'); i = (i + (ev.key === 'ArrowDown' ? 1 : b.length - 1)) % b.length; b[i].classList.add('on'); }
+    else if (ev.key === 'Enter' && i >= 0) { ev.preventDefault(); b[i].dispatchEvent(new Event('mousedown')); }
+    else if (ev.key === 'Escape') { d.remove(); ev.target.blur(); }
+  };
+  window.pbAllerReglage = function (k) {
+    var r = REGLAGES[k]; if (!r) return; if (modifsPerdues()) return;
+    if (r[1] === 'impression') PB.sousImp = /limites/i.test(r[0]) ? 'limites' : 'general';
+    PB.section = r[1]; PB.edit = null; PB.modeles = false; rendre();
+    setTimeout(function () {
+      var c = $('pbContenu'); if (!c) return; var cible = null;
+      if (r[2]) { var t = sansAccent(r[2]); cible = [].slice.call(c.querySelectorAll('.pb-ligne,label,h3,summary,button')).find(function (n) { return sansAccent(n.textContent).indexOf(t) >= 0; }); }
+      if (cible) { var bloc = cible.closest('.pb-ligne,label,.pb-bloc,.pbx-carte') || cible; if (bloc.tagName === 'DETAILS') bloc.open = true; var det = cible.closest('details'); if (det) det.open = true; bloc.scrollIntoView({ behavior: 'smooth', block: 'center' }); bloc.classList.add('pbx-flash'); setTimeout(function () { bloc.classList.remove('pbx-flash'); }, 1700); }
+      else window.scrollTo(0, 0);
+    }, 60);
+  };
+  document.addEventListener('keydown', function (ev) { if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'k' || ev.key === 'K')) { var q = $('pbxQ'); if (q) { ev.preventDefault(); q.focus(); q.select(); } } });
+
   window.pbDupliquer = async function () {
     if (modifsPerdues()) return; var e = PB.evt; if (!e) return;
     var nom = prompt('Nom du nouvel événement (mêmes réglages, sans les photos) :', e.nom + ' (copie)'); if (nom == null) return;
