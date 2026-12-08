@@ -444,7 +444,7 @@
     if (PB.edit) return editeur(c);
     var l = PB.evt.misesEnPage || [];
     c.innerHTML = '<div class="pb-sous"><button class="on">Mises en page</button></div><p class="aide" style="color:#6b7280;font-size:13px;margin:0 0 12px">Utilisées pour les prises de vue et l’impression. L’invité choisit sa mise en page sur l’écran (s’il n’y en a qu’une, la prise de vue démarre directement).</p>'
-      + '<div class="pb-actions" style="margin-bottom:14px"><button class="btn" onclick="pbModeles()">+ Nouvelle mise en page</button></div>'
+      + '<div class="pb-actions" style="margin-bottom:14px"><button class="btn" onclick="pbModeles()">+ Nouvelle mise en page</button>' + (l.length ? '<button class="btn btn-ghost" onclick="pbChangerFormat()">' + (l[0].format === '2x6' ? 'Passer en 10×15' : 'Passer en bandelettes 5×15') + '</button>' : '') + '</div>'
       + (PB.modeles ? '<div class="pb-bloc"><h3>Choisir un format de base</h3><p class="aide">Posez ensuite votre calque (votre design PNG) par-dessus et ajustez les cases 1, 2, 3, 4 dans ses trous.</p><div class="pb-modeles" id="pbModeles"></div>' + blocMesModeles(l) + '</div>' : '')
       + (l.length ? '<div class="pb-mp" id="pbMpListe"></div>' : '<div class="pb-bloc"><div class="pb-vide">Aucune mise en page pour l’instant.</div></div>');
     if (PB.modeles) {
@@ -501,6 +501,11 @@
   if (!window.__pbMenuDoc) { window.__pbMenuDoc = 1; document.addEventListener('click', function () { pbMenuFermer(); }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') pbMenuFermer(); }); }
   window.pbPlacerMp = function (i, fin) { var l = PB.evt.misesEnPage, x = l.splice(i, 1)[0]; if (fin) l.push(x); else l.unshift(x); enregistrer('Ordre enregistré').then(rendre); };
   window.pbDeplacerMp = function (i, d) { var l = PB.evt.misesEnPage, j = i + d; if (j < 0 || j >= l.length) return; var t = l[i]; l[i] = l[j]; l[j] = t; enregistrer('Ordre enregistré').then(rendre); };
+  window.pbChangerFormat = function () {   /* changement de dernière minute : on vide les mises en page et on propose directement les formats de l'autre famille */
+    var l = PB.evt.misesEnPage || []; if (!l.length) return; var vers = l[0].format === '2x6' ? '10×15' : 'bandelettes 5×15';
+    if (!confirm('Passer cet événement en ' + vers + ' ?\n\nLes ' + l.length + ' mise(s) en page actuelle(s) seront supprimées (un calque 10×15 ne va pas sur une bandelette). Vous choisirez ensuite un nouveau format, puis vous reposerez votre calque.\n\nAstuce : « Dupliquer » l’événement avant, pour garder l’ancienne version.')) return;
+    PB.evt.misesEnPage = []; PB.modeles = true; enregistrer('Format réinitialisé : choisissez le nouveau format').then(rendre);
+  };
   window.pbSupprimerMp = function (i) { if (!confirm('Supprimer la mise en page « ' + PB.evt.misesEnPage[i].nom + ' » ?')) return; PB.evt.misesEnPage.splice(i, 1); enregistrer('Mise en page supprimée').then(rendre); };
 
   /* ── éditeur : calque PNG + cases numérotées à glisser / redimensionner ── */
