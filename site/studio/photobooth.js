@@ -74,6 +74,9 @@
       '#pbZone .pbl-c .pbx-puce{top:12px;right:12px}',
       '#pbZone .pbl-t{display:block;margin:0;padding:14px 18px 16px}#pbZone .pbl-t b{display:block;padding:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pbZone .pbl-t span{display:block;margin-top:3px;font-size:12.5px}',
       '#pbZone .pbl-t .pbl-n{color:#9aa1ad;font-size:12px}',
+      '#pbZone .pb-pied{background:linear-gradient(0deg,var(--bg,#F6F8FB) 72%,rgba(246,248,251,0))}',
+      '#pbZone .pb-photos figure{background:#fff;border:1px solid #e6e9ee;border-radius:12px;overflow:hidden;margin:0}#pbZone .pb-photos figure>a{display:block;background:#F4F5F7}#pbZone .pb-photos img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}',
+      '#pbZone .pb-photos figcaption{padding:10px 12px 12px;font-size:12px;color:#6b7280}#pbZone .pbp-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}#pbZone .pbp-act a{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border:1px solid #e3e6eb;border-radius:999px;font:500 12px Inter,sans-serif;color:#14304f;text-decoration:none;background:#fff}#pbZone .pbp-act a:hover{border-color:#14304f}#pbZone .pbp-act a.sup{color:#b03a2a;margin-left:auto}#pbZone .pbp-act a.sup:hover{border-color:#b03a2a}',
       '#pbZone .pbl-new{border-style:dashed;border-color:#cfd5dd;box-shadow:none;background:transparent}#pbZone .pbl-new .pbl-im{background:transparent;border-bottom:1px dashed #dfe3e9}#pbZone .pbl-new .pbl-im svg{stroke:var(--n);width:30px;height:30px;stroke-width:1.6}#pbZone .pbl-new:hover{border-color:var(--n)}',
       /* un événement : barre du haut */
       '.pbx-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:var(--t);padding:0 0 4px;margin-bottom:18px}',
@@ -386,8 +389,8 @@
         var bruts = p.fichiers.filter(function (n) { return /^brut-/.test(n); });
         return '<figure>' + (p.fichiers.indexOf('final') >= 0 ? '<a href="' + src(p, 'final') + '" target="_blank" rel="noopener"><img loading="lazy" src="' + src(p, 'final') + '" alt=""></a>' : '<div class="pb-vide">envoi en cours…</div>')
           + '<figcaption>' + new Date(p.cree).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + (p.imprimees ? ' · ' + p.imprimees + ' impr.' : '') + (p.scanne ? ' · QR scanné' : '')
-          + '<span>' + (p.fichiers.indexOf('final') >= 0 ? '<a href="' + src(p, 'final') + '&dl=1">Télécharger</a>' : '') + bruts.map(function (n) { return ' · <a href="' + src(p, n) + '&dl=1">brute ' + n.slice(5) + '</a>'; }).join('')
-          + ' · <a href="#" onclick="pbPhotoSuppr(\'' + p.id + '\');return false" style="color:#b03a2a">Supprimer</a></span></figcaption></figure>';
+          + '<span class="pbp-act">' + (p.fichiers.indexOf('final') >= 0 ? '<a href="' + src(p, 'final') + '&dl=1" title="Télécharger la photo encadrée">Télécharger</a>' : '') + bruts.map(function (n) { return '<a href="' + src(p, n) + '&dl=1" title="Télécharger la pose sans cadre">Brute ' + n.slice(5) + '</a>'; }).join('')
+          + '<a href="#" class="sup" title="Supprimer cette photo" onclick="pbPhotoSuppr(\'' + p.id + '\');return false">Supprimer</a></span></figcaption></figure>';
       }).join('') + '</div>' : '<div class="pb-vide">Aucune photo pour l’instant. Elles apparaîtront ici en direct, dès la première prise de vue.</div>';
     }
     pbPhotosCharger.t = setTimeout(pbPhotosCharger, 10000);
@@ -787,9 +790,9 @@
   var ecOrdre = function () { var b = PB.ecVar === 'valid' ? ['photo', 'titre', 'recommencer', 'suivant'] : ['titre', 'qr', 'legende'].concat(PB.ecVar === 'avec' ? ['imprimer'] : []).concat(['terminer']); return b.concat((PB.evt.partage.ecran[PB.ecVar || 'valid'].extras || []).map(function (x) { return x.id; })); };
   function secEcran(c) {
     var ec = PB.evt.partage.ecran; PB.ecVar = PB.ecVar || 'valid'; PB.ecSel = ecOrdre().indexOf(PB.ecSel) >= 0 ? PB.ecSel : ecOrdre()[0]; if (!PB.ecSels) PB.ecSels = [PB.ecSel];
-    eEc = Math.min((c.clientWidth || 800), 920) / 1920;
+    eEc = Math.min((c.clientWidth || 800) - 48, 920) / 1920;   /* 48 = marges intérieures de la carte : l'aperçu ne déborde plus */
     c.innerHTML = '<div class="pb-bloc"><h3>Écrans après la photo</h3><p class="aide">Deux écrans, 1920 × 1080 comme l’accueil : d’abord « Cette photo vous plaît ? » (la photo qui vient d’être prise, Recommencer ou Suivant), puis « Votre photo est prête ! » (QR code et impression). Cliquez sur un élément puis faites-le glisser ; la poignée en bas à droite le redimensionne. Des repères rouges apparaissent quand il est aligné.</p>'
-      + '<div class="pb-sous"><button class="' + (PB.ecVar === 'valid' ? 'on' : '') + '" onclick="pbEcVar(\'valid\')">1. Validation de la photo</button><button class="' + (PB.ecVar === 'avec' ? 'on' : '') + '" onclick="pbEcVar(\'avec\')">2. Partage avec impression</button><button class="' + (PB.ecVar === 'sans' ? 'on' : '') + '" onclick="pbEcVar(\'sans\')">2. Partage numérique (sans impression)</button></div>'
+      + '<div class="pb-sous"><button class="' + (PB.ecVar === 'valid' ? 'on' : '') + '" onclick="pbEcVar(\'valid\')">1. Validation de la photo</button><button class="' + (PB.ecVar === 'avec' ? 'on' : '') + '" onclick="pbEcVar(\'avec\')">2. Partage · avec impression</button><button class="' + (PB.ecVar === 'sans' ? 'on' : '') + '" onclick="pbEcVar(\'sans\')">2. Partage · sans impression</button></div>'
       + '<p class="aide" style="font-size:12.5px;margin:0 0 8px">' + (PB.ecVar === 'valid' ? 'L’invité voit sa photo, puis choisit Recommencer ou Suivant.' : (PB.ecVar === 'sans' ? 'Affiché quand le bouton Imprimer est désactivé : le QR code peut alors se mettre au milieu.' : 'Affiché quand l’impression est proposée : QR code à gauche, bouton Imprimer à droite.')) + '</p>'
       + '<div class="pb-actions" style="margin-bottom:8px"><button class="btn" onclick="pbEcAjouter(\'texte\')">+ Ajouter un texte</button><button class="btn" onclick="pbEcAjouter(\'icone\')">+ Ajouter une icône</button></div>'
       + '<div id="pbEcBarre"></div><div id="pbEcAvec" class="pb-align" style="margin-top:6px"></div>'

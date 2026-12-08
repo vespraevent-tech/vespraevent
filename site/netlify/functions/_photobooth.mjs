@@ -172,10 +172,15 @@ export async function evenementsLister() {
 export async function evenementSupprimer(id) {
   if (!idOk(id, 'pb')) return false;
   const st = pbStore();
-  for (const pre of ['img/' + id + '/', 'imginfo/' + id + '/', 'photo/' + id + '/', 'prise/' + id + '/']) {
+  for (const pre of ['img/' + id + '/', 'imginfo/' + id + '/', 'photo/' + id + '/', 'prise/' + id + '/', 'pmail/' + id + '/']) {
     const { blobs } = await st.list({ prefix: pre });
-    for (const b of blobs) await st.delete(b.key).catch(() => {});
+    for (const b of blobs) {
+      /* index « prise → événement » de chaque photo, sinon il reste orphelin */
+      if (pre === 'prise/' + id + '/') await st.delete('priseevt/' + b.key.slice(pre.length)).catch(() => {});
+      await st.delete(b.key).catch(() => {});
+    }
   }
+  await st.delete('etat/galerie-essais/' + id).catch(() => {}); await st.delete('vu/' + id).catch(() => {});
   if (r2Actif()) await r2SupprimerPrefixe('photo/' + id + '/').catch((e) => console.error('R2 :', e.message));
   await st.delete('evt/' + id);
   return true;
