@@ -14,7 +14,7 @@ d'usage différent, compléter ALIAS ci-dessous.
 """
 import glob, html, json, os, re, subprocess, sys, unicodedata
 
-RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
+RACINE = os.environ.get('VESPRA_RACINE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 
 # nom d'usage dans les textes -> nom du produit dans le registre
 ALIAS = {
