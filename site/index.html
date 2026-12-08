@@ -1013,7 +1013,7 @@ function moitie(){return m.scrollWidth/2;}
 function boucle(){var h=moitie();if(h>0){if(w.scrollLeft>=h)w.scrollLeft-=h;else if(w.scrollLeft<=0)w.scrollLeft+=h;}}
 function pose(){pause=Date.now()+2500;}
 function tick(ts){var dt=t?Math.min(60,ts-t):16;t=ts;
- if(!calme&&!survol&&!drag&&Date.now()>pause){pos=w.scrollLeft+dt*0.035;w.scrollLeft=pos;boucle();}
+ if(!calme&&!survol&&!drag&&Date.now()>pause){if(Math.abs(w.scrollLeft-pos)>1.5)pos=w.scrollLeft;pos+=dt*0.035;w.scrollLeft=pos;var h=moitie();if(h>0&&pos>=h){pos-=h;w.scrollLeft=pos;}}
  requestAnimationFrame(tick);}
 ['touchstart','wheel','scroll'].forEach(function(e){w.addEventListener(e,function(){pose();boucle();},{passive:true});});
 w.addEventListener('touchend',pose,{passive:true});
