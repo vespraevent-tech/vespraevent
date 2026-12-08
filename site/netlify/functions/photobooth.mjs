@@ -89,7 +89,7 @@ function grille(e, prises, titre, sousTitre, orga) {
   const l = prises.filter((p) => p.fichiers && p.fichiers.final);
   const cases = l.map((p) => `<a class="v" href="/api/photobooth/vue/${p.id}"><img loading="lazy" alt="" src="/api/photobooth/f/${p.id}/${p.fichiers.mini ? 'mini' : 'final'}"></a>`).join('');
   /* « Tout télécharger » : toujours proposé sur le lien de l'événement ; sur la galerie des invités seulement si le réglage est coché */
-  const tout = (orga || e.galerie.toutTelecharger) && l.length ? `<button class="bt" id="zip" type="button" style="max-width:360px;margin:6px auto 4px;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Tout télécharger (${l.length} photo${l.length > 1 ? 's' : ''})</button><div id="st" style="font-size:13px;min-height:18px;margin-bottom:4px"></div>` : '';
+  const tout = (orga || e.galerie.toutTelecharger) && l.length ? `<button class="bt" id="zip" type="button" style="max-width:360px;margin:6px auto 4px;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>${esc((e.galerie.theme && e.galerie.theme.txtTout) || 'Tout télécharger')} (${l.length} photo${l.length > 1 ? 's' : ''})</button><div id="st" style="font-size:13px;min-height:18px;margin-bottom:4px"></div>` : '';
   const script = tout ? `var L=${JSON.stringify(l.map((p, i) => ({ u: '/api/photobooth/f/' + p.id + '/final?dl=1', n: 'photo-' + String(i + 1).padStart(3, '0') + '.jpg' })))};var b=document.getElementById('zip'),st=document.getElementById('st'),N=100;
 function charger(){return new Promise(function(ok,ko){if(window.vbZip)return ok();var s=document.createElement('script');s.src='/videobooth/zip.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
 function echec(){st.textContent='Le téléchargement a échoué. Vérifiez votre connexion et réessayez.';b.disabled=false}
@@ -99,7 +99,8 @@ var lot=L.slice(p*N,(p+1)*N),f=[],i=0;
 (function n(){if(i>=lot.length){return vbZip(f).then(function(z){var a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=parts>1?'photos-partie-'+(p+1)+'-sur-'+parts+'.zip':'photos.zip';document.body.appendChild(a);a.click();a.remove();p++;setTimeout(partie,900)}).catch(echec)}
 st.textContent=(parts>1?'Partie '+(p+1)+'/'+parts+' · ':'')+'photo '+(i+1)+'/'+lot.length+'…';
 fetch(lot[i].u,{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(x){f.push({nom:lot[i].n,blob:x});i++;n()}).catch(echec)})()})()}).catch(echec)};` : '';
-  return page(e, titre, `<h1>${esc(titre)}</h1><i class="filet"></i><p>${esc(sousTitre)}</p>${tout}<div class="g">${cases || '<p>Aucune photo pour l’instant.</p>'}</div>`, { large: true, script, css: '.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}.v{display:block;border-radius:8px;overflow:hidden;box-shadow:0 10px 20px -14px rgba(0,0,0,.6);background:rgba(0,0,0,.06)}.v img{display:block;width:100%;height:auto}' });
+  const th = e.galerie.theme || {};
+  return page(e, titre, `${th.logo ? `<img class="logo" alt="" src="/api/photobooth/logo/${e.id}">` : ''}<h1>${esc(titre)}</h1><i class="filet"></i><p>${esc(th.message || sousTitre)}</p>${tout}<div class="g">${cases || '<p>Aucune photo pour l’instant.</p>'}</div>`, { large: true, script, css: '.logo{display:block;max-width:160px;max-height:90px;object-fit:contain;margin:0 auto 14px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}.v{display:block;border-radius:8px;overflow:hidden;box-shadow:0 10px 20px -14px rgba(0,0,0,.6);background:rgba(0,0,0,.06)}.v img{display:block;width:100%;height:auto}' });
 }
 
 export default async (request) => {
@@ -299,6 +300,12 @@ ${galerie ? '<p style="font-size:13px">Touchez la croix pour voir toute la galer
     const dl = url.searchParams.get('dl') === '1';
     if (dl && nom === 'final') { m.telechargees = (Number(m.telechargees) || 0) + 1; await priseEcrire(m).catch(() => {}); }   /* compteur « Téléchargements » du tableau de bord */
     return new Response(b, { headers: { 'Content-Type': 'image/jpeg', 'Content-Disposition': `${dl ? 'attachment' : 'inline'}; filename="${e.nom.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') || 'photo'}-${nom}.jpg"`, 'Cache-Control': 'private, max-age=3600' } });
+  }
+  /* logo du client affiché en haut de la galerie */
+  if (parts[0] === 'logo' && request.method === 'GET') {
+    const e = await evenementLire(parts[1]); const id = e && e.galerie && e.galerie.theme && e.galerie.theme.logo;
+    const im = id ? await imageLire(e.id, id) : null; if (!im) return new Response('Introuvable', { status: 404 });
+    return new Response(im.octets, { headers: { 'Content-Type': im.info.mime, 'Cache-Control': 'public, max-age=86400' } });
   }
   /* image de fond du thème de la page (décor de l'événement, sans photo d'invité) */
   if (parts[0] === 'fond' && request.method === 'GET') {

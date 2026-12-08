@@ -141,7 +141,7 @@ export function evenementPropre(e, ancien) {
     },
     galerie: { couverture: idOk(ga.couverture, 'im'), ouverte: oui(ga.ouverte, true), lien: oui(ga.lien, false), invites: oui(ga.invites, true), toutTelecharger: oui(ga.toutTelecharger, false), mdp: txt(ga.mdp, 40),
       /* apparence de la page des invités (QR code, galerie) : aux couleurs du thème de l'événement */
-      theme: { titre: txt(ga.theme && ga.theme.titre, 80), fond: hex(ga.theme && ga.theme.fond, '#FFFFFF'), accent: hex(ga.theme && ga.theme.accent, '#B8893B'), image: idOk(ga.theme && ga.theme.image, 'im'), police: ['elegante', 'manuscrite', 'moderne', 'festive'].includes(ga.theme && ga.theme.police) ? ga.theme.police : 'elegante' } },
+      theme: { titre: txt(ga.theme && ga.theme.titre, 80), message: txt(ga.theme && ga.theme.message, 200), txtTout: txt(ga.theme && ga.theme.txtTout, 40), logo: idOk(ga.theme && ga.theme.logo, 'im'), fond: hex(ga.theme && ga.theme.fond, '#FFFFFF'), accent: hex(ga.theme && ga.theme.accent, '#B8893B'), image: idOk(ga.theme && ga.theme.image, 'im'), police: ['elegante', 'manuscrite', 'moderne', 'festive'].includes(ga.theme && ga.theme.police) ? ga.theme.police : 'elegante' } },
   };
 }
 
