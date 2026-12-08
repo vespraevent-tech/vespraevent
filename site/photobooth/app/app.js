@@ -13,6 +13,15 @@
   var opts = Object.assign({ autoDernier: true, pleinEcran: true, voirEnregistres: true, dossier: 'C:\\VespraEvent\\Photobooth' }, LS.get('opts', {}));
   var etat = { appareil: LS.get('appareil', ''), evts: [], sel: null, evt: null, jeton: '', stats: null, lien: '', images: {}, imprSession: 0, ecran: '' };
   var POLICES = { vespra: "'Bebas Neue',Impact,sans-serif", sobre: "'Inter',system-ui,sans-serif", elegante: "'Playfair VB',Georgia,serif", manuscrite: "'GreatVibes VB',cursive", moderne: "'Montserrat VB',Arial,sans-serif", festive: "'Mountains VB',cursive" };
+  var BT_PICTOS = { photo: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', main: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15.5a1.5 1.5 0 0 1 2.4-1.8L9 16"/>', coeur: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', etoile: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>', eclair: '<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>', sourire: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>', aucun: '' };
+  function btContenu(b, imgSrc) {   /* bouton de déclenchement : image perso, ou pictogramme + texte, dans un rond, un carré arrondi ou sans fond */
+    if (b.image && imgSrc) return { html: '<img alt="" draggable="false" src="' + imgSrc + '" style="width:100%;height:100%;object-fit:contain;pointer-events:none">', css: 'background:transparent;box-shadow:none;border-radius:0' };
+    var pic = BT_PICTOS[b.picto || 'photo'], tx = String(b.texte || ''), t = b.taille || 230;
+    var html = (pic ? '<svg viewBox="0 0 24 24" style="width:' + (tx ? 38 : 46) + '%;height:' + (tx ? 38 : 46) + '%;fill:none;stroke:' + b.icone + ';stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round">' + pic + '</svg>' : '')
+      + (tx ? '<span style="display:block;max-width:86%;margin-top:' + (pic ? Math.round(t * 0.03) : 0) + 'px;font:700 ' + Math.round(t * (pic ? 0.085 : 0.13)) + 'px/1.1 Inter,system-ui,sans-serif;color:' + b.icone + ';text-align:center;letter-spacing:.02em">' + tx.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }) + '</span>' : '');
+    var cadre = b.cadre || 'rond';
+    return { html: '<span style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;pointer-events:none">' + html + '</span>', css: 'background:' + (cadre === 'aucun' ? 'transparent' : b.couleur) + ';border-radius:' + (cadre === 'carre' ? '22%' : cadre === 'aucun' ? '0' : '50%') + (cadre === 'aucun' ? ';box-shadow:none' : '') };
+  }
   var ICONE = '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var hex = function (n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); };
@@ -54,7 +63,7 @@
     }).catch(function () { return null; });
   }
   function imagesDe(e) {
-    var l = [e.accueil && e.accueil.fond, e.accueil && e.accueil.logo && e.accueil.logo.image];
+    var l = [e.accueil && e.accueil.fond, e.accueil && e.accueil.logo && e.accueil.logo.image, e.accueil && e.accueil.bouton && e.accueil.bouton.image];
     ((e.accueil && e.accueil.calques) || []).forEach(function (c) { if (c && c.type === 'image') l.push(c.image); });
     (e.misesEnPage || []).forEach(function (m) { l.push(m.cadre); });
     return l.filter(Boolean);
@@ -232,9 +241,10 @@
       sc.appendChild(d);
     });
     var b = a.bouton || { x: 960, y: 540, taille: 230, couleur: '#1F3B5A', icone: '#fff' };
-    var bt = document.createElement('button'); bt.className = 'declic'; bt.innerHTML = ICONE; bt.setAttribute('aria-label', 'Prendre une photo');
-    bt.style.cssText = 'left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.taille + 'px;height:' + b.taille + 'px;background:' + b.couleur;
-    bt.querySelector('svg').style.stroke = b.icone; sc.appendChild(bt);
+    var bt = document.createElement('button'); bt.className = 'declic'; bt.setAttribute('aria-label', 'Prendre une photo');
+    var pos = 'left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.taille + 'px;height:' + b.taille + 'px;', bc = btContenu(b, '');
+    bt.innerHTML = bc.html; bt.style.cssText = pos + bc.css; sc.appendChild(bt);
+    if (b.image) p.push(chargerImage(e.id, b.image, viaBorne).then(function (im) { if (im) { var r = btContenu(b, im.src); bt.innerHTML = r.html; bt.style.cssText = pos + r.css; } }));
     /* icône galerie placée sur l'écran (position, taille et couleurs choisies dans le back-office) */
     if (gal && sc.id === 'a-scene' && a.galerieBt) {
       var g = a.galerieBt; gal.style.cssText = 'position:absolute;left:' + g.x + 'px;top:' + g.y + 'px;transform:translate(-50%,-50%);width:' + g.taille + 'px;height:' + g.taille + 'px;border-radius:24%;background:' + g.couleur + ';color:' + g.icone + ';border:0;box-shadow:0 6px 20px rgba(0,0,0,.18)';

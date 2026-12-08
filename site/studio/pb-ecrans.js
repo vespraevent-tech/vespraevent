@@ -37,6 +37,15 @@
     disque: '<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>'
   };
   function ic(k, t) { return '<svg viewBox="0 0 24 24" width="' + (t || 22) + '" height="' + (t || 22) + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[k] || '') + '</svg>'; }
+  var BT_PICTOS = { photo: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', main: '<path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5V9a1.5 1.5 0 0 1 3 0v2"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 15.5a1.5 1.5 0 0 1 2.4-1.8L9 16"/>', coeur: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', etoile: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>', eclair: '<path d="M13 3L5 13h6l-1 8 8-10h-6z"/>', sourire: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4 4 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>', aucun: '' };
+  function btContenu(b, imgSrc) {   /* bouton de déclenchement : image perso, ou pictogramme + texte, dans un rond, un carré arrondi ou sans fond */
+    if (b.image && imgSrc) return { html: '<img alt="" draggable="false" src="' + imgSrc + '" style="width:100%;height:100%;object-fit:contain;pointer-events:none">', css: 'background:transparent;box-shadow:none;border-radius:0' };
+    var pic = BT_PICTOS[b.picto || 'photo'], tx = String(b.texte || ''), t = b.taille || 230;
+    var html = (pic ? '<svg viewBox="0 0 24 24" style="width:' + (tx ? 38 : 46) + '%;height:' + (tx ? 38 : 46) + '%;fill:none;stroke:' + b.icone + ';stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round">' + pic + '</svg>' : '')
+      + (tx ? '<span style="display:block;max-width:86%;margin-top:' + (pic ? Math.round(t * 0.03) : 0) + 'px;font:700 ' + Math.round(t * (pic ? 0.085 : 0.13)) + 'px/1.1 Inter,system-ui,sans-serif;color:' + b.icone + ';text-align:center;letter-spacing:.02em">' + tx.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }) + '</span>' : '');
+    var cadre = b.cadre || 'rond';
+    return { html: '<span style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;pointer-events:none">' + html + '</span>', css: 'background:' + (cadre === 'aucun' ? 'transparent' : b.couleur) + ';border-radius:' + (cadre === 'carre' ? '22%' : cadre === 'aucun' ? '0' : '50%') + (cadre === 'aucun' ? ';box-shadow:none' : '') };
+  }
   var ICONE_APP = '<svg viewBox="0 0 24 24" width="52%" height="52%" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 
   function A() { return X().PB.evt.accueil; }
@@ -67,7 +76,7 @@
     st.textContent = ''
       + '.ecx-main{display:flex;flex-direction:column;min-width:0}'
       + '.ecx-tabs{position:relative;display:flex;gap:6px;justify-content:center;align-items:center;padding:10px;margin:0 0 14px;background:#14304f;border-radius:14px}'
-      + '.ecx-act{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;gap:6px}.ecx-act .ecx-rond{width:36px;height:36px;padding:0;border-radius:10px;border:1px solid;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff}.ecx-act .ecx-rond:disabled{opacity:.3}.ecx-act .ecx-disque.sale{background:#b8862f;border-color:#b8862f}'
+      + '.ecx-act .ecx-rond svg{display:block;flex:none}.ecx-act{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;gap:6px}.ecx-act .ecx-rond{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;line-height:0;border-radius:10px;border:1px solid;border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff}.ecx-act .ecx-rond:disabled{opacity:.3}.ecx-act .ecx-disque.sale{background:#b8862f;border-color:#b8862f}'
       + '.ecx-tabs button{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:#cfd8e3;font:600 14px Inter,system-ui,sans-serif;padding:9px 18px;border-radius:999px;cursor:pointer}'
       + '.ecx-tabs button svg{width:18px;height:18px}.ecx-tabs button.on{background:#b8862f;color:#fff}.ecx-tabs button:not(.on):hover{background:rgba(255,255,255,.08);color:#fff}'
       + '.ecx{display:grid;grid-template-columns:236px minmax(0,1fr);gap:18px;align-items:start}'
@@ -140,7 +149,7 @@
     z.style.background = a.couleur || '#fff';
     z.innerHTML = (a.fond ? '<img class="fond" alt="" src="' + esc(x.urlImage(a.fond)) + '">' : '')
       + (a.calques || []).map(htmlCalque).join('')
-      + '<div class="ecx-el ecx-bt' + (E.sel === '__bouton' ? ' sel' : '') + '" data-id="__bouton" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.taille + 'px;height:' + b.taille + 'px;transform:translate(-50%,-50%);background:' + esc(b.couleur) + '">' + ICONE_APP.replace('<svg', '<svg stroke="' + esc(b.icone) + '"') + (E.sel === '__bouton' ? '<span class="ecx-poignee" data-poignee="1"></span>' : '') + '</div>'
+      + '<div class="ecx-el ecx-bt' + (E.sel === '__bouton' ? ' sel' : '') + '" data-id="__bouton" style="left:' + b.x + 'px;top:' + b.y + 'px;width:' + b.taille + 'px;height:' + b.taille + 'px;transform:translate(-50%,-50%);' + (function () { var bc = btContenu(b, b.image ? esc(x.urlImage(b.image)) : ''); return bc.css + '">' + bc.html; })() + (E.sel === '__bouton' ? '<span class="ecx-poignee" data-poignee="1"></span>' : '') + '</div>'
       + (a.galerie ? (function () { var g = galBt(), on = E.sel === '__galerie';
           return '<div class="ecx-el' + (on ? ' sel' : '') + '" data-id="__galerie" style="left:' + g.x + 'px;top:' + g.y + 'px;width:' + g.taille + 'px;height:' + g.taille + 'px;transform:translate(-50%,-50%);border-radius:24%;display:grid;place-items:center;background:' + esc(g.couleur) + ';color:' + esc(g.icone) + ';box-shadow:0 6px 20px rgba(0,0,0,.18)">'
             + ic('image', Math.round(g.taille * 0.52)) + (on ? '<span class="ecx-poignee" data-poignee="1"></span>' : '') + '</div>'; })() : '');
@@ -237,7 +246,12 @@
           + champ('Taille (' + o.taille + ' px)', '<input type="range" min="50" max="300" step="2" data-p="taille" data-n="1" value="' + o.taille + '">')
           + '<div class="ecx-rang"><button type="button" class="ecx-mini rouge" onclick="pbxGalerieOff()">' + ic('suppr') + 'Masquer l’icône</button></div>';
       } else if (E.sel === '__bouton') {
-        h = '<h4>Bouton photo</h4>' + champ('Couleur du bouton', '<input type="color" data-p="couleur" value="' + esc(o.couleur) + '">') + champ('Couleur de l’icône', '<input type="color" data-p="icone" value="' + esc(o.icone) + '">')
+        h = '<h4>Bouton photo</h4>'
+          + '<div class="ecx-rang" style="margin:0 0 10px"><label class="ecx-mini" style="margin:0;color:#33404f">' + ic('image') + (o.image ? 'Remplacer l’image' : 'Mettre votre image') + '<input type="file" accept="image/png,image/webp,image/jpeg" hidden onchange="pbxBtImage(this)"></label>' + (o.image ? '<button type="button" class="ecx-mini rouge" onclick="pbxBtImageRetirer()">' + ic('suppr') + 'Retirer</button>' : '') + '</div>'
+          + (o.image ? '<p class="ecx-aide">Votre image remplace le bouton (PNG transparent et carré conseillé).</p>' : champ('Icône', '<select data-p="picto">' + [['photo', 'Appareil photo'], ['main', 'Main (touchez)'], ['coeur', 'Cœur'], ['etoile', 'Étoile'], ['eclair', 'Éclair'], ['sourire', 'Sourire'], ['aucun', 'Aucune (texte seul)']].map(function (q) { return '<option value="' + q[0] + '"' + ((o.picto || 'photo') === q[0] ? ' selected' : '') + '>' + q[1] + '</option>'; }).join('') + '</select>')
+            + champ('Texte (facultatif)', '<input type="text" maxlength="30" data-p="texte" placeholder="Ex. : Touchez pour commencer" value="' + esc(o.texte || '') + '">')
+            + champ('Forme', '<select data-p="cadre">' + [['rond', 'Rond'], ['carre', 'Carré arrondi'], ['aucun', 'Sans fond']].map(function (q) { return '<option value="' + q[0] + '"' + ((o.cadre || 'rond') === q[0] ? ' selected' : '') + '>' + q[1] + '</option>'; }).join('') + '</select>')
+            + champ('Couleur du bouton', '<input type="color" data-p="couleur" value="' + esc(o.couleur) + '">') + champ('Couleur de l’icône et du texte', '<input type="color" data-p="icone" value="' + esc(o.icone) + '">'))
           + champ('Taille (' + o.taille + ' px)', '<input type="range" min="80" max="600" step="5" data-p="taille" data-n="1" value="' + o.taille + '">')
           + '<div class="ecx-rang"><button type="button" class="ecx-mini" onclick="pbxCentrer()">' + ic('centre') + 'Centrer</button></div>';
       } else {
@@ -300,6 +314,8 @@
     var t = THEMES[i], a = A(); memoriser(); a.couleur = t[1]; a.bouton.couleur = t[4]; a.bouton.icone = t[5];
     (a.calques || []).forEach(function (c) { if (c.type === 'texte') { c.couleur = t[2]; c.police = t[3]; } }); scene(); X().toast('Thème « ' + t[0] + ' » appliqué');
   };
+  window.pbxBtImage = async function (inp) { var f = inp.files && inp.files[0]; inp.value = ''; if (!f) return; try { X().toast('Envoi de l’image…'); var id = await X().envoyerImage(f); memoriser(); A().bouton.image = id; scene(); panneau(); X().toast('Image du bouton ajoutée'); } catch (e) { X().toast('Échec : ' + e.message, true); } };
+  window.pbxBtImageRetirer = function () { memoriser(); A().bouton.image = ''; scene(); panneau(); };
   window.pbxFond = async function (inp) { var f = inp.files && inp.files[0]; if (!f) return; try { X().toast('Envoi de l’image…'); var id = await X().envoyerImage(f); memoriser(); A().fond = id; scene(); window.pbSecBienvenue(E.c); X().toast('Arrière-plan ajouté'); } catch (e) { X().toast('Échec : ' + e.message, true); } };
   window.pbxFondRetirer = function () { memoriser(); A().fond = ''; scene(); window.pbSecBienvenue(E.c); };
   window.pbxSauver = function () {

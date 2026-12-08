@@ -125,7 +125,8 @@ export function evenementPropre(e, ancien) {
     misesEnPage: (Array.isArray(e.misesEnPage) ? e.misesEnPage : []).slice(0, 20).map(miseEnPagePropre).filter((m, i, l) => (m.format === '2x6') === (l[0].format === '2x6')),
     accueil: {
       fond: idOk(ac.fond, 'im'), couleur: hex(ac.couleur, '#FFFFFF'),
-      bouton: { x: nb(ac.bouton && ac.bouton.x, 0, 1920, 960), y: nb(ac.bouton && ac.bouton.y, 0, 1080, 540), taille: nb(ac.bouton && ac.bouton.taille, 80, 600, 230), couleur: hex(ac.bouton && ac.bouton.couleur, '#1F3B5A'), icone: hex(ac.bouton && ac.bouton.icone, '#FFFFFF') },
+      bouton: { x: nb(ac.bouton && ac.bouton.x, 0, 1920, 960), y: nb(ac.bouton && ac.bouton.y, 0, 1080, 540), taille: nb(ac.bouton && ac.bouton.taille, 80, 600, 230), couleur: hex(ac.bouton && ac.bouton.couleur, '#1F3B5A'), icone: hex(ac.bouton && ac.bouton.icone, '#FFFFFF'),
+        picto: ['photo', 'main', 'coeur', 'etoile', 'eclair', 'sourire', 'aucun'].includes(ac.bouton && ac.bouton.picto) ? ac.bouton.picto : 'photo', cadre: ['rond', 'carre', 'aucun'].includes(ac.bouton && ac.bouton.cadre) ? ac.bouton.cadre : 'rond', texte: txt(ac.bouton && ac.bouton.texte, 30), image: idOk(ac.bouton && ac.bouton.image, 'im') },
       galerie: oui(ac.galerie, true),
       calques: Array.isArray(ac.calques) ? calquesPropres(ac.calques) : undefined,
       galerieBt: ac.galerieBt ? { x: nb(ac.galerieBt.x, 0, 1920, 90), y: nb(ac.galerieBt.y, 0, 1080, 90), taille: nb(ac.galerieBt.taille, 50, 300, 96), couleur: hex(ac.galerieBt.couleur, '#FFFFFF'), icone: hex(ac.galerieBt.icone, '#1F3B5A') } : undefined,
