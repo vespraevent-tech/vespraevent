@@ -17,8 +17,8 @@
       '.featured-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.12)}' +
       '.hero-cta:hover{transform:translateY(-1px)}}' +
       '@media (prefers-reduced-motion:no-preference){' +
-      '.mv-pre{opacity:0;transform:translateY(14px)}' +
-      '.mv-go{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}}';
+      '.mv-pre{opacity:0;transform:translateY(30px)}' +
+      '.mv-go{opacity:1;transform:none;transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}}';
     var st = document.createElement('style');
     st.id = 'mouvement-css';
     st.textContent = css;
@@ -30,22 +30,27 @@
     /* Sections concernées : contenu statique, jamais le catalogue filtrable, les onglets ni les carrousels. */
     var SEL = '.related,.prod-reviews,.prod-article,.art-cta,.voir-aussi,.art-card,.reviews,.faq,.trust,.evs,' +
       '.cta-engage,.contact-section,.fin-rdv,.newsletter,.rf,.cat-presta,.blog-main';
+    /* Éléments qui apparaissent un par un (cartes, questions, titres) quand une section en contient plusieurs. */
+    var ITEM = '.rel-card,.faq-item,.blog-card,.prod-card,.sp-card';
+    var TITRES = '.sec-tag,.sec-h,.cta-tag,.evs-head,.prod-reviews-inner>h2';
     var attente = [];
     var obs = null;
 
-    function reveler(el) {
+    function reveler(el, delai) {
       if (!el || el.__mvOk) return;
       el.__mvOk = true;
+      if (delai) el.style.transitionDelay = delai + 'ms';
       if (obs) { try { obs.unobserve(el); } catch (e) {} }
       var i = attente.indexOf(el);
       if (i > -1) attente.splice(i, 1);
       el.classList.add('mv-go');
       var fin = function () {
         el.classList.remove('mv-pre', 'mv-go');
+        el.style.transitionDelay = '';
         el.removeEventListener('transitionend', fin);
       };
       el.addEventListener('transitionend', fin);
-      setTimeout(fin, 900); /* au cas où la transition ne se termine pas */
+      setTimeout(fin, 2200); /* au cas où la transition ne se termine pas */
     }
     function toutReveler() {
       attente.slice().forEach(reveler);
@@ -67,14 +72,31 @@
           try { if (el.matches(cible) || el.querySelector(cible)) continue; } catch (e) {}
         }
         if (el.querySelector('input:focus,textarea:focus,select:focus')) continue;
-        el.classList.add('mv-pre');
-        attente.push(el);
-        obs.observe(el);
+        var items = el.querySelectorAll(ITEM);
+        var unites = [el];
+        if (items.length >= 2) {
+          unites = [];
+          var tit = el.querySelectorAll(TITRES);
+          for (var t = 0; t < tit.length; t++) unites.push(tit[t]);
+          for (var q = 0; q < items.length; q++) unites.push(items[q]);
+        }
+        for (var u = 0; u < unites.length; u++) {
+          var un = unites[u];
+          if (un.__mvOk || un.classList.contains('mv-pre')) continue;
+          var ru = un.getBoundingClientRect();
+          if (ru.top < vh + 80 || ru.height < 8) continue;
+          un.classList.add('mv-pre');
+          attente.push(un);
+          obs.observe(un);
+        }
       }
     }
 
     obs = new IntersectionObserver(function (items) {
-      items.forEach(function (it) { if (it.isIntersecting || it.boundingClientRect.top < 0) reveler(it.target); });
+      var n = 0;
+      items.forEach(function (it) {
+        if (it.isIntersecting || it.boundingClientRect.top < 0) { reveler(it.target, Math.min(n, 5) * 110); n++; }
+      });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
 
     /* Contrôle de secours : tout élément à l'écran ou déjà dépassé est révélé. */

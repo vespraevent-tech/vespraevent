@@ -1803,7 +1803,7 @@ window.VESPRA_PRODUITS = [
     "options": [
       {
         "nom": "Couleur premium (jaune, orange, vert ou violet)",
-        "prix": 10,
+        "prix": 5,
         "devis": false,
         "champ": "couleurPremium",
         "id": "couleurpremium"
