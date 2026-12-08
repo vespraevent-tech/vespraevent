@@ -669,7 +669,7 @@
   var editeurPret = null;
   function chargerEditeur() {
     if (window.pbSecBienvenue) return Promise.resolve();
-    return editeurPret || (editeurPret = new Promise(function (ok, ko) { var sc = document.createElement('script'); sc.src = '/studio/pb-ecrans.js?v=6'; sc.onload = ok; sc.onerror = function () { editeurPret = null; ko(); }; document.head.appendChild(sc); }));
+    return editeurPret || (editeurPret = new Promise(function (ok, ko) { var sc = document.createElement('script'); sc.src = '/studio/pb-ecrans.js?v=9'; sc.onload = ok; sc.onerror = function () { editeurPret = null; ko(); }; document.head.appendChild(sc); }));
   }
   function ouvrirMenu(p) {
     if (!etat.evt) { afficherListe(); return; }
