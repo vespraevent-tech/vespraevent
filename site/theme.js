@@ -497,10 +497,10 @@
 
     /* affichage : ce réglage l'emporte sur les anciens menus de la page Apparence */
     var css = '';
-    if (cfg.pc === 'non') css += '@media(min-width:769px){.ticker{display:none!important}}';
-    if (cfg.pc === 'oui') css += '@media(min-width:769px){.ticker{display:flex!important}}';
-    if (cfg.mobile === 'oui') css += '@media(max-width:768px){.ticker{display:flex!important}}';
-    if (cfg.mobile === 'non') css += '@media(max-width:768px){.ticker{display:none!important}}';
+    if (cfg.pc === 'non') css += '@media(min-width:769px){html body .ticker{display:none!important}}';
+    if (cfg.pc === 'oui') css += '@media(min-width:769px){html body .ticker{display:flex!important}}';
+    if (cfg.mobile === 'oui') css += '@media(max-width:768px){html body .ticker{display:flex!important}}';
+    if (cfg.mobile === 'non') css += '@media(max-width:768px){html body .ticker{display:none!important}}';
     var st = document.getElementById('vsp-bandeau-css');
     if (!st) { st = document.createElement('style'); st.id = 'vsp-bandeau-css'; document.head.appendChild(st); }
     st.textContent = css;

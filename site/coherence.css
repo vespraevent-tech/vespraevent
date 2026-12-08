@@ -462,3 +462,18 @@ html body .ev-logos{max-width:1080px;margin-left:auto!important;margin-right:aut
 
 /* texte « Retrait possible… » : jamais collé à ce qui suit (formules, boutons) */
 html body .prod-duree{margin-bottom:14px!important}
+
+/* Fenêtre d'options : plus de double marge (36 px + 22 px) ; le contenu prend toute la largeur */
+html body .vm{padding:0 0 10px}
+html body .vm-head{border-radius:0}
+html body .vm>:not(.vm-head){margin-left:20px;margin-right:20px}
+html body .vm-variants{margin:14px 20px 18px}
+html body .vm>.btn-p{width:calc(100% - 40px)!important;margin:6px 20px 14px}
+@media(max-width:520px){
+ html body .vm{max-width:calc(100vw - 20px);width:calc(100vw - 20px)}
+ html body .vm-head{padding:18px 16px 14px}
+ html body .vm>:not(.vm-head){margin-left:14px;margin-right:14px}
+ html body .vm-variants{margin:12px 14px 16px}
+ html body .vm>.btn-p{width:calc(100% - 28px)!important;margin:6px 14px 12px}
+}
+html body #vmOptions{margin-top:22px}
