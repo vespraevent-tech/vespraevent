@@ -56,7 +56,7 @@ function casesPropres(cases, f) {
 }
 /* ── écran de partage (1920 × 1080), entièrement personnalisable : positions du centre de chaque élément, avec ou sans bouton d'impression ── */
 const ECRAN_DEF = {
-  styles: { titre: { couleur: '#1F3B5A', police: 'elegante', taille: 62 }, legende: { couleur: '#6B665F', taille: 28 },
+  styles: { titre: { couleur: '#1F3B5A', police: 'vespra', taille: 62 }, legende: { couleur: '#6B665F', taille: 28 },
     imprimer: { fond: '#FFFFFF', texte: '#1F3B5A', bord: '#D9D4CA', taille: 34 }, terminer: { fond: '#1F3B5A', texte: '#FFFFFF', taille: 32 },
     recommencer: { fond: '#FFFFFF', texte: '#1F3B5A', taille: 32 }, suivant: { fond: '#1F3B5A', texte: '#FFFFFF', taille: 32 } },
   /* écran « Cette photo vous plaît ? » : la photo qui vient d'être prise (hauteur plafonnée à 640 px), Recommencer / Suivant */
@@ -65,7 +65,7 @@ const ECRAN_DEF = {
   avec: { titre: { x: 960, y: 150 }, qr: { x: 620, y: 520, taille: 400 }, legende: { x: 620, y: 770 }, imprimer: { x: 1300, y: 520, taille: 400 }, terminer: { x: 960, y: 930, w: 380, h: 100 } },
   sans: { titre: { x: 960, y: 150 }, qr: { x: 960, y: 520, taille: 440 }, legende: { x: 960, y: 800 }, imprimer: { x: 1300, y: 520, taille: 400 }, terminer: { x: 960, y: 930, w: 380, h: 100 } },
 };
-const POLICES_OK = ['elegante', 'manuscrite', 'moderne', 'festive'];
+const POLICES_OK = ['vespra', 'sobre', 'elegante', 'manuscrite', 'moderne', 'festive'];   /* vespra = titres du site (Bebas Neue), sobre = texte du site (Inter) */
 export const ICONES_OK = ['imprimante', 'camera', 'telecharger', 'telephone', 'scan', 'coeur', 'etoile', 'fleche', 'sourire', 'fete'];
 /* textes et icônes ajoutés librement sur un écran */
 const EXTRAS_DEF = { avec: [{ id: 'ex0a0b0c01', type: 'texte', x: 960, y: 520, texte: '&', taille: 64, couleur: '#6B665F', police: 'elegante', icone: 'coeur' }] };
@@ -129,7 +129,7 @@ export function evenementPropre(e, ancien) {
       galerie: oui(ac.galerie, true),
       calques: Array.isArray(ac.calques) ? calquesPropres(ac.calques) : undefined,
       galerieBt: ac.galerieBt ? { x: nb(ac.galerieBt.x, 0, 1920, 90), y: nb(ac.galerieBt.y, 0, 1080, 90), taille: nb(ac.galerieBt.taille, 50, 300, 96), couleur: hex(ac.galerieBt.couleur, '#FFFFFF'), icone: hex(ac.galerieBt.icone, '#1F3B5A') } : undefined,
-      texte: { contenu: txt(ac.texte && ac.texte.contenu, 80), police: ['elegante', 'manuscrite', 'moderne', 'festive'].includes(ac.texte && ac.texte.police) ? ac.texte.police : 'elegante', couleur: hex(ac.texte && ac.texte.couleur, '#231F1C'), taille: nb(ac.texte && ac.texte.taille, 24, 260, 110), x: nb(ac.texte && ac.texte.x, 0, 1920, 960), y: nb(ac.texte && ac.texte.y, 0, 1080, 200) },
+      texte: { contenu: txt(ac.texte && ac.texte.contenu, 80), police: ['vespra', 'sobre', 'elegante', 'manuscrite', 'moderne', 'festive'].includes(ac.texte && ac.texte.police) ? ac.texte.police : 'elegante', couleur: hex(ac.texte && ac.texte.couleur, '#231F1C'), taille: nb(ac.texte && ac.texte.taille, 24, 260, 110), x: nb(ac.texte && ac.texte.x, 0, 1920, 960), y: nb(ac.texte && ac.texte.y, 0, 1080, 200) },
       logo: { image: idOk(ac.logo && ac.logo.image, 'im'), x: nb(ac.logo && ac.logo.x, 0, 1920, 960), y: nb(ac.logo && ac.logo.y, 0, 1080, 900), largeur: nb(ac.logo && ac.logo.largeur, 40, 1920, 360) },
     },
     capture: { premier: nb(cap.premier, 1, 30, 7), suivants: nb(cap.suivants, 1, 30, 3), texteAvant: txt(cap.texteAvant, 80), cheese: txt(cap.cheese, 30), annuler: oui(cap.annuler, true), flash: oui(cap.flash, true), retourner: oui(cap.retourner, false) },
@@ -141,7 +141,7 @@ export function evenementPropre(e, ancien) {
     },
     galerie: { couverture: idOk(ga.couverture, 'im'), ouverte: oui(ga.ouverte, true), lien: oui(ga.lien, false), invites: oui(ga.invites, true), toutTelecharger: oui(ga.toutTelecharger, false), mdp: txt(ga.mdp, 40),
       /* apparence de la page des invités (QR code, galerie) : aux couleurs du thème de l'événement */
-      theme: { titre: txt(ga.theme && ga.theme.titre, 80), message: txt(ga.theme && ga.theme.message, 200), txtTout: txt(ga.theme && ga.theme.txtTout, 40), logo: idOk(ga.theme && ga.theme.logo, 'im'), fond: hex(ga.theme && ga.theme.fond, '#FFFFFF'), accent: hex(ga.theme && ga.theme.accent, '#B8893B'), image: idOk(ga.theme && ga.theme.image, 'im'), police: ['elegante', 'manuscrite', 'moderne', 'festive'].includes(ga.theme && ga.theme.police) ? ga.theme.police : 'elegante' } },
+      theme: { titre: txt(ga.theme && ga.theme.titre, 80), message: txt(ga.theme && ga.theme.message, 200), txtTout: txt(ga.theme && ga.theme.txtTout, 40), logo: idOk(ga.theme && ga.theme.logo, 'im'), fond: hex(ga.theme && ga.theme.fond, '#FFFFFF'), accent: hex(ga.theme && ga.theme.accent, '#B8893B'), image: idOk(ga.theme && ga.theme.image, 'im'), police: ['vespra', 'sobre', 'elegante', 'manuscrite', 'moderne', 'festive'].includes(ga.theme && ga.theme.police) ? ga.theme.police : 'vespra' } },
   };
 }
 

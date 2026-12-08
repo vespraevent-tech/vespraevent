@@ -2866,7 +2866,7 @@ function vbFsCss(){
 function vbFormSession(){
   vbFsCss();
   const ses=VBCFG.sessions||[];
-  const e=VBEDIT.i>=0?ses[VBEDIT.i]:VBEDIT.modele?VBEDIT.modele:{nom:'',date:'',mdp:'',titre:'Enregistrer un souvenir',sous:'',max:30,format:'auto',noel:false,cadrage:'Vous pouvez incliner doucement la tablette pour vous cadrer',qui:'',quiSous:'',actif:true,fin:'',conserv:0,garde:14,qualite:'standard',choixFormat:true,type:'autre',modeQ:false,modeP:false,heureP:'23:00',qs:VB_QS.autre,qp:VB_QP,secQ:0,merciOrga:'',amb:'blanc',fond:'',accent:'',ori:'auto',police:'elegante',textes:{}};
+  const e=VBEDIT.i>=0?ses[VBEDIT.i]:VBEDIT.modele?VBEDIT.modele:{nom:'',date:'',mdp:'',titre:'Enregistrer un souvenir',sous:'',max:30,format:'auto',noel:false,cadrage:'Vous pouvez incliner doucement la tablette pour vous cadrer',qui:'',quiSous:'',actif:true,fin:'',conserv:0,garde:14,qualite:'standard',choixFormat:true,type:'autre',modeQ:false,modeP:false,heureP:'23:00',qs:VB_QS.autre,qp:VB_QP,secQ:0,merciOrga:'',amb:'blanc',fond:'',accent:'',ori:'auto',police:'vespra',textes:{}};
   const tx=e.textes||{}, nouveau=VBEDIT.i<0, prot=!!e.mdp;
   const f=(id,l,v,ph,type,cls)=>'<label class="f'+(cls?' '+cls:'')+'">'+l+'<input id="vs-'+id+'" type="'+(type||'text')+'" value="'+vbEsc(v==null?'':v)+'" placeholder="'+vbEsc(ph||'')+'"></label>';
   /* texte personnalisable : vide = texte par défaut (affiché en gris) */
@@ -2948,12 +2948,12 @@ function vbAmbApercu(){
   const b=document.getElementById('vs-ap-b'); b.style.background=acc; b.style.color=lum(acc)>0.45?'#1a1612':'#fff';
 }
 /* polices proposées pour le gros titre de l'accueil (le reste de l'écran garde la police standard) */
-const VB_POL=[['elegante','Élégante',"'Playfair VB',Georgia,serif",700,26],['manuscrite','Manuscrite',"'GreatVibes VB','Brush Script MT',cursive",400,34],['moderne','Moderne',"'Montserrat VB',Arial,sans-serif",700,21],['festive','Festive',"'Mountains VB',cursive",700,29]];
+const VB_POL=[['vespra','Vespra (titres du site)',"'Bebas Neue',Impact,sans-serif",400,30],['sobre','Sobre (texte du site)',"Inter,system-ui,sans-serif",700,21],['elegante','Élégante',"'Playfair VB',Georgia,serif",700,26],['manuscrite','Manuscrite',"'GreatVibes VB','Brush Script MT',cursive",400,34],['moderne','Moderne',"'Montserrat VB',Arial,sans-serif",700,21],['festive','Festive',"'Mountains VB',cursive",700,29]];
 function vbPolicesCss(){
   /* les polices sont hébergées avec la tablette : on les charge ici pour l'aperçu */
   if(document.getElementById('vb-polices')) return;
   const st=document.createElement('style'); st.id='vb-polices';
-  st.textContent="@font-face{font-family:'Playfair VB';font-weight:700;src:url('/videobooth/polices/playfair-700.woff2') format('woff2')}@font-face{font-family:'GreatVibes VB';src:url('/videobooth/polices/great-vibes-400.woff2') format('woff2')}@font-face{font-family:'Montserrat VB';font-weight:700;src:url('/videobooth/polices/montserrat-700.woff2') format('woff2')}@font-face{font-family:'Mountains VB';font-weight:700;src:url('/videobooth/polices/mountains-700.woff2') format('woff2')}";
+  st.textContent="@font-face{font-family:'Bebas Neue';font-weight:400;src:url('/polices/bebas-neue-400-latin.woff2') format('woff2')}@font-face{font-family:'Playfair VB';font-weight:700;src:url('/videobooth/polices/playfair-700.woff2') format('woff2')}@font-face{font-family:'GreatVibes VB';src:url('/videobooth/polices/great-vibes-400.woff2') format('woff2')}@font-face{font-family:'Montserrat VB';font-weight:700;src:url('/videobooth/polices/montserrat-700.woff2') format('woff2')}@font-face{font-family:'Mountains VB';font-weight:700;src:url('/videobooth/polices/mountains-700.woff2') format('woff2')}";
   document.head.appendChild(st);
   document.addEventListener('click',ev=>{ const l=document.getElementById('vs-pol-l'); if(l&&!l.hidden&&!ev.target.closest('.pol')) l.hidden=true; });
   document.addEventListener('keydown',ev=>{ if(ev.key==='Escape'){ const l=document.getElementById('vs-pol-l'); if(l) l.hidden=true; } });
@@ -10781,8 +10781,8 @@ checkSession();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/studio/sw.js',{scope:'/studio/'}).catch(function(){})})}</script>
 <script src="nbsp-euro.js"></script>
-<script src="/studio/photobooth.js?v=30"></script>
-<script src="/studio/pb-ecrans.js?v=6"></script>
+<script src="/studio/photobooth.js?v=31"></script>
+<script src="/studio/pb-ecrans.js?v=7"></script>
 
 <script>
 /* ══ Témoin « Sauvegarde en cours » ══

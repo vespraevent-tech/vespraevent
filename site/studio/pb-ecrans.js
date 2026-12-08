@@ -10,6 +10,7 @@
   var E = { sel: null, panneau: null, histo: [], futur: [], k: 0.5, sale: false, glisse: null };
   var MAX_CALQUES = 40;
   var THEMES = [
+    ['Vespra Event', '#FFFFFF', '#0F2237', 'vespra', '#0F2237', '#FFFFFF'],
     ['Ivoire & or', '#F6F1E9', '#8A6A2F', 'elegante', '#1F3B5A', '#FFFFFF'],
     ['Nuit marine', '#14243A', '#E9D8B4', 'elegante', '#C8A45C', '#14243A'],
     ['Blanc épuré', '#FFFFFF', '#231F1C', 'moderne', '#231F1C', '#FFFFFF'],

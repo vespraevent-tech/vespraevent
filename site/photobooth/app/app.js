@@ -12,7 +12,7 @@
   };
   var opts = Object.assign({ autoDernier: true, pleinEcran: true, voirEnregistres: true, dossier: 'C:\\VespraEvent\\Photobooth' }, LS.get('opts', {}));
   var etat = { appareil: LS.get('appareil', ''), evts: [], sel: null, evt: null, jeton: '', stats: null, lien: '', images: {}, imprSession: 0, ecran: '' };
-  var POLICES = { elegante: "'Playfair VB',Georgia,serif", manuscrite: "'GreatVibes VB',cursive", moderne: "'Montserrat VB',Arial,sans-serif", festive: "'Mountains VB',cursive" };
+  var POLICES = { vespra: "'Bebas Neue',Impact,sans-serif", sobre: "'Inter',system-ui,sans-serif", elegante: "'Playfair VB',Georgia,serif", manuscrite: "'GreatVibes VB',cursive", moderne: "'Montserrat VB',Arial,sans-serif", festive: "'Mountains VB',cursive" };
   var ICONE = '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var hex = function (n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); };
@@ -226,7 +226,7 @@
       if (!c || c.cache) return;
       var d = document.createElement('div'); d.className = 'calq';
       d.style.cssText = 'position:absolute;left:' + c.x + 'px;top:' + c.y + 'px;transform:translate(-50%,-50%) rotate(' + (c.r || 0) + 'deg);opacity:' + (c.o == null ? 1 : c.o) + ';pointer-events:none';
-      if (c.type === 'texte') { var pt = POLICES[c.police] || POLICES.elegante, gr = { elegante: 700, moderne: 700, festive: 700 }[c.police] || 400; d.style.cssText += ';white-space:pre;line-height:1.1;text-align:center;color:' + c.couleur + ';font-family:' + pt + ';font-weight:' + gr + ';font-size:' + c.taille + 'px'; d.textContent = c.texte || ''; }
+      if (c.type === 'texte') { var pt = POLICES[c.police] || POLICES.elegante, gr = { elegante: 700, moderne: 700, festive: 700, sobre: 600 }[c.police] || 400; d.style.cssText += ';white-space:pre;line-height:1.1;text-align:center;color:' + c.couleur + ';font-family:' + pt + ';font-weight:' + gr + ';font-size:' + c.taille + 'px'; d.textContent = c.texte || ''; }
       else if (c.type === 'forme') { var f = document.createElement('div'); f.style.cssText = 'width:' + c.w + 'px;height:' + c.h + 'px;background:' + c.couleur + ';border-radius:' + (c.forme === 'cercle' ? '50%' : (c.rayon || 0) + 'px') + (c.ep ? ';box-sizing:border-box;border:' + c.ep + 'px solid ' + c.bord : ''); d.appendChild(f); }
       else if (c.type === 'image') p.push(chargerImage(e.id, c.image, viaBorne).then(function (im) { if (im) { var i = im.cloneNode(); i.style.cssText = 'display:block;width:' + c.w + 'px'; d.appendChild(i); } }));
       sc.appendChild(d);
@@ -639,7 +639,7 @@
   var PANNEAUX = [['ecrans', 'Éditeur d’écrans'], ['general', 'Général'], ['capture', 'Paramètres de capture'], ['appareil', 'Paramètres de l’appareil photo'], ['mise', 'Mise en page des photos'], ['partage', 'Paramètres de partage'], ['impression', 'Paramètres d’impression'], ['dossier', 'Dossier d’événement'], ['maj', 'Mise à jour']];
   var panneauActif = 'capture';
   /* éditeur d'écrans du back-office, chargé à la demande ; la borne lui fournit l'événement, ses images et l'enregistrement */
-  var POL_EDIT = { elegante: [POLICES.elegante, 700, 'Élégante'], manuscrite: [POLICES.manuscrite, 400, 'Manuscrite'], moderne: [POLICES.moderne, 700, 'Moderne'], festive: [POLICES.festive, 700, 'Festive'] };
+  var POL_EDIT = { vespra: [POLICES.vespra, 400, 'Vespra (titres du site)'], sobre: [POLICES.sobre, 600, 'Sobre (texte du site)'], elegante: [POLICES.elegante, 700, 'Élégante'], manuscrite: [POLICES.manuscrite, 400, 'Manuscrite'], moderne: [POLICES.moderne, 700, 'Moderne'], festive: [POLICES.festive, 700, 'Festive'] };
   window.PBX = {
     get PB() { return { evt: etat.evt }; }, POLICES: POL_EDIT, esc: esc, $: $, ic: function () { return ''; }, rendre: function () {},
     urlImage: function (id) { var im = etat.evt && etat.images[etat.evt.id + '/' + id]; return im ? im.src : ''; },

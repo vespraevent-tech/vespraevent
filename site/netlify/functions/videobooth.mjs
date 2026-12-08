@@ -178,7 +178,7 @@ async function sessionsLire(st) { const l = await st.get('config/sessions', { ty
 /* liste de questions : au plus 8, une par ligne, 140 caractères chacune ; « | » interdit (séparateur interne) */
 const AMBIANCES = ['blanc', 'ivoire', 'rose', 'sauge', 'perle', 'noir'];
 const ORIENTATIONS = ['auto', 'paysage', 'portrait'];
-const POLICES = ['elegante', 'manuscrite', 'moderne', 'festive'];
+const POLICES = ['vespra', 'sobre', 'elegante', 'manuscrite', 'moderne', 'festive'];   /* vespra / sobre = polices du site */
 const hexOk = (x) => (/^#[0-9a-fA-F]{6}$/.test(String(x || '')) ? String(x).toUpperCase() : '');
 const TEXTES_CLES = ['compteMsg', 'go', 'm1n', 'm1d', 'm2n', 'm2d', 'm3n', 'm3d', 'm3b', 'pretT', 'pretB', 'plaitT', 'plaitNon', 'plaitOui', 'quiB', 'livT', 'livQr', 'livQrT', 'livMail', 'livMailT', 'livAutreQ', 'livOui', 'livNon', 'livPrenom', 'livEmail2', 'livFin', 'merciT', 'merciD'];
 const textesPropres = (t) => { const o = {}; const src = t && typeof t === 'object' ? t : {}; for (const k of TEXTES_CLES) { const v = String(src[k] == null ? '' : src[k]).replace(/[\r\n]+/g, ' ').trim().slice(0, 200); if (v) o[k] = v; } return o; };

@@ -37,7 +37,7 @@
   function appliquerOrientation() { document.documentElement.setAttribute('data-ori', paysage() ? 'paysage' : 'portrait'); }
   window.addEventListener('resize', function () { appliquerOrientation(); });
   /* police du titre : quatre styles, choisis par événement */
-  var POLICES = { elegante: ["'Playfair VB',Georgia,serif", 700, 1], manuscrite: ["'GreatVibes VB','Brush Script MT',cursive", 400, 1.3], moderne: ["'Montserrat VB',Inter,system-ui,sans-serif", 700, 0.8], festive: ["'Mountains VB',cursive", 700, 1.2] };
+  var POLICES = { vespra: ["'Bebas Neue',Impact,sans-serif", 400, 1.15], sobre: ["Inter,system-ui,sans-serif", 700, 0.8], elegante: ["'Playfair VB',Georgia,serif", 700, 1], manuscrite: ["'GreatVibes VB','Brush Script MT',cursive", 400, 1.3], moderne: ["'Montserrat VB',Inter,system-ui,sans-serif", 700, 0.8], festive: ["'Mountains VB',cursive", 700, 1.2] };
   function hexOk(x) { return /^#[0-9a-fA-F]{6}$/.test(x || '') ? x : ''; }
   function rvb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
   function lum(h) { var c = rvb(h).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }

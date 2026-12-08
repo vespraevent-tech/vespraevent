@@ -7,7 +7,7 @@
   'use strict';
   var PB = { liste: [], formats: {}, evt: null, section: 'tableau', edit: null, sel: -1, nouveau: false, sousImp: 'general', modeles: false };
   var COUL = { 1: '#E5484D', 2: '#8DC63F', 3: '#4FA7A7', 4: '#F2A23A' };
-  var POLICES = { elegante: ["'Playfair VB',Georgia,serif", 700, 'Élégante'], manuscrite: ["'GreatVibes VB',cursive", 400, 'Manuscrite'], moderne: ["'Montserrat VB',Arial,sans-serif", 700, 'Moderne'], festive: ["'Mountains VB',cursive", 700, 'Festive'] };
+  var POLICES = { vespra: ["'Bebas Neue',Impact,sans-serif", 400, 'Vespra (titres du site)'], sobre: ["'Inter',system-ui,sans-serif", 600, 'Sobre (texte du site)'], elegante: ["'Playfair VB',Georgia,serif", 700, 'Élégante'], manuscrite: ["'GreatVibes VB',cursive", 400, 'Manuscrite'], moderne: ["'Montserrat VB',Arial,sans-serif", 700, 'Moderne'], festive: ["'Mountains VB',cursive", 700, 'Festive'] };
   /* formats de base proposés pour une nouvelle mise en page (cases en pixels à 300 dpi) */
   var MODELES = [
     { format: '2x6', nom: 'Bandelette · 2 poses', cases: [[30, 30, 540, 360], [30, 410, 540, 360]] },
@@ -30,7 +30,7 @@
   function css() {
     if ($('pb-css')) return;
     var st = document.createElement('style'); st.id = 'pb-css';
-    st.textContent = '#pbZone{font-size:14px;color:#1f2733}.pb-tete{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}.pb-tete h2{margin:0;font:700 19px Poppins,Inter,sans-serif;color:#14304f}'
+    st.textContent = "@font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url('/polices/bebas-neue-400-latin.woff2') format('woff2')}" + '#pbZone{font-size:14px;color:#1f2733}.pb-tete{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 14px}.pb-tete h2{margin:0;font:700 19px Poppins,Inter,sans-serif;color:#14304f}'
       + '.pb-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.pb-carte{background:#fff;border:1px solid #e6e1d6;border-radius:12px;padding:16px 18px;cursor:pointer;text-align:left;font:inherit}.pb-carte:hover{border-color:#c9bfa9}.pb-carte b{display:block;font:700 15.5px Poppins,Inter,sans-serif;color:#14304f}.pb-carte span{display:block;font-size:12.5px;color:#6b7280;margin-top:3px}'
       + '.pb-titre-g{font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a8f98;margin:20px 0 10px}'
       + '.pb-evt{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}@media(max-width:860px){.pb-evt{grid-template-columns:1fr}}'
