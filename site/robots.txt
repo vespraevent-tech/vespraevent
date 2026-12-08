@@ -9,6 +9,7 @@ Disallow: /videobooth
 Disallow: /videobooth/
 Disallow: /api/videobooth/
 Disallow: /photobooth/app/
+Disallow: /n/
 Disallow: /api/photobooth/
 
 Sitemap: https://www.vespraevent.fr/sitemap.xml
