@@ -5505,12 +5505,12 @@ function docs(){
         +'<div style="font:11px Inter,system-ui,sans-serif;color:'+(g.pdf?'var(--ink)':'#b03a2a')+';margin-bottom:4px">'+(g.pdf?'PDF en ligne · mis à jour le '+dateCourte(g.at):'Aucun PDF pour l’instant')+'</div>'
         +'<div style="font:11px Inter,system-ui,sans-serif;color:#8a8478;margin-bottom:10px;word-break:break-all">'+esc(url.replace('https://',''))+'</div>';
       var b=function(txt,fn,extra){var x=document.createElement('button');x.type='button';x.style.cssText=BTN+';margin:0 6px 6px 0;'+(extra||'');x.textContent=txt;x.onclick=fn;card.appendChild(x);return x;};
-      b('▦ QR code',function(){modalQr(g);});
       var f=document.createElement('input');f.type='file';f.accept='application/pdf,.pdf';f.style.display='none';
       f.onchange=function(){var fi=f.files[0];if(!fi)return;envoyerPdf(g,fi,card).then(function(x){ST.notices=x.groupes;rendre();}).catch(function(e){alert('PDF non enregistré : '+e.message);rendre();});f.value='';};
       card.appendChild(f);
       b(g.pdf?'⬆ Mettre à jour le PDF':'⬆ Ajouter le PDF',function(){f.click();});
       b('🔗 Copier le lien',function(){if(navigator.clipboard)navigator.clipboard.writeText(url).then(function(){alert('Lien copié :\n'+url);});});
+      b('▦ Générer le QR code',function(){modalQr(g);});
       if(g.pdf)b('Voir',function(){window.open('/n/'+g.slug,'_blank');});
       b('✎ Renommer',function(){var v=prompt('Nouveau nom (l’adresse du QR code ne change pas)',g.nom);if(v==null||!v.trim())return;napi({action:'renommer',slug:g.slug,nom:v}).then(function(x){ST.notices=x.groupes;rendre();}).catch(function(e){alert(e.message);});});
       b('Supprimer',function(){if(!confirm('Supprimer la notice « '+g.nom+' » ?\n\nATTENTION : son QR code imprimé ne fonctionnera plus. Pour changer une notice, utilisez plutôt « Mettre à jour le PDF » : le lien et le QR restent les mêmes.'))return;napi({action:'supprimer',slug:g.slug}).then(function(x){ST.notices=x.groupes;rendre();}).catch(function(e){alert(e.message);});},'color:#b03a2a');
