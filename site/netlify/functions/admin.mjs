@@ -43,7 +43,7 @@ import { getStore, stockageActif, stats as stockStats } from './_stockage.mjs';
 import { evenementLire as pbLire, evenementEcrire as pbEcrire, evenementsLister as pbLister, evenementSupprimer as pbSupprimer, imageAjouter as pbImageAjouter, imageLire as pbImageLire, FORMATS as PB_FORMATS, vuLire as pbVuLire, compteurs as pbCompteurs, evenementDupliquer as pbDupliquer, miseEnPageImporter as pbMpImporter, prisesLister as pbPrises, photoLire as pbPhoto, priseSupprimer as pbPriseSuppr } from './_photobooth.mjs';
 import { jetonGalerie as pbJetonGalerie } from './photobooth.mjs';
 import { binEcrire, binLire, binSupprimer, r2Actif, r2Put, r2Get, r2Delete, r2Lister, r2Plage, r2MultiDebut, r2MultiPart, r2MultiFin, r2Taille } from './_r2.mjs';
-import { appliEtat, appliNouveauMdp } from './appli.mjs';
+import { appliEtat, appliNouveauMdp, appliDefinirMdp } from './appli.mjs';
 import { codeLire, codeEcrire } from './_appli.mjs';
 import { getStore as blobsVb } from './_blobs.mjs';
 import { lireMetas as vbLireMetas, videoStore, envoyerMail as vbEnvoyerMail, jetonEvt as vbJetonEvt, galLire as vbGalLire, galEcrire as vbGalEcrire, genMdp as vbGenMdp, accesLire as vbAccesLire, accesEcrire as vbAccesEcrire, sessionsLire as vbSessionsLire, sessionsEcrire as vbSessionsEcrire } from './videobooth.mjs';
@@ -2534,7 +2534,7 @@ const gestionnaire = async (request) => {
   if (path === '/appli' && request.method === 'GET') return json(await appliEtat());
   if (path === '/appli/code' && request.method === 'GET') return json({ code: await codeLire(blobsVb('videobooth')) });
   if (path === '/appli/code' && request.method === 'POST') { try { const b = await request.json().catch(() => ({})); return json({ ok: true, code: await codeEcrire(blobsVb('videobooth'), b.code) }); } catch (e) { return json({ ok: false, erreur: e.message }, 400); } }
-  if (path === '/appli/mdp' && request.method === 'POST') return json(await appliNouveauMdp());
+  if (path === '/appli/mdp' && request.method === 'POST') { try { const b = await request.json().catch(() => ({})); return json(b && b.mdp ? await appliDefinirMdp(b.mdp) : await appliNouveauMdp()); } catch (e) { return json({ error: e.message }, 400); } }
   /* diagnostic : ce que le site voit réellement (fiches, vidéos et morceaux sur Cloudflare R2) */
   if (path === '/videobooth/diag' && request.method === 'GET') {
     const st = videoStore();

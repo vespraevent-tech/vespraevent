@@ -3020,16 +3020,22 @@ async function vbAppliCharger(){
   try{
     const e=await api('/appli');
     c.innerHTML='<div style="margin-bottom:10px">'+(e.defini?'Mot de passe de téléchargement défini'+(e.maj?' le '+new Date(e.maj).toLocaleDateString('fr-FR'):'')+'.':'<b style="color:#b03a2a">Aucun mot de passe défini : personne ne peut télécharger l’application.</b>')+'</div>'
-      +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" onclick="vbAppliMdp()">'+(e.defini?'Changer le mot de passe':'Créer le mot de passe')+'</button><a class="btn btn-ghost" href="/videobooth/telecharger.html" target="_blank" rel="noopener">Ouvrir la page de téléchargement</a></div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="vbAppliMdpSaisie" type="text" autocomplete="off" spellcheck="false" placeholder="Votre mot de passe (6 caractères minimum)" value="'+escHtml(e.mdp||'')+'" style="flex:1;min-width:230px;max-width:360px;padding:10px 12px;border:1px solid #d8d2c4;border-radius:10px;font:14px Inter,sans-serif"><button class="btn" onclick="vbAppliMdpSauver()">Enregistrer</button><button class="btn btn-ghost" onclick="vbAppliMdp()">Générer au hasard</button><a class="btn btn-ghost" href="/videobooth/telecharger.html" target="_blank" rel="noopener">Page de téléchargement</a></div>'
+      +'<div class="hint" style="margin-top:6px">Choisissez ce que vous voulez : il reste affiché ici et ne change que si vous le modifiez. Majuscules, minuscules et signes sont ignorés à la saisie.</div>'
       +'<div id="vbAppliMdp"></div>'
       +'<div style="margin-top:12px;line-height:1.6">Donnez à la personne qui installe : l’adresse <b>'+location.origin+'/telecharger</b> et le mot de passe. Android : le fichier se télécharge directement. Windows (photobooth) : déposez une fois le fichier <code>photobooth-windows.zip</code> dans Cloudflare R2, dossier <code>Application</code>'+(e.r2?'':' <b>(R2 n’est pas encore configuré)</b>')+'.</div>';
   }catch(x){ c.textContent='Indisponible : '+x.message; }
 }
+async function vbAppliMdpSauver(){
+  const v=(document.getElementById('vbAppliMdpSaisie').value||'').trim();
+  try{ await api('/appli/mdp',{method:'POST',body:JSON.stringify({mdp:v})}); showToast('Mot de passe enregistré'); vbAppliCharger(); }
+  catch(e){ showToast(e.message,true); }
+}
 async function vbAppliMdp(){
-  if(!confirm('Créer un nouveau mot de passe de téléchargement ?\n\nL’ancien ne fonctionnera plus. Le nouveau ne s’affiche qu’une seule fois.')) return;
+  if(!confirm('Générer un mot de passe aléatoire ?\n\nL’ancien ne fonctionnera plus.')) return;
   try{
     const r=await api('/appli/mdp',{method:'POST'});
-    document.getElementById('vbAppliMdp').innerHTML='<div style="margin-top:12px;padding:14px 16px;border-radius:12px;background:#FFF8E6;border:1px solid #F3D38A"><div style="font-size:12px;color:#8a6a1a;font-weight:600;margin-bottom:6px">NOUVEAU MOT DE PASSE — NOTEZ-LE MAINTENANT, IL NE S’AFFICHERA PLUS</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><code id="vbAppliMdpVal" style="font:700 20px monospace;letter-spacing:.04em;color:#14304f">'+r.mdp+'</code><button class="btn btn-ghost" onclick="navigator.clipboard.writeText(document.getElementById(\'vbAppliMdpVal\').textContent).then(()=>showToast(\'Mot de passe copié\'))">Copier</button></div></div>';
+    document.getElementById('vbAppliMdp').innerHTML='<div style="margin-top:12px;padding:14px 16px;border-radius:12px;background:#FFF8E6;border:1px solid #F3D38A"><div style="font-size:12px;color:#8a6a1a;font-weight:600;margin-bottom:6px">NOUVEAU MOT DE PASSE (il reste visible dans le champ ci-dessus)</div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><code id="vbAppliMdpVal" style="font:700 20px monospace;letter-spacing:.04em;color:#14304f">'+r.mdp+'</code><button class="btn btn-ghost" onclick="navigator.clipboard.writeText(document.getElementById(\'vbAppliMdpVal\').textContent).then(()=>showToast(\'Mot de passe copié\'))">Copier</button></div></div>';
     showToast('Mot de passe créé');
   }catch(e){ showToast('Échec : '+e.message,true); }
 }

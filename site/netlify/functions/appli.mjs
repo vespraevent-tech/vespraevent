@@ -36,13 +36,22 @@ const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 /* ── utilisé par le back-office ── */
 export async function appliEtat() {
   const c = await store().get('config/appli', { type: 'json' }).catch(() => null);
-  return { defini: !!(c && c.h), maj: (c && c.maj) || '', r2: r2Actif() };
+  return { defini: !!(c && c.h), maj: (c && c.maj) || '', r2: r2Actif(), mdp: (c && c.clair) || '' };   /* back-office seulement : le mot de passe choisi, relisible */
+}
+/* mot de passe choisi à la main dans le back-office : majuscules/minuscules et signes sont sans effet, 6 lettres ou chiffres minimum */
+export async function appliDefinirMdp(mdp) {
+  const v = String(mdp || '').trim().slice(0, 60);
+  if (normaliser(v).length < 6) throw new Error('6 lettres ou chiffres minimum (les majuscules, minuscules et signes sont ignorés).');
+  const sel = randomBytes(16).toString('hex'), maj = new Date().toISOString();
+  await store().setJSON('config/appli', { h: hache(v, sel), s: sel, maj, clair: v });
+  await store().delete('etat/appli-essais-tous').catch(() => {});
+  return { mdp: v, maj };
 }
 export async function appliNouveauMdp() {
   const alpha = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';           /* sans 0 O 1 I : faciles à relire, 32 symboles = 5 bits chacun */
   let m = ''; for (let i = 0; i < 20; i++) m += alpha[randomInt(alpha.length)];
   const sel = randomBytes(16).toString('hex'), maj = new Date().toISOString();
-  await store().setJSON('config/appli', { h: hache(m, sel), s: sel, maj });
+  await store().setJSON('config/appli', { h: hache(m, sel), s: sel, maj, clair: m.match(/.{5}/g).join('-') });
   await store().delete('etat/appli-essais-tous').catch(() => {});
   return { mdp: m.match(/.{5}/g).join('-'), maj };
 }
