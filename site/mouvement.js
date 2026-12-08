@@ -12,6 +12,11 @@
     window.__vespraMouvement = true;
 
     /* Survol : léger relief sur les éléments qui n'en avaient pas (souris uniquement, jamais au toucher). */
+    /* Boutons des en-têtes (bannières du haut de page) : plus fins et plus discrets, haut de gamme. */
+    var cssBtn = 'html body #hero .hs-btn{height:32px!important;padding:0 16px!important}' +
+      'html body .v-hero .v-btn{padding:10px 20px!important;font-size:12px!important;font-weight:600!important}' +
+      'html body .ev-hero .ev-cta,html body .ev-hero .ev-cta2,html body .ev-hero .ev-cta3{padding:10px 22px!important;font-size:13px!important;font-weight:600!important;border-width:1.5px!important}' +
+      'html body .ev-hero .ev-btns{gap:10px!important}';
     var css = '@media (hover:hover) and (pointer:fine){' +
       '.featured-card,.hero-cta{transition:transform .25s ease,box-shadow .25s ease}' +
       '.featured-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.12)}' +
@@ -21,7 +26,7 @@
       '.mv-go{opacity:1;transform:none;transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}}';
     var st = document.createElement('style');
     st.id = 'mouvement-css';
-    st.textContent = css;
+    st.textContent = cssBtn + css;
     document.head.appendChild(st);
 
     var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
