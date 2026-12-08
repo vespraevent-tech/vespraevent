@@ -94,7 +94,7 @@
       '.pbx-carte{background:#fff;border:1px solid var(--l);border-radius:18px;padding:20px 22px;box-shadow:0 6px 22px rgba(12,15,20,.04);margin-bottom:16px}',
       '.pbx-haut .pbx-carte{margin-bottom:0}',
       '.pbx-carte h3{margin:0 0 12px;font:700 15px Inter,sans-serif;color:var(--t)}',
-      '#pbCompteurs{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}',
+      '#pbCompteurs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:0}',
       '#pbCompteurs div{background:none!important;border:0!important;padding:0!important;text-align:left}',
       '#pbCompteurs b{display:block;font:700 34px Inter,sans-serif;letter-spacing:-.02em;color:var(--n);line-height:1.1}',
       '#pbCompteurs span{display:block;margin-top:4px;font-size:12.5px;color:var(--g)}',
@@ -282,7 +282,7 @@
   function secTableau(c) {
     var e = PB.evt;
     c.innerHTML = '<div class="pbx-titre">Tableau de bord</div>'
-      + '<div class="pbx-haut"><div class="pbx-carte"><h3>Statistiques</h3><div id="pbCompteurs"><div><b>…</b><span>Photos prises</span></div><div><b>…</b><span>Photos imprimées</span></div><div><b>…</b><span>QR codes scannés</span></div><div><b>…</b><span>Téléchargements</span></div></div></div>'
+      + '<div class="pbx-haut"><div class="pbx-carte"><h3>Statistiques</h3><div id="pbCompteurs"><div><b>…</b><span>Photos prises</span></div><div><b>…</b><span>Photos imprimées</span></div><div><b>…</b><span>QR codes scannés</span></div><div><b>…</b><span>Téléchargements</span></div><div><b>…</b><span>E-mails envoyés</span></div></div></div>'
       + '<div class="pbx-carte"><div class="pbx-lien-l"><h3>Partager avec un lien</h3>' + sw('pbi-lien', e.galerie.lien, 'pbLienBasculer(this.checked)') + '</div>'
       + '<div class="pbx-url"><input readonly id="pbi-url" value="' + (e.galerie.lien ? 'Chargement…' : 'Activez le lien pour le partager') + '" onclick="this.select()"><button type="button" onclick="pbLienCopier()">Copier</button></div></div></div>'
       + '<div class="pbx-acts"><button type="button" onclick="pbLienOuvrir()">' + ic('galerie') + 'Ouvrir la galerie</button><button type="button" onclick="pbSection(\'galerie\')">' + ic('lien') + 'Réglages du lien</button>'
@@ -302,7 +302,7 @@
     var id = PB.evt.id, r;
     try { r = await api('/photobooth/photos?evt=' + id); } catch (x) { zone.innerHTML = '<div class="pb-vide">Impossible de charger les photos.</div>'; return; }
     if (!PB.evt || PB.evt.id !== id || !$('pbPhotos')) return;
-    var s = r.stats || {}, cp = $('pbCompteurs'); if (cp) cp.innerHTML = '<div><b>' + (s.photos || 0) + '</b><span>Photos prises</span></div><div><b>' + (s.imprimees || 0) + '</b><span>Photos imprimées</span></div><div><b>' + (s.scans || 0) + '</b><span>QR codes scannés</span></div><div><b>' + (s.telechargees || 0) + '</b><span>Téléchargements</span></div>';
+    var s = r.stats || {}, cp = $('pbCompteurs'); if (cp) cp.innerHTML = '<div><b>' + (s.photos || 0) + '</b><span>Photos prises</span></div><div><b>' + (s.imprimees || 0) + '</b><span>Photos imprimées</span></div><div><b>' + (s.scans || 0) + '</b><span>QR codes scannés</span></div><div><b>' + (s.telechargees || 0) + '</b><span>Téléchargements</span></div><div><b>' + (s.emails || 0) + '</b><span>E-mails envoyés</span></div>';
     var sy = r.sync || {}, zs = $('pbSync');
     if (zs) {
       var heure = function (t) { return new Date(t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
@@ -914,11 +914,14 @@
     var p = PB.evt.partage;
     c.innerHTML = '<div class="pb-bloc"><h3>QR code</h3>' + ligne('Afficher le QR code', 'Tous les amis présents peuvent le scanner (10 téléphones au plus, dans le quart d’heure) ; un lien transféré plus tard ne s’ouvre pas', sw('pbp-qr', p.qr))
       + ligne('Inclure les photos brutes', 'En plus de la photo encadrée, chaque pose sans cadre', sw('pbp-bruts', p.bruts)) + '</div>'
+      + '<div class="pb-bloc"><h3>E-mail</h3>' + ligne('Envoi par e-mail', 'Un bouton sur l’écran de partage : l’invité tape son adresse et reçoit le lien de sa photo', sw('pbp-mail', p.email))
+      + '<div class="pb-champs" style="margin-top:10px">' + champ('pbp-mbt', 'Bouton sur la borne', p.emailBouton, 'Recevoir par e-mail') + champ('pbp-msj', 'Objet de l’e-mail', p.emailSujet, 'Votre photo · ' + PB.evt.nom) + '</div>'
+      + '<label style="display:block;margin-top:10px;font-size:13px">Texte de l’e-mail<textarea id="pbp-mtx" rows="3" style="width:100%;margin-top:4px;font:inherit;padding:8px;border:1px solid #dfe3ea;border-radius:8px" placeholder="Merci d’être passé au photobooth ! Retrouvez votre photo en cliquant sur le bouton ci-dessous.">' + esc(p.emailTexte || '') + '</textarea></label></div>'
       + '<div class="pb-bloc"><h3>Écran de partage</h3><div class="pb-champs">' + champ('pbp-titre', 'Titre', p.titre, 'Votre photo est prête !') + champ('pbp-duree', 'Durée d’affichage (secondes)', p.duree, '45', 'number', ' min="10" max="600"')
       + champ('pbp-rec', 'Bouton « Recommencer »', p.recommencer, 'Recommencer') + champ('pbp-ter', 'Bouton « Terminer »', p.terminer, 'Terminer') + '</div></div>'
       + '<div class="pb-pied"><button class="btn" onclick="pbPartageSauver()">Enregistrer</button></div>';
   }
-  window.pbPartageSauver = function () { PB.evt.partage = { qr: coche('pbp-qr'), bruts: coche('pbp-bruts'), titre: val('pbp-titre').trim(), duree: +val('pbp-duree') || 45, recommencer: val('pbp-rec').trim(), terminer: val('pbp-ter').trim() }; enregistrer('Partage enregistré').then(rendre); };
+  window.pbPartageSauver = function () { PB.evt.partage = Object.assign({}, PB.evt.partage, { qr: coche('pbp-qr'), bruts: coche('pbp-bruts'), titre: val('pbp-titre').trim(), duree: +val('pbp-duree') || 45, recommencer: val('pbp-rec').trim(), terminer: val('pbp-ter').trim(), email: coche('pbp-mail'), emailBouton: val('pbp-mbt').trim(), emailSujet: val('pbp-msj').trim(), emailTexte: val('pbp-mtx').trim() }); enregistrer('Partage enregistré').then(rendre); };
 
   /* ───────── impression ───────── */
   function secImpression(c) {

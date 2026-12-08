@@ -133,7 +133,7 @@ export function evenementPropre(e, ancien) {
       logo: { image: idOk(ac.logo && ac.logo.image, 'im'), x: nb(ac.logo && ac.logo.x, 0, 1920, 960), y: nb(ac.logo && ac.logo.y, 0, 1080, 900), largeur: nb(ac.logo && ac.logo.largeur, 40, 1920, 360) },
     },
     capture: { premier: nb(cap.premier, 1, 30, 7), suivants: nb(cap.suivants, 1, 30, 3), texteAvant: txt(cap.texteAvant, 80), cheese: txt(cap.cheese, 30), annuler: oui(cap.annuler, true), flash: oui(cap.flash, true), retourner: oui(cap.retourner, false) },
-    partage: { qr: oui(pa.qr, true), bruts: oui(pa.bruts, true), duree: nb(pa.duree, 10, 600, 45), titre: txt(pa.titre, 120), recommencer: txt(pa.recommencer, 40), terminer: txt(pa.terminer, 40), legende: txt(pa.legende, 80), titreValid: txt(pa.titreValid, 120), suivant: txt(pa.suivant, 40), ecran: ecranPropre(pa.ecran) },
+    partage: { email: oui(pa.email, false), emailBouton: txt(pa.emailBouton, 40), emailSujet: txt(pa.emailSujet, 120), emailTexte: txt(pa.emailTexte, 600), qr: oui(pa.qr, true), bruts: oui(pa.bruts, true), duree: nb(pa.duree, 10, 600, 45), titre: txt(pa.titre, 120), recommencer: txt(pa.recommencer, 40), terminer: txt(pa.terminer, 40), legende: txt(pa.legende, 80), titreValid: txt(pa.titreValid, 120), suivant: txt(pa.suivant, 40), ecran: ecranPropre(pa.ecran) },
     impression: {
       auto: oui(im.auto, false), bouton: oui(im.bouton, true), decoupe: (im.decoupe === true || im.decoupe === false) ? im.decoupe : null, copiesMax: nb(im.copiesMax, 1, 10, 2),
       txtImprimer: txt(im.txtImprimer, 40), txtImpression: txt(im.txtImpression, 40), txtCopies: txt(im.txtCopies, 60),
@@ -262,5 +262,7 @@ export async function priseSupprimer(evt, prise) {
 /* compteurs du tableau de bord : photos prises, imprimées, QR codes scannés */
 export async function compteurs(evt) {
   const l = await prisesLister(evt);
-  return { photos: l.filter((p) => p.fichiers && p.fichiers.final).length, imprimees: l.reduce((t, p) => t + (Number(p.imprimees) || 0), 0), scans: l.filter((p) => p.scanne).length, telechargees: l.reduce((t, p) => t + (Number(p.telechargees) || 0), 0) };
+  const st = pbStore(), { blobs } = await st.list({ prefix: 'pmail/' + evt + '/' }).catch(() => ({ blobs: [] }));
+  let emails = 0; for (const b of blobs) { const x = await st.get(b.key, { type: 'json' }).catch(() => null); emails += (x && Number(x.n)) || 0; }
+  return { emails, photos: l.filter((p) => p.fichiers && p.fichiers.final).length, imprimees: l.reduce((t, p) => t + (Number(p.imprimees) || 0), 0), scans: l.filter((p) => p.scanne).length, telechargees: l.reduce((t, p) => t + (Number(p.telechargees) || 0), 0) };
 }

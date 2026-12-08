@@ -468,7 +468,52 @@
     var fin = function () { clearInterval(minuterie); $('r-qr').innerHTML = ''; afficherAccueil(); };
     tic(); minuterie = setInterval(tic, 1000);
     $('r-terminer').onclick = fin;
+    /* e-mail : même lien que le QR code ; le compte à rebours est suspendu pendant la saisie */
+    var bm = $('r-mail'); bm.hidden = !pa.email; $('r-mail-txt').textContent = pa.emailBouton || 'Recevoir par e-mail';
+    bm.onclick = function () { clearInterval(minuterie); $('r-temps').textContent = ''; Mail.ouvrir(prise, rk, function () { reste = Math.max(reste, 20); tic(); minuterie = setInterval(tic, 1000); }); };
   }
+
+  /* ── saisie d'e-mail avec clavier à l'écran + file d'attente si le réseau est coupé ── */
+  var Mail = {
+    val: '', maj: false, prise: '', rk: '', apres: null,
+    touches: [['1','2','3','4','5','6','7','8','9','0'], ['a','z','e','r','t','y','u','i','o','p'], ['q','s','d','f','g','h','j','k','l','m'], ['w','x','c','v','b','n','-','_','.','⌫'], ['@','@gmail.com','@hotmail.fr','@orange.fr','.fr','.com']],
+    ouvrir: function (prise, rk, apres) {
+      Mail.val = ''; Mail.prise = prise; Mail.rk = rk; Mail.apres = apres; Mail.ecrire(); $('mail-msg').textContent = ''; $('mail-msg').className = 'mail-msg';
+      var k = $('mail-clavier'); if (!k.firstChild) Mail.touches.forEach(function (rang) {
+        var r = document.createElement('div'); r.className = 'rang';
+        rang.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (t.length > 2) b.className = 'large'; if (t === '⌫') b.className = 'eff';
+          b.onclick = function () { if (t === '⌫') Mail.val = Mail.val.slice(0, -1); else if (Mail.val.length < 100) Mail.val += t; Mail.ecrire(); }; r.appendChild(b); });
+        k.appendChild(r);
+      });
+      $('mail-envoyer').disabled = false; $('mail').hidden = false;
+      clearTimeout(Mail.t); Mail.t = setTimeout(Mail.fermer, 120000);
+    },
+    ecrire: function () { $('mail-val').textContent = Mail.val; $('mail-envoyer').disabled = !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(Mail.val); },
+    fermer: function () { clearTimeout(Mail.t); $('mail').hidden = true; var a = Mail.apres; Mail.apres = null; if (a) a(); },
+    envoyer: function () {
+      var d = { prise: Mail.prise, rk: Mail.rk, email: Mail.val }; $('mail-envoyer').disabled = true; $('mail-msg').textContent = 'Envoi…'; $('mail-msg').className = 'mail-msg';
+      Mail.poster(d).then(function (r) {
+        if (r === 'ok') { $('mail-msg').textContent = 'C’est envoyé ! Pensez à regarder vos courriers indésirables.'; $('mail-msg').className = 'mail-msg ok'; setTimeout(Mail.fermer, 2200); }
+        else if (r === 'file') { Mail.enFile(d); $('mail-msg').textContent = 'Pas de réseau pour le moment : l’e-mail partira tout seul dès le retour de la connexion.'; $('mail-msg').className = 'mail-msg ok'; setTimeout(Mail.fermer, 3000); }
+        else { $('mail-msg').textContent = r; $('mail-msg').className = 'mail-msg ko'; $('mail-envoyer').disabled = false; }
+      });
+    },
+    /* 'ok' | 'file' (réseau absent : on réessaiera) | message d'erreur à afficher */
+    poster: function (d) {
+      return api('email', { json: d }).then(function (r) { return r.json().then(function (j) { return j.ok ? 'ok' : (r.status >= 500 ? 'file' : (j.erreur || 'Envoi impossible')); }); })
+        .catch(function () { return 'file'; });
+    },
+    enFile: function (d) { var l = LS.get('mails', []); l.push(d); LS.set('mails', l.slice(-50)); },
+    vider: function () {
+      var l = LS.get('mails', []); if (!l.length || !etat.jeton) return;
+      var reste = [], suite = Promise.resolve();
+      l.forEach(function (d) { suite = suite.then(function () { return Mail.poster(d).then(function (r) { if (r === 'file') reste.push(d); }); }); });
+      suite.then(function () { LS.set('mails', reste.concat(LS.get('mails', []).slice(l.length))); });
+    }
+  };
+  $('mail-fermer').onclick = function () { Mail.fermer(); };
+  $('mail-envoyer').onclick = function () { Mail.envoyer(); };
+  setInterval(function () { Mail.vider(); }, 30000);
   /* place chaque élément de l'écran de partage selon la disposition réglée dans le back-office (avec ou sans bouton Imprimer) */
   function placerPartage(e, avecImp) {
     var ec = e.partage && e.partage.ecran; if (!ec || !ec.avec) return;

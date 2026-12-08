@@ -212,6 +212,33 @@ async function traiter(request) {
     return rep({ ok: true });
   }
 
+  /* ── e-mail depuis la borne : l'invité reçoit le lien de sa photo (même lien que le QR code) ── */
+  if (chemin === 'email' && request.method === 'POST') {
+    if (!jt) return rep({ ok: false, erreur: 'Appareil non connecté' }, 403);
+    let d = {}; try { d = await request.json(); } catch {}
+    const prise = String(d.prise || ''), rk = String(d.rk || '').replace(/[^a-f0-9]/g, '').slice(0, 48), email = String(d.email || '').trim().toLowerCase().slice(0, 120);
+    if (!priseOk(prise) || rk.length < 24) return rep({ ok: false, erreur: 'Paramètres invalides' }, 400);
+    if (!/^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/.test(email)) return rep({ ok: false, erreur: 'Adresse e-mail invalide' }, 400);
+    const e = await evenementLire(jt.evt); if (!e) return rep({ ok: false, erreur: 'Événement introuvable' }, 404);
+    if (!e.partage || !e.partage.email) return rep({ ok: false, erreur: 'Envoi par e-mail désactivé' }, 403);
+    const cle = 'pmail/' + e.id + '/' + prise, prec = (await st.get(cle, { type: 'json' }).catch(() => null)) || { n: 0, a: [] };
+    const empreinte = sha('pmail:' + email).slice(0, 16);
+    if (prec.a.includes(empreinte)) return rep({ ok: true, deja: true });
+    if (prec.n >= 5) return rep({ ok: false, erreur: 'Trop d’envois pour cette photo' }, 429);
+    const cleApi = process.env.RESEND_API_KEY; if (!cleApi) return rep({ ok: false, erreur: 'Envoi d’e-mails non configuré' }, 503);
+    const lien = (process.env.URL || url.origin) + '/api/photobooth/q/' + prise + '?k=' + rk;
+    const t = (e.galerie && e.galerie.theme) || {}, acc = t.accent || '#B8893B', btx = lum(acc) > 0.45 ? '#1a1612' : '#FFFFFF';
+    const pa = e.partage, sujet = pa.emailSujet || ('Votre photo · ' + e.nom), texte = pa.emailTexte || 'Merci d’être passé au photobooth ! Retrouvez votre photo en cliquant sur le bouton ci-dessous.';
+    const html = `<div style="background:#f6f4f1;padding:28px 12px;font-family:Arial,Helvetica,sans-serif"><div style="max-width:520px;margin:0 auto;background:#fff;border-radius:14px;padding:30px 26px;text-align:center;color:#231F1C"><div style="font-size:22px;font-weight:700;margin-bottom:6px">${esc(t.titre || e.nom)}</div><div style="width:46px;height:2px;background:${acc};margin:10px auto 18px"></div><p style="font-size:15px;line-height:1.55;color:#4a4540;margin:0 0 22px;white-space:pre-line">${esc(texte)}</p><a href="${lien}" style="display:inline-block;background:${acc};color:${btx};text-decoration:none;font-weight:700;font-size:15px;padding:14px 26px;border-radius:10px">Voir ma photo</a><p style="font-size:12px;color:#8a837c;margin:22px 0 0">Le lien reste valable tant que la galerie de l’événement est ouverte.</p></div><p style="text-align:center;font-size:11px;color:#9a948d;margin:14px 0 0">Service proposé par Vespra Event · Vitré</p></div>`;
+    try {
+      const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + cleApi, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: process.env.NOTIFY_FROM || 'Vespra Event <onboarding@resend.dev>', reply_to: process.env.NOTIFY_REPLY_TO || undefined, to: [email], subject: sujet, html }) });
+      if (!r.ok) { console.error('Photobooth e-mail :', r.status, (await r.text()).slice(0, 200)); return rep({ ok: false, erreur: 'Envoi refusé par le service d’e-mails' }, 502); }
+    } catch (x) { return rep({ ok: false, erreur: 'Service d’e-mails injoignable' }, 502); }
+    prec.n += 1; prec.a.push(empreinte); prec.t = Date.now(); await st.setJSON(cle, prec);
+    return rep({ ok: true });
+  }
+
   /* ── QR code : « Ouvrir mes photos » lie ce téléphone à la prise ── */
   if (parts[0] === 'q' && (request.method === 'GET' || request.method === 'POST')) {
     const prise = parts[1], k = String(url.searchParams.get('k') || '').replace(/[^a-f0-9]/g, '');
