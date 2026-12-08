@@ -3635,6 +3635,58 @@ const gestionnaire = async (request) => {
   /* ---- documents du back-office (contrats, attestations…) ----
      Enregistrés ici et non plus dans le navigateur : on les retrouve sur tous les appareils.
      Réservés au back-office connecté : la clé commence par « documents/ », jamais servie par /api/media. */
+  /* ---- notices par QR code : une adresse permanente /n/<nom> par produit, le PDF derrière est remplaçable ---- */
+  if (path === '/notices-qr') {
+    try {
+      const store = await blobStore(MEDIA_STORE);
+      const CLE_IDX = 'notices-qr/index.json';
+      const lire = async () => { let x = null; try { x = await store.get(CLE_IDX, { type: 'json', consistency: 'strong' }); } catch {} return { groupes: Array.isArray(x && x.groupes) ? x.groupes : [] }; };
+      const nomPropre = (v) => String(v == null ? '' : v).replace(/[\r\n]+/g, ' ').trim().slice(0, 80);
+      const slugDe = (n) => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 36) || 'notice';
+      const vue = async (idx) => {
+        const out = [];
+        for (const g of idx.groupes) {
+          let m = null; try { m = await store.getMetadata(`notices-qr/${g.slug}.pdf`, { consistency: 'strong' }); } catch {}
+          out.push({ slug: g.slug, nom: g.nom, pdf: !!m, at: m ? Number(m.metadata?.at) || 0 : 0, taille: m ? Number(m.metadata?.taille) || 0 : 0 });
+        }
+        return { groupes: out };
+      };
+      if (request.method === 'GET') return json(await vue(await lire()));
+      if (request.method === 'POST' && String(request.headers.get('content-type') || '').includes('multipart/form-data')) {
+        const form = await request.formData(); const slug = String(form.get('slug') || ''); const fichier = form.get('fichier');
+        const idx = await lire(); const g = idx.groupes.find((x) => x.slug === slug);
+        if (!g) return json({ error: 'Notice introuvable' }, 404);
+        if (!(fichier instanceof File)) return json({ error: 'Fichier absent' }, 400);
+        if (fichier.size > 5 * 1024 * 1024) return json({ error: 'Fichier trop volumineux (5 Mo maximum)' }, 400);
+        const octets = new Uint8Array(await fichier.arrayBuffer());
+        if (String.fromCharCode(...octets.slice(0, 5)) !== '%PDF-') return json({ error: 'Ce fichier n’est pas un PDF' }, 400);
+        let ok = false, derniere = null;
+        for (let essai = 1; essai <= 3 && !ok; essai++) {
+          try { await store.set(`notices-qr/${slug}.pdf`, octets.buffer, { metadata: { nom: g.nom, at: String(Date.now()), taille: String(fichier.size) } }); ok = true; }
+          catch (e) { derniere = e; if (essai < 3) await new Promise((r) => setTimeout(r, 400 * essai)); }
+        }
+        if (!ok) return json({ error: 'Stockage momentanément indisponible : ' + (derniere && derniere.message) }, 503);
+        return json({ ok: true, ...(await vue(idx)) });
+      }
+      if (request.method === 'POST') {
+        const d = await request.json().catch(() => ({})); const idx = await lire(); const nom = nomPropre(d.nom);
+        if (d.action === 'creer') {
+          if (!nom) return json({ error: 'Nom manquant' }, 400); if (idx.groupes.length >= 60) return json({ error: '60 notices au maximum' }, 400);
+          let slug = slugDe(nom), n = 2; while (idx.groupes.some((x) => x.slug === slug)) slug = slugDe(nom).slice(0, 32) + '-' + n++;
+          idx.groupes.push({ slug, nom });
+        } else if (d.action === 'renommer') {           /* le nom change, jamais l'adresse (le QR imprimé reste valable) */
+          const g = idx.groupes.find((x) => x.slug === String(d.slug || '')); if (!g || !nom) return json({ error: 'Notice introuvable' }, 404); g.nom = nom;
+        } else if (d.action === 'supprimer') {
+          const slug = String(d.slug || ''); if (!idx.groupes.some((x) => x.slug === slug)) return json({ error: 'Notice introuvable' }, 404);
+          idx.groupes = idx.groupes.filter((x) => x.slug !== slug); try { await store.delete(`notices-qr/${slug}.pdf`); } catch {}
+        } else return json({ error: 'Action inconnue' }, 400);
+        await store.setJSON(CLE_IDX, idx);
+        return json({ ok: true, ...(await vue(idx)) });
+      }
+      return json({ error: 'Méthode non prise en charge' }, 405);
+    } catch (e) { return json({ error: e.message }, 500); }
+  }
+
   if (path === '/documents') {
     try {
       const store = await blobStore(MEDIA_STORE);
