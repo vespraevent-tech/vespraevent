@@ -635,7 +635,7 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
 <div id="etapeMachine">
       <div class="prod-variants">
         <div class="prod-variants-label">Une ou deux machines</div>
-        <button class="prod-vbtn active" onclick="selectVariant(this,'1 machine',59,'evo-spark-600-solo.webp')" data-price="59">
+        <button class="prod-vbtn active" onclick="selectVariant(this,'1 machine',50,'evo-spark-600-solo.webp')" data-price="50">
           <span class="prod-vbtn-name">1 machine</span>
           <span class="prod-vbtn-price">50 €</span>
         </button>
@@ -1024,7 +1024,7 @@ function updateBadge(){var n=getCart().reduce(function(s,i){return s+(i.qty||1);
 function updateOptionBorder(el){const cb=el&&el.querySelector('input[type=checkbox]');if(el)el.style.borderColor=cb&&cb.checked?'var(--navy)':'var(--g3)';}
 window.addToCart=function(item){var cart=getCart();var idx=cart.findIndex(function(i){return i.id===item.id&&i.label===item.label;});if(idx>-1){cart[idx].qty=(cart[idx].qty||1)+1;}else{cart.push(Object.assign({},item,{qty:1}));}saveCart(cart);updateBadge();if(typeof openCart==='function')openCart();flashBtn(item.id);};
 function flashBtn(id){document.querySelectorAll('[data-product-id="'+id+'"]').forEach(function(btn){btn.textContent='✓ Ajouté au devis !';btn.style.background='#22c55e';setTimeout(function(){btn.textContent='Ajouter au devis';btn.style.background='';},1800);});}
-var _selectedVariant = {label:'1 machine', price:59};
+var _selectedVariant = {label:'1 machine', price:50};
 var _poudreQte = 0;
 var _poudreCustom = false;
 /* Un sachet consommé par 2 machines en même temps se vide deux fois plus vite

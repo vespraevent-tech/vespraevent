@@ -32,6 +32,8 @@ ALIAS = {
     'châteaux? gonflables?': 'Château gonflable',
     'photobooth': 'Photobooth',
     'vidéobooth': 'Vidéobooth',
+    'premium': 'Vidéobooth',
+    'standard': 'Vidéobooth',
     'livre d.or audio': "Livre d'or audio",
     'cabine téléphonique': 'Cabine téléphonique',
     'boîte de nuit gonflable': 'Boîte de nuit gonflable',
@@ -84,9 +86,21 @@ def prix_autorises(nom_registre, par_produit):
     return ok
 
 
+META = re.compile(r'<meta[^>]+(?:name|property)="(?:description|og:title|og:description|twitter:title|twitter:description)"[^>]*content="([^"]*)"', re.I)
+TITRE = re.compile(r'<title>(.*?)</title>', re.S | re.I)
+
+
+def balises_head(chemin):
+    """<title> et méta-descriptions (ce que Google affiche sous le titre)."""
+    t = open(chemin, encoding='utf-8', errors='ignore').read()
+    r = [m.group(1) for m in TITRE.finditer(t)] + [m.group(1) for m in META.finditer(t)]
+    return [html.unescape(x).replace('\u00a0', ' ') for x in r]
+
+
 def texte_page(chemin):
     t = open(chemin, encoding='utf-8', errors='ignore').read()
     if chemin.endswith('.html'):
+        t = ' '.join(balises_head(chemin)) + ' ' + t
         t = re.sub(r'<(script|style)(?![^>]*ld\+json)[^>]*>.*?</\1>', ' ', t, flags=re.S)
         t = re.sub(r'<[^>]+>', ' ', t)
     t = html.unescape(t).replace(' ', ' ')
@@ -129,6 +143,26 @@ def main():
                 if v in ok or v in TOUJOURS_OK:
                     continue
                 problemes.append((os.path.basename(f), nom, v, sorted(ok), t[max(0, m.start() - 30): m.end() + 55]))
+    # listes de produits intégrées aux pages (catalogue, accueil, villes, popup) : {id:'p35', … price:50}
+    mini = {}
+    for x in reg:
+        if x.get('ci') and x.get('p') is not None and not x.get('opt'):
+            mini.setdefault(x['ci'], []).append(float(x['p']))
+    vus_listes = set()
+    for f in sorted(glob.glob(os.path.join(RACINE, '*.html')) + glob.glob(os.path.join(RACINE, '*.js'))):
+        for ligne in open(f, encoding='utf-8', errors='ignore').read().split('\n'):
+            for m in re.finditer(r'\{\s*"?id"?\s*:\s*["\'](p\d+[a-z]?)["\'][^\n]*?\bprice"?\s*:\s*(\d+(?:\.\d+)?)', ligne):
+                pid, v = m.group(1), float(m.group(2))
+                if pid in mini and v not in mini[pid] and 'options' not in m.group(0):
+                    cle = (os.path.basename(f), pid, v)
+                    if cle not in vus_listes:
+                        vus_listes.add(cle)
+                        problemes.append((os.path.basename(f), 'liste de produits intégrée (%s)' % pid, v, sorted(set(mini[pid])), m.group(0)[:60]))
+    # prix sans symbole € dans les titres et méta-descriptions (ex. « dès 190 | Vespra Event »)
+    for f in sorted(glob.glob(os.path.join(RACINE, '*.html'))):
+        for x in balises_head(f):
+            for m in re.finditer(r'(?:dès|à partir de)\s+(\d{1,4})(?!\s?(?:€|euros?|\d|h\b|km|m\b|pers|personnes|invités|produits?))', x, re.I):
+                problemes.append((os.path.basename(f), 'titre/méta : signe € manquant', float(m.group(1)), [], x[max(0, m.start() - 30): m.end() + 30]))
     # cartes « Matériel associé » (rel-title / rel-price)
     for f in sorted(glob.glob(os.path.join(RACINE, '*.html'))):
         if os.path.basename(f) == 'modele-produit.html':

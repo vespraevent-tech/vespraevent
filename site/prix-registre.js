@@ -4768,7 +4768,7 @@ window.VESPRA_PRODUITS.push({id:'p50',ref:'p50',nom:'Citroën Traction',cat:'Voi
   if ((a = p('p41'))) a.prix = 120;                                  /* fumée lourde effet nuage */
   if ((a = p('p22'))) { v(a, '6 canons', 229); v(a, '8 canons', 269); v(a, '12 canons', 359); }
   if ((a = p('p46'))) { v(a, 'Premium · cabine blanche', 290); v(a, 'Premium · cabine rouge', 290); }
-  if ((a = p('p35'))) { v(a, '1 machine', 59); v(a, '2 machines', 100); o(a, 'Sachet de poudre (200 g)', 39); }
+  if ((a = p('p35'))) { v(a, '1 machine', 50); v(a, '2 machines', 100); o(a, 'Sachet de poudre (200 g)', 39); }
   ['p12', 'p15'].forEach(function(i){ o(p(i), 'Fumée lourde — effet nuage', 120); });
   function V(pre, n, lab, prix){ return { prixId: pre + '-' + n, label: lab, labelCat: lab, prix: prix }; }
   if ((a = p('p31'))) {                                              /* cabine téléphonique : 6 formules */
