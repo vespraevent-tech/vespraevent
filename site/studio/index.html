@@ -2339,7 +2339,6 @@ html body .modal-actions .btn.btn-corbeille:hover{background:#FEF2F2!important}
 (function(){try{var L=window.VESPRA_PRODUITS||[],M={},O=[];L.forEach(function(p){if(!p)return;var k=p.id||p.nom;if(!(k in M))O.push(k);M[k]=p;});window.VESPRA_PRODUITS=O.map(function(k){return M[k];});}catch(e){}})();</script>
 <script src="/textes.js"></script>
 <script src="/avis-google.js"></script>
-<script src="/notices-registre.js"></script>
 <script src="/blog-registre.js"></script>
 <script src="/images-registre.js"></script>
 <script>
@@ -8402,7 +8401,6 @@ function renderProduits(){
       + '<div class="pcard-nom">' + esc((f && f.titre) || p.nom) + '</div>'
       + '<div class="pcard-meta">' + esc(prixAff)
       + (p.variantes.length ? ' · ' + p.variantes.length + ' variantes' : '')
-      + (p.notices.length ? ' · ' + p.notices.length + ' notice' + (p.notices.length>1?'s':'') : '')
       + (nbModifs ? '<span class="tagline modif" title="' + escVal('Corrigé depuis le back-office : ' + quoi.join(', ') + '. Ouvrez la fiche puis « Tout réinitialiser » pour revenir à l’original.') + '">modifié : ' + esc(quoi.join(', ')) + '</span>' : '')
       + '</div></div>'
       + '<div class="order-controls" onclick="event.stopPropagation()"><button type="button" title="Monter" onclick="moveProductOrder(\'' + escAttr(p.id) + '\',-1,event)">↑</button><button type="button" title="Descendre" onclick="moveProductOrder(\'' + escAttr(p.id) + '\',1,event)">↓</button></div>'

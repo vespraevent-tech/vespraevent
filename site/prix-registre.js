@@ -1837,11 +1837,7 @@ window.VESPRA_PRODUITS = [
         "prix": 130
       }
     ],
-    "notices": [
-      "notice-eurolite-9-spots.pdf",
-      "notice-stagepas-400bt.pdf",
-      "notice-syrincs-d112sp.pdf"
-    ],
+    "notices": [],
     "options": [
       {
         "nom": "Caisson de basse",
@@ -3034,10 +3030,7 @@ window.VESPRA_PRODUITS = [
         "prix": 100
       }
     ],
-    "notices": [
-      "notice-stagepas-400bt.pdf",
-      "notice-syrincs-d112sp.pdf"
-    ],
+    "notices": [],
     "options": [
       {
         "nom": "Caisson de basse",
@@ -3139,10 +3132,7 @@ window.VESPRA_PRODUITS = [
         "prix": 30
       }
     ],
-    "notices": [
-      "notice-eurolite-9-spots.pdf",
-      "notice-ibiza-4-spots.pdf"
-    ],
+    "notices": [],
     "options": [
       {
         "nom": "Machine à fumée légère 400 W",

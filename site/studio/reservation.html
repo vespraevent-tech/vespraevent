@@ -5461,26 +5461,12 @@ function docs(){
     ];
     return f;
   }
-  function notices(){
-    return Promise.all([
-      fetch('/notices-registre.js').then(function(r){return r.text();}).then(function(t){var w={};try{new Function('window',t)(w);}catch(e){}return w.VESPRA_NOTICES||[];}).catch(function(){return [];}),
-      fetch('/api/admin/data?collection=notices',{credentials:'same-origin'}).then(function(r){return r.json();}).catch(function(){return [];})
-    ]).then(function(r){
-      var reg=r[0]||[],dyn=Array.isArray(r[1])?r[1]:[],vus={},out=[];
-      reg.concat(dyn.filter(function(x){return x&&x.action!=='masquer'&&x.pdf;})).forEach(function(x){
-        var u=x.pdf;if(!u||vus[u])return;vus[u]=1;
-        if(!/^https?:/.test(u)&&u.charAt(0)!=='/')u='/'+u;
-        out.push({id:'notice:'+u,name:'Notice · '+(x.nom||u),note:(x.cat?x.cat+' · ':'')+'Non publiée sur le site',liens:[['Télécharger',u]],fixe:1});
-      });
-      return out;
-    });
-  }
   function chargerTout(){
-    Promise.all([lireIdx(),notices(),new Promise(function(ok){idbGetAll(function(l,err){ok({l:l,err:err});});})]).then(function(r){
-      var perso=(r[2].l||[]).map(function(d){return {id:d.id,name:d.name,type:d.type,liens:[['Télécharger',d.url,d.name]],supprimer:d.id};});
-      ST.items=fixes().concat(r[1],perso);
+    Promise.all([lireIdx(),new Promise(function(ok){idbGetAll(function(l,err){ok({l:l,err:err});});})]).then(function(r){
+      var perso=(r[1].l||[]).map(function(d){return {id:d.id,name:d.name,type:d.type,liens:[['Télécharger',d.url,d.name]],supprimer:d.id};});
+      ST.items=fixes().concat(perso);
       rendre();
-      if(r[2].err){var li=document.getElementById('docList');if(li){var m=document.createElement('div');m.style.cssText='font:12px Inter,system-ui,sans-serif;color:#B91C1C;margin-top:8px';m.textContent='Lecture de vos documents ajoutés momentanément impossible : rechargez la page.';li.appendChild(m);}}
+      if(r[1].err){var li=document.getElementById('docList');if(li){var m=document.createElement('div');m.style.cssText='font:12px Inter,system-ui,sans-serif;color:#B91C1C;margin-top:8px';m.textContent='Lecture de vos documents ajoutés momentanément impossible : rechargez la page.';li.appendChild(m);}}
     });
   }
   _migrerDocsLocaux(chargerTout);
