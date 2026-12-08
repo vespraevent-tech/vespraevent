@@ -929,6 +929,25 @@ window.VESPRA_PRIX_REGISTRE = [
     "champ": "optionSachet"
   },
   {
+    "i": "pack-ambiance",
+    "n": "Pack Ambiance",
+    "v": "",
+    "p": 220,
+    "pg": "produit-pack-ambiance.html",
+    "vi": -1,
+    "ci": "p62",
+    "cvi": -1
+  },
+  {
+    "i": "pack-ambiance-opt-1",
+    "n": "Pack Ambiance",
+    "v": "Option : Sachet de poudre (200 g)",
+    "p": 39,
+    "pg": "produit-pack-ambiance.html",
+    "opt": 1,
+    "champ": "optionSachet"
+  },
+  {
     "i": "guirlande-lumineuse-1",
     "n": "Guirlande lumineuse",
     "v": "10 m",
@@ -2797,14 +2816,14 @@ window.VESPRA_PRODUITS = [
     "img": "etincelles-froides-mariage.webp",
     "imgCat": "etincelles-froides-mariage.webp",
     "page": "produit-etincelles-froides.html",
-    "prix": 59,
+    "prix": 50,
     "prixId": null,
     "variantes": [
       {
         "prixId": "etincelles-froides-1",
         "label": "1 machine",
         "labelCat": "1 machine",
-        "prix": 59
+        "prix": 50
       },
       {
         "prixId": "etincelles-froides-2",
@@ -2821,6 +2840,32 @@ window.VESPRA_PRODUITS = [
         "devis": false,
         "champ": "optionSachet",
         "id": "etincelles-froides-opt-1"
+      }
+    ]
+  },
+  {
+    "id": "p62",
+    "ref": "p62",
+    "nom": "Pack Ambiance",
+    "cat": "Effets spéciaux et artifices",
+    "cats": [
+      "Effets spéciaux et artifices"
+    ],
+    "desc": "Le duo de la première danse : une machine à fumée lourde effet nuage et 2 machines à étincelles froides. Télécommandes et flight case inclus, poudre à étincelles en option.",
+    "img": "pack-ambiance-fumee-etincelles.webp",
+    "imgCat": "pack-ambiance-fumee-etincelles.webp",
+    "page": "produit-pack-ambiance.html",
+    "prix": 220,
+    "prixId": "pack-ambiance",
+    "variantes": [],
+    "notices": [],
+    "options": [
+      {
+        "nom": "Sachet de poudre (200 g)",
+        "prix": 39,
+        "devis": false,
+        "champ": "optionSachet",
+        "id": "pack-ambiance-opt-1"
       }
     ]
   },

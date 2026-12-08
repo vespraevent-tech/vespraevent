@@ -19,6 +19,7 @@ RACINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 # nom d'usage dans les textes -> nom du produit dans le registre
 ALIAS = {
     'pack vespra': 'Pack Vespra',
+    'pack ambiance': 'Pack Ambiance',
     'sono pack': 'Sonorisation',
     'pack sono': 'Sonorisation',
     'sonorisation': 'Sonorisation',
@@ -137,7 +138,7 @@ def main():
                 if not p:
                     continue
                 avant = t[max(0, m.start() - 14): m.start()].lower()
-                if re.search(r'(coin|sous le|sous un|sous une|avec|près du|près de|pour le|pour la) $', avant):
+                if re.search(r'(coin|sous le|sous un|sous une|avec|près du|près de|pour le|pour la|\+|\d) $', avant):
                     continue
                 v = float(p.group(1).replace(',', '.'))
                 if v in ok or v in TOUJOURS_OK:
