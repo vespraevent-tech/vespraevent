@@ -903,7 +903,7 @@ window.VESPRA_PRIX_REGISTRE = [
     "i": "etincelles-froides-1",
     "n": "Machine à étincelles froides",
     "v": "1 machine",
-    "p": 59,
+    "p": 50,
     "pg": "produit-etincelles-froides.html",
     "vi": 0,
     "ci": "p35",
