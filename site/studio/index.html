@@ -2866,7 +2866,7 @@ function vbFsCss(){
 function vbFormSession(){
   vbFsCss();
   const ses=VBCFG.sessions||[];
-  const e=VBEDIT.i>=0?ses[VBEDIT.i]:{nom:'',date:'',mdp:'',titre:'Enregistrer un souvenir',sous:'',max:30,format:'auto',noel:false,cadrage:'Vous pouvez incliner doucement la tablette pour vous cadrer',qui:'',quiSous:'',actif:true,fin:'',conserv:0,garde:14,qualite:'standard',choixFormat:true,type:'autre',modeQ:false,modeP:false,heureP:'23:00',qs:VB_QS.autre,qp:VB_QP,secQ:0,merciOrga:'',amb:'blanc',fond:'',accent:'',ori:'auto',police:'elegante',textes:{}};
+  const e=VBEDIT.i>=0?ses[VBEDIT.i]:VBEDIT.modele?VBEDIT.modele:{nom:'',date:'',mdp:'',titre:'Enregistrer un souvenir',sous:'',max:30,format:'auto',noel:false,cadrage:'Vous pouvez incliner doucement la tablette pour vous cadrer',qui:'',quiSous:'',actif:true,fin:'',conserv:0,garde:14,qualite:'standard',choixFormat:true,type:'autre',modeQ:false,modeP:false,heureP:'23:00',qs:VB_QS.autre,qp:VB_QP,secQ:0,merciOrga:'',amb:'blanc',fond:'',accent:'',ori:'auto',police:'elegante',textes:{}};
   const tx=e.textes||{}, nouveau=VBEDIT.i<0, prot=!!e.mdp;
   const f=(id,l,v,ph,type,cls)=>'<label class="f'+(cls?' '+cls:'')+'">'+l+'<input id="vs-'+id+'" type="'+(type||'text')+'" value="'+vbEsc(v==null?'':v)+'" placeholder="'+vbEsc(ph||'')+'"></label>';
   /* texte personnalisable : vide = texte par défaut (affiché en gris) */
@@ -3045,6 +3045,8 @@ async function vbAppliMdp(){
     showToast('Mot de passe créé');
   }catch(e){ showToast('Échec : '+e.message,true); }
 }
+/* dupliquer une session : même formulaire pré-rempli (textes, ambiance, modes, durée…), sans date, nom ni mot de passe repris tels quels */
+function vbSessDupliquer(i){ const src=(VBCFG.sessions||[])[i]; if(!src) return; const m=JSON.parse(JSON.stringify(src)); delete m.id; m.nom=src.nom+' (copie)'; m.date=''; m.fin=''; m.mdp=''; m.actif=true; VBEDIT={i:-1,modele:m}; vbConfigRendre(); const z=document.getElementById('vbConfig'); if(z) z.scrollIntoView({block:'start',behavior:'smooth'}); showToast('Copie prête : indiquez le nom et la date, puis enregistrez'); }
 function vbSessEdit(i){ VBEDIT=(i===null)?null:{i}; vbConfigRendre(); if(i!==null) { const z=document.getElementById('vbConfig'); if(z) z.scrollIntoView({block:'start',behavior:'smooth'}); } }
 async function vbConfigPoster(corps,msg){ try{ VBCFG=await api('/videobooth/config',{method:'POST',body:JSON.stringify(corps)}); showToast(msg); }catch(e){ showToast('Échec : '+e.message,true); } VBEDIT=null; vbConfigRendre(); vbRendre(); }
 function vbAccesSauver(){
@@ -3190,7 +3192,7 @@ function vbRendre(){
         '<div style="color:#6b7280;font-size:13px;margin:0 0 10px">'+(quand||'Aucune vidéo pour l’instant')+'</div>'+
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-size:15px">'+l.length+' vidéo'+(l.length>1?'s':'')+(l.length?' <span style="font-weight:500;color:#8a8f98;font-size:12.5px">· '+mo(poids)+'</span>':'')+'</b>'+
         (l.length?(ko?'<span style="color:#b03a2a;font-size:12.5px;font-weight:600">'+ko+' e-mail non parti</span>':'<span style="color:#3d6e36;font-size:12.5px;font-weight:600">E-mails partis</span>'):'')+'</div>'+
-        (c.s?'<div style="margin-top:10px"><button class="btn btn-ghost" style="padding:5px 12px;font-size:12.5px" onclick="event.stopPropagation();vbSessEdit('+c.i+')">Réglages</button> <button class="btn btn-ghost" style="padding:5px 12px;font-size:12.5px;color:#b03a2a" onclick="event.stopPropagation();vbSessSuppr('+c.i+')">Supprimer</button></div>':'')+'</div>';}).join('')+'</div>';
+        (c.s?'<div style="margin-top:10px"><button class="btn btn-ghost" style="padding:5px 12px;font-size:12.5px" onclick="event.stopPropagation();vbSessEdit('+c.i+')">Réglages</button> <button class="btn btn-ghost" style="padding:5px 12px;font-size:12.5px" title="Nouvelle session avec les mêmes réglages" onclick="event.stopPropagation();vbSessDupliquer('+c.i+')">Dupliquer</button> <button class="btn btn-ghost" style="padding:5px 12px;font-size:12.5px;color:#b03a2a" onclick="event.stopPropagation();vbSessSuppr('+c.i+')">Supprimer</button></div>':'')+'</div>';}).join('')+'</div>';
     return;
   }
   const l=VB.filter(v=>vbNomEvt(v)===VBEVT).sort((a,b)=>String(a.cree).localeCompare(String(b.cree)));
