@@ -1,3 +1,4 @@
+@font-face{font-family:'Archivo';font-weight:700;font-stretch:87.5%;font-display:swap;src:url('/polices/archivo-700-latin.woff2') format('woff2')}
 @font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url('/polices/bebas-neue-400-latin.woff2') format('woff2')}
 @font-face{font-family:'Inter';font-weight:300 700;font-display:swap;src:url('/polices/inter-300-latin.woff2') format('woff2')}
 @font-face{font-family:'Playfair VB';font-weight:700;font-display:swap;src:url('/videobooth/polices/playfair-700.woff2') format('woff2')}
@@ -28,8 +29,9 @@ label.champ{display:block;margin:.9em 0 .3em;font-weight:600;color:var(--navy);f
 .err{color:#B3261E;min-height:1.2em;font-size:14px}
 .vide{color:var(--doux);text-align:center;margin-top:3em}
 .carte-centre{background:#fff;border-radius:20px;padding:32px;box-shadow:0 10px 40px rgba(0,0,0,.08);width:min(420px,92vw);margin:auto;display:flex;flex-direction:column;gap:12px;text-align:center}
-.marque{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.03em;color:var(--navy);font-size:22px}
-.marque b{color:var(--or);font-weight:700}
+.marque{display:inline-flex;align-items:center;gap:10px;font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:700;font-stretch:87.5%;font-variation-settings:'wdth' 87.5;font-size:23px;letter-spacing:-.035em;color:#234465;text-transform:uppercase;line-height:1}
+.marque::before{content:'';width:26px;height:26px;flex:none;background:url('/logo-vespra.svg') center/contain no-repeat}
+.marque b{margin-left:4px;padding-left:12px;border-left:1px solid var(--trait);font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;color:var(--doux)}
 .puce{font-size:13px;color:var(--doux);background:#fff;border:1px solid var(--trait);border-radius:99px;padding:.35em .8em;white-space:nowrap}
 .puce.ok::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#2E8B57;margin-right:6px}
 .puce.ko::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#C0392B;margin-right:6px}
