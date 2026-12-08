@@ -297,6 +297,7 @@ ${galerie ? '<p style="font-size:13px">Touchez la croix pour voir toute la galer
     if (/^brut-/.test(nom) && e.partage && e.partage.bruts === false && !orgaOk(request, e)) return new Response('Accès refusé', { status: 403 });
     const b = await photoLire(evt, prise, nom); if (!b) return new Response('Introuvable', { status: 404 });
     const dl = url.searchParams.get('dl') === '1';
+    if (dl && nom === 'final') { m.telechargees = (Number(m.telechargees) || 0) + 1; await priseEcrire(m).catch(() => {}); }   /* compteur « Téléchargements » du tableau de bord */
     return new Response(b, { headers: { 'Content-Type': 'image/jpeg', 'Content-Disposition': `${dl ? 'attachment' : 'inline'}; filename="${e.nom.replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-') || 'photo'}-${nom}.jpg"`, 'Cache-Control': 'private, max-age=3600' } });
   }
   /* image de fond du thème de la page (décor de l'événement, sans photo d'invité) */

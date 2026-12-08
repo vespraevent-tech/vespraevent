@@ -40,7 +40,7 @@ import { createHmac, timingSafeEqual, createHash, randomUUID, randomBytes, rando
    introuvable au moment de l'exécution et TOUTE modification depuis le
    back-office échouerait. */
 import { getStore, stockageActif, stats as stockStats } from './_stockage.mjs';
-import { evenementLire as pbLire, evenementEcrire as pbEcrire, evenementsLister as pbLister, evenementSupprimer as pbSupprimer, imageAjouter as pbImageAjouter, imageLire as pbImageLire, FORMATS as PB_FORMATS, vuLire as pbVuLire, compteurs as pbCompteurs, prisesLister as pbPrises, photoLire as pbPhoto, priseSupprimer as pbPriseSuppr } from './_photobooth.mjs';
+import { evenementLire as pbLire, evenementEcrire as pbEcrire, evenementsLister as pbLister, evenementSupprimer as pbSupprimer, imageAjouter as pbImageAjouter, imageLire as pbImageLire, FORMATS as PB_FORMATS, vuLire as pbVuLire, compteurs as pbCompteurs, evenementDupliquer as pbDupliquer, prisesLister as pbPrises, photoLire as pbPhoto, priseSupprimer as pbPriseSuppr } from './_photobooth.mjs';
 import { jetonGalerie as pbJetonGalerie } from './photobooth.mjs';
 import { binEcrire, binLire, binSupprimer, r2Actif, r2Put, r2Get, r2Delete, r2Lister, r2Plage, r2MultiDebut, r2MultiPart, r2MultiFin, r2Taille } from './_r2.mjs';
 import { appliEtat, appliNouveauMdp } from './appli.mjs';
@@ -2614,6 +2614,11 @@ const gestionnaire = async (request) => {
     let body = {}; try { body = await request.json(); } catch {}
     if (body.id && !(await pbLire(body.id))) return json({ error: 'Événement introuvable' }, 404);
     return json({ ok: true, evenement: await pbEcrire(body) });
+  }
+  if (path === '/photobooth/dupliquer' && request.method === 'POST') {
+    let body = {}; try { body = await request.json(); } catch {}
+    const e = await pbDupliquer(body.id, body.nom, body.date, body.fin);
+    return e ? json({ ok: true, evenement: e }) : json({ error: 'Événement introuvable' }, 404);
   }
   if (path === '/photobooth/evt' && request.method === 'DELETE') {
     return json({ ok: await pbSupprimer(url.searchParams.get('id')) });

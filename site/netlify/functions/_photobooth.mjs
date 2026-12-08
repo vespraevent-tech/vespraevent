@@ -181,6 +181,27 @@ export async function evenementSupprimer(id) {
   return true;
 }
 
+/* duplication : tous les réglages et toutes les images (cadres, fonds, logo, couverture) sont recopiés,
+   sans les photos des invités, la réservation liée ni le mot de passe de la galerie */
+export async function evenementDupliquer(id, nom, date, fin) {
+  const src = await evenementLire(id); if (!src) return null;
+  const copie = JSON.parse(JSON.stringify(src));
+  delete copie.id; delete copie.cree; delete copie.maj; copie.resa = ''; copie.auto = null;
+  copie.nom = txt(nom, 80) || (src.nom + ' (copie)');
+  copie.date = /^\d{4}-\d{2}-\d{2}$/.test(String(date || '')) ? date : '';
+  copie.fin = /^\d{4}-\d{2}-\d{2}$/.test(String(fin || '')) ? fin : copie.date;
+  if (copie.galerie) { copie.galerie.mdp = ''; copie.galerie.lien = false; }
+  const neuf = evenementPropre(copie, null), st = pbStore();
+  const { blobs } = await st.list({ prefix: 'imginfo/' + src.id + '/' });
+  for (const b of blobs) {
+    const imId = b.key.split('/').pop(), im = await imageLire(src.id, imId); if (!im) continue;
+    await st.set('img/' + neuf.id + '/' + imId, im.octets);
+    await st.setJSON('imginfo/' + neuf.id + '/' + imId, { ...im.info, evt: neuf.id });
+  }
+  await st.setJSON('evt/' + neuf.id, neuf);
+  return neuf;
+}
+
 /* ── images (cadres PNG, fonds, logos, couverture) ── */
 const TYPES_IMG = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp' };
 export const IMG_MAX = 5.5 * 1024 * 1024;
@@ -241,5 +262,5 @@ export async function priseSupprimer(evt, prise) {
 /* compteurs du tableau de bord : photos prises, imprimées, QR codes scannés */
 export async function compteurs(evt) {
   const l = await prisesLister(evt);
-  return { photos: l.filter((p) => p.fichiers && p.fichiers.final).length, imprimees: l.reduce((t, p) => t + (Number(p.imprimees) || 0), 0), scans: l.filter((p) => p.scanne).length };
+  return { photos: l.filter((p) => p.fichiers && p.fichiers.final).length, imprimees: l.reduce((t, p) => t + (Number(p.imprimees) || 0), 0), scans: l.filter((p) => p.scanne).length, telechargees: l.reduce((t, p) => t + (Number(p.telechargees) || 0), 0) };
 }

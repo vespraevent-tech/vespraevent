@@ -94,7 +94,7 @@
       '.pbx-carte{background:#fff;border:1px solid var(--l);border-radius:18px;padding:20px 22px;box-shadow:0 6px 22px rgba(12,15,20,.04);margin-bottom:16px}',
       '.pbx-haut .pbx-carte{margin-bottom:0}',
       '.pbx-carte h3{margin:0 0 12px;font:700 15px Inter,sans-serif;color:var(--t)}',
-      '#pbCompteurs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}',
+      '#pbCompteurs{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px;margin:0}',
       '#pbCompteurs div{background:none!important;border:0!important;padding:0!important;text-align:left}',
       '#pbCompteurs b{display:block;font:700 34px Inter,sans-serif;letter-spacing:-.02em;color:var(--n);line-height:1.1}',
       '#pbCompteurs span{display:block;margin-top:4px;font-size:12.5px;color:var(--g)}',
@@ -150,7 +150,7 @@
     var auj0 = aujourdhui(), actifs = PB.liste.filter(function (e) { return !termine(e); }).sort(croiss), enCours = actifs.filter(function (e) { var d0 = e.date || '', f0 = e.fin || e.date || ''; return d0 && d0 <= auj0 && f0 >= auj0; }), aVenir = actifs.filter(function (e) { return enCours.indexOf(e) < 0; }), passes = PB.liste.filter(termine).sort(function (a, b) { return -croiss(a, b) || 0; });
     var carte = function (e) { var d0 = e.date || '', f0 = e.fin || e.date || '', j = aujourdhui(), etat = termine(e) ? ['pa', 'Terminé'] : (d0 && d0 <= j && f0 >= j) ? ['on', 'En cours'] : ['av', 'À venir']; return '<button type="button" class="pb-carte" onclick="pbEvt(\'' + e.id + '\')"><span class="pbx-puce ' + etat[0] + '">' + etat[1] + '</span><b>' + esc(e.nom) + '</b><span>' + (e.date ? dateFr(e.date) : 'Date à préciser') + '</span><span>' + e.misesEnPage + ' mise' + (e.misesEnPage > 1 ? 's' : '') + ' en page · ' + e.photos + ' photo' + (e.photos > 1 ? 's' : '') + '</span></button>'; };
     z.innerHTML = '<div class="pb-tete"><h2>Photobooth</h2><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn btn-ghost" style="padding:5px 12px;font-size:12.5px" onclick="pbNouveau()">+ Créer un événement</button></span></div>'
-      + (PB.nouveau ? '<div class="pb-bloc"><h3>Nouvel événement</h3><div class="pb-champs">' + champ('pbn-q', 'Nom de la cliente', '', 'Tapez un nom : recherche dans les réservations du planning', 'text', ' autocomplete="off" oninput="pbFiltrer()"') + '</div><div id="pbn-res" style="margin-top:12px"></div><p class="aide" style="font-size:12.5px;color:#6b7280;margin:10px 0 0">Pas dans le planning ? <a href="#" onclick="pbManuel();return false" style="color:#14304f">Créer sans réservation</a></p>' + (PB.manuel ? '<div class="pb-champs" style="margin-top:8px">' + champ('pbn-nom', 'Nom de l’événement', '', 'Mariage de Sylvie & Paul') + champ('pbn-date', 'Date', '', '', 'date') + '</div><div class="pb-actions" style="margin-top:10px"><button class="btn" onclick="pbCreer()">Créer l’événement</button></div>' : '') + '<div class="pb-actions" style="margin-top:10px"><button class="btn btn-ghost" onclick="pbNouveau(false)">Annuler</button></div></div>' : '')
+      + (PB.nouveau ? '<div class="pb-bloc"><h3>Nouvel événement</h3><div class="pb-champs" style="margin-bottom:10px"><label>Réglages de départ<select id="pbn-modele"><option value="">Réglages par défaut</option>' + PB.liste.slice().sort(function (a, b) { return String(b.date || b.cree || '').localeCompare(String(a.date || a.cree || '')); }).map(function (x) { return '<option value="' + esc(x.id) + '">Copier « ' + esc(x.nom) + ' »' + (x.date ? ' · ' + dateFr(x.date) : '') + '</option>'; }).join('') + '</select></label></div><p class="aide" style="font-size:12px;color:#8a8f98;margin:-4px 0 12px">Copier un événement reprend ses mises en page, écrans, partage, impression et galerie (sans les photos).</p><div class="pb-champs">' + champ('pbn-q', 'Nom de la cliente', '', 'Tapez un nom : recherche dans les réservations du planning', 'text', ' autocomplete="off" oninput="pbFiltrer()"') + '</div><div id="pbn-res" style="margin-top:12px"></div><p class="aide" style="font-size:12.5px;color:#6b7280;margin:10px 0 0">Pas dans le planning ? <a href="#" onclick="pbManuel();return false" style="color:#14304f">Créer sans réservation</a></p>' + (PB.manuel ? '<div class="pb-champs" style="margin-top:8px">' + champ('pbn-nom', 'Nom de l’événement', '', 'Mariage de Sylvie & Paul') + champ('pbn-date', 'Date', '', '', 'date') + '</div><div class="pb-actions" style="margin-top:10px"><button class="btn" onclick="pbCreer()">Créer l’événement</button></div>' : '') + '<div class="pb-actions" style="margin-top:10px"><button class="btn btn-ghost" onclick="pbNouveau(false)">Annuler</button></div></div>' : '')
       + (PB.liste.some(function (e) { return e.auto; }) ? '<div class="pb-actions" style="margin:0 0 10px"><button class="btn btn-ghost" style="color:#b03a2a" onclick="pbAutoSuppr()">Supprimer les événements créés automatiquement (' + PB.liste.filter(function (e) { return e.auto; }).length + ')</button></div>' : '') + '<div class="pb-titre-g">À venir</div>' + (aVenir.length ? '<div class="pb-grille">' + aVenir.map(carte).join('') + '</div>' : '<div class="pb-vide">Aucun événement à venir. Créez-en un avec « Créer un événement ».</div>')
       + '<div class="pb-titre-g">En cours</div>' + (enCours.length ? '<div class="pb-grille">' + enCours.map(carte).join('') + '</div>' : '<div class="pb-vide">Aucun événement en cours aujourd’hui.</div>')
       + '<div class="pb-titre-g">Événements passés</div>' + (passes.length ? '<div class="pb-grille">' + passes.map(carte).join('') + '</div>' : '<div class="pb-vide">Aucun événement passé.</div>');
@@ -187,11 +187,20 @@
     z.innerHTML = l.length ? l.map(function (x) { var c = x.c; return '<button type="button" class="pb-carte" style="width:100%;text-align:left;margin-bottom:6px" onclick="pbCreerDepuis(' + x.i + ')"><b>' + esc(c.client) + '</b><span>' + (c.dateStart ? dateFr(c.dateStart) : 'Date à préciser') + (c.produits ? ' · ' + esc(c.produits) : '') + (c.tirages ? ' · ' + c.tirages + ' tirages' : '') + '</span></button>'; }).join('') : '<div class="pb-vide" style="padding:10px">' + (q ? 'Aucune réservation à ce nom.' : 'Tapez le nom de la cliente.') + '</div>';
   };
   /* un clic sur la cliente : l'événement est créé (nom, dates) et le nombre de tirages réservés devient la limite d'impressions */
+  /* création : réglages par défaut, ou copie d'un événement précédent (choisi dans « Réglages de départ ») */
+  async function creerEvt(corps) {
+    var modele = val('pbn-modele');
+    if (!modele) return (await api('/photobooth/evt', { method: 'POST', body: JSON.stringify(corps) })).evenement;
+    var d = await api('/photobooth/dupliquer', { method: 'POST', body: JSON.stringify({ id: modele, nom: corps.nom, date: corps.date, fin: corps.fin }) });
+    var e = d.evenement; e.resa = corps.resa || '';
+    if (corps.impression) e.impression.limites = Object.assign({}, e.impression.limites, corps.impression.limites);
+    return (await api('/photobooth/evt', { method: 'POST', body: JSON.stringify(e) })).evenement;
+  }
   window.pbCreerDepuis = async function (i) {
     var c = (PB.clientes || [])[i]; if (!c) return;
     var corps = { nom: c.client, date: c.dateStart, fin: c.dateEnd || c.dateStart, resa: c.id };
     if (c.tirages) corps.impression = { limites: { on: true, parEvenement: c.tirages, parSession: 1 } };
-    try { var r = await api('/photobooth/evt', { method: 'POST', body: JSON.stringify(corps) }); PB.nouveau = false; PB.evt = r.evenement; PB.section = 'experience'; toast('Événement créé' + (c.tirages ? ' : limite de ' + c.tirages + ' impressions' : '')); rendre(); }
+    try { var ev = await creerEvt(corps); PB.nouveau = false; PB.evt = ev; await chargerListe(); PB.section = 'experience'; toast('Événement créé' + (c.tirages ? ' : limite de ' + c.tirages + ' impressions' : '')); rendre(); }
     catch (e) { toast('Échec : ' + e.message, true); }
   };
   window.pbNouveau = async function (on) { PB.nouveau = on !== false; PB.manuel = false; PB.resa = ''; if (PB.nouveau && !PB.clientes) await chargerClientes(); rendre(); };
@@ -204,7 +213,7 @@
   window.pbCreer = async function () {
     var nom = val('pbn-nom').trim(), date = val('pbn-date');
     if (!nom) return toast('Indiquez le nom de l’événement', true);
-    try { var r = await api('/photobooth/evt', { method: 'POST', body: JSON.stringify({ nom: nom, date: date, fin: PB.resaFin || date, resa: PB.resa || '' }) }); PB.nouveau = false; PB.evt = r.evenement; PB.section = 'experience'; toast('Événement créé'); rendre(); }
+    try { var ev = await creerEvt({ nom: nom, date: date, fin: PB.resaFin || date, resa: PB.resa || '' }); PB.nouveau = false; PB.evt = ev; await chargerListe(); PB.section = 'experience'; toast('Événement créé'); rendre(); }
     catch (e) { toast('Échec : ' + e.message, true); }
   };
   window.pbEvt = async function (id) {
@@ -231,6 +240,7 @@
     impression: '<path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/>',
     galerie: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/>',
     retour: '<path d="M15 6l-6 6 6 6"/>', lien: '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+    copie: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
     oeil: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     corbeille: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', reglage: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
     bas: '<path d="M6 9l6 6 6-6"/>',
@@ -252,20 +262,27 @@
     z.innerHTML = '<div class="pbx-bar"><button type="button" class="pbx-retour" onclick="pbRetour()">' + ic('retour') + 'Événements</button>'
       + '<div class="pbx-nom" title="' + esc(e.nom) + '">' + esc(e.nom) + '</div>' + (e.date ? '<div class="pbx-date">' + dateFr(e.date) + '</div>' : '')
       + '<span class="pbx-etat' + (PB.etatSync ? ' ' + PB.etatSync[0] : '') + '" id="pbxEtat"' + (PB.etatSync ? '' : ' hidden') + '>' + (PB.etatSync ? PB.etatSync[1] : '') + '</span>'
-      + '<div class="pbx-act"><button type="button" class="pbx-b" onclick="pbLienCopier()">' + ic('partage') + 'Partager</button><button type="button" class="pbx-b p" onclick="pbLienOuvrir()">' + ic('oeil') + 'Prévisualiser</button></div></div>'
+      + '<div class="pbx-act"><button type="button" class="pbx-b" onclick="pbDupliquer()" title="Créer un nouvel événement avec les mêmes réglages">' + ic('copie') + 'Dupliquer</button><button type="button" class="pbx-b" onclick="pbLienCopier()">' + ic('partage') + 'Partager</button><button type="button" class="pbx-b p" onclick="pbLienOuvrir()">' + ic('oeil') + 'Prévisualiser</button></div></div>'
       + '<div class="pbx-corps"><nav class="pbx-nav">' + nav + '</nav>'
       /* les trois écrans de la borne réunis : Bienvenue · Capture · Partage */
       + (GROUPE_ECRANS.indexOf(PB.section) >= 0 ? '<div class="pbx-main ecx-main"><div class="ecx-tabs">' + [['accueil', 'Bienvenue', 'main'], ['capture', 'Capture', 'photo'], ['ecran', 'Partage', 'partage']].map(function (t) { return '<button type="button" class="' + (PB.section === t[0] ? 'on' : '') + '" onclick="pbSection(\'' + t[0] + '\')">' + ic(t[2]) + t[1] + '</button>'; }).join('') + '</div><div id="pbContenu"></div></div>' : '<div id="pbContenu" class="pbx-main"></div>') + '</div>';
     var c = $('pbContenu');
     ({ tableau: secTableau, experience: secExperience, capture: secCapture, accueil: window.pbSecBienvenue || secAccueil, ecran: secEcran, partage: secPartage, impression: secImpression, galerie: secGalerie })[PB.section](c);
   }
+  window.pbDupliquer = async function () {
+    if (modifsPerdues()) return; var e = PB.evt; if (!e) return;
+    var nom = prompt('Nom du nouvel événement (mêmes réglages, sans les photos) :', e.nom + ' (copie)'); if (nom == null) return;
+    nom = nom.trim() || (e.nom + ' (copie)');
+    try { var r = await api('/photobooth/dupliquer', { method: 'POST', body: JSON.stringify({ id: e.id, nom: nom }) }); await chargerListe(); PB.evt = r.evenement; PB.section = 'tableau'; PB.edit = null; rendre(); window.scrollTo(0, 0); toast('Événement dupliqué : pensez à régler sa date'); }
+    catch (x) { toast('Échec : ' + x.message, true); }
+  };
   window.pbSection = function (s) { if (modifsPerdues()) return; PB.section = s; PB.edit = null; PB.modeles = false; rendre(); };
 
   /* tableau de bord */
   function secTableau(c) {
     var e = PB.evt;
     c.innerHTML = '<div class="pbx-titre">Tableau de bord</div>'
-      + '<div class="pbx-haut"><div class="pbx-carte"><h3>Aujourd’hui</h3><div id="pbCompteurs"><div><b>…</b><span>Photos prises</span></div><div><b>…</b><span>Photos imprimées</span></div><div><b>…</b><span>QR codes scannés</span></div></div></div>'
+      + '<div class="pbx-haut"><div class="pbx-carte"><h3>Statistiques</h3><div id="pbCompteurs"><div><b>…</b><span>Photos prises</span></div><div><b>…</b><span>Photos imprimées</span></div><div><b>…</b><span>QR codes scannés</span></div><div><b>…</b><span>Téléchargements</span></div></div></div>'
       + '<div class="pbx-carte"><div class="pbx-lien-l"><h3>Partager avec un lien</h3>' + sw('pbi-lien', e.galerie.lien, 'pbLienBasculer(this.checked)') + '</div>'
       + '<div class="pbx-url"><input readonly id="pbi-url" value="' + (e.galerie.lien ? 'Chargement…' : 'Activez le lien pour le partager') + '" onclick="this.select()"><button type="button" onclick="pbLienCopier()">Copier</button></div></div></div>'
       + '<div class="pbx-acts"><button type="button" onclick="pbLienOuvrir()">' + ic('galerie') + 'Ouvrir la galerie</button><button type="button" onclick="pbSection(\'galerie\')">' + ic('lien') + 'Réglages du lien</button>'
@@ -285,7 +302,7 @@
     var id = PB.evt.id, r;
     try { r = await api('/photobooth/photos?evt=' + id); } catch (x) { zone.innerHTML = '<div class="pb-vide">Impossible de charger les photos.</div>'; return; }
     if (!PB.evt || PB.evt.id !== id || !$('pbPhotos')) return;
-    var s = r.stats || {}, cp = $('pbCompteurs'); if (cp) cp.innerHTML = '<div><b>' + (s.photos || 0) + '</b><span>Photos prises</span></div><div><b>' + (s.imprimees || 0) + '</b><span>Photos imprimées</span></div><div><b>' + (s.scans || 0) + '</b><span>QR codes scannés</span></div>';
+    var s = r.stats || {}, cp = $('pbCompteurs'); if (cp) cp.innerHTML = '<div><b>' + (s.photos || 0) + '</b><span>Photos prises</span></div><div><b>' + (s.imprimees || 0) + '</b><span>Photos imprimées</span></div><div><b>' + (s.scans || 0) + '</b><span>QR codes scannés</span></div><div><b>' + (s.telechargees || 0) + '</b><span>Téléchargements</span></div>';
     var sy = r.sync || {}, zs = $('pbSync');
     if (zs) {
       var heure = function (t) { return new Date(t).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
