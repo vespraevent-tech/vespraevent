@@ -134,13 +134,21 @@ def main():
                 suite = t[m.end(): m.end() + 40]
                 # le prix doit suivre immédiatement le nom : « NOM 60 € », « NOM — 60 € », « NOM (dès 60 €) »,
                 # « NOM seul : 60 € », « NOM à partir de 60 € »
-                p = re.match(r"\s{0,2}(?:\d+\s*[×x]\s*\d+\s*m\s*)?(?:seul[es]?\s*)?(?:[(:—–-]\s*)?(?:(?:dès|à partir de|de)\s+)?" + NB, suite, re.I)
+                p = re.match(r"\s{0,2}((?:\d+\s*[×x]\s*\d+\s*m\s*)?)(?:seul[es]?\s*)?(?:[(:—–-]\s*)?(?:((?:dès|à partir de|de))\s+)?" + NB, suite, re.I)
                 if not p:
                     continue
                 avant = t[max(0, m.start() - 14): m.start()].lower()
                 if re.search(r'(coin|sous le|sous un|sous une|avec|près du|près de|pour le|pour la|\+|\d) $', avant):
                     continue
-                v = float(p.group(1).replace(',', '.'))
+                v = float(p.group(3).replace(',', '.'))
+                mot = (p.group(2) or '').lower()
+                if p.group(1):
+                    mot = ''  # prix d'une taille précise : doit simplement exister au registre
+                if mot in ('dès', 'à partir de'):
+                    base = prix_autorises(nom, par_base)
+                    if base and v != min(base):
+                        problemes.append((os.path.basename(f), nom + ' (« ' + mot + ' » ≠ prix minimal)', v, [min(base)], t[max(0, m.start() - 30): m.end() + 55]))
+                    continue
                 if v in ok or v in TOUJOURS_OK:
                     continue
                 problemes.append((os.path.basename(f), nom, v, sorted(ok), t[max(0, m.start() - 30): m.end() + 55]))
