@@ -39,7 +39,7 @@
     [/^spot led sur batterie$/i, { id: 'p43', name: 'Spot LED sur batterie', img: 'spot-led-batterie-ambiance.webp' }],
     [/^machine à fumée$/i, { id: 'p21', name: 'Machine à fumée', img: 'machine-fumee.webp' }],
     [/^machine à fumée puissante m-fog 1500$/i, { id: 'p58', name: 'Machine à fumée puissante M-Fog 1500', img: 'fumee-m-fog-1500.webp' }],
-    [/^fumée lourde — effet brouillard$/i, { id: 'p40', name: 'Machine à fumée lourde effet brouillard', img: 'fumee-lourde-wgf-2000-situation.webp' }],
+    [/^fumée lourde — effet brouillard$/i, { id: 'p40', name: 'Machine à fumée lourde effet brouillard', img: 'fumee-lourde-nuage-couple-danse.webp' }],
     [/^fumée lourde — effet nuage$/i, { id: 'p41', name: 'Machine à fumée lourde effet nuage', img: 'fumee-lourde-nuage-couple-enlaces.webp' }],
     [/^caisson de basse$/i, { id: 'p16', name: 'Caisson de basse', label: 'Caisson de basse', img: 'caisson-basse.webp' }],
     [/^barnum 3\s*[×x]\s*3 m$/i, { id: 'p4', name: 'Barnum', label: 'Barnum 3×3 m', img: 'barnum-3x3-buvette.webp' }],

@@ -930,7 +930,7 @@ window.VESPRA_PRIX_REGISTRE = [
   },
   {
     "i": "pack-ambiance",
-    "n": "Pack Ambiance",
+    "n": "Pack Ambiance : fumée lourde + 2 étincelles froides",
     "v": "",
     "p": 220,
     "pg": "produit-pack-ambiance.html",
@@ -940,7 +940,7 @@ window.VESPRA_PRIX_REGISTRE = [
   },
   {
     "i": "pack-ambiance-opt-1",
-    "n": "Pack Ambiance",
+    "n": "Pack Ambiance : fumée lourde + 2 étincelles froides",
     "v": "Option : Sachet de poudre (200 g)",
     "p": 39,
     "pg": "produit-pack-ambiance.html",
@@ -2846,7 +2846,7 @@ window.VESPRA_PRODUITS = [
   {
     "id": "p62",
     "ref": "p62",
-    "nom": "Pack Ambiance",
+    "nom": "Pack Ambiance : fumée lourde + 2 étincelles froides",
     "cat": "Effets spéciaux et artifices",
     "cats": [
       "Effets spéciaux et artifices"

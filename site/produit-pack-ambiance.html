@@ -8,7 +8,7 @@
 <script>/* Les réglages du site sont demandés dès la première ligne de la page :
    la réponse arrive ainsi pendant que le reste se charge, au lieu d'attendre. */
 try{window.__VESPRA_SITE=fetch('/api/site',{headers:{accept:'application/json'},cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}catch(e){}</script>
-<title>Location Pack Ambiance : fumée lourde + étincelles froides — 220 € | Vespra Event</title><style id="anti-saut">body{opacity:0}</style><script>setTimeout(function(){var e=document.getElementById("anti-saut");e&&e.remove()},2500)</script><noscript><style>body{opacity:1!important}</style></noscript>
+<title>Location Pack Ambiance : machine à fumée lourde + 2 étincelles froides à Vitré, Rennes — 220 € | Vespra Event</title><style id="anti-saut">body{opacity:0}</style><script>setTimeout(function(){var e=document.getElementById("anti-saut");e&&e.remove()},2500)</script><noscript><style>body{opacity:1!important}</style></noscript>
 <link rel="stylesheet" href="/boutons-petits.css?v=2">
 <link rel="stylesheet" href="/bandeau.css">
 <script src="/donnees.js"></script>
@@ -18,10 +18,10 @@ try{window.__VESPRA_SITE=fetch('/api/site',{headers:{accept:'application/json'},
 <script src="/theme.js"></script>
 
 <noscript></noscript>
-<meta name="description" content="Pack Ambiance à Vitré, Rennes, Fougères et Laval : une machine à fumée lourde effet nuage et 2 machines à étincelles froides pour la première danse. 220 € l'événement, poudre en option, livraison offerte à Vitré.">
+<meta name="description" content="Pack Ambiance à Vitré, Rennes, Fougères et Laval : 1 machine à fumée lourde effet nuage + 2 machines à étincelles froides pour la première danse. 220 € l'événement, poudre en option, livraison offerte à Vitré.">
 <meta property="og:type" content="product">
-<meta property="og:title" content="Location Pack Ambiance : fumée lourde + étincelles froides — 220 € | Vespra Event">
-<meta property="og:description" content="Pack Ambiance à Vitré, Rennes, Fougères et Laval : une machine à fumée lourde effet nuage et 2 machines à étincelles froides pour la première danse. 220 € l'événement, poudre en option, livraison offerte à Vitré.">
+<meta property="og:title" content="Location Pack Ambiance : machine à fumée lourde + 2 étincelles froides à Vitré, Rennes — 220 € | Vespra Event">
+<meta property="og:description" content="Pack Ambiance à Vitré, Rennes, Fougères et Laval : 1 machine à fumée lourde effet nuage + 2 machines à étincelles froides pour la première danse. 220 € l'événement, poudre en option, livraison offerte à Vitré.">
 <meta property="og:url" content="https://www.vespraevent.fr/produit-pack-ambiance">
 <meta property="og:image" content="https://www.vespraevent.fr/pack-ambiance-fumee-etincelles.webp">
 <meta property="og:locale" content="fr_FR">
@@ -620,6 +620,7 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
     <div class="prod-info-col">
       <div class="prod-cat-tag">Effets spéciaux et artifices</div>
       <h1 class="prod-title">PACK <span class="prod-title-2">AMBIANCE</span></h1>
+      <p style="margin:6px 0 0;font-size:15px;font-weight:500;letter-spacing:.02em;color:#2b4a6f">Machine à fumée lourde + 2 machines à étincelles froides</p>
 
       <a href="#avis" class="prod-rating" title="Voir les avis clients">
         <span class="prod-stars">★★★★★</span>
@@ -878,7 +879,7 @@ document.addEventListener('DOMContentLoaded',function(){f();var p=document.getEl
       <p class="pr-form-subtitle">Votre avis sera vérifié avant publication — comptez 24-48h.</p>
       <form action="/merci.html" name="avis-produit" class="pr-form" id="prForm">
         <input type="hidden" name="subject" data-remove-prefix value="⭐ Nouvel avis client — Pack Ambiance">
-        <input type="hidden" name="produit" value="Pack Ambiance">
+        <input type="hidden" name="produit" value="Pack Ambiance : fumée lourde + 2 étincelles froides">
         <p hidden><label>Ne pas remplir : <input name="bot-field"></label></p><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <input type="text" name="nom" placeholder="Votre prénom *" required class="pr-field">
         <div class="pr-stars-input">
@@ -1103,8 +1104,8 @@ window.addToCartProduct=function(){
   var suffixe = opts.map(function(o){return ' + ' + o.nom + ' (' + o.prix + ' €)';}).join('');
   window.addToCart({
     id: 'p62_' + Date.now(),
-    name: "Pack Ambiance",
-    baseName: "Pack Ambiance",
+    name: "Pack Ambiance : fumée lourde + 2 étincelles froides",
+    baseName: "Pack Ambiance : fumée lourde + 2 étincelles froides",
     variant: _selectedVariant.label,
     formule: _selectedVariant.label,
     optsLabel: opts.map(function(o){return o.nom + ' (+' + o.prix + ' €)';}).join(' · '),
@@ -1131,7 +1132,7 @@ if(form)form.addEventListener('submit',function(e){
   fetch('/api/avis/demande',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form).entries()))}).then(r=>r.ok?r.json().then(x=>x.ok?finish():Promise.reject()):Promise.reject()).catch(()=>alert('Votre avis n’a pas pu être envoyé. Merci de réessayer.'));
 });
   const norm = t => (t||'').toString().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const THIS_PRODUCT="Pack Ambiance";
+  const THIS_PRODUCT="Pack Ambiance : fumée lourde + 2 étincelles froides";
   function renderAvis(approved){
     const list=document.getElementById('prList'), empty=document.getElementById('prEmpty');
     if(!list||!empty)return;
