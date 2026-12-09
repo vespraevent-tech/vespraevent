@@ -348,9 +348,10 @@
       poser('input[name="telephone"]', c.telephone);
       var ligne = document.createElement('p');
       ligne.className = 'hs-conn';
-      ligne.style.cssText = 'margin:0 0 12px;font:500 12.5px/1.4 Inter,system-ui,sans-serif;color:#3d6e36;display:flex;align-items:center;gap:7px';
+      ligne.style.cssText = 'margin:0 0 12px;font:500 11.5px/1.4 Inter,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap;overflow:hidden;color:#3d6e36;display:flex;align-items:center;gap:7px';
       ligne.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:#3fae4a;flex:none"></span><span></span>';
       ligne.lastChild.textContent = 'Connecté en tant que ' + (x.prenom || c.email);
+      ligne.lastChild.style.cssText = 'overflow:hidden;text-overflow:ellipsis;text-transform:none';
       var premier = mail.closest('.form-row') || mail;
       var nom0 = f.querySelector('input[name="prenom"]') || f.querySelector('input[name="nom"]');
       var ligneRef = (nom0 && nom0.closest('.form-row')) || premier;
