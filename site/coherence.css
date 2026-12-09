@@ -488,3 +488,8 @@ html body .ev-hero .ev-cta2,html body .ev-hero .ev-cta3{display:none!important}
 @media(min-width:901px){
  html:root:root body .ev-hero .ev-btns .ev-cta,html:root:root body .pp-hero .pp-b1{height:48px!important;padding:0 30px!important;font-size:12.5px!important;letter-spacing:.09em!important;border-radius:9px!important;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
 }
+
+/* Pages prestataires : en-tête compact (moins de vide au-dessus du titre) */
+html body .pp-hero{min-height:0!important;align-items:center!important}
+html body .pp-hero .pp-hero-in{padding-top:112px!important;padding-bottom:72px!important}
+@media(max-width:620px){html body .pp-hero .pp-hero-in{padding-top:72px!important;padding-bottom:44px!important}}
