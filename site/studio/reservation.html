@@ -6639,7 +6639,8 @@ function detailPrixHTML(r){
     var _vParts=String(p.variant||'').split(/\s+\+\s+/), _vBase=_vParts.shift(), _vOpts=_vParts;
     var f=formuleAffichee(_vBase||'');
     var sousT=(f && f!=='Standard' && f!=='Option' && !/^vid[eé]oprojecteur seul/i.test(f) && String(p.name||'').toLowerCase().indexOf(String(f).toLowerCase())<0) ? f : '';
-    var avant=(p.prixInitial!=null && Number(p.prixInitial)>Number(c.pr)) ? '<s class="dpc-av">'+euroFr(Number(p.prixInitial)+c.opts.reduce(function(t,o){return t+o.pr;},0))+'</s>' : '';
+    var _vo=c.opts.reduce(function(t,o){return t+((Number(o.pr)===0)?(Number(o.p&&o.p.valeurOfferte)||0):0);},0);
+    var avant=(p.prixInitial!=null && Number(p.prixInitial)>Number(c.pr)) ? '<s class="dpc-av">'+euroFr(Number(p.prixInitial)+c.opts.reduce(function(t,o){return t+o.pr;},0)+_vo)+'</s>' : (_vo>0 ? '<s class="dpc-av">'+euroFr(tot+_vo)+'</s>' : '');
     var _qq=qteNom(p.name||'Produit'), _nomCompose=String(_qq.base||'Produit'), _suite='';
     var _qtHtml=caseQteRes(_qq.base,_qq.n,'onchange="changerQteProduit(\''+r.id+'\','+c.i+',this.value)"');
     var _suiteL=_vOpts.slice();
@@ -6804,6 +6805,21 @@ window.changerQteProduit=function(id,i,v){
   if(typeof planning==='function') planning();
 };
 
+function optionsAOffrirRes(products,idx,baisse){
+  if(!(baisse>0.004)) return null;
+  var cand=[];
+  for(var j=idx+1;j<products.length;j++){
+    var q=products[j];
+    if(q&&(q.estOption===true||q.variant==='Option')){ if((Number(getProductPrice(q))||0)>0) cand.push(j); } else break;
+  }
+  var meilleur=null;
+  for(var m=1;m<(1<<cand.length);m++){
+    var somme=0,ch=[];
+    cand.forEach(function(j,k){ if(m&(1<<k)){ somme+=Number(getProductPrice(products[j]))||0; ch.push(j); } });
+    if(Math.abs(somme-baisse)<0.005&&(!meilleur||ch.length<meilleur.length)) meilleur=ch;
+  }
+  return meilleur;
+}
 window.changerPrixProduit=function(id, i, v, optsPrix){
   var r=R.find(function(x){return String(x.id)===String(id);});
   if(!r||!r.products||!r.products[i]) return;
@@ -6813,6 +6829,16 @@ window.changerPrixProduit=function(id, i, v, optsPrix){
   var actuel=getProductPrice(p); if(actuel==null) actuel=0;
   var n=Math.max(0,Math.round((t-(Number(optsPrix)||0))*100)/100);
   if(n===actuel) return;
+  /* une baisse du total égale au prix d'une ou plusieurs options = ces options sont OFFERTES :
+     le produit principal garde son prix, l'option passe à 0 € (sa valeur reste notée pour le prix barré) */
+  var offertes=optionsAOffrirRes(r.products,i,Math.round((actuel+(Number(optsPrix)||0)-t)*100)/100);
+  if(offertes){
+    offertes.forEach(function(j){ r.products[j].valeurOfferte=Number(getProductPrice(r.products[j]))||0; r.products[j].price=0; r.products[j].prixManuel=true; });
+    enregistrerResa(r);
+    openDetail(id);
+    if(typeof planning==='function') planning();
+    return;
+  }
   if(p.prixInitial==null) p.prixInitial=actuel;
   p.price=n;
   if(Number(p.prixInitial)===n) delete p.prixInitial;
@@ -6831,9 +6857,13 @@ window.modifierPrixProduit=function(id, i){
   var n=Number(String(v).replace(',','.'));
   if(!isFinite(n)||n<0){ alert('Entrez un montant en euros.'); return; }
   n=Math.round(n*100)/100;
-  if(p.prixInitial==null) p.prixInitial=actuel;
-  p.price=n;
-  if(Number(p.prixInitial)===n) delete p.prixInitial;
+  if((p.estOption===true||p.variant==='Option')&&n===0&&actuel>0){
+    p.valeurOfferte=actuel; p.price=0; p.prixManuel=true;      /* option offerte : valeur gardée, produit principal intact */
+  } else {
+    if(p.prixInitial==null) p.prixInitial=actuel;
+    p.price=n;
+    if(Number(p.prixInitial)===n) delete p.prixInitial;
+  }
   enregistrerResa(r);
   openDetail(id);
   if(typeof planning==='function') planning();

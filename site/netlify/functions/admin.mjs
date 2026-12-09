@@ -2303,6 +2303,7 @@ const gestionnaire = async (request) => {
         }
         return '';
       };
+      let dernierProduit = -1;
       for (const p of (envoi ? [] : replierOptionsPack(produitsNetsResa(r.products)))) {
         if (!p || !p.name) continue;
         let formule = formuleFacture(p);
@@ -2315,6 +2316,17 @@ const gestionnaire = async (request) => {
         const options = (Array.isArray(p.options) ? p.options.filter(Boolean) : String(p.options || p.option || '').split(/\s*,\s*/).filter(Boolean)).map(nomCourtOption).join(', ');
         const aff = affichageTitre(String(p.name), formule);
         const estOptionLigne = p.estOption === true || String(p.variant || '') === 'Option';
+        /* option OFFERTE (0 € saisi, valeur gardée) : aucune ligne tarifaire ; elle se lit en petit sous le produit principal
+           (« … offert ») et son prix normal s'ajoute au prix barré de cette ligne. Les anciennes réservations n'ont pas
+           « valeurOfferte » : elles restent affichées exactement comme avant. */
+        if (estOptionLigne && Number(p.valeurOfferte) > 0 && Number(p.price) === 0 && p.prixManuel === true && dernierProduit >= 0) {
+          const L = lignes[dernierProduit];
+          const nomO = nomCourtOption(p.short || p.name);
+          L.detail = [L.detail, nomO + ' offert'].filter(Boolean).join(' · ');
+          L.ancienTTC = (Number(L.ancienTTC) > Number(L.montantTTC) ? Number(L.ancienTTC) : Number(L.montantTTC)) + Number(p.valeurOfferte);
+          continue;
+        }
+        if (!estOptionLigne) dernierProduit = lignes.length;
         lignes.push({
           intitule: (/^(serveuse|p[âa]tissier|chef p[âa]tissier)|—\s*sur devis\s*$/i.test(String(p.name || '')) ? String(p.name).replace(/\s*—\s*sur devis\s*$/i, '') : 'Location — ') + (/^(serveuse|p[âa]tissier|chef p[âa]tissier)|—\s*sur devis\s*$/i.test(String(p.name || '')) ? '' : (estOptionLigne ? nomCourtOption(p.short || p.name) : (aff.matched ? aff.titre : p.name))),
           detail: [aff.matched ? aff.sous : formule, options].filter(Boolean).join(' · '),

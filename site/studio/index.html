@@ -4865,7 +4865,11 @@ function acompteBlocHTML(d, r, modeForce){
         /* la capacité se lit sous le titre, l'installation a sa propre ligne en bas : ni l'une ni l'autre en pastille */
         if(/installation|d[ée]montage|^\s*montage/i.test(on)) installation = true;
         else if(!/pers\.?\s*assises|personnes?\s+assises/i.test(on)) c0.opts.push(on);
-        c0.total += prix; if(c0.avant != null) c0.avant += prix;
+        c0.total += prix;
+        /* option offerte (0 €, valeur gardée) : le prix normal de l'ensemble s'affiche barré */
+        const vo = (prix === 0) ? (Number(p.valeurOfferte) || 0) : 0;
+        if(vo > 0){ c0.avant = (c0.avant != null ? c0.avant : c0.total - prix) + vo; }
+        else if(c0.avant != null) c0.avant += prix;
       }
       else{
         const f = String(p.variant||'').replace(/\btirages?\b/ig,'photos').replace(/^formule\s+(?=\d|illimit)/i,'');
@@ -5090,7 +5094,41 @@ async function changerPrixResaBO(resaId, idx, v){
     const q = r.products[j];
     if(q && (q.estOption === true || q.variant === 'Option')) opts += Number(q.price) || 0; else break;
   }
+  /* une baisse du total qui correspond exactement au prix d'une ou plusieurs options = ces options sont OFFERTES :
+     le produit principal garde son prix, l'option passe à 0 € (sa valeur reste notée pour le prix barré) */
+  const offertes = optionsAOffrir(r.products, idx, Math.round(((Number(r.products[idx].price) || 0) + opts - t) * 100) / 100);
+  if(offertes){
+    const avantO = offertes.map(j => ({j, price: r.products[j].price, val: r.products[j].valeurOfferte}));
+    offertes.forEach(j => { r.products[j].valeurOfferte = Number(r.products[j].price) || 0; r.products[j].price = 0; r.products[j].prixManuel = true; });
+    redessiner0();
+    try{
+      await api('/data', {method:'POST', body: JSON.stringify({collection:'reservations', item:{id:String(r.id), d:JSON.stringify(r)}})});
+      if(typeof rafraichirPlanning === 'function') rafraichirPlanning();
+    }catch(e){
+      avantO.forEach(a => { r.products[a.j].price = a.price; if(a.val === undefined) delete r.products[a.j].valeurOfferte; else r.products[a.j].valeurOfferte = a.val; });
+      redessiner0();
+      alert("Impossible d'enregistrer le prix : " + e.message);
+    }
+    return;
+  }
   await poserPrixResa(r, idx, Math.max(0, Math.round((t - opts) * 100) / 100));
+}
+/* Options qui suivent le produit `idx` dont la somme des prix vaut exactement `baisse` (€) : liste d'indices, sinon null.
+   Le moins d'options possible ; jamais le produit principal. */
+function optionsAOffrir(products, idx, baisse){
+  if(!(baisse > 0.004)) return null;
+  const cand = [];
+  for(let j = idx + 1; j < products.length; j++){
+    const q = products[j];
+    if(q && (q.estOption === true || q.variant === 'Option')){ if((Number(q.price) || 0) > 0) cand.push(j); } else break;
+  }
+  let meilleur = null;
+  for(let m = 1; m < (1 << cand.length); m++){
+    let somme = 0; const ch = [];
+    cand.forEach((j, k) => { if(m & (1 << k)){ somme += Number(products[j].price) || 0; ch.push(j); } });
+    if(Math.abs(somme - baisse) < 0.005 && (!meilleur || ch.length < meilleur.length)) meilleur = ch;
+  }
+  return meilleur;
 }
 async function modifierPrixResaBO(resaId, idx){
   const r = (cache.resas||[]).find(x => String(x.id) === String(resaId));
@@ -5107,10 +5145,15 @@ async function poserPrixResa(r, idx, n){
   const resaId = r.id, p = r.products[idx];
   const actuel = Number(p.price) || 0;
   if(n === actuel) return;
-  const avantP = {price: p.price, prixInitial: p.prixInitial};
-  if(p.prixInitial == null) p.prixInitial = actuel;
-  p.price = n;
-  if(Number(p.prixInitial) === n) delete p.prixInitial;
+  const avantP = {price: p.price, prixInitial: p.prixInitial, valeurOfferte: p.valeurOfferte};
+  if((p.estOption === true || p.variant === 'Option') && n === 0 && actuel > 0){
+    /* une option mise à 0 € est offerte : sa valeur est gardée, le produit principal n'est pas touché */
+    p.valeurOfferte = actuel; p.price = 0; p.prixManuel = true;
+  } else {
+    if(p.prixInitial == null) p.prixInitial = actuel;
+    p.price = n;
+    if(Number(p.prixInitial) === n) delete p.prixInitial;
+  }
   const dem = (cache.demandes||[]).find(x => x.resaId && String(x.resaId) === String(resaId));
   const redessiner = () => { if(dem && document.getElementById('modalDemande').classList.contains('open')) ficheDemande(dem.id); else ficheResa(resaId); };
   redessiner();
@@ -5119,6 +5162,7 @@ async function poserPrixResa(r, idx, n){
     if(typeof rafraichirPlanning === 'function') rafraichirPlanning();
   }catch(e){
     p.price = avantP.price; if(avantP.prixInitial === undefined) delete p.prixInitial; else p.prixInitial = avantP.prixInitial;
+    if(avantP.valeurOfferte === undefined) delete p.valeurOfferte; else p.valeurOfferte = avantP.valeurOfferte;
     redessiner();
     alert("Impossible d'enregistrer le prix : " + e.message);
   }
