@@ -7,7 +7,7 @@
    sans toucher au reste.
    ════════════════════════════════════════════════════ */
 import { randomBytes } from 'node:crypto';
-import { getStore } from './_blobs.mjs';
+import { getStore } from './_preprod.mjs';   /* = getStore de Netlify Blobs, isolé en préproduction */
 import { binLire, binSupprimer, r2Actif, r2SupprimerPrefixe } from './_r2.mjs';
 
 /* lectures « fortes » : un enregistrement fait dans le back-office est lu tel quel, tout de suite, par les bornes (sans le délai de propagation d'environ une minute des lectures habituelles).

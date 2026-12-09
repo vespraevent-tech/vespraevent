@@ -10,6 +10,7 @@
    Limite : ~4,5 Mo de son par message (les fonctions Netlify acceptent
    6 Mo par requête). Un MP3 de 4 minutes tient très largement.
    ════════════════════════════════════════════════════ */
+import './_preprod.mjs';   /* préproduction : e-mails enregistrés, jamais envoyés aux destinataires prévus */
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',

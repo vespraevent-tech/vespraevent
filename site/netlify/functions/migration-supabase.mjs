@@ -1,7 +1,7 @@
 // Copie les données de Netlify Blobs vers Supabase (à lancer depuis /migration-supabase.html).
 // Protégée par la variable MIGRATION_KEY. Sans danger : par défaut, ne remplace jamais
 // une donnée déjà présente dans Supabase (ajoute ?ecraser=1 pour forcer).
-import { getStore as getBlobs } from './_blobs.mjs';
+import { getStore as getBlobs } from './_preprod.mjs';   /* = getStore de Netlify Blobs, isolé en préproduction */
 import { _interne, stockageActif } from './_stockage.mjs';
 import crypto from 'node:crypto';
 

@@ -45,7 +45,7 @@ import { jetonGalerie as pbJetonGalerie } from './photobooth.mjs';
 import { binEcrire, binLire, binSupprimer, r2Actif, r2Put, r2Get, r2Delete, r2Lister, r2Plage, r2MultiDebut, r2MultiPart, r2MultiFin, r2Taille } from './_r2.mjs';
 import { appliEtat, appliNouveauMdp, appliDefinirMdp } from './appli.mjs';
 import { codeLire, codeEcrire } from './_appli.mjs';
-import { getStore as blobsVb } from './_blobs.mjs';
+import { getStore as blobsVb } from './_preprod.mjs';   /* = getStore de Netlify Blobs, isolé en préproduction */
 import { lireMetas as vbLireMetas, videoStore, envoyerMail as vbEnvoyerMail, jetonEvt as vbJetonEvt, galLire as vbGalLire, galEcrire as vbGalEcrire, genMdp as vbGenMdp, accesLire as vbAccesLire, accesEcrire as vbAccesEcrire, sessionsLire as vbSessionsLire, sessionsEcrire as vbSessionsEcrire } from './videobooth.mjs';
 import * as secu from './_sauvegarde.mjs';
 /* Fabrication du PDF de facture : écrite à la main, sans dépendance,

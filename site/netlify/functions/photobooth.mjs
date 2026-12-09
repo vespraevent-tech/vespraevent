@@ -20,7 +20,7 @@ import { binEcrire } from './_r2.mjs';
 import { pbStore, vuEcrire, evenementEcrire, imageAjouter, evenementLire, evenementsLister, imageLire, priseOk, priseEvenement, priseSupprimee, priseLire, priseEcrire, prisesLister, photoLire, compteurs, NOMS_FICHIERS } from './_photobooth.mjs';
 import { accesLire } from './videobooth.mjs';
 import { codeLire } from './_appli.mjs';
-import { getStore as blobStore } from './_blobs.mjs';
+import { getStore as blobStore } from './_preprod.mjs';   /* = getStore de Netlify Blobs, isolé en préproduction */
 
 export const config = { path: '/api/photobooth/*' };
 
@@ -125,7 +125,7 @@ async function traiter(request) {
   if (request.method === 'POST' && (chemin === 'acces' || chemin === 'session')) {
     let d = {}; try { d = await request.json(); } catch {}
     if (chemin === 'acces') {
-      const a = await accesLire((await import('./_blobs.mjs')).getStore('videobooth'));
+      const a = await accesLire((await import('./_preprod.mjs')).getStore('videobooth'));
       if (!a || (!a.h && !a.libre)) return rep({ ok: false, erreur: 'Aucun mot de passe d’accès n’est défini (back-office, onglet Vidéobooth).' }, 409);
       if (!a.libre && !cleTestOk(request) && !egal(createHmac('sha256', process.env.VIDEOBOOTH_CLE || '').update('acces:' + String(d.mdp || '').trim()).digest('hex'), a.h)) { await pause(900); return rep({ ok: false, erreur: 'Mot de passe incorrect.' }, 401); }
       /* jeton « appareil » longue durée : la borne se reconnecte seule au démarrage du PC */

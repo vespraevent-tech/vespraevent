@@ -2,6 +2,7 @@
    Elle ne fait qu'appeler la route signée du back-office, qui applique le réglage
    « Réponse automatique › Relance » (désactivée par défaut). */
 import { createHmac } from 'node:crypto';
+import './_preprod.mjs';   /* préproduction : appels sortants isolés */
 
 export const config = { schedule: '0 8 * * *' };
 

@@ -12,7 +12,7 @@
    ne ré-ajoute que ce qui manque, sauf demande explicite pour une seule
    réservation (et l'ancienne version part alors dans l'historique). */
 import { getStore } from './_stockage.mjs';
-import { getStore as getStoreBlobs } from './_blobs.mjs';
+import { getStore as getStoreBlobs } from './_preprod.mjs';   /* = getStore de Netlify Blobs, isolé en préproduction */
 
 export const DATA_STORE = 'vespra-admin-data';
 export const CLIENT_STORE = 'vespra-clients';

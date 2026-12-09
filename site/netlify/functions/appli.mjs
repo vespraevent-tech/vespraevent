@@ -12,7 +12,7 @@
 import { scryptSync, randomBytes, randomInt, timingSafeEqual, createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { getStore } from './_blobs.mjs';
+import { getStore } from './_preprod.mjs';   /* = getStore de Netlify Blobs, isolé en préproduction */
 import { appOk } from './_appli.mjs';
 import { r2Actif, r2Existe, r2LienTemporaire } from './_r2.mjs';
 /* le fichier peut avoir été déposé dans un dossier nommé autrement (R2 distingue majuscules et minuscules) : on cherche aux emplacements usuels */
@@ -117,7 +117,7 @@ export default async (request) => {
     }
     const cleF = r2Actif() ? await cleR2(f) : '';
     if (!cleF) return rep({ ok: false, erreur: 'Ce logiciel n’a pas encore été déposé (Cloudflare R2, dossier « Application »).' }, 404);
-    return rep({ ok: true, url: r2LienTemporaire(cleF, 600, f.nom), valide: '10 minutes' });
+    return rep({ ok: true, url: await r2LienTemporaire(cleF, 600, f.nom), valide: '10 minutes' });
   }
   return rep({ ok: false, erreur: 'Introuvable' }, 404);
 };

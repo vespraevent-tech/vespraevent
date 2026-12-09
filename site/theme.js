@@ -1,3 +1,35 @@
+/* Préproduction (version de test, adresse « …--….netlify.app ») : bandeau discret, page non indexée,
+   et formulaires envoyés à /api/preprod/formulaire au lieu des vrais formulaires Netlify (aucune vraie demande, aucun vrai e-mail).
+   Sans aucun effet sur www.vespraevent.fr. */
+(function () {
+  try {
+    if (!/--[a-z0-9-]+\.netlify\.app$/i.test(location.hostname)) return;
+    var F = window.fetch;
+    window.fetch = function (u, o) {
+      try {
+        var url = new URL(typeof u === 'string' ? u : (u && u.url) || String(u), location.href);
+        var m = String((o && o.method) || (u && u.method) || 'GET').toUpperCase();
+        if (m === 'POST' && url.origin === location.origin && url.pathname === '/') return F.call(window, '/api/preprod/formulaire', o);
+      } catch (e) {}
+      return F.apply(window, arguments);
+    };
+    document.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (f && String(f.method).toLowerCase() === 'post' && (f.hasAttribute('data-netlify') || f.querySelector('input[name="form-name"]'))) f.setAttribute('action', '/api/preprod/formulaire');
+    }, true);
+    var r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex, nofollow';
+    (document.head || document.documentElement).appendChild(r);
+    var poser = function () {
+      if (document.getElementById('vsPreprod')) return;
+      var b = document.createElement('div'); b.id = 'vsPreprod';
+      b.textContent = 'Préproduction · données de test';
+      b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:2147483646;font:600 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(16,36,58,.86);padding:7px 11px;border-radius:999px;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.18)';
+      document.body.appendChild(b);
+    };
+    if (document.body) poser(); else document.addEventListener('DOMContentLoaded', poser);
+  } catch (e) {}
+})();
+
 /* Offre −10 % dès 5 produits : activée ou non depuis le back-office (Personnalisation › Offres).
    Le dernier réglage connu est posé tout de suite (pas de clignotement), puis celui du serveur.
    Les éléments propres à l'offre portent la classe pk-on, leurs remplaçants la classe pk-off. */
