@@ -1,0 +1,61 @@
+/* ─────────────────────────────────────────────────────────────
+   Arabe (RTL) — feuille de base chargée UNIQUEMENT par les pages /ar/
+   (insérée par i18n/generer.mjs après coherence.css). Le sens de lecture
+   passe par dir="rtl" sur <html> : flex, grid, listes et tableaux
+   s'inversent seuls ; ce fichier corrige ce qui est écrit en « gauche /
+   droite » dans le style commun, la typographie arabe et les éléments
+   dont l'icône ou l'animation a un sens (chevrons, tiroir du panier…).
+   Chaque page traduite reste à relire visuellement (étapes 1 à 4).
+   ───────────────────────────────────────────────────────────── */
+html[dir=rtl] body{direction:rtl;text-align:start}
+
+/* Typographie : les polices du site n'ont pas de glyphes arabes ; l'espacement des lettres et les
+   majuscules coupent les liaisons de l'écriture arabe, on les neutralise. */
+html[dir=rtl] body,
+html[dir=rtl] body :where(h1,h2,h3,h4,h5,h6,p,a,li,span,div,small,em,strong,b,i,button,input,select,textarea,label,td,th,summary,figcaption,blockquote){
+  font-family:'Cairo','Noto Naskh Arabic','Segoe UI','Tahoma',Inter,system-ui,sans-serif!important;
+  letter-spacing:0!important;text-transform:none!important}
+html[dir=rtl] body :where(h1,h2,h3,.hero-h,.pr-t,.hx-h,.c-total){line-height:1.25!important}
+html[dir=rtl] body em.ac{font-style:normal}
+
+/* Alignements : « gauche » devient « début de ligne » */
+html[dir=rtl] body :where(p,li,h1,h2,h3,h4,h5,h6,label,summary,.faq-q,.hero-content,.hs-sub){text-align:start}
+html[dir=rtl] input,html[dir=rtl] textarea,html[dir=rtl] select{text-align:start}
+html[dir=rtl] input[type=tel],html[dir=rtl] input[type=email],html[dir=rtl] input[type=url],html[dir=rtl] input[type=number],html[dir=rtl] input[type=date]{direction:ltr;text-align:right}
+html[dir=rtl] .price,html[dir=rtl] .c-total,html[dir=rtl] .cart-n,html[dir=rtl] [class*=prix]{unicode-bidi:plaintext}
+
+/* En-tête */
+html[dir=rtl] .nav-links{text-align:start}
+html[dir=rtl] .hs-lg-menu{right:auto;left:-6px}
+html[dir=rtl] .hs-lg-it{text-align:start}
+html[dir=rtl] .hs-rech-ico{left:auto;right:13px}
+html[dir=rtl] .hs-rech-in{padding:0 36px 0 14px}
+html[dir=rtl] .hs-rech-ex{left:14px;right:36px}
+html[dir=rtl] .hs-rech-mot{margin-left:0;margin-right:.3em}
+html[dir=rtl] .cart-n{right:auto}
+
+/* Menu mobile : chevrons retournés, rubrique « Langue » */
+@media(max-width:960px){
+  html[dir=rtl] .nav-links>a::after{transform:rotate(-135deg);margin-left:0;margin-right:12px}
+  html[dir=rtl] .hs-lm .hs-lg-it{padding:14px 52px 14px 20px}
+  html[dir=rtl] #navLinks .hs-rech-ico{left:auto;right:14px}
+  html[dir=rtl] #navLinks .hs-rech-in{padding:0 40px 0 14px}
+  html[dir=rtl] #navLinks .hs-rech-ex{left:14px;right:40px}
+  html[dir=rtl] .nav .nav-right>button.cart-btn .cart-n{left:-2px;right:auto}
+}
+
+/* Panier / devis : le tiroir arrive par la gauche (côté « fin » de la page) */
+html[dir=rtl] .c-drawer{right:auto;left:0;transform:translateX(-110%)}
+html[dir=rtl] .c-drawer.open{transform:translateX(0)}
+
+/* Listes à puces, pastilles, fils d'Ariane */
+html[dir=rtl] ul,html[dir=rtl] ol{padding-left:0;padding-right:1.2em}
+html[dir=rtl] .bc-sep,html[dir=rtl] [class*=breadcrumb] svg{transform:scaleX(-1)}
+
+/* Icônes directionnelles : flèches et chevrons des boutons, carrousels, accordéons */
+html[dir=rtl] :where(.hero-arrow,.bests-arrow,.arr,.lnk-fl,.cta-voir a) svg,
+html[dir=rtl] :where(.bests-arrow,.carrousel-fleche,.fleche){transform:scaleX(-1)}
+html[dir=rtl] .faq-q::after{margin-left:0;margin-right:auto}
+
+/* Les montants, numéros de téléphone et adresses e-mail restent lisibles de gauche à droite */
+html[dir=rtl] a[href^="tel:"],html[dir=rtl] a[href^="mailto:"]{direction:ltr;unicode-bidi:embed}

@@ -826,7 +826,11 @@
     { code: 'es', nom: 'Español', court: 'ES', prefixe: '/es' },
     { code: 'ar', nom: 'العربية', court: 'AR', prefixe: '/ar', rtl: true }
   ];
+  /* Langues proposées : le français seul tant que /i18n-carte.json (généré avec les pages traduites) n'existe pas.
+     La carte donne, par langue, les pages réellement traduites : une page sans traduction renvoie vers l'accueil de la
+     langue (s'il existe), jamais vers une adresse inexistante. */
   var LANGUES_PRETES = ['fr'];
+  var CARTE = null;
   var CLE_LANGUE = 'vespra_lang';
 
   var racine = document.documentElement;
@@ -840,6 +844,18 @@
     var m = /^\/(en|es|ar)(\/|$)/.exec(location.pathname);
     return m ? m[1] : 'fr';
   }
+  function slugCourant() { var b = location.pathname.replace(/^\/(en|es|ar)(?=\/|$)/, '').replace(/^\/+|\/+$/g, '').replace(/\.html$/i, ''); return b || 'index'; }
+  function pagesDe(code) { return (CARTE && CARTE.langues && CARTE.langues[code]) || []; }
+  function cibleLangue(code) {      /* adresse à ouvrir pour cette langue, ou '' si indisponible */
+    if (code === 'fr') return urlPour('fr');
+    var p = pagesDe(code);
+    if (p.indexOf(slugCourant()) >= 0) return urlPour(code);
+    return p.indexOf('index') >= 0 ? '/' + code + '/' : '';
+  }
+  function appliquerCarte(c) {
+    CARTE = c;
+    LANGUES_PRETES = ['fr'].concat(['en', 'es', 'ar'].filter(function (x) { return cibleLangue(x); }));
+  }
   function urlPour(code) {
     var base = location.pathname.replace(/^\/(en|es|ar)(?=\/|$)/, '') || '/';
     var l = LANGUES.filter(function (x) { return x.code === code; })[0];
@@ -847,7 +863,16 @@
   }
   function choisir(code) {
     try { localStorage.setItem(CLE_LANGUE, code); } catch (e) {}
-    if (code !== langueCourante()) location.href = urlPour(code);
+    if (code === langueCourante()) return;
+    var u = cibleLangue(code);
+    if (u) location.href = u;
+  }
+  function lireCarte(fin) {
+    if (CARTE) { fin(); return; }
+    try {
+      fetch('/i18n-carte.json', { credentials: 'omit', cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (c) { if (c && c.langues) appliquerCarte(c); fin(); }).catch(function () { fin(); });
+    } catch (e) { fin(); }
   }
   var GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6S9.6 5.8 12 3.4z"/></svg>';
 
@@ -922,6 +947,12 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ferme(); });
     g.addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b && !b.disabled) choisir(b.getAttribute('data-lang')); });
 
+    function rafraichirListes() {
+      var l1 = g.querySelector('.hs-lg-menu'); if (l1) l1.innerHTML = lignes('hs-lg-it');
+      var l2 = document.querySelector('.hs-lm-l>div'); if (l2) l2.innerHTML = lignes('hs-lg-it');
+    }
+    /* la carte se charge à la première ouverture du sélecteur (une requête, seulement si le visiteur s'y intéresse) */
+    bg.addEventListener('click', function () { lireCarte(rafraichirListes); });
     /* téléphone : rubrique « Langue » dans le menu burger (avant le bouton « Réserver ») */
     if (liens) {
       var cur = LANGUES.filter(function (x) { return x.code === langueCourante(); })[0];
@@ -930,7 +961,7 @@
         '<div class="hs-lm-l"><div role="group" aria-label="Langue">' + lignes('hs-lg-it') + '</div></div>';
       liens.insertBefore(m, liens.querySelector('.nav-reserver-mobile') || liens.querySelector('.nav-menu-foot'));
       var bm = m.querySelector('.hs-lm-b');
-      bm.addEventListener('click', function () { var o = !m.classList.contains('on'); m.classList.toggle('on', o); bm.setAttribute('aria-expanded', String(o)); });
+      bm.addEventListener('click', function () { var o = !m.classList.contains('on'); m.classList.toggle('on', o); bm.setAttribute('aria-expanded', String(o)); lireCarte(rafraichirListes); });
       m.addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b && !b.disabled) choisir(b.getAttribute('data-lang')); });
     }
   }
@@ -945,6 +976,17 @@
     if (p && window.MutationObserver) new MutationObserver(majPanier).observe(p, { childList: true, characterData: true, subtree: true });
     majPanier();
   }
-  function demarrer() { monter(); surveiller(); }
+  /* Choix mémorisé : à la visite suivante, une page française s'ouvre dans la langue choisie si elle existe.
+     Une seule fois par session, jamais pour un robot, jamais si le visiteur est revenu volontairement au français. */
+  function retrouverLangue() {
+    try {
+      var c = localStorage.getItem(CLE_LANGUE);
+      if (!c || c === 'fr' || langueCourante() !== 'fr' || navigator.webdriver || /\/studio\//.test(location.pathname)) return;
+      if (sessionStorage.getItem('vespra_lang_vu')) return;
+      sessionStorage.setItem('vespra_lang_vu', '1');
+      lireCarte(function () { var u = cibleLangue(c); if (u && u !== location.pathname) location.replace(u + location.search + location.hash); });
+    } catch (e) {}
+  }
+  function demarrer() { monter(); surveiller(); retrouverLangue(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
 })();
