@@ -730,3 +730,5 @@ html:root body :is(.ev-t,.v-t,.rdv-h,.pr-t,.related>h2,.related-inner>h2,.prod-r
 }
 /* Section « On échange. On organise. On installe. » : le deuxième membre du titre passe toujours à la ligne en entier (jamais « on » seul en bout de ligne) */
 .ev-prom-l .ev-t em{display:block}
+/* ≥ 1601 px : la marge latérale (--edge) grandit mais la largeur utile du texte de la promesse reste de 592 px (avant : 480 px à 1920 px, liste et titre écrasés) */
+@media(min-width:901px){.ev-prom-l .ev-prom-t{width:min(calc(var(--edge) + 592px),100%)}}
