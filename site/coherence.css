@@ -482,3 +482,9 @@ html body #vmOptions{margin-top:22px}
 @media(min-width:1200px){
  html body .vh-in,html body .cp-in,html body .city-local-in,html body .fin-rdv-in,html body .rdv-in,html body .ev-faq,html body .pr-in,html body .pr-hero,html body .pr-hero-in,html body .ev-in,html body .ev-hero-in,html body .pp-in,html body .pp-hero-in,html body .vcb,html body .vcb-in,html body .ev-logos,html body .faq,html body .related-inner,html body .prod-reviews-inner,html body .rfv-in,html body .why-section,html body .reco-section,html body .reco-part-in,html body .reco-intro,html body .re-in,html body .sv-in,html body .rf-in,html body .pm-list,html body .pm-hero-in,html body .pm-bar-in,html body .contact-bloc,html body .prod-split,html body .prod-section-inner,html body .prod-breadcrumb,html body .art-layout,html body .art-meta-ligne,html body .wrap,html body .v-pg,html body .rv-in,html body .blog-head{max-width:1600px!important}
 }
+
+/* En-têtes : un seul bouton, plus grand sur PC */
+html body .ev-hero .ev-cta2,html body .ev-hero .ev-cta3{display:none!important}
+@media(min-width:901px){
+ html:root:root body .ev-hero .ev-btns .ev-cta,html:root:root body .pp-hero .pp-b1{height:48px!important;padding:0 30px!important;font-size:12.5px!important;letter-spacing:.09em!important;border-radius:9px!important;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+}
