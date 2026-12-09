@@ -13,7 +13,7 @@
    Le lien est toujours présent dans l'e-mail. Tout est supprimé au bout de 30 jours.
    ════════════════════════════════════════════════════ */
 import { createHmac, createHash, randomBytes, timingSafeEqual } from 'node:crypto';
-import { getStore } from './_preprod.mjs';   /* = getStore de Netlify Blobs, isolé en préproduction */
+import { getStore } from './_blobs.mjs';
 import { binEcrire, binLire, binSupprimer, r2Actif, r2Existe, r2LienTemporaire, r2Plage } from './_r2.mjs';
 import { htmlVideo } from './_mails-auto.mjs';
 import { appOk, codeLire } from './_appli.mjs';
@@ -469,7 +469,7 @@ lot().catch(function(e){st.textContent='Échec : '+e.message+'. Téléchargez le
       return r2Plage('video/' + id, request.headers.get('range'), String(m.type || 'video/mp4').split(';')[0], { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Content-Disposition': 'inline' });
     }
     if (direct && (lecture || dl)) {
-      return new Response(null, { status: 302, headers: { Location: await r2LienTemporaire('video/' + id, dl ? 600 : 7200, dl ? m.fichier : '', m.type || 'video/mp4'), 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
+      return new Response(null, { status: 302, headers: { Location: r2LienTemporaire('video/' + id, dl ? 600 : 7200, dl ? m.fichier : '', m.type || 'video/mp4'), 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
     }
     const buf = direct ? new Uint8Array(0) : await binLire(st, 'video/' + id);
     if (!buf) return new Response('Vidéo introuvable', { status: 404 });

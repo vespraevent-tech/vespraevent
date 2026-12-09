@@ -22,7 +22,7 @@ export default async (request) => {
     const cle = `notices-qr/${slug}.pdf`;
     if (!r2Actif() || !(await r2Existe(cle))) return page('Notice bientôt disponible', 'Le document n’est pas encore en ligne. Merci de réessayer plus tard ou de nous contacter.', 404);
     /* le PDF part directement de Cloudflare R2 (aucune limite de taille, aucun crédit Netlify pour le fichier) */
-    return new Response(null, { status: 302, headers: { Location: await r2LienTemporaire(cle, 3600, '', 'application/pdf'), 'Cache-Control': 'public, max-age=60', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex' } });
+    return new Response(null, { status: 302, headers: { Location: r2LienTemporaire(cle, 3600, '', 'application/pdf'), 'Cache-Control': 'public, max-age=60', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex' } });
   } catch {
     return page('Service momentanément indisponible', 'Merci de réessayer dans quelques instants.', 503);
   }

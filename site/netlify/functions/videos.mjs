@@ -12,6 +12,6 @@ export default async (request) => {
   const nom = decodeURIComponent(new URL(request.url).pathname.replace(/^\/videos\//, ''));
   const ext = (nom.split('.').pop() || '').toLowerCase();
   if (!/^[a-z0-9._-]{1,90}$/.test(nom) || !TYPES[ext] || !r2Actif()) return new Response('Introuvable', { status: 404 });
-  const lien = await r2LienTemporaire('site-medias/' + nom, 6 * 3600, '', TYPES[ext]);
+  const lien = r2LienTemporaire('site-medias/' + nom, 6 * 3600, '', TYPES[ext]);
   return new Response(null, { status: 302, headers: { Location: lien, 'Cache-Control': 'public, max-age=3600', 'Referrer-Policy': 'no-referrer' } });
 };
