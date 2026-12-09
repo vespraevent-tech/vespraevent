@@ -56,6 +56,22 @@ export function dictionnaire(dossierDico, slug, langue) {
   return { ...vide(commun), ...vide(page) };
 }
 
+/* ── textes dynamiques (fabriqués par JavaScript) : dictionnaire à part, dico/dyn.<langue>.json = { textes, modeles } ── */
+export function dictionnaireDyn(dossierDico, langue) {
+  const d = lireJson(join(dossierDico, 'dyn.' + langue + '.json'));
+  const vide = (o) => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => typeof v === 'string' && v.trim()));
+  const r = { lang: langue, textes: vide(d.textes), modeles: vide(d.modeles) };
+  return Object.keys(r.textes).length + Object.keys(r.modeles).length ? r : null;
+}
+export const scriptDyn = (langue, dyn) => 'window.VESPRA_DYN=' + JSON.stringify({ lang: langue, textes: dyn.textes, modeles: dyn.modeles }) + ';\n';
+
+/* ── correctifs appliqués UNIQUEMENT aux pages traduites générées (jamais aux pages françaises) ──
+   Chacun doit correspondre exactement une fois, sinon il est signalé dans le bilan. */
+export const CORRECTIFS = [
+  { pages: ['index'], de: "n.textContent!==p.name", vers: "(n.getAttribute('data-fr')||n.textContent)!==p.name",
+    raison: "la page d'accueil rapproche le nom affiché d'une carte du nom du produit pour y remettre prix et photo modifiés dans le back-office ; le nom affiché étant traduit, on compare le texte français d'origine (data-fr)." },
+];
+
 /* ── liste des textes traduisibles d'une page française ── */
 export function segments(html) {
   const out = new Set();
@@ -88,7 +104,7 @@ export function lireAlias(site) {
 export const slugDe = (chemin) => String(chemin || '').split(/[?#]/)[0].replace(/^\/+/, '').replace(/\/+$/, '').replace(/\.html$/i, '') || 'index';
 
 /* ── transformation d'une page ── */
-export function traduirePage({ html, slug, langue, dico, pagesTraduites, alias, origine = ORIGINE }) {
+export function traduirePage({ html, slug, langue, dico, pagesTraduites, alias, origine = ORIGINE, dyn = false }) {
   const L = LANGUES[langue];
   const chemin = '/' + langue + '/' + (slug === 'index' ? '' : slug + '.html');
   let total = 0, traduits = 0;
@@ -139,12 +155,20 @@ export function traduirePage({ html, slug, langue, dico, pagesTraduites, alias, 
   /* <title> est un nœud texte ordinaire : déjà traité. Langue, sens, base, canonical, hreflang, feuille RTL, police arabe */
   r = r.replace(/<html\b[^>]*>/i, (m) => poseAttr(poseAttr(m, 'lang', langue), 'dir', L.dir));
   if (!/<base\b/i.test(r)) r = r.replace(/(<meta\s+charset[^>]*>)/i, '$1<base href="/">');
+  /* textes dynamiques : dictionnaire puis traducteur, chargés avant tout script de la page */
+  if (dyn) r = r.replace(/(<base href="\/">)/i, '$1<script src="/i18n-dyn.' + langue + '.js?v=1"></script><script src="/i18n-dynamique.js?v=1"></script>');
+  const avertissements = [];
+  for (const c of CORRECTIFS) {
+    if (!c.pages.includes(slug)) continue;
+    const n = r.split(c.de).length - 1;
+    if (n === 1) r = r.replace(c.de, () => c.vers); else avertissements.push(slug + ' [' + langue + '] correctif non appliqué (' + n + ' occurrence(s)) : ' + c.de);
+  }
   r = r.replace(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i, (m) => poseAttr(m, 'href', origine + chemin.replace(/index\.html$/, '')));
   if (L.dir === 'rtl') {
     const ajout = '<link rel="stylesheet" href="/rtl.css?v=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">';
     r = /<link\b[^>]*coherence\.css[^>]*>/i.test(r) ? r.replace(/(<link\b[^>]*coherence\.css[^>]*>)/i, '$1' + ajout) : r + ajout;
   }
-  return { html: r, total, traduits, couverture: total ? traduits / total : 1, chemin };
+  return { html: r, total, traduits, couverture: total ? traduits / total : 1, chemin, avertissements };
 }
 
 /* ── bloc hreflang (même bloc sur chaque version d'une page) ── */
@@ -171,7 +195,8 @@ export function generer(opts) {
   const langues = opts.langues.filter((l) => LANGUES[l]);
   const pages = opts.pages;
   const alias = lireAlias(site);
-  const bilan = { pages: {}, publiees: {}, refusees: [], alias };
+  const bilan = { pages: {}, publiees: {}, refusees: [], alias, avertissements: [] };
+  const dynL = Object.fromEntries(langues.map((l) => [l, dictionnaireDyn(dico, l)]));
   const prets = Object.fromEntries(langues.map((l) => [l, new Set()]));     /* pages publiables par langue */
   const resultats = {};
   /* 1re passe : couverture de chaque page dans chaque langue */
@@ -191,7 +216,8 @@ export function generer(opts) {
     const slug = slugDe(f); const src = readFileSync(join(site, f), 'utf-8');
     for (const l of langues) {
       if (!prets[l].has(slug)) continue;
-      const r = traduirePage({ html: src, slug, langue: l, dico: dictionnaire(dico, slug, l), pagesTraduites: prets[l], alias });
+      const r = traduirePage({ html: src, slug, langue: l, dico: dictionnaire(dico, slug, l), pagesTraduites: prets[l], alias, dyn: !!dynL[l] });
+      bilan.avertissements.push(...r.avertissements);
       let sortieHtml = r.html;
       /* hreflang : toutes les langues prêtes pour cette page */
       const dispo = Object.fromEntries(langues.map((x) => [x, prets[x].has(slug)]));
@@ -207,6 +233,11 @@ export function generer(opts) {
   const dossierCarte = opts.publier ? site : sortie;
   mkdirSync(dossierCarte, { recursive: true });
   writeFileSync(join(dossierCarte, 'i18n-carte.json'), JSON.stringify(carte));
+  /* dictionnaires des textes dynamiques (fichier servi aux pages traduites ; retiré s'il n'y a plus de traduction) */
+  for (const l of langues) {
+    const fd = join(dossierCarte, 'i18n-dyn.' + l + '.js');
+    if (dynL[l] && prets[l].size) writeFileSync(fd, scriptDyn(l, dynL[l])); else rmSync(fd, { force: true });
+  }
   if (opts.publier) {
     /* hreflang sur les pages françaises correspondantes (balisage entre marqueurs, retiré si plus aucune traduction) */
     for (const f of pages) {

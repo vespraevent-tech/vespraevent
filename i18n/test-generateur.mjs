@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
-import { generer, extraire, segments, slugDe, lireAlias, traduirePage, dictionnaire } from './generer.mjs';
+import { generer, extraire, segments, slugDe, lireAlias, traduirePage, dictionnaire, CORRECTIFS } from './generer.mjs';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SITE = resolve(ICI, '..', 'site');
@@ -93,7 +93,8 @@ const inchange = () => Object.entries(original).every(([f, c]) => lire(join(T, f
     ok(h.includes(PREFIXE[l] + 'Location de matériel événementiel à Vitré'), l + ' : <title> traduit');
     ok(!/<script[^>]*>[^<]*⟦|عربي/.test(h.replace(/<script[\s\S]*?<\/script>/gi, (m) => (/⟦|عربي/.test(m) ? '<!--SCRIPT TOUCHE-->' : m))) || !h.includes('<!--SCRIPT TOUCHE-->'), l + ' : aucun script modifié par la traduction');
     const scripts = (x) => (x.match(/<script\b[\s\S]*?<\/script>/gi) || []).join('\n');
-    ok(md5(scripts(h)) === md5(scripts(src)), l + ' : scripts identiques au français, octet pour octet');
+    const sansCorrectifs = CORRECTIFS.reduce((x, c) => x.split(c.vers).join(c.de), scripts(h));    /* seuls écarts voulus : les correctifs déclarés (voir CORRECTIFS) */
+    ok(md5(sansCorrectifs) === md5(scripts(src)), l + ' : scripts identiques au français, octet pour octet (hors correctifs déclarés)');
     const styles = (x) => (x.match(/<style\b[\s\S]*?<\/style>/gi) || []).join('\n');
     ok(md5(styles(h)) === md5(styles(src)), l + ' : styles identiques au français');
     ok((h.match(/og:locale" content="/g) || []).length >= 1 && /og:locale" content="(en_US|es_ES|ar_AR)"/.test(h), l + ' : og:locale');
