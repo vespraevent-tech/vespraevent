@@ -732,3 +732,12 @@ html:root body :is(.ev-t,.v-t,.rdv-h,.pr-t,.related>h2,.related-inner>h2,.prod-r
 .ev-prom-l .ev-t em{display:block}
 /* ≥ 1601 px : la marge latérale (--edge) grandit mais la largeur utile du texte de la promesse reste de 592 px (avant : 480 px à 1920 px, liste et titre écrasés) */
 @media(min-width:901px){.ev-prom-l .ev-prom-t{width:min(calc(var(--edge) + 592px),100%)}}
+
+/* En-tête mobile : « Réserver » / « Devis » ne s'affichent qu'une fois l'état du panier lu (entete.js pose .vp-pret).
+   Le visiteur ne voit donc jamais « Réserver » alors que son panier est déjà rempli. Secours : si le script tarde
+   ou échoue, les deux boutons réapparaissent seuls après 1,2 s (l'animation ne change que la visibilité). */
+@media(max-width:960px){
+  html:not(.vp-pret) body .nav .nav-right>.reserver-btn,
+  html:not(.vp-pret) body .nav .nav-right>button.cart-btn{visibility:hidden;animation:vp-secours 0s linear 1.2s forwards}
+}
+@keyframes vp-secours{to{visibility:visible}}

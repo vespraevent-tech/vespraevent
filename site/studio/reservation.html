@@ -6665,7 +6665,7 @@ function detailPrixHTML(r){
       +(sousT?'<div class="dpc-f">'+escHtmlBo(sousT)+'</div>':'')
       +(c.opts.filter(function(o){return !/pers\.?\s*assises|personnes?\s+assises|installation|d[ée]montage/i.test(String((o.p&&(o.p.short||o.p.name))||''));}).length?'<div class="dpc-o">'+c.opts.filter(function(o){return !/pers\.?\s*assises|personnes?\s+assises|installation|d[ée]montage/i.test(String((o.p&&(o.p.short||o.p.name))||''));}).map(function(o){
           var nom=o.p.short||o.p.name||'Option';
-          return '<button type="button" class="dpc-opt" title="'+escHtmlBo(nom)+' : '+euroFr(o.pr)+'" onclick="modifierPrixProduit(\''+r.id+'\','+o.i+')">'+escHtmlBo(nomCourtOption(nom))+'</button>';
+          return '<button type="button" class="dpc-opt" title="'+escHtmlBo(nom)+' : '+euroFr(o.pr)+' \u2014 cliquer pour modifier le prix ou l\u2019offrir (0 \u20ac)" onclick="modifierPrixProduit(\''+r.id+'\','+o.i+')">'+escHtmlBo(nomCourtOption(nom))+((Number(o.pr)===0&&Number(o.p.valeurOfferte)>0)?' \u00b7 offert':'')+'</button>';
         }).join('')+_extra+'</div>':(_extra?'<div class="dpc-o">'+_extra+'</div>':''))
       +'</div>';
   });
@@ -6805,21 +6805,6 @@ window.changerQteProduit=function(id,i,v){
   if(typeof planning==='function') planning();
 };
 
-function optionsAOffrirRes(products,idx,baisse){
-  if(!(baisse>0.004)) return null;
-  var cand=[];
-  for(var j=idx+1;j<products.length;j++){
-    var q=products[j];
-    if(q&&(q.estOption===true||q.variant==='Option')){ if((Number(getProductPrice(q))||0)>0) cand.push(j); } else break;
-  }
-  var meilleur=null;
-  for(var m=1;m<(1<<cand.length);m++){
-    var somme=0,ch=[];
-    cand.forEach(function(j,k){ if(m&(1<<k)){ somme+=Number(getProductPrice(products[j]))||0; ch.push(j); } });
-    if(Math.abs(somme-baisse)<0.005&&(!meilleur||ch.length<meilleur.length)) meilleur=ch;
-  }
-  return meilleur;
-}
 window.changerPrixProduit=function(id, i, v, optsPrix){
   var r=R.find(function(x){return String(x.id)===String(id);});
   if(!r||!r.products||!r.products[i]) return;
@@ -6829,16 +6814,6 @@ window.changerPrixProduit=function(id, i, v, optsPrix){
   var actuel=getProductPrice(p); if(actuel==null) actuel=0;
   var n=Math.max(0,Math.round((t-(Number(optsPrix)||0))*100)/100);
   if(n===actuel) return;
-  /* une baisse du total égale au prix d'une ou plusieurs options = ces options sont OFFERTES :
-     le produit principal garde son prix, l'option passe à 0 € (sa valeur reste notée pour le prix barré) */
-  var offertes=optionsAOffrirRes(r.products,i,Math.round((actuel+(Number(optsPrix)||0)-t)*100)/100);
-  if(offertes){
-    offertes.forEach(function(j){ r.products[j].valeurOfferte=Number(getProductPrice(r.products[j]))||0; r.products[j].price=0; r.products[j].prixManuel=true; });
-    enregistrerResa(r);
-    openDetail(id);
-    if(typeof planning==='function') planning();
-    return;
-  }
   if(p.prixInitial==null) p.prixInitial=actuel;
   p.price=n;
   if(Number(p.prixInitial)===n) delete p.prixInitial;
@@ -6852,12 +6827,15 @@ window.modifierPrixProduit=function(id, i){
   if(!r||!r.products||!r.products[i]) return;
   var p=r.products[i];
   var actuel=getProductPrice(p); if(actuel==null) actuel=0;
-  var v=prompt('Prix de « '+(p.short&&p.parent!=null?p.short:pkNomFormule(p.name,p.variant))+' » pour cette réservation (€)', String(actuel));
+  var estOpt=(p.estOption===true||p.variant==='Option');
+  var v=prompt(estOpt?'Prix de l\u2019option « '+(p.short||p.name||'option')+' » (€)\nSaisissez 0 pour l\u2019OFFRIR au client (le produit principal garde son prix).':'Prix de « '+(p.short&&p.parent!=null?p.short:pkNomFormule(p.name,p.variant))+' » pour cette réservation (€)', String(actuel));
   if(v===null) return;
   var n=Number(String(v).replace(',','.'));
   if(!isFinite(n)||n<0){ alert('Entrez un montant en euros.'); return; }
   n=Math.round(n*100)/100;
-  if((p.estOption===true||p.variant==='Option')&&n===0&&actuel>0){
+  if((p.estOption===true||p.variant==='Option')&&Number(p.valeurOfferte)>0&&n>0){
+    delete p.valeurOfferte; p.price=n; p.prixManuel=true;      /* l'option n'est plus offerte */
+  } else if((p.estOption===true||p.variant==='Option')&&n===0&&actuel>0){
     p.valeurOfferte=actuel; p.price=0; p.prixManuel=true;      /* option offerte : valeur gardée, produit principal intact */
   } else {
     if(p.prixInitial==null) p.prixInitial=actuel;

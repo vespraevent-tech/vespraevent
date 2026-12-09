@@ -322,6 +322,7 @@ img{display:block;max-width:100%}
 .dpc-f{font:12.5px Inter,system-ui,sans-serif;color:#6b7280;margin-top:2px}
 .dpc-o{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .dpc-opt{font:600 11.5px Inter,system-ui,sans-serif;color:#14304f;background:#fff;border:1px solid #dcdfe6;border-radius:999px;padding:2px 9px}
+button.dpc-opt{cursor:pointer}button.dpc-opt:hover{border-color:#14304f}
 .dpc-a{margin-top:8px}
 .dpc-b{border:1px solid #dcd5c8;background:#fff;border-radius:8px;padding:4px 10px;font:600 11px Inter,system-ui,sans-serif;color:#14304f;cursor:pointer;white-space:nowrap}
 .dpc-b:hover{border-color:#14304f}
@@ -4864,7 +4865,7 @@ function acompteBlocHTML(d, r, modeForce){
         const c0 = cartes[cartes.length-1];
         /* la capacité se lit sous le titre, l'installation a sa propre ligne en bas : ni l'une ni l'autre en pastille */
         if(/installation|d[ée]montage|^\s*montage/i.test(on)) installation = true;
-        else if(!/pers\.?\s*assises|personnes?\s+assises/i.test(on)) c0.opts.push(on);
+        else if(!/pers\.?\s*assises|personnes?\s+assises/i.test(on)){ c0.opts.push(on); (c0.optInfo = c0.optInfo || []).push({i, off: prix === 0 && Number(p.valeurOfferte) > 0}); }
         c0.total += prix;
         /* option offerte (0 €, valeur gardée) : le prix normal de l'ensemble s'affiche barré */
         const vo = (prix === 0) ? (Number(p.valeurOfferte) || 0) : 0;
@@ -4945,7 +4946,9 @@ function acompteBlocHTML(d, r, modeForce){
             'onchange="changerPrixResaBO(\'' + escAttr(r.id) + '\',' + c.idx + ',this.value)"> €</span>'
           : '<span class="dpc-p">' + (c.avant != null ? '<s class="dpc-av">' + eur(c.avant) + '</s>' : '') + eur(c.total) + '</span>')) + '</div>' +
     (c.sous ? '<div class="dpc-f">' + esc(c.sous) + '</div>' : '') +
-    (c.opts.length ? '<div class="dpc-o">' + c.opts.map(o => '<span class="dpc-opt">' + esc(nomCourtOption(o)) + '</span>').join('') + '</div>' : '') +
+    (c.opts.length ? '<div class="dpc-o">' + c.opts.map((o, k) => { const oi = (c.optInfo || [])[k]; return (r && oi)
+      ? '<button type="button" class="dpc-opt" title="Cliquer pour modifier le prix de l\u2019option ou l\u2019offrir (0 €)" onclick="modifierPrixResaBO(\'' + escAttr(r.id) + '\',' + oi.i + ')">' + esc(nomCourtOption(o)) + (oi.off ? ' · offert' : '') + '</button>'
+      : '<span class="dpc-opt">' + esc(nomCourtOption(o)) + '</span>'; }).join('') + '</div>' : '') +
     '</div>').join('');
   const lignes = autres.map(x =>
     '<div class="dpr"><span class="dpr-n">' + esc(x.nom) + (x.note ? '<i>' + esc(x.note) + '</i>' : '') + '</span><span class="dpr-v">' + (x.texte || (x.prix < 0 ? '− ' + eur(-x.prix) : eur(x.prix))) + '</span></div>').join('');
@@ -5094,48 +5097,15 @@ async function changerPrixResaBO(resaId, idx, v){
     const q = r.products[j];
     if(q && (q.estOption === true || q.variant === 'Option')) opts += Number(q.price) || 0; else break;
   }
-  /* une baisse du total qui correspond exactement au prix d'une ou plusieurs options = ces options sont OFFERTES :
-     le produit principal garde son prix, l'option passe à 0 € (sa valeur reste notée pour le prix barré) */
-  const offertes = optionsAOffrir(r.products, idx, Math.round(((Number(r.products[idx].price) || 0) + opts - t) * 100) / 100);
-  if(offertes){
-    const avantO = offertes.map(j => ({j, price: r.products[j].price, val: r.products[j].valeurOfferte}));
-    offertes.forEach(j => { r.products[j].valeurOfferte = Number(r.products[j].price) || 0; r.products[j].price = 0; r.products[j].prixManuel = true; });
-    redessiner0();
-    try{
-      await api('/data', {method:'POST', body: JSON.stringify({collection:'reservations', item:{id:String(r.id), d:JSON.stringify(r)}})});
-      if(typeof rafraichirPlanning === 'function') rafraichirPlanning();
-    }catch(e){
-      avantO.forEach(a => { r.products[a.j].price = a.price; if(a.val === undefined) delete r.products[a.j].valeurOfferte; else r.products[a.j].valeurOfferte = a.val; });
-      redessiner0();
-      alert("Impossible d'enregistrer le prix : " + e.message);
-    }
-    return;
-  }
   await poserPrixResa(r, idx, Math.max(0, Math.round((t - opts) * 100) / 100));
-}
-/* Options qui suivent le produit `idx` dont la somme des prix vaut exactement `baisse` (€) : liste d'indices, sinon null.
-   Le moins d'options possible ; jamais le produit principal. */
-function optionsAOffrir(products, idx, baisse){
-  if(!(baisse > 0.004)) return null;
-  const cand = [];
-  for(let j = idx + 1; j < products.length; j++){
-    const q = products[j];
-    if(q && (q.estOption === true || q.variant === 'Option')){ if((Number(q.price) || 0) > 0) cand.push(j); } else break;
-  }
-  let meilleur = null;
-  for(let m = 1; m < (1 << cand.length); m++){
-    let somme = 0; const ch = [];
-    cand.forEach((j, k) => { if(m & (1 << k)){ somme += Number(products[j].price) || 0; ch.push(j); } });
-    if(Math.abs(somme - baisse) < 0.005 && (!meilleur || ch.length < meilleur.length)) meilleur = ch;
-  }
-  return meilleur;
 }
 async function modifierPrixResaBO(resaId, idx){
   const r = (cache.resas||[]).find(x => String(x.id) === String(resaId));
   if(!r || !r.products || !r.products[idx]) return;
   const p = r.products[idx];
   const actuel = Number(p.price) || 0;
-  const v = prompt('Prix de « ' + (p.name || 'ce produit') + ' » pour cette réservation (€)', String(actuel));
+  const estOpt = p.estOption === true || p.variant === 'Option';
+  const v = prompt(estOpt ? 'Prix de l\u2019option « ' + (p.short || p.name || 'option') + ' » (€)\nSaisissez 0 pour l\u2019OFFRIR au client (le produit principal garde son prix).' : 'Prix de « ' + (p.name || 'ce produit') + ' » pour cette réservation (€)', String(actuel));
   if(v === null) return;
   const n = Math.round(Number(String(v).replace(',','.')) * 100) / 100;
   if(!isFinite(n) || n < 0){ alert('Entrez un montant en euros.'); return; }
@@ -5146,7 +5116,10 @@ async function poserPrixResa(r, idx, n){
   const actuel = Number(p.price) || 0;
   if(n === actuel) return;
   const avantP = {price: p.price, prixInitial: p.prixInitial, valeurOfferte: p.valeurOfferte};
-  if((p.estOption === true || p.variant === 'Option') && n === 0 && actuel > 0){
+  if((p.estOption === true || p.variant === 'Option') && Number(p.valeurOfferte) > 0 && n > 0){
+    /* l'option n'est plus offerte : elle reprend un prix, sans toucher au produit principal */
+    delete p.valeurOfferte; p.price = n; p.prixManuel = true;
+  } else if((p.estOption === true || p.variant === 'Option') && n === 0 && actuel > 0){
     /* une option mise à 0 € est offerte : sa valeur est gardée, le produit principal n'est pas touché */
     p.valeurOfferte = actuel; p.price = 0; p.prixManuel = true;
   } else {
@@ -6855,6 +6828,8 @@ function materielListe(d){
         const pOpt = montantLu(a.prix != null ? a.prix : a.price);
         parent.prix = (Number(parent.prix) || 0) + pOpt;
         (parent.optPrix = parent.optPrix || {})[nom] = pOpt;
+        /* option explicitement marquée « offerte » (0 € + valeur gardée) : le devis la mentionne « offert » et barre le prix normal */
+        if(pOpt === 0 && Number(a.valeurOfferte) > 0) (parent.offertes = parent.offertes || []).push({nom: nom, valeur: Number(a.valeurOfferte)});
         return;
       }
       /* prestation de service : ligne libre (prix saisi, description), sans passer par le catalogue */

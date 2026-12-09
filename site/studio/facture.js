@@ -205,13 +205,22 @@
       var prix = Number(it.prix) || 0;
       var aff = null;
       try { if (typeof affichageMateriel === 'function') aff = affichageMateriel(it.nom || 'Matériel', it.formule, it.options || []); } catch (e2) {}
+      /* options explicitement offertes : « … offert » dans le détail, et leur prix normal s'ajoute au prix barré de la ligne */
+      var net = function (v) { return String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); };
+      var offertes = it.offertes || [];
+      var valeurOff = offertes.reduce(function (t, o) { return t + (Number(o.valeur) || 0); }, 0);
+      var optTxt = function (o) {
+        var t = courtOption(o), no = net(o);
+        return offertes.some(function (x) { var nx = net(x.nom); return nx && no && (nx === no || nx.indexOf(no) >= 0 || no.indexOf(nx) >= 0); }) ? t + ' offert' : t;
+      };
+      var ancienBase = (it.manuel && Number(it.prixCatalogue) > prix) ? Number(it.prixCatalogue) : 0;
       return {
         intitule: (/^(serveuse|p[âa]tissier|chef p[âa]tissier)|—\s*sur devis\s*$/i.test(String(it.nom || '')) ? String(it.nom).replace(/\s*—\s*sur devis\s*$/i, '') : 'Location — ' + (aff ? aff.titre : (it.nom || 'Matériel'))),
-        detail: aff ? [aff.sous, (aff.opts || []).map(courtOption).join(', ')].filter(Boolean).join(' · ') : [it.formule, (it.options || []).map(courtOption).join(', ')].filter(Boolean).join(' · '),
+        detail: aff ? [aff.sous, (aff.opts || []).map(optTxt).join(', ')].filter(Boolean).join(' · ') : [it.formule, (it.options || []).map(optTxt).join(', ')].filter(Boolean).join(' · '),
         quantite: Number(it.qte) || Number(it.quantite) || 1,
         montantTTC: prix,
         /* prix baissé directement sur la fiche : l'ancien prix du tarif figure barré sur le devis */
-        ancienTTC: (it.manuel && Number(it.prixCatalogue) > prix) ? Number(it.prixCatalogue) : 0,
+        ancienTTC: valeurOff > 0 ? (ancienBase > prix ? ancienBase : prix) + valeurOff : ancienBase,
         presta: false,
       };
     }

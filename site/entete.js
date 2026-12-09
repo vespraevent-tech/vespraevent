@@ -834,7 +834,7 @@
     try { var c = JSON.parse(localStorage.getItem('vespra_cart') || '[]'); return Array.isArray(c) ? c.reduce(function (s, i) { return s + ((i && i.qty) || 1); }, 0) : 0; }
     catch (e) { return 0; }
   }
-  function majPanier() { racine.classList.toggle('vp-plein', nbProduits() > 0); }
+  function majPanier() { racine.classList.toggle('vp-plein', nbProduits() > 0); racine.classList.add('vp-pret'); }
 
   function langueCourante() {
     var m = /^\/(en|es|ar)(\/|$)/.exec(location.pathname);
