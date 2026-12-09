@@ -14,6 +14,11 @@ Traduction (ou relecture d'une traduction préparée) des textes du site, du fra
 - Phases suivantes, après validation de la phase 1 : produits et prestations, réservation et formulaires, autres pages. Ordre de grandeur de tout le site : environ 210 000 mots, dont le blog et les pages villes/salles, hors périmètre pour l'instant.
 - Hors périmètre : devis et factures PDF (restent en français), articles de blog, pages villes et salles.
 
+## 2 bis. Variantes retenues (décision Vespra Event)
+- **Espagnol : espagnol d'Espagne.**
+- **Arabe : arabe standard moderne**, compréhensible aussi bien au Maghreb qu'au Moyen-Orient (pas de dialecte).
+- Des **brouillons de la page d'accueil** (préparés par un assistant IA, non validés) existent pour les deux langues : le relecteur peut être sollicité en relecture/correction plutôt qu'en traduction complète. Documents : `i18n/relecture/RELECTURE-ES-accueil.md` et `RELECTURE-AR-accueil.md`.
+
 ## 3. Ton
 Professionnel, naturel, chaleureux, commercial. Phrases courtes. On s'adresse directement au client (« vous » de politesse : *usted* en espagnol ; forme de politesse neutre en arabe). Pas de calque du français : on écrit ce qu'un professionnel local écrirait. Pas d'exclamations superflues, pas de superlatifs creux.
 
@@ -49,7 +54,7 @@ Nom de la société et de la marque (Vespra Event, Vespra Com), noms de clients 
 | Prestataires | proveedores | مزوّدو الخدمات |
 
 ## 7. Particularités de l'arabe
-- **Arabe standard moderne**, neutre, compris de tous les pays arabophones. À confirmer : public visé principal (Maghreb, Moyen-Orient…) pour ajuster le choix des mots.
+- **Arabe standard moderne** (décision validée), neutre, compris de tous les pays arabophones, du Maghreb au Moyen-Orient. Éviter les termes propres à un seul pays.
 - **Sens de lecture droite-gauche (RTL)** : la page entière est inversée (menu, boutons, flèches, carrousel). Ne pas insérer de caractères de contrôle ni d'espaces pour « forcer » la direction : le site la gère.
 - **Éléments latins dans une phrase arabe** (Vespra Event, prix, e-mail) : laisser tels quels ; vérifier à l'aperçu que l'ordre reste lisible.
 - **Chiffres** : proposition d'utiliser les chiffres occidentaux (0-9) comme sur le reste du site (prix, dates, téléphone) ; à confirmer. Symbole € placé selon l'usage arabe.
