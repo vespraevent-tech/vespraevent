@@ -11,7 +11,7 @@
    Sur le site réel (www.vespraevent.fr), toutes ces adresses répondent 404 : rien n'est actif.
    ════════════════════════════════════════════════════ */
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { estPreprod, environnement, enregistrerSoumission, storeSurcouche, effacerSurcouche } from './_preprod.mjs';
+import { etat, environnement, enregistrerSoumission, storeSurcouche, effacerSurcouche } from './_preprod.mjs';
 import { r2Actif, r2EffacerPreprod } from './_r2.mjs';
 
 export const config = { path: '/api/preprod/*' };
@@ -41,8 +41,8 @@ async function lireTout(nom) {
 
 export default async (request) => {
   const action = new URL(request.url).pathname.replace(/^\/api\/preprod\/?/, '').replace(/\/+$/, '');
-  if (action === 'etat') return json({ ...environnement(), isolation: estPreprod() ? 'active' : 'aucune (données réelles)' });
-  if (!estPreprod()) return new Response('Not found', { status: 404 });
+  if (action === 'etat') return json({ ...environnement(), isolation: etat() === 'preprod' ? 'active' : etat() === 'incertain' ? 'lecture seule (environnement incertain)' : 'aucune (données réelles)' });
+  if (etat() !== 'preprod') return new Response('Not found', { status: 404 });
 
   if (action === 'formulaire' && request.method === 'POST') {
     const ct = request.headers.get('content-type') || '';

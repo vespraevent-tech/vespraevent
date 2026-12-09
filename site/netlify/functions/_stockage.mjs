@@ -7,7 +7,7 @@
 // y compris les écritures conditionnelles onlyIfMatch / onlyIfNew
 // utilisées pour les compteurs et le fichier clients.
 import { getStore as getStoreBlobs } from './_blobs.mjs';
-import { isoler, estPreprod } from './_preprod.mjs';   /* préproduction : écritures dans une copie à part, voir _preprod.mjs */
+import { isoler, etat, erreurBloque } from './_preprod.mjs';   /* préproduction : écritures dans une copie à part, voir _preprod.mjs */
 
 const enc = new TextEncoder();
 const dec = new TextDecoder('utf-8', { fatal: true });
@@ -26,8 +26,8 @@ function config() {
 export const stats = { n: 0, ms: 0 };
 async function rest(chemin, { method = 'GET', body, headers = {}, essais = 3 } = {}) {
   const { url, cle } = config();
-  /* garde-fou : une version de test ne modifie jamais Supabase (seule la lecture en lot rpc/kv_liste est permise) */
-  if (method !== 'GET' && method !== 'HEAD' && estPreprod() && !String(chemin).startsWith('rpc/kv_liste')) throw new Error('Préproduction : écriture Supabase bloquée (' + method + ' ' + String(chemin).slice(0, 40) + ')');
+  /* garde-fou : hors production (version de test, ou environnement incertain), aucune écriture Supabase (seule la lecture en lot rpc/kv_liste est permise) */
+  if (method !== 'GET' && method !== 'HEAD' && etat() !== 'production' && !String(chemin).startsWith('rpc/kv_liste')) throw erreurBloque('écriture Supabase (' + method + ' ' + String(chemin).slice(0, 40) + ')');
   const h = { apikey: cle, ...headers };
   // Anciennes clés (JWT « eyJ… ») : aussi en Bearer. Nouvelles clés (sb_secret_…) : apikey seule.
   if (!cle.startsWith('sb_')) h.Authorization = 'Bearer ' + cle;

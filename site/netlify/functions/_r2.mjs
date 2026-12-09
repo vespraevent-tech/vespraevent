@@ -12,7 +12,7 @@
    Tant qu'elles ne sont pas toutes définies, rien ne change : les fichiers restent dans Netlify Blobs.
    ════════════════════════════════════════════════════ */
 import { createHash, createHmac } from 'node:crypto';
-import { estPreprod } from './_preprod.mjs';
+import { etat, erreurBloque } from './_preprod.mjs';
 
 const env = () => ({
   ep: String(process.env.R2_ENDPOINT || '').trim().replace(/\/+$/, ''),
@@ -50,14 +50,21 @@ export function signer({ method, host, path, query, headers, payloadHash, ak, sk
    puis le vrai fichier ; une suppression n'efface que la copie de test (le vrai fichier n'est jamais touché). */
 export const PREFIXE_PREPROD = 'preprod/';
 async function appel(methode, cle, opts = {}) {
-  if (!cle || !estPreprod()) return appelBrut(methode, cle, opts);
+  const e = etat();
+  if (e === 'production') return appelBrut(methode, cle, opts);
+  const lecture = methode === 'GET' || methode === 'HEAD';
+  if (e !== 'preprod') {                                   /* environnement incertain : lecture seule */
+    if (lecture) return appelBrut(methode, cle, opts);
+    throw erreurBloque('R2 ' + methode + ' ' + cle);
+  }
+  if (!cle) { if (lecture) return appelBrut(methode, cle, opts); throw erreurBloque('R2 ' + methode + ' sur le compartiment'); }
   const pp = PREFIXE_PREPROD + cle;
-  if (methode === 'GET' || methode === 'HEAD') {
+  if (lecture) {
     const t = await appelBrut('HEAD', pp);
     if (t.ok) return methode === 'HEAD' ? t : appelBrut(methode, pp, opts);
     return appelBrut(methode, cle, opts);
   }
-  return appelBrut(methode, pp, opts);        /* PUT, POST (envoi en morceaux), DELETE */
+  return appelBrut(methode, pp, opts);        /* PUT, POST (envoi en morceaux), DELETE : toujours la copie de test */
 }
 async function appelBrut(methode, cle, { query, corps, entetes: sup } = {}) {
   const e = env();
@@ -85,7 +92,7 @@ export function presigner({ host, path, ak, sk, region = 'auto', secondes = 600,
   return cq + '&X-Amz-Signature=' + createHmac('sha256', cle).update(aSigner).digest('hex');
 }
 export async function r2LienTemporaire(cle, secondes = 600, nomFichier = '', typeMime = '') {
-  if (estPreprod() && (await appelBrut('HEAD', PREFIXE_PREPROD + cle)).ok) cle = PREFIXE_PREPROD + cle;
+  if (etat() === 'preprod' && (await appelBrut('HEAD', PREFIXE_PREPROD + cle)).ok) cle = PREFIXE_PREPROD + cle;
   const e = env(), u = new URL(e.ep);
   const extra = nomFichier ? { 'response-content-disposition': 'attachment; filename="' + String(nomFichier).replace(/"/g, '') + '"' } : {};
   if (typeMime) extra['response-content-type'] = String(typeMime);   /* R2 ne connaît pas le type du fichier : sans cela, les lecteurs reçoivent « binary/octet-stream » */
@@ -113,14 +120,14 @@ export async function r2Delete(cle) {
   return true;
 }
 export async function r2Lister(prefixe) {
-  if (!estPreprod()) return r2ListerBrut(prefixe);
+  if (etat() !== 'preprod') return r2ListerBrut(prefixe);
   const [reelles, test] = await Promise.all([r2ListerBrut(prefixe), r2ListerBrut(PREFIXE_PREPROD + prefixe)]);
   return [...new Set([...reelles, ...test.map((k) => k.slice(PREFIXE_PREPROD.length))])].sort();
 }
 /* effacement des fichiers de test (préproduction uniquement) */
 export async function r2EffacerPreprod() {
-  if (!estPreprod()) throw new Error('Réservé à la préproduction');
-  const cles = await r2ListerBrut(PREFIXE_PREPROD);
+  if (etat() !== 'preprod') throw erreurBloque('effacement des fichiers de test hors préproduction');
+  const cles = (await r2ListerBrut(PREFIXE_PREPROD)).filter((k) => k.startsWith(PREFIXE_PREPROD));   /* jamais un fichier réel */
   for (const k of cles) await appelBrut('DELETE', k).catch(() => {});
   return cles.length;
 }

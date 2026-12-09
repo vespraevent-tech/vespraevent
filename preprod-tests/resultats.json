@@ -1,0 +1,1802 @@
+[
+ {
+  "id": "A1",
+  "groupe": "A. Détection",
+  "titre": "domaine réel + version publiée → production",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu production"
+   }
+  ]
+ },
+ {
+  "id": "A2",
+  "groupe": "A. Détection",
+  "titre": "domaine réel sans info de publication → production",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu production"
+   }
+  ]
+ },
+ {
+  "id": "A3",
+  "groupe": "A. Détection",
+  "titre": "domaine sans www → production",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu production"
+   }
+  ]
+ },
+ {
+  "id": "A4",
+  "groupe": "A. Détection",
+  "titre": "adresse de brouillon + non publiée → preprod",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu preprod"
+   }
+  ]
+ },
+ {
+  "id": "A5",
+  "groupe": "A. Détection",
+  "titre": "adresse de brouillon sans info de publication → preprod",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu preprod"
+   }
+  ]
+ },
+ {
+  "id": "A6",
+  "groupe": "A. Détection",
+  "titre": "adresse de branche « branche--site.netlify.app » → preprod",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu preprod"
+   }
+  ]
+ },
+ {
+  "id": "A7",
+  "groupe": "A. Détection",
+  "titre": "aucun contexte Netlify → incertain",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu incertain"
+   }
+  ]
+ },
+ {
+  "id": "A8",
+  "groupe": "A. Détection",
+  "titre": "contexte sans adresse ni info de publication → incertain",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu incertain"
+   }
+  ]
+ },
+ {
+  "id": "A9",
+  "groupe": "A. Détection",
+  "titre": "adresse inconnue sans info de publication → incertain",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu incertain"
+   }
+  ]
+ },
+ {
+  "id": "A10",
+  "groupe": "A. Détection",
+  "titre": "adresse inconnue mais version publiée → production",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu production"
+   }
+  ]
+ },
+ {
+  "id": "A11",
+  "groupe": "A. Détection",
+  "titre": "CONTRADICTION : domaine réel mais version non publiée → preprod (on isole)",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu preprod"
+   }
+  ]
+ },
+ {
+  "id": "A12",
+  "groupe": "A. Détection",
+  "titre": "CONTRADICTION : adresse de brouillon mais version « publiée » → preprod (on isole)",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu preprod"
+   }
+  ]
+ },
+ {
+  "id": "A13",
+  "groupe": "A. Détection",
+  "titre": "adresse illisible → incertain",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu incertain"
+   }
+  ]
+ },
+ {
+  "id": "A14",
+  "groupe": "A. Détection",
+  "titre": "lecture du contexte qui échoue (exception) → incertain",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état attendu incertain"
+   }
+  ]
+ },
+ {
+  "id": "B1",
+  "groupe": "B. Blobs",
+  "titre": "préprod : créer une fiche reste dans la surcouche",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "la fiche est relue"
+   },
+   {
+    "ok": true,
+    "msg": "données réelles inchangées"
+   },
+   {
+    "ok": true,
+    "msg": "aucune écriture hors stockages de test"
+   },
+   {
+    "ok": true,
+    "msg": "toutes les écritures visent pp--/ppx--"
+   }
+  ]
+ },
+ {
+  "id": "B2",
+  "groupe": "B. Blobs",
+  "titre": "préprod : modifier une fiche réelle ne touche pas la réelle",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "la modification est visible en préproduction"
+   },
+   {
+    "ok": true,
+    "msg": "la production voit toujours la valeur d'origine"
+   },
+   {
+    "ok": true,
+    "msg": "données réelles inchangées"
+   }
+  ]
+ },
+ {
+  "id": "B3",
+  "groupe": "B. Blobs",
+  "titre": "préprod : supprimer une fiche réelle ne la supprime pas",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "la fiche semble supprimée en préproduction"
+   },
+   {
+    "ok": true,
+    "msg": "absente de la liste"
+   },
+   {
+    "ok": true,
+    "msg": "la fiche réelle existe toujours"
+   },
+   {
+    "ok": true,
+    "msg": "aucune suppression visée sur le vrai stockage"
+   }
+  ]
+ },
+ {
+  "id": "B4",
+  "groupe": "B. Blobs",
+  "titre": "préprod : liste = réel + test − supprimé",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "liste attendue"
+   }
+  ]
+ },
+ {
+  "id": "B5",
+  "groupe": "B. Blobs",
+  "titre": "préprod : onlyIfNew / onlyIfMatch (compteurs, fichier clients) fonctionnent sur copie",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "onlyIfNew refusé sur une fiche réelle existante"
+   },
+   {
+    "ok": true,
+    "msg": "onlyIfMatch accepté avec l'étiquette réelle"
+   },
+   {
+    "ok": true,
+    "msg": "ancienne étiquette refusée ensuite"
+   },
+   {
+    "ok": true,
+    "msg": "valeur de test relue"
+   },
+   {
+    "ok": true,
+    "msg": "compteur de numérotation : 1, 2, 3"
+   },
+   {
+    "ok": true,
+    "msg": "données réelles inchangées"
+   }
+  ]
+ },
+ {
+  "id": "B6",
+  "groupe": "B. Blobs",
+  "titre": "préprod : recréer après suppression",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "fiche recréée visible"
+   },
+   {
+    "ok": true,
+    "msg": "présente dans la liste"
+   }
+  ]
+ },
+ {
+  "id": "B7",
+  "groupe": "B. Blobs",
+  "titre": "préprod : deleteAll, getListIterator et list paginé REFUSÉS",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "deleteAll refusé"
+   },
+   {
+    "ok": true,
+    "msg": "getListIterator refusé"
+   },
+   {
+    "ok": true,
+    "msg": "list({paginate}) refusé"
+   },
+   {
+    "ok": true,
+    "msg": "aucun deleteAll n'a atteint un stockage"
+   },
+   {
+    "ok": true,
+    "msg": "données réelles inchangées"
+   }
+  ]
+ },
+ {
+  "id": "B8",
+  "groupe": "B. Blobs",
+  "titre": "préprod : effacer la surcouche restaure la vue réelle",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "des fiches de test ont été effacées"
+   },
+   {
+    "ok": true,
+    "msg": "r1 revient à la valeur réelle"
+   },
+   {
+    "ok": true,
+    "msg": "r2 existe de nouveau"
+   },
+   {
+    "ok": true,
+    "msg": "la fiche de test a disparu"
+   },
+   {
+    "ok": true,
+    "msg": "données réelles inchangées"
+   },
+   {
+    "ok": true,
+    "msg": "plus aucune donnée de test"
+   }
+  ]
+ },
+ {
+  "id": "B9",
+  "groupe": "B. Blobs",
+  "titre": "incertain : toute écriture/suppression refusée, lecture permise",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "setJSON refusé"
+   },
+   {
+    "ok": true,
+    "msg": "set refusé"
+   },
+   {
+    "ok": true,
+    "msg": "écriture conditionnelle refusée"
+   },
+   {
+    "ok": true,
+    "msg": "delete refusé"
+   },
+   {
+    "ok": true,
+    "msg": "deleteAll refusé"
+   },
+   {
+    "ok": true,
+    "msg": "lecture permise"
+   },
+   {
+    "ok": true,
+    "msg": "liste permise"
+   },
+   {
+    "ok": true,
+    "msg": "aucune écriture dans aucun stockage"
+   },
+   {
+    "ok": true,
+    "msg": "données réelles inchangées"
+   }
+  ]
+ },
+ {
+  "id": "B10",
+  "groupe": "B. Blobs",
+  "titre": "production : écriture directe sur le vrai stockage, aucune surcouche",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "écrit dans le vrai stockage"
+   },
+   {
+    "ok": true,
+    "msg": "supprimé dans le vrai stockage"
+   },
+   {
+    "ok": true,
+    "msg": "aucun stockage de test créé"
+   },
+   {
+    "ok": true,
+    "msg": "aucune écriture ailleurs"
+   }
+  ]
+ },
+ {
+  "id": "C1",
+  "groupe": "C. Production identique",
+  "titre": "scénario complet (Blobs, Supabase hybride/total, R2, e-mail, API) rejoué avec le code d'AVANT",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "le scénario a produit des traces"
+   }
+  ]
+ },
+ {
+  "id": "C2",
+  "groupe": "C. Production identique",
+  "titre": "même scénario avec le code ACTUEL en production : résultats, requêtes réseau, écritures et états identiques",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "traces identiques (résultats + requêtes + écritures + état final)"
+   }
+  ]
+ },
+ {
+  "id": "C3",
+  "groupe": "C. Production identique",
+  "titre": "production : aucune requête supplémentaire ni surcouche dans le scénario",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "aucune trace de pp--/ppx--/preprod/"
+   },
+   {
+    "ok": true,
+    "msg": "même volume de traces"
+   }
+  ]
+ },
+ {
+  "id": "D1",
+  "groupe": "D. Supabase",
+  "titre": "préprod (hybride) : créer/modifier/supprimer ne touche ni Supabase ni les vrais Blobs",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "modification visible"
+   },
+   {
+    "ok": true,
+    "msg": "création visible"
+   },
+   {
+    "ok": true,
+    "msg": "suppression visible"
+   },
+   {
+    "ok": true,
+    "msg": "liste = réel + test"
+   },
+   {
+    "ok": true,
+    "msg": "Supabase et Blobs réels inchangés"
+   },
+   {
+    "ok": true,
+    "msg": "aucune écriture vers Supabase"
+   },
+   {
+    "ok": true,
+    "msg": "aucune écriture Blobs hors test"
+   },
+   {
+    "ok": true,
+    "msg": "requêtes Supabase = lectures seulement"
+   },
+   {
+    "ok": true,
+    "msg": "la production relit la valeur réelle"
+   }
+  ]
+ },
+ {
+  "id": "D2",
+  "groupe": "D. Supabase",
+  "titre": "préprod (tout-Supabase) : créer/modifier/supprimer ne touche ni Supabase ni les vrais Blobs",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "modification visible"
+   },
+   {
+    "ok": true,
+    "msg": "création visible"
+   },
+   {
+    "ok": true,
+    "msg": "suppression visible"
+   },
+   {
+    "ok": true,
+    "msg": "liste = réel + test"
+   },
+   {
+    "ok": true,
+    "msg": "Supabase et Blobs réels inchangés"
+   },
+   {
+    "ok": true,
+    "msg": "aucune écriture vers Supabase"
+   },
+   {
+    "ok": true,
+    "msg": "aucune écriture Blobs hors test"
+   },
+   {
+    "ok": true,
+    "msg": "requêtes Supabase = lectures seulement"
+   },
+   {
+    "ok": true,
+    "msg": "la production relit la valeur réelle"
+   }
+  ]
+ },
+ {
+  "id": "D3",
+  "groupe": "D. Supabase",
+  "titre": "préprod : écriture Supabase directe (rest, basculer, migration) REFUSÉE",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "rest POST refusé"
+   },
+   {
+    "ok": true,
+    "msg": "rest DELETE refusé"
+   },
+   {
+    "ok": true,
+    "msg": "rest PATCH refusé"
+   },
+   {
+    "ok": true,
+    "msg": "basculer() (change l'interrupteur de routage) refusé"
+   },
+   {
+    "ok": true,
+    "msg": "StoreSupabase direct refusé"
+   },
+   {
+    "ok": true,
+    "msg": "StoreSupabase.delete direct refusé"
+   },
+   {
+    "ok": true,
+    "msg": "Supabase inchangé (y compris l'interrupteur _system/routage)"
+   },
+   {
+    "ok": true,
+    "msg": "aucune requête d'écriture n'a atteint Supabase"
+   }
+  ]
+ },
+ {
+  "id": "D4",
+  "groupe": "D. Supabase",
+  "titre": "préprod : fetch direct vers Supabase (POST/PATCH/DELETE/PUT) bloqué ; lecture en lot rpc/kv_liste permise",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "POST bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "PATCH bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "DELETE bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "PUT bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "autre fonction rpc bloquée"
+   },
+   {
+    "ok": true,
+    "msg": "rpc/kv_liste (lecture) permise"
+   },
+   {
+    "ok": true,
+    "msg": "Supabase inchangé"
+   }
+  ]
+ },
+ {
+  "id": "D5",
+  "groupe": "D. Supabase",
+  "titre": "incertain : écritures Supabase et Blobs refusées",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "écriture « site » refusée"
+   },
+   {
+    "ok": true,
+    "msg": "écriture « client » refusée"
+   },
+   {
+    "ok": true,
+    "msg": "suppression refusée"
+   },
+   {
+    "ok": true,
+    "msg": "basculer refusé"
+   },
+   {
+    "ok": true,
+    "msg": "lecture permise"
+   },
+   {
+    "ok": true,
+    "msg": "rien n'a été écrit nulle part"
+   }
+  ]
+ },
+ {
+  "id": "E1",
+  "groupe": "E. R2",
+  "titre": "préprod : binEcrire écrit sous preprod/ uniquement",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "écrit via R2"
+   },
+   {
+    "ok": true,
+    "msg": "présent sous preprod/, absent de l'espace réel"
+   },
+   {
+    "ok": true,
+    "msg": "espace R2 réel inchangé"
+   },
+   {
+    "ok": true,
+    "msg": "aucune écriture hors preprod/"
+   }
+  ]
+ },
+ {
+  "id": "E2",
+  "groupe": "E. R2",
+  "titre": "préprod : lecture = copie de test d'abord, puis fichier réel",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "lit la copie de test"
+   },
+   {
+    "ok": true,
+    "msg": "lit le fichier réel s'il n'y a pas de copie"
+   }
+  ]
+ },
+ {
+  "id": "E3",
+  "groupe": "E. R2",
+  "titre": "préprod : « remplacer » un fichier réel écrit une copie, le réel reste intact",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "le fichier réel est intact"
+   },
+   {
+    "ok": true,
+    "msg": "la préproduction voit le remplacement"
+   },
+   {
+    "ok": true,
+    "msg": "rien d'écrit côté réel"
+   }
+  ]
+ },
+ {
+  "id": "E4",
+  "groupe": "E. R2",
+  "titre": "préprod : supprimer ne supprime JAMAIS un fichier réel (binSupprimer, r2Delete, r2SupprimerPrefixe)",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "les 4 fichiers réels existent toujours"
+   },
+   {
+    "ok": true,
+    "msg": "aucune requête DELETE vers un fichier réel"
+   },
+   {
+    "ok": true,
+    "msg": "aucune suppression sur les vrais stockages Blobs"
+   }
+  ]
+ },
+ {
+  "id": "E5",
+  "groupe": "E. R2",
+  "titre": "préprod : suppression d'une copie de test = seule la copie disparaît",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "copie créée"
+   },
+   {
+    "ok": true,
+    "msg": "copie supprimée, réel conservé"
+   },
+   {
+    "ok": true,
+    "msg": "la lecture retombe sur le réel"
+   }
+  ]
+ },
+ {
+  "id": "E6",
+  "groupe": "E. R2",
+  "titre": "préprod : envoi en morceaux (grosses vidéos) sous preprod/",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "assemblé sous preprod/"
+   },
+   {
+    "ok": true,
+    "msg": "rien côté réel"
+   }
+  ]
+ },
+ {
+  "id": "E7",
+  "groupe": "E. R2",
+  "titre": "préprod : lecture par plage, liste, taille, lien temporaire",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "plage sur copie de test"
+   },
+   {
+    "ok": true,
+    "msg": "plage sur fichier réel"
+   },
+   {
+    "ok": true,
+    "msg": "liste = réel + test sans le préfixe preprod/"
+   },
+   {
+    "ok": true,
+    "msg": "taille de la copie de test"
+   },
+   {
+    "ok": true,
+    "msg": "lien temporaire vers la copie de test"
+   },
+   {
+    "ok": true,
+    "msg": "lien temporaire vers le fichier réel (lecture)"
+   }
+  ]
+ },
+ {
+  "id": "E8",
+  "groupe": "E. R2",
+  "titre": "préprod : effacer les fichiers de test ne touche que preprod/",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "copies de test effacées"
+   },
+   {
+    "ok": true,
+    "msg": "fichiers réels intacts"
+   }
+  ]
+ },
+ {
+  "id": "E9",
+  "groupe": "E. R2",
+  "titre": "préprod : si R2 refuse l'écriture, le repli sur Blobs reste isolé (surcouche)",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "repli sur Blobs"
+   },
+   {
+    "ok": true,
+    "msg": "écrit dans pp--videobooth"
+   },
+   {
+    "ok": true,
+    "msg": "aucune écriture dans un vrai stockage"
+   },
+   {
+    "ok": true,
+    "msg": "relu depuis la surcouche"
+   },
+   {
+    "ok": true,
+    "msg": "rien de réel modifié"
+   }
+  ]
+ },
+ {
+  "id": "E10",
+  "groupe": "E. R2",
+  "titre": "incertain : écritures R2 (put, multi, delete, binEcrire) refusées, lectures permises",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "r2Put refusé"
+   },
+   {
+    "ok": true,
+    "msg": "r2Delete refusé"
+   },
+   {
+    "ok": true,
+    "msg": "binEcrire refusé"
+   },
+   {
+    "ok": true,
+    "msg": "envoi en morceaux refusé"
+   },
+   {
+    "ok": true,
+    "msg": "effacement de test refusé"
+   },
+   {
+    "ok": true,
+    "msg": "lecture permise"
+   },
+   {
+    "ok": true,
+    "msg": "rien n'a été écrit"
+   }
+  ]
+ },
+ {
+  "id": "E11",
+  "groupe": "E. R2",
+  "titre": "fetch direct vers R2 : écriture hors preprod/ bloquée, sous preprod/ permise",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "PUT vers un fichier réel bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "DELETE vers un fichier réel bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "POST vers un fichier réel bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "DELETE du compartiment bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "faux préfixe « preprod-faux/ » bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "tentative de remontée de chemin sans effet sur le réel"
+   },
+   {
+    "ok": true,
+    "msg": "écriture sous preprod/ permise"
+   },
+   {
+    "ok": true,
+    "msg": "espace réel intact"
+   }
+  ]
+ },
+ {
+  "id": "E12",
+  "groupe": "E. R2",
+  "titre": "production : binEcrire écrit à la clé réelle (aucun préfixe)",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "clé réelle, sans préfixe"
+   },
+   {
+    "ok": true,
+    "msg": "une seule requête : le PUT"
+   }
+  ]
+ },
+ {
+  "id": "F1",
+  "groupe": "F. E-mails, formulaires, API",
+  "titre": "préprod : AUCUN e-mail envoyé ; il est enregistré",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "réponse simulée"
+   },
+   {
+    "ok": true,
+    "msg": "aucune requête vers Resend"
+   },
+   {
+    "ok": true,
+    "msg": "un courriel enregistré"
+   },
+   {
+    "ok": true,
+    "msg": "sujet et destinataires conservés pour consultation"
+   },
+   {
+    "ok": true,
+    "msg": "pièce jointe : nom conservé, contenu non stocké"
+   }
+  ]
+ },
+ {
+  "id": "F2",
+  "groupe": "F. E-mails, formulaires, API",
+  "titre": "préprod : fetch(Request) vers Resend, e-mails en lot, aussi interceptés",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "aucune écriture Resend"
+   },
+   {
+    "ok": true,
+    "msg": "4 courriels enregistrés (1 + 2 + 1 vide)"
+   }
+  ]
+ },
+ {
+  "id": "F3",
+  "groupe": "F. E-mails, formulaires, API",
+  "titre": "préprod : formulaire envoyé à l'adresse de production → détourné, rien n'atteint le vrai site",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "aucune requête vers le domaine de production"
+   },
+   {
+    "ok": true,
+    "msg": "formulaire redirigé vers /api/preprod/formulaire"
+   },
+   {
+    "ok": true,
+    "msg": "les autres appels internes restent sur la version de test"
+   }
+  ]
+ },
+ {
+  "id": "F4",
+  "groupe": "F. E-mails, formulaires, API",
+  "titre": "préprod : API Netlify — lectures permises, suppressions/purges SIMULÉES",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "liste des formulaires lue"
+   },
+   {
+    "ok": true,
+    "msg": "soumissions réelles lues"
+   },
+   {
+    "ok": true,
+    "msg": "suppression simulée"
+   },
+   {
+    "ok": true,
+    "msg": "purge du cache simulée"
+   },
+   {
+    "ok": true,
+    "msg": "aucune requête d'écriture vers l'API Netlify"
+   },
+   {
+    "ok": true,
+    "msg": "la soumission « supprimée » disparaît de la vue de test"
+   },
+   {
+    "ok": true,
+    "msg": "rien d'autre modifié"
+   }
+  ]
+ },
+ {
+  "id": "F5",
+  "groupe": "F. E-mails, formulaires, API",
+  "titre": "préprod : tout autre service externe — écriture BLOQUÉE, lecture permise",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "POST vers un service tiers bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "PUT vers un service tiers bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "PATCH vers un service tiers bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "DELETE vers un service tiers bloqué"
+   },
+   {
+    "ok": true,
+    "msg": "méthode en minuscules : bloquée aussi"
+   },
+   {
+    "ok": true,
+    "msg": "Request(POST) bloquée"
+   },
+   {
+    "ok": true,
+    "msg": "adresse illisible : refusée"
+   },
+   {
+    "ok": true,
+    "msg": "lecture (GET) permise"
+   },
+   {
+    "ok": true,
+    "msg": "aucune écriture n'a atteint un service"
+   }
+  ]
+ },
+ {
+  "id": "F6",
+  "groupe": "F. E-mails, formulaires, API",
+  "titre": "incertain : tout appel sortant qui modifie est refusé (e-mail, formulaire, API, R2, Supabase)",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "POST https://api.resend.com/emails refusé"
+   },
+   {
+    "ok": true,
+    "msg": "POST https://www.vespraevent.fr/ refusé"
+   },
+   {
+    "ok": true,
+    "msg": "POST https://api.netlify.com/api/v1/purge refusé"
+   },
+   {
+    "ok": true,
+    "msg": "POST https://r2.test/vespra/video/v1 refusé"
+   },
+   {
+    "ok": true,
+    "msg": "POST https://sb.test/rest/v1/kv refusé"
+   },
+   {
+    "ok": true,
+    "msg": "POST https://exemple.org/x refusé"
+   },
+   {
+    "ok": true,
+    "msg": "DELETE R2 refusé"
+   },
+   {
+    "ok": true,
+    "msg": "GET permis"
+   },
+   {
+    "ok": true,
+    "msg": "aucune requête d'écriture n'est partie"
+   }
+  ]
+ },
+ {
+  "id": "F7",
+  "groupe": "F. E-mails, formulaires, API",
+  "titre": "production : e-mail, formulaire, API passent SANS modification",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "e-mail transmis à Resend"
+   },
+   {
+    "ok": true,
+    "msg": "formulaire transmis au site réel"
+   },
+   {
+    "ok": true,
+    "msg": "API Netlify transmise"
+   },
+   {
+    "ok": true,
+    "msg": "3 requêtes, aucune détournée"
+   },
+   {
+    "ok": true,
+    "msg": "aucun stockage de test créé"
+   }
+  ]
+ },
+ {
+  "id": "G1",
+  "groupe": "G. /api/preprod et /api/version",
+  "titre": "préprod : /etat indique « preprod » ; /courriels exige une connexion",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "état preprod"
+   },
+   {
+    "ok": true,
+    "msg": "/courriels sans connexion : 401"
+   },
+   {
+    "ok": true,
+    "msg": "mauvaise clé : 401"
+   },
+   {
+    "ok": true,
+    "msg": "bonne clé : 200"
+   },
+   {
+    "ok": true,
+    "msg": "/effacer sans connexion : 401"
+   }
+  ]
+ },
+ {
+  "id": "G2",
+  "groupe": "G. /api/preprod et /api/version",
+  "titre": "préprod : un formulaire du site est enregistré (pas envoyé) et son e-mail de notification aussi",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "réponse ok"
+   },
+   {
+    "ok": true,
+    "msg": "soumission enregistrée dans pp--soumissions"
+   },
+   {
+    "ok": true,
+    "msg": "e-mail de notification enregistré (non envoyé)"
+   },
+   {
+    "ok": true,
+    "msg": "aucun e-mail réel, aucune écriture réelle"
+   },
+   {
+    "ok": true,
+    "msg": "données réelles inchangées"
+   },
+   {
+    "ok": true,
+    "msg": "robot (honeypot) ignoré"
+   }
+  ]
+ },
+ {
+  "id": "G3",
+  "groupe": "G. /api/preprod et /api/version",
+  "titre": "préprod : /effacer vide toute la surcouche (Blobs + R2), le réel est intact",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "effacement"
+   },
+   {
+    "ok": true,
+    "msg": "plus aucune donnée de test"
+   },
+   {
+    "ok": true,
+    "msg": "données réelles intactes"
+   }
+  ]
+ },
+ {
+  "id": "G4",
+  "groupe": "G. /api/preprod et /api/version",
+  "titre": "production : /api/preprod/* répond 404 (sauf /etat), rien d'actif",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "/etat : production"
+   },
+   {
+    "ok": true,
+    "msg": "formulaire : 404 (même avec la clé)"
+   },
+   {
+    "ok": true,
+    "msg": "courriels : 404 (même avec la clé)"
+   },
+   {
+    "ok": true,
+    "msg": "soumissions : 404 (même avec la clé)"
+   },
+   {
+    "ok": true,
+    "msg": "effacer : 404 (même avec la clé)"
+   },
+   {
+    "ok": true,
+    "msg": "aucune activité"
+   }
+  ]
+ },
+ {
+  "id": "G5",
+  "groupe": "G. /api/preprod et /api/version",
+  "titre": "incertain : /api/preprod/* répond 404 (sauf /etat), aucune écriture",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "/etat : incertain"
+   },
+   {
+    "ok": true,
+    "msg": "formulaire : 404"
+   },
+   {
+    "ok": true,
+    "msg": "courriels : 404"
+   },
+   {
+    "ok": true,
+    "msg": "effacer : 404"
+   },
+   {
+    "ok": true,
+    "msg": "aucune activité"
+   }
+  ]
+ },
+ {
+  "id": "G6",
+  "groupe": "G. /api/preprod et /api/version",
+  "titre": "/api/version indique l'environnement dans les 3 états",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "version → production"
+   },
+   {
+    "ok": true,
+    "msg": "version → preprod"
+   },
+   {
+    "ok": true,
+    "msg": "version → incertain"
+   }
+  ]
+ },
+ {
+  "id": "H-production",
+  "groupe": "H. Chargement des fonctions",
+  "titre": "les 37 modules se chargent sans erreur (production)",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "_appli.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_contrat.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_facture.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_ik.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_limite.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_mails-auto.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_mp4fix.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_notefrais.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_photobooth.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_preprod.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_r2.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_reponse-auto.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_sauvegarde.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_spam.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_stockage.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "accuse-background.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "admin.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "appli.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "avis.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "demandes-avis.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "fiche.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "livredor.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "migration-supabase.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "notice.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "parrainage.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "photobooth.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "preprod.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "relances.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "salle.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "sauvegarde-quotidienne.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "site.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "surveillance.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "version.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "vespra-notification.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "videobooth-nettoyage.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "videobooth.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "videos.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "le chargement n'écrit rien"
+   }
+  ]
+ },
+ {
+  "id": "H-preprod",
+  "groupe": "H. Chargement des fonctions",
+  "titre": "les 37 modules se chargent sans erreur (preprod)",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "_appli.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_contrat.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_facture.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_ik.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_limite.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_mails-auto.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_mp4fix.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_notefrais.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_photobooth.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_preprod.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_r2.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_reponse-auto.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_sauvegarde.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_spam.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_stockage.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "accuse-background.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "admin.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "appli.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "avis.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "demandes-avis.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "fiche.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "livredor.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "migration-supabase.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "notice.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "parrainage.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "photobooth.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "preprod.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "relances.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "salle.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "sauvegarde-quotidienne.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "site.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "surveillance.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "version.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "vespra-notification.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "videobooth-nettoyage.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "videobooth.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "videos.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "le chargement n'écrit rien"
+   }
+  ]
+ },
+ {
+  "id": "H-incertain",
+  "groupe": "H. Chargement des fonctions",
+  "titre": "les 37 modules se chargent sans erreur (incertain)",
+  "ok": true,
+  "verifs": [
+   {
+    "ok": true,
+    "msg": "_appli.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_contrat.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_facture.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_ik.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_limite.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_mails-auto.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_mp4fix.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_notefrais.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_photobooth.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_preprod.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_r2.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_reponse-auto.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_sauvegarde.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_spam.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "_stockage.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "accuse-background.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "admin.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "appli.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "avis.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "demandes-avis.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "fiche.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "livredor.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "migration-supabase.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "notice.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "parrainage.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "photobooth.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "preprod.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "relances.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "salle.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "sauvegarde-quotidienne.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "site.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "surveillance.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "version.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "vespra-notification.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "videobooth-nettoyage.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "videobooth.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "videos.mjs se charge"
+   },
+   {
+    "ok": true,
+    "msg": "le chargement n'écrit rien"
+   }
+  ]
+ }
+]
