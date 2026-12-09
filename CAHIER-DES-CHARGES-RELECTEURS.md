@@ -17,7 +17,9 @@ Traduction (ou relecture d'une traduction préparée) des textes du site, du fra
 ## 2 bis. Variantes retenues (décision Vespra Event)
 - **Espagnol : espagnol d'Espagne.**
 - **Arabe : arabe standard moderne**, compréhensible aussi bien au Maghreb qu'au Moyen-Orient (pas de dialecte).
-- Des **brouillons de la page d'accueil** (préparés par un assistant IA, non validés) existent pour les deux langues : le relecteur peut être sollicité en relecture/correction plutôt qu'en traduction complète. Documents : `i18n/relecture/RELECTURE-ES-accueil.md` et `RELECTURE-AR-accueil.md`.
+- **Anglais** : brouillon également préparé (anglais britannique proposé, à confirmer).
+- **Relecture complète exigée, pas seulement orthographique** : naturel des formulations, vocabulaire événementiel, sens commercial, appels à l'action, adaptation culturelle.
+- Des **brouillons de la page d'accueil** (préparés par un assistant IA, non validés) existent pour les trois langues : le relecteur peut être sollicité en relecture/correction plutôt qu'en traduction complète. Documents : `i18n/relecture/RELECTURE-EN-accueil.md`, `RELECTURE-ES-accueil.md` et `RELECTURE-AR-accueil.md`.
 
 ## 3. Ton
 Professionnel, naturel, chaleureux, commercial. Phrases courtes. On s'adresse directement au client (« vous » de politesse : *usted* en espagnol ; forme de politesse neutre en arabe). Pas de calque du français : on écrit ce qu'un professionnel local écrirait. Pas d'exclamations superflues, pas de superlatifs creux.
