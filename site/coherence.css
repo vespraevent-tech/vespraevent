@@ -592,8 +592,8 @@ html:root:root body :is(.ev-hero-in,.pp-hero-in,.v-hero .v-tx,.article-hero>div,
   position:relative!important;z-index:2!important;box-sizing:content-box!important;width:auto!important;max-width:820px!important;
   margin:0!important;padding:80px 88px 80px 64px!important;text-align:left!important;
   display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:0!important}
-@media(max-width:960px){html:root:root body :is(.ev-hero-in,.pp-hero-in,.v-hero .v-tx,.article-hero>div,.cat-hero .ch-slide,.pm-hero .pm-hero-txt){max-width:none!important;padding:60px 40px!important}}
-@media(max-width:640px){html:root:root body :is(.ev-hero-in,.pp-hero-in,.v-hero .v-tx,.article-hero>div,.cat-hero .ch-slide,.pm-hero .pm-hero-txt){padding:52px 18px!important}}
+@media(max-width:960px){html:root:root body :is(.ev-hero-in,.pp-hero-in,.v-hero .v-tx,.article-hero>div,.cat-hero .ch-slide,.pm-hero .pm-hero-txt){max-width:none!important;padding:60px var(--edge)!important}}
+@media(max-width:640px){html:root:root body :is(.ev-hero-in,.pp-hero-in,.v-hero .v-tx,.article-hero>div,.cat-hero .ch-slide,.pm-hero .pm-hero-txt){padding:52px var(--edge)!important}}
 html:root:root body .article-hero>div>*{max-width:100%!important}
 /* surtitre (comme .hero-eye : Bebas orange avec un trait) */
 html:root:root body :is(.ev-eye,.pp-kick,.article-hero .art-tag,.cat-hero-tag,.pm-eyebrow,.lg-crumb,.res-hero-tag){
@@ -722,3 +722,11 @@ html:root body :is(.ev-t,.v-t,.rdv-h,.pr-t,.related>h2,.related-inner>h2,.prod-r
 .ev-prom-m span{display:inline-flex;align-items:center;gap:8px;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62)}
 .ev-prom-m svg{width:18px;height:18px;flex:none;color:#F59E0B;opacity:.9}
 @media(max-width:560px){.ev-prom-m{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:30px}}
+/* Lot 2 (09/12/2026) — 561 à 900 px : une seule marge latérale (--edge) pour les sections, la promesse et le rendez-vous ; l'en-tête (règle commune plus haut) suit aussi --edge (avant : 16/24 px, 32 px et 40 px selon le bloc, donc des titres non alignés) */
+@media(min-width:561px) and (max-width:900px){
+ html body .ev-sec{padding-left:var(--edge);padding-right:var(--edge)}
+  html body .rdv{padding-left:var(--edge);padding-right:var(--edge)}
+ html body .ev-vmq{margin-left:calc(-1 * var(--edge));margin-right:calc(-1 * var(--edge))}
+}
+/* Section « On échange. On organise. On installe. » : le deuxième membre du titre passe toujours à la ligne en entier (jamais « on » seul en bout de ligne) */
+.ev-prom-l .ev-t em{display:block}
