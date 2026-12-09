@@ -701,3 +701,19 @@ html:root body :is(.ev-sec,.v-sec){padding-top:var(--sec-y)!important;padding-bo
 html:root body :is(.ev-sec,.v-sec):last-of-type{padding-bottom:var(--sec-y)!important}
 /* même espace sous un titre de section */
 html:root body :is(.ev-t,.v-t,.rdv-h,.pr-t,.related>h2,.related-inner>h2,.prod-reviews-inner>h2,.reco-part-txt h2,.cat-presta-in>h2,.no-limits-text>h3,.cc-intro>h2){margin-bottom:var(--head-gap)!important}
+
+/* ===== Organisation (evenements.html) : « On échange. On organise. On installe. » — une seule section (fusion avec « ce dont vous n'aurez plus à vous soucier ») ===== */
+.ev-prom-l .ev-prom-t{padding-top:clamp(64px,calc(40px + 4vw),104px);padding-bottom:clamp(64px,calc(40px + 4vw),104px)}
+.ev-prom-l .ev-pr-p{margin-bottom:28px}
+.ev-prom-s{margin:0 0 16px;font:700 var(--t-kick,12px)/1.3 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F59E0B}
+.ev-prom-ul{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:14px 28px}
+.ev-prom-ul li{display:flex;align-items:center;gap:12px;font-size:15.5px;line-height:1.4;color:rgba(255,255,255,.9)}
+.ev-prom-ul li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(245,158,11,.6);background:rgba(245,158,11,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F59E0B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.ev-bt.ev-bt-or{background:#F59E0B;color:#10243a}
+.ev-bt.ev-bt-or:hover{background:#ffb02e}
+@media(min-width:901px){.ev-prom-l .ev-prom-img{width:50%}.ev-prom-l .ev-prom-t{width:min(640px,100%)}}
+/* texte toujours à gauche de la diagonale de la photo : liste sur une colonne tant que la place manque */
+@media(max-width:1239px){.ev-prom-ul{grid-template-columns:auto;gap:12px}}
+/* de 901 à 1023 px (petites tablettes en paysage) : photo au-dessus, texte dessous, comme sur téléphone */
+@media(min-width:901px) and (max-width:1023px){.ev-prom-l{display:block;min-height:0}.ev-prom-l .ev-prom-img{position:relative;width:100%;height:320px;clip-path:none}.ev-prom-l .ev-prom-t{width:100%;max-width:760px}}
+@media(max-width:1023px){.ev-prom-l .ev-prom-t{padding:44px var(--edge,20px) 52px}}
