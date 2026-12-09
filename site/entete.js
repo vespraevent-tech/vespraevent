@@ -804,3 +804,147 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+
+/* ─────────────────────────────────────────────────────────────
+   En-tête — étape 1 du multilingue
+   1. Panier intelligent sur téléphone (≤ 960 px) :
+        panier vide  → « Réserver » dans l'en-tête, pas d'icône Devis, pas de « Réserver » dans le menu burger ;
+        panier rempli → icône Devis (avec le nombre de produits) dans l'en-tête, « Réserver » dans le menu burger.
+      L'état se lit dans le panier existant (localStorage « vespra_cart », même total que la pastille) et
+      se met à jour sans rechargement : ajout, retrait, autre onglet, retour arrière du navigateur.
+      Le fonctionnement du panier lui-même n'est pas modifié. Sur ordinateur, rien ne change :
+      Devis et Réserver restent côte à côte.
+   2. Sélecteur de langue : globe discret sur ordinateur (menu déroulant), rubrique « Langue » dépliable
+      dans le menu burger sur téléphone (aucune icône de plus dans la barre du haut).
+      LANGUES_PRETES : seules les langues listées ici sont proposées ; les autres s'affichent grisées
+      (« bientôt ») tant que leurs pages n'existent pas.
+   ───────────────────────────────────────────────────────────── */
+(function () {
+  var LANGUES = [
+    { code: 'fr', nom: 'Français', court: 'FR', prefixe: '' },
+    { code: 'en', nom: 'English', court: 'EN', prefixe: '/en' },
+    { code: 'es', nom: 'Español', court: 'ES', prefixe: '/es' },
+    { code: 'ar', nom: 'العربية', court: 'AR', prefixe: '/ar', rtl: true }
+  ];
+  var LANGUES_PRETES = ['fr'];
+  var CLE_LANGUE = 'vespra_lang';
+
+  var racine = document.documentElement;
+  function nbProduits() {
+    try { var c = JSON.parse(localStorage.getItem('vespra_cart') || '[]'); return Array.isArray(c) ? c.reduce(function (s, i) { return s + ((i && i.qty) || 1); }, 0) : 0; }
+    catch (e) { return 0; }
+  }
+  function majPanier() { racine.classList.toggle('vp-plein', nbProduits() > 0); }
+
+  function langueCourante() {
+    var m = /^\/(en|es|ar)(\/|$)/.exec(location.pathname);
+    return m ? m[1] : 'fr';
+  }
+  function urlPour(code) {
+    var base = location.pathname.replace(/^\/(en|es|ar)(?=\/|$)/, '') || '/';
+    var l = LANGUES.filter(function (x) { return x.code === code; })[0];
+    return (l.prefixe + base).replace(/\/{2,}/g, '/') + location.search + location.hash;
+  }
+  function choisir(code) {
+    try { localStorage.setItem(CLE_LANGUE, code); } catch (e) {}
+    if (code !== langueCourante()) location.href = urlPour(code);
+  }
+  var GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6S9.6 5.8 12 3.4z"/></svg>';
+
+  function lignes(cls) {
+    var cur = langueCourante();
+    return LANGUES.map(function (l) {
+      var pret = LANGUES_PRETES.indexOf(l.code) >= 0;
+      return '<button type="button" class="' + cls + (l.code === cur ? ' sel' : '') + '" data-lang="' + l.code + '" lang="' + l.code + '"' + (l.rtl ? ' dir="rtl"' : '') + (pret ? '' : ' disabled aria-disabled="true"') + (l.code === cur ? ' aria-current="true"' : '') + '>' +
+        '<span' + (l.rtl ? ' dir="rtl"' : '') + '>' + l.nom + '</span>' + (pret ? (l.code === cur ? '<i class="hs-lg-ok" aria-hidden="true"></i>' : '') : '<small>bientôt</small>') + '</button>';
+    }).join('');
+  }
+
+  function monter() {
+    var nav = document.querySelector('.nav');
+    var droite = nav && nav.querySelector('.nav-right');
+    var liens = document.getElementById('navLinks');
+    if (!nav || !droite || nav.querySelector('.hs-lang')) return;
+
+    var css = document.createElement('style');
+    css.textContent = [
+      /* panier intelligent (téléphone) */
+      '@media(max-width:960px){',
+      '  html body .nav .nav-right>button.cart-btn{display:none!important}',
+      '  html body .nav .nav-right>.reserver-btn{display:inline-flex!important;height:34px;padding:0 15px;white-space:nowrap}',
+      '  html.vp-plein body .nav .nav-right>button.cart-btn{display:flex!important}',
+      '  html.vp-plein body .nav .nav-right>.reserver-btn{display:none!important}',
+      '  html:not(.vp-plein) body #navLinks .nav-reserver-mobile{display:none!important}',
+      '}',
+      /* petit ordinateur / tablette large : Devis et Réserver côte à côte, comme sur grand écran */
+      '@media(min-width:961px) and (max-width:1010px){html body .nav .nav-right>.reserver-btn{display:inline-flex!important;padding:0 14px}}',
+      /* sélecteur de langue : ordinateur */
+      '.nav .hs-lang{position:relative;display:inline-flex}',
+      '.hs-lg-menu{position:absolute;right:-6px;top:calc(100% + 10px);min-width:172px;padding:6px;background:#fff;border:1px solid #e3e5ea;border-radius:14px;box-shadow:0 10px 26px rgba(20,24,35,.10);display:none;z-index:1100}',
+      '.hs-lang.on .hs-lg-menu{display:block}',
+      '.hs-lg-it{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:10px 12px;border:0;background:transparent;border-radius:9px;font:500 14px/1.2 Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;color:#2b303b;cursor:pointer;text-align:start}',
+      '.hs-lg-it:hover:not([disabled]){background:#f4f5f7}',
+      '.hs-lg-it.sel{color:#2B4A6B;font-weight:700}',
+      '.hs-lg-it[disabled]{color:#9aa1ad;cursor:default}',
+      '.hs-lg-it small{font-size:11px;color:#9aa1ad;font-weight:500}',
+      '.hs-lg-ok{width:6px;height:11px;border-right:2px solid #2B4A6B;border-bottom:2px solid #2B4A6B;transform:rotate(45deg) translate(-2px,-2px);flex:none}',
+      /* menu burger : rubrique « Langue » dépliable */
+      '.hs-lm{display:none}',
+      '@media(max-width:960px){',
+      '  .nav .hs-lang{display:none}',
+      '  #navLinks .hs-lm{display:block;border-bottom:1px solid var(--g4,#E6E9F0)}',
+      '  .hs-lm-b{display:flex;align-items:center;justify-content:space-between;width:100%;padding:17px 20px;border:0;background:transparent;font:600 16px/1.2 inherit;font-family:inherit;color:var(--black,#0C0F14);cursor:pointer;text-align:start}',
+      '  .hs-lm-b:active{background:var(--g4,#E6E9F0)}',
+      '  .hs-lm-g{display:inline-flex;align-items:center;gap:12px}',
+      '  .hs-lm-g svg{width:17px;height:17px;flex:none}',
+      '  .hs-lm-v{display:inline-flex;align-items:center;gap:12px;color:var(--g3,#646D7C);font-weight:500;font-size:14px}',
+      '  .hs-lm-v::after{content:"";width:8px;height:8px;border-right:2px solid var(--g3,#646D7C);border-bottom:2px solid var(--g3,#646D7C);transform:rotate(45deg) translateY(-2px);transition:transform .25s ease}',
+      '  .hs-lm.on .hs-lm-v::after{transform:rotate(-135deg) translate(-2px,0)}',
+      '  .hs-lm-l{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}',
+      '  .hs-lm.on .hs-lm-l{grid-template-rows:1fr}',
+      '  .hs-lm-l>div{overflow:hidden}',
+      '  .hs-lm .hs-lg-it{padding:14px 20px 14px 52px;border-radius:0;font-size:15px}',
+      '}',
+      '@media(prefers-reduced-motion:reduce){.hs-lm-l,.hs-lm-v::after{transition:none}}'
+    ].join('\n');
+    document.head.appendChild(css);
+
+    /* ordinateur : le globe, juste avant le panier */
+    var g = document.createElement('div'); g.className = 'hs-lang';
+    g.innerHTML = '<button type="button" class="hs-ico hs-lg-btn" aria-label="Langue" aria-haspopup="true" aria-expanded="false">' + GLOBE + '</button>' +
+      '<div class="hs-lg-menu" role="menu">' + lignes('hs-lg-it') + '</div>';
+    var cart = droite.querySelector('.cart-btn');
+    droite.insertBefore(g, cart || droite.firstChild);
+    var bg = g.querySelector('.hs-lg-btn');
+    function ferme() { g.classList.remove('on'); bg.setAttribute('aria-expanded', 'false'); }
+    bg.addEventListener('click', function (e) { e.stopPropagation(); var o = !g.classList.contains('on'); g.classList.toggle('on', o); bg.setAttribute('aria-expanded', String(o)); });
+    document.addEventListener('click', function (e) { if (!g.contains(e.target)) ferme(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ferme(); });
+    g.addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b && !b.disabled) choisir(b.getAttribute('data-lang')); });
+
+    /* téléphone : rubrique « Langue » dans le menu burger (avant le bouton « Réserver ») */
+    if (liens) {
+      var cur = LANGUES.filter(function (x) { return x.code === langueCourante(); })[0];
+      var m = document.createElement('div'); m.className = 'hs-lm';
+      m.innerHTML = '<button type="button" class="hs-lm-b" aria-expanded="false"><span class="hs-lm-g">' + GLOBE + 'Langue</span><span class="hs-lm-v">' + cur.nom + '</span></button>' +
+        '<div class="hs-lm-l"><div role="group" aria-label="Langue">' + lignes('hs-lg-it') + '</div></div>';
+      liens.insertBefore(m, liens.querySelector('.nav-reserver-mobile') || liens.querySelector('.nav-menu-foot'));
+      var bm = m.querySelector('.hs-lm-b');
+      bm.addEventListener('click', function () { var o = !m.classList.contains('on'); m.classList.toggle('on', o); bm.setAttribute('aria-expanded', String(o)); });
+      m.addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b && !b.disabled) choisir(b.getAttribute('data-lang')); });
+    }
+  }
+
+  majPanier();
+  window.addEventListener('storage', function (e) { if (!e.key || e.key === 'vespra_cart') majPanier(); });
+  window.addEventListener('pageshow', majPanier);
+  window.addEventListener('focus', majPanier);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) majPanier(); });
+  function surveiller() {
+    var p = document.getElementById('cartCount');
+    if (p && window.MutationObserver) new MutationObserver(majPanier).observe(p, { childList: true, characterData: true, subtree: true });
+    majPanier();
+  }
+  function demarrer() { monter(); surveiller(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', demarrer); else demarrer();
+})();
