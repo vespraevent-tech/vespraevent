@@ -1004,57 +1004,33 @@ var el=document.querySelector('.hero-slide[data-bg="vous-hesitez-disco.webp"]');
 <script>vespraBandeau('.trust-marquee-wrap','.trust-marquee','trust-js');</script>
 
 <style id="az-epure">
-/* « Votre événement, notre savoir-faire » : photo teintée, quatre cartes en verre */
-html body .sf{position:relative;overflow:hidden;background:linear-gradient(135deg,#0d2038,#2b4a78 55%,#b9772a);color:#fff;padding:112px 0 120px}
-html body .sf-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.26;mix-blend-mode:luminosity;pointer-events:none}
-html body .sf-in{position:relative;z-index:1;padding:0 var(--edge,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center}
-html body .sf-k{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#F59E0B;margin:0 0 16px}
-html body .sf-h{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(46px,5vw,84px);line-height:.95;margin:0 0 22px;color:#fff}
-html body .sf-p{font-size:17px;line-height:1.7;color:rgba(255,255,255,.82);max-width:480px;margin:0 0 34px}
-html body .sf-cta{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
-html body .sf-b{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 30px;border-radius:9px;background:#fff;color:#10243a;font:600 12.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .25s}
-html body .sf-b:hover{background:rgba(255,255,255,.88)}
-html body .sf-l{color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:3px}
-html body .sf-g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-html body .sf-c{padding:28px;border-radius:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-html body .sf-c:nth-child(even){transform:translateY(34px)}
-html body .sf-c svg{width:28px;height:28px;color:#fff;display:block}
-html body .sf-c h3{font-size:21px;font-weight:700;margin:14px 0 8px;color:#fff}
-html body .sf-c p{font-size:14.5px;line-height:1.6;margin:0;color:rgba(255,255,255,.86)}
-@media(max-width:900px){
- html body .sf{padding:72px 0 76px}
- html body .sf-in{grid-template-columns:1fr;gap:34px;padding:0 24px}
- html body .sf-c:nth-child(even){transform:none}
-}
-@media(max-width:600px){
- html body .sf{padding:60px 0 64px}
- html body .sf-in{padding:0 20px;gap:28px}
- html body .sf-h{font-size:clamp(38px,11vw,52px)}
- html body .sf-p{font-size:15px;margin-bottom:26px}
- html body .sf-g{grid-template-columns:1fr;gap:12px}
- html body .sf-c{display:grid;grid-template-columns:44px 1fr;column-gap:16px;padding:20px;border-radius:18px}
- html body .sf-c svg{grid-row:1/3;margin-top:2px}
- html body .sf-c h3{margin:0 0 4px;font-size:18px}
- html body .sf-cta{flex-direction:column;align-items:stretch;gap:18px}
- html body .sf-b{width:100%}
- html body .sf-l{align-self:flex-start}
+/* Organisation d'événements : bandeau orange, grand titre, encart en bas à droite */
+html body .og{position:relative;overflow:hidden;background:linear-gradient(120deg,#F59E0B,#e86a0c);color:#10243a;padding:100px var(--edge,64px) 96px}
+html body .og-k{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;color:#10243a}
+html body .og-h{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:min(96px,calc(27px + 4.8vw));line-height:.9;letter-spacing:.01em;margin:0;max-width:11em;color:#10243a}
+html body .og-r{max-width:440px;margin:56px 0 0 auto;font-size:17px;line-height:1.65;color:#10243a}
+html body .og-r b{display:block;font:400 30px/1.05 'Bebas Neue',sans-serif;letter-spacing:.03em;margin:0 0 10px}
+html body .og-r p{margin:0}
+html body .og-b{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 30px;margin-top:26px;border-radius:9px;background:#10243a;color:#fff;font:600 12.5px Inter,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;transition:background .25s}
+html body .og-b:hover{background:#1c3a5c}
+@media(max-width:900px){html body .og{padding:72px var(--edge,32px) 72px}html body .og-r{margin-top:40px}}
+@media(max-width:640px){
+ html body .og{padding:52px var(--edge,20px) 56px}
+ html body .og-k{font-size:11px;margin-bottom:10px}
+ /* une seule ligne sur téléphone : la taille suit la largeur de l'écran */
+ html body .og-h{max-width:none;white-space:nowrap;font-size:calc((100vw - 2 * var(--edge,20px)) / 11.6)}
+ html body .og-r{max-width:none;margin:28px 0 0;font-size:15px;line-height:1.6}
+ html body .og-r b{font-size:24px;margin-bottom:6px}
+ html body .og-b{height:44px;padding:0 24px;margin-top:20px;font-size:11.5px}
 }
 </style>
-<section class="sf" id="organisation" aria-label="Organisation d'événements">
-  <img class="sf-bg" src="mariage-film-joie.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
-  <div class="sf-in">
-    <div class="sf-t">
-      <p class="sf-k">Organisation d'événements</p>
-      <h2 class="sf-h">VOTRE ÉVÉNEMENT,<br>NOTRE SAVOIR-FAIRE</h2>
-      <p class="sf-p">Mariage, anniversaire, baptême, soirée d'entreprise : nous organisons votre événement de A à Z, avec le matériel et les prestataires qu'il faut.</p>
-      <div class="sf-cta"><a href="evenements.html" class="sf-b">Organiser mon événement</a><a href="organisation-evenements-entreprises.html" class="sf-l">Événements d'entreprise →</a></div>
-    </div>
-    <div class="sf-g">
-      <div class="sf-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg><h3>Conception</h3><p>Ambiance, déroulé, budget : on construit ensemble.</p></div>
-      <div class="sf-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><h3>Matériel &amp; décor</h3><p>Du photobooth à la fumée lourde, tout est livré.</p></div>
-      <div class="sf-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><h3>Prestataires</h3><p>Traiteur, pâtissier, serveuse, vidéaste.</p></div>
-      <div class="sf-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg><h3>Installation</h3><p>Montage avant, démontage après.</p></div>
-    </div>
+<section class="og" id="organisation" aria-label="Organisation d'événements">
+  <p class="og-k">Organisation d'événements</p>
+  <h2 class="og-h">VOUS TRINQUEZ, ON GÈRE LE RESTE.</h2>
+  <div class="og-r">
+    <b>UN ÉVÉNEMENT SANS SOUCI</b>
+    <p>Conseil, matériel, prestataires, installation : nous gérons tout, vous recevez vos invités.</p>
+    <a class="og-b" href="evenements.html">Parlons-en</a>
   </div>
 </section>
 
@@ -3572,14 +3548,14 @@ html:root:root:root:root:root body .lnk-fl{font-size:10.2px!important}
 }
 </style>
 <style id="hero-pc-gros">
-@media(min-width:901px){
+@media(min-width:641px){
  html:root:root:root:root:root:root body #hero .hs-btn,html:root:root:root:root:root:root body #hero .hero-cta .btn-p,html:root:root:root:root:root:root body #hero .hero-cta .btn-o{height:48px!important;padding:0 30px!important;font-size:12.5px!important;letter-spacing:.09em!important;border-radius:9px!important}
  html:root:root:root:root:root:root body #hero .hs-cta{gap:14px}
 }
 html body .trust{padding-top:76px}
 @media(max-width:700px){html body .trust{padding-top:56px}}
 </style>
-<link rel="stylesheet" href="/coherence.css?v=40"><script>(function(){var e=document.getElementById("anti-saut");e&&e.remove()})()</script>
+<link rel="stylesheet" href="/coherence.css?v=41"><script>(function(){var e=document.getElementById("anti-saut");e&&e.remove()})()</script>
 <script src="/coherence.js?v=11" defer></script>
 
 <script>
