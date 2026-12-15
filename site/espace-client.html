@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZQR38ZSDJ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());if(/--[a-z0-9-]+\.netlify\.app$/.test(location.hostname))window["ga-disable-G-7ZQR38ZSDJ"]=true;gtag("config","G-7ZQR38ZSDJ");</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="font" type="font/woff2" href="/polices/bebas-neue-400-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/polices/inter-300-latin.woff2" crossorigin><link rel="stylesheet" href="/polices.css?v=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="same-origin">
+<title>Espace client | Vespra Event</title><style id="anti-saut">body{opacity:0}</style><script>setTimeout(function(){var e=document.getElementById("anti-saut");e&&e.remove()},2500)</script><noscript><style>body{opacity:1!important}</style></noscript>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<style>
+:root{--ink:#2b303b;--mut:#646D7C;--line:#e6e8ed;--bg:#f6f7f9;--card:#fff;--acc:#2b4a6b;--ok:#3d6e36;--warn:#8a6d1f;--soft:#eaf0f6;--hh:60px;--sw:240px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+[hidden]{display:none!important}
+button,input,textarea{font-family:inherit}
+svg{display:block;flex:none}
+
+/* ── en-tête ── */
+.top{position:sticky;top:0;z-index:30;height:var(--hh);background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px}
+.tl,.tr{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{font:600 13px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);text-decoration:none;white-space:nowrap}
+.back{display:none;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;background:var(--bg);color:var(--mut);font:500 12px/1 Inter,sans-serif;text-decoration:none;white-space:nowrap}
+.back svg{width:14px;height:14px}
+.ib0{width:40px;height:40px;border:0;background:none;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink);cursor:pointer;padding:0}
+.ib0 svg{width:22px;height:22px}
+.who{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:500 13px/1 Inter,sans-serif;white-space:nowrap}
+.head{position:relative;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.head svg{width:18px;height:18px}
+.head i{position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#3fae4a;border:2px solid #fff}
+
+/* ── structure ── */
+.shell{display:block}
+.side{position:fixed;z-index:40;top:0;left:0;bottom:0;width:min(300px,84vw);background:#fff;transform:translateX(-102%);transition:transform .22s ease;display:flex;flex-direction:column;overflow-y:auto;box-shadow:0 0 30px rgba(20,30,50,.18)}
+.side.on{transform:none}
+.veil{position:fixed;inset:0;z-index:35;background:rgba(20,30,50,.35)}
+.sh{display:flex;align-items:center;justify-content:space-between;height:var(--hh);padding:0 16px;border-bottom:1px solid var(--line);flex:none}
+.acct{display:flex;align-items:center;gap:12px;padding:18px 20px 14px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.av svg{width:22px;height:22px}
+.at{display:flex;flex-direction:column;gap:3px;min-width:0}
+.at span{font:400 12px/1.2 Inter,sans-serif;color:var(--mut);white-space:nowrap}
+.at b{font:600 14px/1.2 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.at em{font:500 12px/1.2 Inter,sans-serif;font-style:normal;color:var(--ok)}
+nav.nv{display:flex;flex-direction:column;gap:2px;padding:6px 12px 16px}
+nav.nv a,nav.nv button{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:500 14px/1 Inter,sans-serif;text-decoration:none;cursor:pointer;text-align:left;width:100%}
+nav.nv svg{width:20px;height:20px;color:var(--mut)}
+nav.nv a.on{background:var(--soft);color:var(--acc)}nav.nv a.on svg{color:var(--acc)}
+nav.nv hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+nav.nv .sortie{color:var(--mut)}
+@media (min-width:900px){nav.nv a.mret{display:none}}
+main{max-width:760px;margin:0 auto;padding:22px 16px 70px;min-width:0}
+h1{font:600 22px/1.25 Inter,sans-serif;letter-spacing:-.015em;margin:0 0 4px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 20px}
+h2.t{font:600 11px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:26px 0 12px}
+
+/* ── éléments ── */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px;min-width:0}
+.card h3{font:600 15px/1.3 Inter,sans-serif;margin:0 0 14px}
+label{display:block;font:500 11px/1 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 7px}
+.fl{margin-bottom:16px;min-width:0}
+.fl:last-of-type{margin-bottom:0}
+input[type=text],input[type=email],input[type=tel],input[type=password],textarea{display:block;width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:400 14px/1 Inter,sans-serif;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none}
+input[readonly]{background:var(--bg);color:var(--mut)}
+textarea{height:auto;min-height:92px;padding:11px 12px;line-height:1.5;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:var(--acc)}
+.g2{display:grid;grid-template-columns:1fr;gap:16px}
+.g2 .fl{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border:1px solid var(--acc);border-radius:10px;background:var(--acc);color:#fff;font:500 13px/1 Inter,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;max-width:100%}
+.btn svg{width:16px;height:16px}
+.btn.s{background:#fff;color:var(--acc)}
+.btn.sm{height:36px;padding:0 14px;font-size:12.5px}
+.btn.full{width:100%}
+.btn:disabled{opacity:.55;cursor:default}
+.lk{display:inline-flex;align-items:center;height:36px;border:0;background:none;color:var(--mut);font:400 12.5px/1 Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.msg{font-size:12.5px;line-height:1.5;margin-top:12px}.msg:empty{display:none}
+.msg.e{color:#b91c1c}.msg.o{color:var(--ok)}
+.note{font-size:12.5px;color:var(--mut);line-height:1.6;margin:0}
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:99px;font:500 11px/1 Inter,sans-serif;background:#eef0f3;color:var(--ink);white-space:nowrap;flex:none}
+.pill.v{background:#e7f0e4;color:var(--ok)}.pill.a{background:#f5efdc;color:var(--warn)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid #f1f2f5;font-size:13px}
+.row:last-child{border-bottom:0}.row>span:first-child{color:var(--mut);min-width:0}.row>span:last-child{text-align:right;min-width:0;word-break:break-word}
+.row.c{align-items:center}
+small{font-size:11.5px;color:var(--mut)}
+
+/* ── connexion ── */
+.lg{max-width:420px;margin:0 auto;padding:30px 16px 60px}
+.lg .logo{display:block;text-align:center;margin-bottom:26px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--bg);border-radius:12px;margin-bottom:20px}
+.seg button{height:38px;border:0;border-radius:9px;background:none;color:var(--mut);font:500 13px/1 Inter,sans-serif;cursor:pointer;padding:0}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,30,50,.1)}
+.ck{display:flex;align-items:center;gap:10px;margin:16px 0 0;font:400 13px/1.3 Inter,sans-serif;color:var(--ink);cursor:pointer;text-transform:none;letter-spacing:0}
+.ck input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--acc)}
+
+/* ── tableau de bord ── */
+.cnt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.cnt div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;text-align:center;min-width:0}
+.cnt b{font:600 24px/1 Inter,sans-serif;color:var(--acc)}
+.cnt span{font:400 11.5px/1.25 Inter,sans-serif;color:var(--mut);min-height:29px;display:flex;align-items:center;justify-content:center}
+
+/* ── liste de dossiers ── */
+.li{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-bottom:10px;background:#fff;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.li:hover{border-color:#cfd5de}
+.cal{flex:none;width:52px;height:52px;border-radius:12px;background:var(--soft);color:var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.cal .j{font:600 20px/1 Inter,sans-serif}.cal .m{font:600 10px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;border:0;padding:0;margin:0}
+.dt{flex:1;min-width:0}
+.dt b{display:block;font:600 14px/1.3 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt span{display:block;color:var(--mut);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch{width:16px;height:16px;color:var(--mut)}
+
+/* ── fiche d'un dossier ── */
+.dos{padding:0;overflow:hidden}
+.dh{display:flex;align-items:center;gap:12px;padding:16px 18px 4px}
+.tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid #eef0f4;margin:10px 0 0;padding:0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;height:42px;background:none;border:0;border-bottom:2px solid transparent;padding:0 11px;font:500 12.5px/1 Inter,sans-serif;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tabs button.on{color:var(--acc);border-color:var(--acc)}
+.sec{padding:8px 18px 20px}
+.steps{display:flex;gap:6px;margin:14px 18px 0}.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)}.steps i.f{background:var(--acc)}
+.pm{display:flex;flex-direction:column;gap:8px;margin:2px 0 12px}
+.pm div{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f5f7fa;border-radius:12px;padding:12px 14px;font-size:13px}
+.pm div span{color:var(--mut);font-size:12px;text-align:right}
+.ibk{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.7;margin-bottom:12px;word-break:break-word;color:var(--acc)}
+.cau{background:#faf6ea;border-radius:12px;padding:12px 14px;color:#6b5a1e;font-size:12.5px;line-height:1.6}
+.mm{border-top:1px solid var(--line);padding:10px 0;font-size:13px}
+.ext{margin-top:14px;padding-top:14px;border-top:1px solid #f1f2f5}.lvf{margin-top:14px}.lvf .ve-adr-list{position:static!important;margin-top:6px}
+.ret{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0;border:0;background:none;color:var(--mut);font:500 13px/1 Inter,sans-serif;cursor:pointer;margin-bottom:8px}
+.ret svg{width:16px;height:16px}
+
+/* ── avis ── */
+.stars{display:flex;gap:2px;margin:2px 0 12px}
+.stars button{width:38px;height:38px;border:0;background:none;display:flex;align-items:center;justify-content:center;color:#c9ced6;cursor:pointer;padding:0}
+.stars button.on{color:#e0a82e}.stars svg{width:26px;height:26px}
+
+/* ── parrainage ── */
+.code{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 12px;background:var(--soft);border-radius:14px;color:var(--acc);font:600 18px/1.2 Inter,sans-serif;letter-spacing:.06em;text-align:center;overflow-wrap:anywhere}
+
+/* ── PC ── */
+@media (min-width:900px){
+  .top{padding:0 24px}
+  .back{display:inline-flex}
+  .ib0.bg{display:none}
+  .side{position:fixed;top:var(--hh);transform:none;box-shadow:none;border-right:1px solid var(--line);width:var(--sw);z-index:20}
+  .sh,.veil{display:none!important}
+  .shell main{margin-left:var(--sw);max-width:none;padding:30px 40px 80px}
+  .shell main>div{max-width:720px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g2 .w{grid-column:1/-1}
+}
+@media (max-width:899px){.who span{display:none}}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+</style>
+<style id="entete-site">:root{color-scheme:light;--black:#0C0F14;--navy:#2B4A6B;--navy-h:#1e3650;--g1:#3D4452;--g2:#646D7C;--g3:#C8CDD8;--g4:#F0F2F5;--white:#FFFFFF;--r:12px;--rl:20px;--pill:999px;--gold:#F59E0B}
+.ticker{background:var(--navy);color:var(--white);padding:5px 0;line-height:1.2;overflow:hidden;white-space:nowrap;width:100%;position:relative}
+@media(max-width:768px){.ticker{display:none}}
+.ticker-inner{display:inline-block;animation:tk 38s linear infinite;font-size:12px;letter-spacing:.06em;font-weight:500;will-change:transform}
+.ticker .tk-m{display:inline-flex;align-items:center;gap:9px;margin-right:64px}
+.ticker .tk-b{color:#F59E0B;font-size:14px;line-height:1;font-weight:400;letter-spacing:0;text-transform:none;text-decoration:none;display:inline-block;transform:translateY(-1px);transition:transform .16s}
+.ticker a.tk-m{color:inherit;text-decoration:none;cursor:pointer;padding:0;line-height:1.2}
+.ticker a.tk-m:hover .tk-b{transform:translate(3px,-1px)}
+.ticker a.tk-m:hover .tk-t{opacity:.85}
+.ticker .tk-t{font-weight:400;font-size:12px;letter-spacing:.03em;text-transform:none;color:#fff}
+.ticker .tk-l{color:rgba(255,255,255,.92);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .16s,color .16s}
+.ticker .tk-l:hover{color:#fff;border-bottom-color:rgba(255,255,255,.7)}
+@keyframes tk{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--g4);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:66px;gap:24px}
+.logo{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 87.5;font-size:23px;letter-spacing:-.035em;color:var(--navy);flex-shrink:0}
+.nav-links{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--g1)}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a.active{color:var(--navy)}
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.cart-btn{background:transparent;color:var(--black);border-radius:var(--pill);height:40px;padding:0 16px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;transition:background .2s;border:2px solid var(--g3)}
+.cart-btn:hover{border-color:var(--navy);color:var(--navy)}
+.cart-n{background:var(--navy);color:var(--white);border-radius:999px;min-width:19px;height:19px;padding:0 5px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.cart-ico{flex-shrink:0;color:var(--g1)}
+.cart-btn:hover .cart-ico{color:var(--navy)}
+.reserver-btn{background:var(--navy);color:var(--white);border:2px solid var(--navy);border-radius:var(--pill);height:40px;padding:0 20px;justify-content:center;font-size:14px;font-weight:600;display:inline-flex;align-items:center;transition:background .2s}
+.reserver-btn:hover{background:var(--navy-h)}
+.nav-toggle{display:none;font-size:26px;cursor:pointer;padding:8px 10px;color:var(--black);line-height:1;min-width:44px;min-height:44px;align-items:center;justify-content:center;border-radius:8px;transition:background .2s}
+.nav-toggle:hover{background:var(--g4)}
+/* FOOTER */
+footer{background:var(--black);color:var(--white);padding:64px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:32px}
+.ft-brand{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 87.5;font-size:22px;letter-spacing:-.035em;margin-bottom:12px}
+.ft-desc{font-size:13px;color:rgba(255,255,255,.4);line-height:1.65}
+.ft-col h4{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:18px}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:10px}
+.ft-col a{font-size:14px;color:rgba(255,255,255,.6);transition:color .2s}
+.ft-col a:hover{color:var(--white)}
+.ft-bot{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.26)}
+.ft-contact{list-style:none;margin-top:16px}
+.ft-contact li{margin-bottom:8px}
+.ft-contact a{font-size:14px;color:rgba(255,255,255,.6);transition:color .2s}
+.ft-contact a:hover{color:var(--white)}
+.c-drawer{position:fixed;top:0;right:0;bottom:0;width:420px;background:var(--white);z-index:201;transform:translateX(110%);transition:transform .36s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.c-drawer.open{transform:translateX(0)}
+@media(max-width:960px){.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:1024px){.nav{padding:0 20px;height:60px}
+.nav-links{display:none;position:absolute;top:60px;left:0;right:0;background:var(--white);backdrop-filter:blur(12px);border-bottom:1px solid var(--g4);padding:16px 20px;flex-direction:column;gap:16px;box-shadow:0 8px 24px rgba(0,0,0,.09);z-index:101}
+.nav-links.open{display:flex}
+.nav-links.open .nav-reserver-mobile{display:block !important}
+.nav-toggle{display:flex}
+.reserver-btn{display:none}}
+@media(max-width:640px){footer{padding:40px 20px}
+.ft{grid-template-columns:1fr;gap:28px}
+.ft-bot{flex-direction:column;gap:8px;text-align:center}
+.c-drawer{width:100vw}
+.cart-btn{padding:8px 12px;font-size:13px}}
+/* ─── UNIVERSAL FOOTER (override) ─── */
+footer{background:var(--black);color:var(--white);padding:64px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:32px}
+.ft-brand{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 87.5;font-size:22px;letter-spacing:-.035em;margin-bottom:12px}
+.ft-desc{font-size:13px;color:rgba(255,255,255,.4);line-height:1.65}
+.ft-col h4{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:18px}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:10px}
+.ft-col a{font-size:14px;color:rgba(255,255,255,.6);transition:color .2s}
+.ft-col a:hover{color:var(--white)}
+.ft-bot{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.26)}
+@media(max-width:960px){footer{padding:48px 24px}
+.ft{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:540px){footer{padding:36px 20px}
+.ft{grid-template-columns:1fr;gap:28px}
+.ft-bot{flex-direction:column;gap:8px;text-align:center}}
+/* — en-tête mobile : burger à gauche, logo au centre, devis à droite — */
+@media(max-width:960px){
+ .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+ .nav>.nav-toggle{display:flex;justify-self:start}
+ .nav>.logo{justify-self:center}
+ .nav>.nav-right{justify-self:end}
+ /* le logo devient la marque seule */
+ .nav>a.logo{font-size:0!important;line-height:0;letter-spacing:0!important}
+ .nav>a.logo::before{content:'';display:block;width:31px;height:31px;background:url("/logo-vespra.svg?v=3") center/contain no-repeat;filter:none;pointer-events:none}
+ /* bouton devis épuré : icône + pastille, sans cadre */
+ .nav .nav-right>button.cart-btn{border:none!important;background:transparent!important;height:44px!important;padding:0 4px!important;gap:0;position:relative}
+ .cart-label{display:none!important}
+ .cart-ico{width:23px;height:23px}
+ .cart-n{position:absolute;top:4px;right:-2px;min-width:17px;width:17px;height:17px;font-size:10px;border:2px solid var(--white)}
+ .reserver-btn{display:none}
+}
+@media(max-width:1010px) and (min-width:961px){.nav .reserver-btn{display:none}
+.nav-links{gap:9px;font-size:12px}}
+.nav-menu-foot{display:none}
+/* — burger à trois traits, sans fond — */
+.nav-toggle{background:none!important;border:none;font-size:0;padding:0;width:44px;height:44px;align-items:center;justify-content:flex-start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nav-toggle:hover,.nav-toggle:focus,.nav-toggle:active{background:none!important;outline:none}
+.burger{display:block;width:24px;height:16px;position:relative}
+.burger span{position:absolute;left:0;width:100%;height:2px;background:var(--navy);border-radius:2px;transition:transform .25s ease,opacity .18s ease,top .25s ease}
+.burger span:nth-child(1){top:0}
+.burger span:nth-child(2){top:7px}
+.burger span:nth-child(3){top:14px}
+.nav-toggle.open .burger span:nth-child(1){top:7px;transform:rotate(45deg)}
+.nav-toggle.open .burger span:nth-child(2){opacity:0}
+.nav-toggle.open .burger span:nth-child(3){top:7px;transform:rotate(-45deg)}
+/* les boutons sans dimension explicite en reçoivent une, sinon la croix
+   dessinée n'aurait aucune surface où se centrer */
+.vc-close,.xm-close,.drawer-close{width:34px;height:34px;padding:0!important;display:flex;align-items:center;justify-content:center;border-radius:50%}
+/* la couleur du trait reprend celle du bouton */
+.c-cls,.vm-cls,.xm-close,.drawer-close{color:#0C0F14!important}
+.ft-social{display:flex;gap:10px;margin-top:16px}
+.ft-social a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;color:#fff;opacity:.85;transition:opacity .18s,background .18s,border-color .18s}
+.ft-social a:hover{opacity:1;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45)}
+/* zones sombres : la barre reste lisible */
+footer ::-webkit-scrollbar-track,.drawer ::-webkit-scrollbar-track{background:rgba(255,255,255,.12)}
+footer ::-webkit-scrollbar-thumb,.drawer ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.5);border-color:transparent}
+html body .ft{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,1.15fr) minmax(0,1fr);gap:36px 28px}
+html body .ft > *{min-width:0}
+@media (max-width:1100px) and (min-width:761px){html body .ft{grid-template-columns:repeat(4,minmax(0,1fr))}
+html body .ft > :first-child{grid-column:1 / -1}
+html body .ft-desc{max-width:560px}}
+@media (max-width:760px){html body .ft{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+html body .ft > :first-child{grid-column:1 / -1}}
+@media (max-width:359px){html body .ft{grid-template-columns:minmax(0,1fr)}
+html body .ft > *{grid-column:1 !important;grid-row:auto !important}}
+.cn-carte{
+  position:relative; box-sizing:border-box;
+  width:520px; max-width:94vw; max-height:90vh; overflow-y:auto;
+  background:var(--white,#fff); border-radius:var(--rl,20px);
+  padding:34px 32px 28px;
+  box-shadow:0 18px 50px rgba(0,0,0,.18);
+  transform:translateY(18px); transition:transform .25s;
+}
+.cn-ov.on .cn-carte{transform:translateY(0)}
+.cn-carte .cn-fenetre{margin:0 -2px}
+@media(max-width:520px){.cn-carte{width:calc(100vw - 20px); max-width:none; padding:24px 18px 20px}}
+/* ——— le bouton d'ajout reste toujours accessible ———
+   La liste des huit couleurs peut dépasser la hauteur de la
+   fenêtre, sur téléphone comme sur un portable à écran bas : le
+   total et les boutons se collent au bas de la carte plutôt que
+   de disparaître sous la zone visible. */
+.cn-carte{padding-bottom:0}
+.cn-carte .cn-bilan{position:sticky; bottom:64px; z-index:2}
+.cn-carte .cn-actions{
+  position:sticky; bottom:0; z-index:2;
+  background:var(--white,#fff);
+  padding:6px 0 16px;
+  box-shadow:0 -10px 14px -10px rgba(0,0,0,.12);
+}
+@media(max-width:360px){.cn-carte{padding-left:14px; padding-right:14px}}
+#loginView .lg>.logo,.lg>a.logo{display:none}#siteHead{display:contents}
+/* connecté : on reste dans le site (en-tête et pied de page du site), le menu de l'espace se place en dessous */
+#appView .top{display:flex;top:66px;z-index:30;height:52px}
+#appView .top .logo,#appView .top .back,#appView .top .tr{display:none}
+#appView .top .tl::after{content:"Mon espace client";font:600 15px/1 Inter,sans-serif;color:var(--navy)}
+#appView .side{z-index:130}#appView .veil{z-index:120}
+@media (min-width:900px){
+ #appView .top{display:none}
+ #appView .shell{display:flex;align-items:flex-start;min-height:60vh}
+ #appView .side{position:sticky;top:68px;height:calc(100vh - 68px);flex:none;z-index:20;width:var(--sw)}
+ #appView .shell main{margin-left:0;flex:1;min-width:0}
+}</style><link rel="stylesheet" href="/boutons-petits.css?v=2"><link rel="stylesheet" href="/bandeau.css">
+<link rel="stylesheet" href="/renvois.css?v=627"><link rel="stylesheet" href="/mobile.css?v=627"><link rel="stylesheet" href="/fluide.css?v=627"><link rel="stylesheet" href="/boutons.css?v=688">
+<script src="/donnees.js"></script><script src="/mise-en-page.js"></script><script src="/theme.js"></script>
+<script src="/mouvement.js" defer></script>
+<style id="espace-site">
+/* l'espace client suit exactement le design du site : fond, titres, cartes, boutons, champs */
+a{text-decoration:none;color:inherit}img{max-width:100%}:where(.nav,.ticker,footer) *{margin:0;padding:0;box-sizing:border-box}:where(.nav,.ticker,footer){box-sizing:border-box}
+html body .nav,html body footer,html body .ticker,html body #siteFoot{line-height:normal}
+html body footer,html body #siteFoot{font-size:16px}
+html body{background:#fff;color:var(--black);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html body h1{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.03em;color:#173858;line-height:1.15;margin:0 0 6px}
+html body h1:after{content:'';display:block;width:88px;height:5px;border-radius:4px;background:#2b5b89;margin-top:13px}
+html body #loginView h1{text-align:left!important;font-size:clamp(24px,2.8vw,34px)!important;margin-bottom:18px!important}
+html body .card h3{font-family:'Archivo','Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;color:#173858}
+html body .card,html body .li,html body .cnt div{border:1px solid var(--g4);border-radius:var(--rl);box-shadow:0 2px 14px rgba(12,15,20,.05)}
+html body .btn{height:44px;padding:0 24px;border-radius:var(--pill);font-size:14px;font-weight:600;background:var(--navy);border:2px solid var(--navy);color:#fff}
+html body .btn:hover{background:var(--navy-h);border-color:var(--navy-h)}
+html body .btn.s{background:transparent;color:var(--navy)}
+html body .btn.s:hover{background:var(--g4);color:var(--navy)}
+html body .btn.sm{height:38px;padding:0 18px;font-size:13px}
+html body input[type=text],html body input[type=email],html body input[type=tel],html body input[type=password],html body textarea{border:2px solid var(--g3);border-radius:var(--r);font-size:14px}
+html body input:focus,html body textarea:focus{outline:none;border-color:var(--navy)}
+html body .seg{border-radius:var(--pill)}html body .seg button{border-radius:var(--pill);font-weight:600}
+html body .lg{max-width:460px;padding:44px 16px 70px}
+/* ouverture du compte */
+.spin{width:34px;height:34px;margin:0 auto;border:3px solid var(--g4,#f0f2f5);border-top-color:var(--navy,#2b4a6b);border-radius:50%;animation:espin .8s linear infinite}@keyframes espin{to{transform:rotate(360deg)}}
+
+html body nav.nv a,html body nav.nv button{border-radius:var(--pill)}
+</style>
+</head>
+<body>
+<div id="siteHead"><div class="ticker">
+  <span class="ticker-inner">
+    <a class="tk-m" href="/zones-livraison.html" title="Livraison offerte à Vitré, sauf barnums, tentes, structures gonflables et cabine téléphonique : sur devis"><span class="tk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><strong class="tk-t"><span class="l-long">Livraison offerte à Vitré*</span><span class="l-court">Livraison offerte*</span></strong></a>
+    <span class="tk-s"></span>
+    <a class="tk-m" href="/evenements.html#rdv"><span class="tk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><strong class="tk-t"><span class="l-long">Visite sur rendez-vous</span><span class="l-court">Sur rendez-vous</span></strong></a>
+    <span class="tk-s"></span>
+    <a class="tk-m" href="tel:+33650836828"><span class="tk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><strong class="tk-t"><span class="l-long">Service client 7j/7</span><span class="l-court">7j/7</span></strong></a>
+  </span>
+</div>
+<nav class="nav">
+  <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu"><span class="burger" aria-hidden="true"><span></span><span></span><span></span></span></button>
+  <a href="/" class="logo">VESPRA EVENT</a>
+  <div class="nav-links" id="navLinks">
+    <a href="/">Accueil</a>
+    <a href="catalogue.html">Catalogue</a>
+    <a href="evenements.html">Événements clé en main</a>
+    <a href="blog.html">Blog</a>
+    <a href="faq.html">FAQ</a>
+    <a href="/reserver" class="nav-reserver-mobile" style="display:none;background:var(--navy);color:var(--white);padding:12px 20px;border-radius:var(--pill);font-weight:600;font-size:15px;text-align:center;border-radius:8px">Réserver</a>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="location.href='/reservation'" aria-label="Devis"><svg class="cart-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6a1 1 0 0 1 1 1v1H8V4a1 1 0 0 1 1-1z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg><span class="cart-label">Devis</span> <span class="cart-n" id="cartCount">0</span></button>
+    <a href="/reserver" class="reserver-btn">Réserver</a>
+  </div>
+</nav><script>function toggleNav(){var nl=document.getElementById('navLinks');if(!nl)return;var open=nl.classList.toggle('open');var bt=document.querySelector('.nav-toggle');if(bt){bt.classList.toggle('open',open);bt.setAttribute('aria-expanded',open)}document.body.style.overflow=open?'hidden':'';}</script></div>
+<div id="chargement" class="lg" role="status" aria-live="polite" style="text-align:center;padding-top:90px;padding-bottom:90px"><div class="spin" aria-hidden="true"></div><p class="note" style="margin-top:18px">Ouverture de votre espace client…</p></div>
+<div id="loginView" class="lg" hidden>
+  <a class="logo" href="/">Vespra Event</a>
+  <div class="card" style="padding:24px 22px">
+    <h1 style="text-align:center;font-size:20px;margin-bottom:18px">Espace client</h1>
+    <div class="seg" role="tablist"><button type="button" id="tId" class="on" role="tab">S’identifier</button><button type="button" id="tCo" role="tab">Se connecter</button></div>
+    <form id="fId" autocomplete="on" novalidate>
+      <p class="note" id="idTxt" style="margin-bottom:16px">Première visite ou mot de passe oublié : saisissez l’adresse e-mail de votre réservation, nous vous envoyons un code.</p>
+      <div class="fl"><label for="em1">Adresse e-mail</label><input id="em1" type="email" autocomplete="username" inputmode="email" required></div>
+      <div class="fl" id="blocCode" hidden style="margin-top:16px"><label for="cd">Code reçu par e-mail</label><input id="cd" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="6 chiffres"></div>
+      <label class="ck"><input type="checkbox" id="rest1"><span>Rester connecté</span></label>
+      <div class="acts"><button class="btn full" id="goId" type="submit">Recevoir mon code</button></div>
+      <div class="msg" id="msgId" role="alert"></div>
+    </form>
+    <form id="fCo" autocomplete="on" novalidate hidden>
+      <div class="fl"><label for="em2">Adresse e-mail</label><input id="em2" type="email" autocomplete="username" inputmode="email" required></div>
+      <div class="fl" style="margin-top:16px"><label for="pw">Mot de passe</label><input id="pw" type="password" autocomplete="current-password" required></div>
+      <label class="ck"><input type="checkbox" id="rest2"><span>Rester connecté</span></label>
+      <div class="acts"><button class="btn full" id="goCo" type="submit">Se connecter</button></div>
+      <div class="msg" id="msgCo" role="alert"></div>
+      <div style="text-align:center"><button class="lk" type="button" id="oubli">Mot de passe oublié ou pas encore créé ?</button></div>
+    </form>
+  </div>
+  <p style="text-align:center"><a class="lk" href="/">← Retour au site</a></p>
+</div>
+
+<div id="appView" hidden>
+  <header class="top">
+    <div class="tl">
+      <button class="ib0 bg" id="burger" type="button" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <a class="logo" href="/">Vespra Event</a>
+      <a class="back" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Retour au site</a>
+    </div>
+    <div class="tr"><a class="who" href="#/profil" aria-label="Mon profil"><span id="whoN"></span><div class="head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><i></i></div></a></div>
+  </header>
+  <div class="shell">
+    <aside class="side" id="side">
+      <div class="sh"><a class="logo" href="/">Vespra Event</a><button class="ib0" id="fermer" type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="acct"><div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div class="at"><span>Mon espace client</span><b id="acN"></b><em>Connecté</em></div></div>
+      <nav class="nv" id="nv"></nav>
+    </aside>
+    <div class="veil" id="veil" hidden></div>
+    <main><div id="page"></div></main>
+  </div>
+</div>
+
+<script src="/adresse-autocomplete.js?v=2" defer></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var D=null,P=null,page='tableau',openId='',onglet={},note={};
+var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+var GOOGLE='https://maps.app.goo.gl/Xx467HsxADjk95Tw8';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function eur(n){return (Math.round(n*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:(n%1?2:0),maximumFractionDigits:2})+' €'}
+function api(p,o){return fetch('/api/espace'+p,Object.assign({credentials:'same-origin',headers:{'content-type':'application/json'}},o||{})).then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(!r.ok)throw Object.assign(new Error(d.error||'Erreur '+r.status),{status:r.status});return d})})}
+function post(p,b){return api(p,{method:'POST',body:JSON.stringify(b||{})})}
+function msg(id,t,ok){var e=$(id);if(!e)return;e.textContent=t||'';e.className='msg'+(t?(ok?' o':' e'):'')}
+function pd(v){v=String(v||'').trim();var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(v);if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+ m=/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})/.exec(v);if(m)return new Date(+m[3],+m[2]-1,+m[1]);return null}
+function fd(v){var d=pd(v);return d?('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear():String(v||'')}
+function fin(d){var a=d.dateDebut?fd(d.dateDebut):'Date à confirmer',e=d.dateFin?fd(d.dateFin):'';return e&&e!==a?a+' → '+e:a}
+function noms(n){var m=String(n||'').trim().split(/\s+/).filter(Boolean),maj=m.filter(function(x){return x===x.toUpperCase()&&/[A-ZÀ-Ý]/.test(x)}),pre=m.filter(function(x){return maj.indexOf(x)<0});
+ if(pre.length&&maj.length)return{prenom:pre.join(' '),nom:maj.join(' ')};
+ if(m.length>1)return{prenom:m[m.length-1],nom:m.slice(0,-1).join(' ')};
+ return{prenom:m[0]||'',nom:''}}
+function court(n){var x=noms(n);return x.prenom?x.prenom+(x.nom?' '+x.nom[0]+'.':''):String(n||'')}
+function complet(n){var x=noms(n);return x.prenom?x.prenom+(x.nom?' '+x.nom:''):String(n||'')}
+var IC={
+ tab:'<path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/>',
+ res:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+ doc:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+ avi:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ par:'<path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H8a2.5 2.5 0 110-5c2.5 0 4 5 4 5zM12 7h4a2.5 2.5 0 100-5c-2.5 0-4 5-4 5z"/>',
+ pro:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+ out:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>',
+ dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+ chev:'<path d="M9 6l6 6-6 6"/>',
+ back:'<path d="M15 6l-6 6 6 6"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>',
+ share:'<path d="M12 4v11M8 8l4-4 4 4M5 14v6h14v-6"/>',
+ ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>'
+};
+function ic(n,sz){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'+(sz?' style="width:'+sz+'px;height:'+sz+'px"':'')+'>'+IC[n]+'</svg>'}
+var STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>';
+var NAV=[['tableau','Tableau de bord','tab'],['reservations','Mes réservations','res'],['documents','Devis et factures','doc'],['avis','Mes avis','avi'],['parrainage','Parrainage','par'],['profil','Mon profil','pro']];
+
+/* ── connexion ── */
+function modeLogin(co){$('tId').className=co?'':'on';$('tCo').className=co?'on':'';$('fId').hidden=co;$('fCo').hidden=!co;msg('msgId');msg('msgCo')}
+$('tId').onclick=function(){modeLogin(false)};$('tCo').onclick=function(){modeLogin(true)};
+$('oubli').onclick=function(){$('em1').value=$('em2').value;modeLogin(false)};
+var codeEnvoye=false;
+$('fId').onsubmit=function(e){e.preventDefault();var em=$('em1').value.trim(),b=$('goId');msg('msgId');
+ if(!em){msg('msgId','Indiquez votre adresse e-mail.');return}
+ b.disabled=true;var f=function(){b.disabled=false};
+ if(codeEnvoye&&$('cd').value.trim()){post('/login',{email:em,code:$('cd').value,rester:$('rest1').checked}).then(charger).catch(function(x){msg('msgId',x.message)}).then(f);return}
+ post('/inscription',{email:em}).then(function(){codeEnvoye=true;$('blocCode').hidden=false;b.textContent='Valider le code';msg('msgId','Si cette adresse correspond à une réservation, un code vient d’être envoyé (valable 10 minutes). Rien reçu ? Regardez dans vos courriers indésirables, ou patientez 1 minute avant de redemander.',true);$('cd').focus()}).catch(function(x){msg('msgId',x.message)}).then(f)};
+$('fCo').onsubmit=function(e){e.preventDefault();var b=$('goCo');msg('msgCo');b.disabled=true;
+ post('/login',{email:$('em2').value.trim(),password:$('pw').value,rester:$('rest2').checked}).then(charger).catch(function(x){msg('msgCo',x.message)}).then(function(){b.disabled=false})};
+
+/* ── menu ── */
+function menu(){$('nv').innerHTML=NAV.map(function(n){return '<a href="#/'+n[0]+'" class="'+(page===n[0]?'on':'')+'">'+ic(n[2])+n[1]+'</a>'}).join('')+'<hr><button type="button" class="sortie" id="deco">'+ic('out')+'Se déconnecter</button>';
+ $('deco').onclick=function(){post('/logout').then(function(){location.hash='';location.reload()})}}
+function ouvrir(o){$('side').classList.toggle('on',o);$('veil').hidden=!o}
+$('burger').onclick=function(){ouvrir(true)};$('fermer').onclick=function(){ouvrir(false)};$('veil').onclick=function(){ouvrir(false)};
+function route(){var h=(location.hash||'').replace(/^#\/?/,'').split('/');var p=h[0];if(!NAV.some(function(n){return n[0]===p}))p='tableau';page=p;openId=h[1]?decodeURIComponent(h[1]):'';ouvrir(false);if(D){menu();if(page==='parrainage'&&!P)chargerPar();rendu();window.scrollTo(0,0)}}
+window.addEventListener('hashchange',route);
+
+/* ── données ── */
+function charger(){return api('/me').then(function(d){D=d;$('chargement').hidden=true;$('loginView').hidden=true;$('appView').hidden=false;
+  $('whoN').textContent=court(d.compte.nom);$('acN').textContent=complet(d.compte.nom)||d.compte.email;
+  document.title='Espace client | Vespra Event';
+  menu();rendu();try{window.scrollTo(0,0)}catch(e){}if(page==='parrainage'&&!P)chargerPar()}).catch(function(x){if(x.status!==401){msg('msgId',x.message)}$('chargement').hidden=true;$('loginView').hidden=false;$('appView').hidden=true})}
+function chargerPar(){return api('/parrainage').then(function(d){P=d;if(page==='parrainage')rendu()}).catch(function(){})}
+var auj=function(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)};
+function classe(d){if(d.kind==='demande')return 'demande';var t=auj(),a=d.dateDebut||'',z=d.dateFin||a;if(d.statut==='Terminée'||(z&&z<t))return 'passee';if(a&&a<=t&&z>=t)return 'cours';return 'venir'}
+function tri(a,b){return String(a.dateDebut||'').localeCompare(String(b.dateDebut||''))}
+function groupes(){var g={venir:[],cours:[],passee:[],demande:[]};D.dossiers.forEach(function(d){g[classe(d)].push(d)});g.venir.sort(tri);g.cours.sort(tri);g.demande.sort(tri);g.passee.sort(function(a,b){return -tri(a,b)});return g}
+function pill(s){return '<span class="pill '+(/Valid|Termin|remis|préparé/i.test(s)?'v':(/cours|reçue/i.test(s)?'a':''))+'">'+esc(s)+'</span>'}
+function tuile(d){var dt=pd(d.dateDebut);return '<div class="cal"><span class="j">'+(dt?dt.getDate():'–')+'</span><span class="m">'+(dt?MOIS[dt.getMonth()].slice(0,3).replace('é','e').replace('û','u'):'')+'</span></div>'}
+function item(d){return '<button type="button" class="li" data-open="'+esc(d.id)+'">'+tuile(d)+'<div class="dt"><b>'+esc(d.dateDebut?fd(d.dateDebut):'Date à confirmer')+'</b><span>'+esc([d.typeEvenement,d.lieu].filter(Boolean).join(' · ')||'Réservation')+'</span></div>'+pill(d.statut)+'<span class="ch">'+ic('chev')+'</span></button>'}
+function rows(a){return a.map(function(r){return r[1]===''||r[1]==null?'':'<div class="row"><span>'+esc(r[0])+'</span><span>'+r[1]+'</span></div>'}).join('')}
+function etapes(d){var o=['Demande reçue','En cours d’étude','Validée','Matériel préparé','Matériel remis','Terminée'];var i=o.indexOf(d.statut);if(i<0)i=2;var h='<div class="steps">';o.forEach(function(_,k){h+='<i class="'+(k<=i?'f':'')+'"></i>'});return h+'</div>'}
+var TABS=[['resa','Réservation'],['mat','Matériel'],['liv','Livraison'],['doc','Documents'],['pay','Paiement'],['mod','Modifier']];
+function enAttente(d,ty){return D.modifications.some(function(m){return m.dossier===d.id&&m.type===ty&&m.etat==='attente'})}
+function livExtra(d){
+ var ty=!d.livraison?'livraison':(!d.livraisonRetour?'reprise':'');if(!ty)return '';
+ if(enAttente(d,ty))return '<p class="note" style="padding-top:12px">Votre demande'+(ty==='livraison'?' de livraison':' de reprise du matériel')+' est envoyée. Nous revenons vers vous avec le prix.</p>';
+ var id=esc(d.id),lib=ty==='livraison'?'Ajouter une livraison':'Ajouter une reprise';
+ return '<div class="ext"><button type="button" class="btn s sm" data-lv="open:'+id+'">'+lib+'</button>'+
+  '<div class="lvf" data-lvf="'+id+'" hidden><div class="fl"><label for="lva-'+id+'">'+(ty==='livraison'?'Adresse de livraison':'Adresse de reprise')+'</label><textarea id="lva-'+id+'" data-adresse-autocomplete maxlength="200" rows="2" placeholder="N° et rue&#10;Code postal Ville" style="min-height:64px">'+esc(d.lieu)+'</textarea></div><div class="acts" style="margin-top:12px"><button type="button" class="btn sm" data-lv="send'+ty+':'+id+'">Envoyer la demande</button></div></div><div class="msg e" data-lvm="'+id+'"></div></div>'}
+function lienDoc(d,t,nom){return '<div class="row c"><span style="color:var(--ink)">'+nom+'</span><a class="btn sm" href="/api/espace/document?type='+t+'&id='+encodeURIComponent(d.id)+'">'+ic('dl')+'Télécharger</a></div>'}
+function fiche(d){var p=D.paiement||{},t=onglet[d.id]||'resa',h='<button type="button" class="ret" data-ret="1">'+ic('back')+'Mes réservations</button><div class="card dos">';
+ h+='<div class="dh">'+tuile(d)+'<div class="dt"><b>'+esc(d.dateDebut?fd(d.dateDebut):'Date à confirmer')+'</b><span>'+esc([d.typeEvenement,d.lieu].filter(Boolean).join(' · ')||'Réservation')+'</span></div>'+pill(d.statut)+'</div>'+etapes(d);
+ h+='<div class="tabs" role="tablist">'+TABS.map(function(x){return '<button type="button" data-ong="'+esc(d.id)+'|'+x[0]+'" class="'+(x[0]===t?'on':'')+'" role="tab">'+x[1]+'</button>'}).join('')+'</div><div class="sec">';
+ if(t==='resa')h+=rows([['Date',esc(fin(d))],['Lieu',esc(d.lieu)],['Type d’événement',esc(d.typeEvenement)],['Convives',esc(d.convives)],['Montant',d.total>0?'<b>'+eur(d.total)+'</b>':'']]);
+ else if(t==='mat'){if(d.lignes.length||d.supplements.length)h+=d.lignes.map(function(l){return '<div class="row"><span>'+esc(l.nom)+(l.qte>1?' ×'+l.qte:'')+(l.detail?'<br><small>'+esc(l.detail)+'</small>':'')+'</span><span>'+(l.prix?eur(l.prix):'')+'</span></div>'}).join('')+d.supplements.map(function(l){return '<div class="row"><span>'+esc(l.nom)+'</span><span>'+eur(l.prix)+'</span></div>'}).join('');else h+='<p class="note" style="padding-top:12px">Le matériel sera confirmé dans votre devis.</p>'}
+ else if(t==='liv')h+=rows([['Mode',d.livraison?'Livraison':'Retrait au local, 1 bis allée de la Haute Gasniais, 35500 Vitré'],['Adresse',d.livraison?esc(d.lieu):''],['Reprise du matériel',d.livraison?(d.livraisonRetour?'Comprise':'Non comprise'):''],['Livraison',d.livraison&&d.livraisonPrix?eur(d.livraisonPrix):''],['Installation / démontage',d.montage?eur(d.montage):'']])+livExtra(d);
+ else if(t==='doc'){var a=d.documents;h+=(d.total?'<div class="row"><span>Total</span><span><b>'+eur(d.total)+'</b></span></div>'+(d.acompteDemande?'<div class="row"><span>Acompte</span><span>'+eur(d.acompte)+'</span></div>':''):'')+(a.facture?lienDoc(d,'facture','Facture'):(a.devis?lienDoc(d,'devis','Devis'):'<p class="note" style="padding-top:12px">Votre devis est en cours de préparation. Vous le recevrez par e-mail et il apparaîtra ici.</p>'))}
+ else if(t==='pay')h+='<p class="note" style="padding:12px 0 10px">Vous réglez au choix, par l’un ou l’autre :</p><div class="pm"><div>Virement bancaire<span>'+(d.virementRecu?'<span class="pill v">Reçu</span>':(p.iban?'Coordonnées ci-dessous':'Sur demande'))+'</span></div><div>Espèces<span>Le jour de la remise du matériel</span></div><div>Carte bancaire<span>Le jour de la remise du matériel</span></div></div>'+(p.iban?'<div class="ibk"><b>'+esc(p.titulaire)+'</b><br>IBAN '+esc(p.iban)+(p.bic?'<br>BIC '+esc(p.bic):'')+'</div>':'')+'<div class="cau"><b>Caution</b> : un chèque de caution est obligatoire pour toute location. Son montant vous est indiqué le jour de la remise du matériel. Il est à établir à l’ordre de « Vespra Event », n’est pas encaissé et vous est rendu avec le matériel.</div>';
+ else{var ms=D.modifications.filter(function(m){return m.dossier===d.id});
+  h+='<p class="note" style="padding:12px 0 10px">Date, matériel, livraison… décrivez votre souhait : nous vous répondons pour validation. Rien n’est modifié sans notre accord.</p><textarea data-m="'+esc(d.id)+'" maxlength="1200"></textarea><div class="acts" style="margin-top:12px"><button class="btn" type="button" data-mo="'+esc(d.id)+'">Envoyer ma demande</button></div><div class="msg e" data-me="'+esc(d.id)+'"></div>'+
+   ms.map(function(m){return '<div class="mm"><small>'+new Date(m.cree).toLocaleDateString('fr-FR')+' · '+(m.etat==='attente'?'en attente':m.etat==='acceptee'?'acceptée':'refusée')+(m.montant?' · +'+eur(m.montant):'')+'</small><br>'+esc(m.message)+(m.reponse?'<br><small>Réponse : '+esc(m.reponse)+'</small>':'')+'</div>'}).join('')}
+ return h+'</div></div>'}
+
+/* ── pages ── */
+function pTableau(){var g=groupes(),n=complet(D.compte.nom).split(' ')[0],h='<h1>Bonjour'+(n?' '+esc(n):'')+'</h1><p class="sub">Vos locations Vespra Event</p>';
+ if(!D.compte.motDePasse)h+='<div class="card"><h3>Créez votre mot de passe</h3><p class="note">Pour vous reconnecter facilement, choisissez un mot de passe : vous le faites dans <a href="#/profil" style="color:var(--acc)">Mon profil</a>.</p></div>';
+ h+='<div class="cnt"><div><b>'+(g.venir.length+g.cours.length)+'</b><span>Réservation à venir</span></div><div><b>'+g.demande.length+'</b><span>Demande en cours</span></div><div><b>'+g.passee.length+'</b><span>Location passée</span></div></div>';
+ var pro=(g.cours[0]||g.venir[0]);
+ if(pro)h+='<h2 class="t">Prochaine réservation</h2>'+item(pro);
+ if(g.demande.length)h+='<h2 class="t">Demande en cours</h2>'+g.demande.slice(0,3).map(item).join('');
+ if(!D.dossiers.length)h+='<div class="card" style="margin-top:20px"><p class="note">Aucune réservation n’est associée à cette adresse e-mail pour le moment. Si vous avez réservé avec une autre adresse, contactez-nous.</p></div>';
+ h+='<h2 class="t">Pour vous</h2><a class="li" href="#/parrainage" style="text-decoration:none"><div class="cal">'+ic('par',22)+'</div><div class="dt"><b>Parrainage</b><span>10 € offerts par ami parrainé</span></div><span class="ch">'+ic('chev')+'</span></a>'+
+ '<a class="li" href="#/avis" style="text-decoration:none"><div class="cal">'+ic('avi',22)+'</div><div class="dt"><b>Donner mon avis</b><span>Sur le matériel que vous avez loué</span></div><span class="ch">'+ic('chev')+'</span></a>';
+ return h}
+function pResa(){if(openId){var d=D.dossiers.filter(function(x){return x.id===openId})[0];if(d)return fiche(d)}
+ var g=groupes(),h='<h1>Mes réservations</h1><p class="sub">Touchez une réservation pour voir le détail.</p>',s=function(t,a){return a.length?'<h2 class="t">'+t+'</h2>'+a.map(item).join(''):''};
+ h+=s('En cours',g.cours)+s('À venir',g.venir)+s('Demandes en cours',g.demande)+s('Passées',g.passee);
+ if(!D.dossiers.length)h+='<div class="card"><p class="note">Aucune réservation n’est associée à cette adresse e-mail pour le moment.</p></div>';
+ return h}
+function pDocs(){var h='<h1>Devis et factures</h1><p class="sub">Vos documents, à télécharger quand vous voulez.</p>',n=0;
+ D.dossiers.slice().sort(function(a,b){return -tri(a,b)}).forEach(function(d){var a=d.documents;if(!a.devis&&!a.facture)return;n++;
+  h+='<div class="card"><div class="dh" style="padding:0 0 8px">'+tuile(d)+'<div class="dt"><b>'+esc(d.dateDebut?fd(d.dateDebut):'Date à confirmer')+'</b><span>'+esc([d.typeEvenement,d.lieu].filter(Boolean).join(' · ')||'Réservation')+'</span></div></div>'+(a.facture?lienDoc(d,'facture','Facture'):'')+(a.devis&&!a.facture?lienDoc(d,'devis','Devis'):'')+'</div>'});
+ if(!n)h+='<div class="card"><p class="note">Aucun document pour le moment. Votre devis apparaît ici dès qu’il est prêt.</p></div>';
+ return h}
+function pAvis(){var h='<h1>Mes avis</h1><p class="sub">Votre avis est publié sur la fiche du produit après relecture.</p>',vus={},prod=[],dn=(D.compte.avisDonnes||[]).map(function(a){return a.produit});
+ D.dossiers.forEach(function(d){if(d.kind==='resa')d.lignes.forEach(function(l){if(!vus[l.nom]){vus[l.nom]=1;prod.push(l.nom)}})});
+ prod.forEach(function(nm,i){var fait=dn.indexOf(nm)>=0,s=(note[nm]||{}).n||0;
+  h+='<div class="card"><h3>'+esc(nm)+'</h3>'+(fait||(note[nm]||{}).ok?'<p class="note">Merci, votre avis a bien été envoyé.</p>':
+   '<div class="stars" data-p="'+i+'">'+[1,2,3,4,5].map(function(k){return '<button type="button" data-star="'+i+'|'+k+'" class="'+(k<=s?'on':'')+'" aria-label="'+k+' sur 5">'+STAR+'</button>'}).join('')+'</div><textarea data-av="'+i+'" maxlength="900" placeholder="Votre commentaire"></textarea><div class="acts" style="margin-top:12px"><button class="btn" type="button" data-sav="'+i+'">Publier mon avis</button></div><div class="msg e" data-avm="'+i+'"></div>')+'</div>'});
+ if(!prod.length)h+='<div class="card"><p class="note">Vous pourrez noter le matériel dès votre première location.</p></div>';
+ h+='<div class="card"><h3>Avis Google</h3><p class="note" style="margin-bottom:14px">Vous pouvez aussi nous laisser un avis sur Google : cela nous aide beaucoup.</p><a class="btn s" href="'+GOOGLE+'" target="_blank" rel="noopener">Laisser aussi un avis Google'+ic('ext')+'</a></div>';
+ window._prod=prod;return h}
+function pPar(){var h='<h1>Parrainage</h1><p class="sub">10 € offerts à chaque ami parrainé, déduits de votre prochaine location.</p>';
+ if(!P)return h+'<div class="card"><p class="note">Chargement…</p></div>';
+ if(!P.code)return h+'<div class="card"><h3>Votre code</h3><p class="note">Créez votre code personnel et partagez-le à vos amis.</p><div class="acts"><button class="btn" type="button" id="parNew">Créer mon code</button></div><div class="msg e" id="parMsg"></div></div>';
+ h+='<div class="card"><h3>Votre code</h3><div class="code" id="codeP">'+esc(P.code)+'</div><div class="acts" style="justify-content:center"><button class="btn s sm" type="button" id="parCopy">'+ic('copy')+'Copier</button>'+(navigator.share?'<button class="btn sm" type="button" id="parShare">'+ic('share')+'Partager</button>':'')+'</div><div class="msg o" id="parMsg"></div></div>';
+ h+='<div class="card"><h3>Avoir acquis</h3><div class="row"><span>Acquis</span><span><b>'+eur(P.acquis||0)+'</b></span></div>'+(P.deduits?'<div class="row"><span>Déjà déduit</span><span>'+eur(P.deduits)+'</span></div>':'')+'<p class="note" style="margin-top:8px">L’avoir est acquis quand la location de votre ami est passée.</p></div>';
+ h+='<div class="card"><h3>Amis parrainés</h3>'+((P.amis||[]).length?P.amis.map(function(a){return '<div class="row c"><span style="color:var(--ink)">'+esc(a.nom)+'</span><span><span class="pill '+(a.statut==='acquis'?'v':'a')+'">'+(a.statut==='acquis'?'Avoir acquis':'En attente')+'</span></span></div>'}).join(''):'<p class="note">Personne pour le moment.</p>')+'</div>';
+ return h}
+function champ(id,lib,val,ty,extra){return '<div class="fl'+(extra&&extra.w?' w':'')+'"><label for="'+id+'">'+lib+'</label><input id="'+id+'" type="'+(ty||'text')+'" value="'+esc(val)+'"'+(extra&&extra.ro?' readonly':'')+(extra&&extra.ac?' autocomplete="'+extra.ac+'"':'')+(extra&&extra.im?' inputmode="'+extra.im+'"':'')+'></div>'}
+function pProfil(){var c=D.compte,f=c.facturation||{};
+ return '<h1>Mon profil</h1><p class="sub">Vos informations sont enregistrées dès que vous validez.</p>'+
+ '<div class="card"><h3>Coordonnées</h3><div class="g2">'+champ('pNom','Nom',complet(c.nom),'text',{ac:'name',w:1})+champ('pTel','Téléphone',c.telephone,'tel',{ac:'tel',im:'tel'})+champ('pMail','E-mail',c.email,'email',{ro:1})+'</div><div class="acts"><button class="btn" type="button" id="sCoord">Enregistrer</button></div><div class="msg" id="mCoord"></div></div>'+
+ '<div class="card"><h3>Adresse de facturation</h3><p class="note" style="margin-bottom:16px">Facultative. Elle figure sur vos devis et factures.</p><div class="g2">'+champ('fSoc','Société',f.societe,'text',{ac:'organization',w:1})+champ('fAdr','Adresse',f.adresse,'text',{ac:'street-address',w:1})+champ('fCp','Code postal',f.cp,'text',{ac:'postal-code',im:'numeric'})+champ('fVil','Ville',f.ville,'text',{ac:'address-level2'})+champ('fSir','SIRET',f.siret,'text',{im:'numeric'})+champ('fTva','N° de TVA',f.tva)+'</div><div class="acts"><button class="btn" type="button" id="sFact">Enregistrer</button></div><div class="msg" id="mFact"></div></div>'+
+ '<div class="card"><h3>Mot de passe</h3><div class="g2">'+(c.motDePasse?'<div class="fl w"><label for="m0">Mot de passe actuel</label><input id="m0" type="password" autocomplete="current-password"></div>':'')+'<div class="fl"><label for="m1">Nouveau mot de passe</label><input id="m1" type="password" autocomplete="new-password"></div><div class="fl"><label for="m2">Confirmer</label><input id="m2" type="password" autocomplete="new-password"></div></div><p class="note" style="margin-top:10px">10 caractères minimum.</p><div class="acts" style="margin-top:12px"><button class="btn" type="button" id="sMdp">'+(c.motDePasse?'Changer le mot de passe':'Créer mon mot de passe')+'</button></div><div class="msg" id="mMdp"></div></div>'}
+
+function rendu(){var el=$('page');
+ el.innerHTML=page==='tableau'?pTableau():page==='reservations'?pResa():page==='documents'?pDocs():page==='avis'?pAvis():page==='parrainage'?pPar():pProfil();
+ lier()}
+function val(i){return ($(i)||{}).value||''}
+function lier(){
+ [].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.onclick=function(){location.hash='#/reservations/'+encodeURIComponent(b.getAttribute('data-open'))}});
+ [].forEach.call(document.querySelectorAll('[data-ret]'),function(b){b.onclick=function(){location.hash='#/reservations'}});
+ [].forEach.call(document.querySelectorAll('[data-ong]'),function(b){b.onclick=function(){var q=b.getAttribute('data-ong').split('|');onglet[q[0]]=q[1];rendu()}});
+ [].forEach.call(document.querySelectorAll('.tabs button.on'),function(b){var t=b.parentNode;t.scrollLeft=Math.max(0,b.offsetLeft-(t.clientWidth-b.offsetWidth)/2)});
+ [].forEach.call(document.querySelectorAll('[data-mo]'),function(b){b.onclick=function(){var id=b.getAttribute('data-mo'),t=document.querySelector('[data-m="'+id+'"]').value.trim(),e=document.querySelector('[data-me="'+id+'"]');e.textContent='';b.disabled=true;post('/modification',{dossier:id,message:t}).then(function(){return charger()}).catch(function(x){e.textContent=x.message;b.disabled=false})}});
+ [].forEach.call(document.querySelectorAll('[data-lv]'),function(b){b.onclick=function(){var q=b.getAttribute('data-lv').split(':'),act=q[0],id=q.slice(1).join(':'),e=document.querySelector('[data-lvm="'+id+'"]');if(e)e.textContent='';
+  if(act==='open'){var f=document.querySelector('[data-lvf="'+id+'"]');f.hidden=false;b.hidden=true;return}
+  var corps={dossier:id,type:act==='sendreprise'?'reprise':'livraison',adresse:(document.getElementById('lva-'+id)||{}).value||''};
+  b.disabled=true;post('/modification',corps).then(function(){return charger()}).catch(function(x){if(e)e.textContent=x.message;b.disabled=false})}});
+ [].forEach.call(document.querySelectorAll('[data-star]'),function(b){b.onclick=function(){var q=b.getAttribute('data-star').split('|'),nm=window._prod[+q[0]];note[nm]=note[nm]||{};note[nm].n=+q[1];[].forEach.call(b.parentNode.children,function(x,k){x.className=k<+q[1]?'on':''})}});
+ [].forEach.call(document.querySelectorAll('[data-sav]'),function(b){b.onclick=function(){var i=+b.getAttribute('data-sav'),nm=window._prod[i],n=(note[nm]||{}).n||0,t=document.querySelector('[data-av="'+i+'"]').value.trim(),e=document.querySelector('[data-avm="'+i+'"]');
+  if(!n){e.textContent='Choisissez une note.';return}if(t.length<5){e.textContent='Écrivez quelques mots.';return}e.textContent='';b.disabled=true;
+  post('/avis',{produit:nm,note:n,avis:t}).then(function(){note[nm]={ok:1};return charger()}).catch(function(x){e.textContent=x.message;b.disabled=false})}});
+ if($('parNew'))$('parNew').onclick=function(){$('parNew').disabled=true;post('/parrainage').then(function(d){if(d.code){P=d;rendu()}else{msg('parMsg',d.message||'Impossible pour le moment.');$('parNew').disabled=false}}).catch(function(x){msg('parMsg',x.message);$('parNew').disabled=false})};
+ if($('parCopy'))$('parCopy').onclick=function(){var t=P.code,ok=function(){msg('parMsg','Code copié.',true)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,ok);else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()}};
+ if($('parShare'))$('parShare').onclick=function(){navigator.share({title:'Vespra Event',text:'Utilisez mon code '+P.code+' pour 10 € de remise sur votre location Vespra Event.',url:'https://www.vespraevent.fr/'}).catch(function(){})};
+ if($('sCoord'))$('sCoord').onclick=function(){var b=$('sCoord');b.disabled=true;msg('mCoord');post('/profil',{nom:val('pNom'),telephone:val('pTel')}).then(function(){msg('mCoord','Enregistré.',true);return charger().then(function(){msg('mCoord','Enregistré.',true)})}).catch(function(x){msg('mCoord',x.message)}).then(function(){if($('sCoord'))$('sCoord').disabled=false})};
+ if($('sFact'))$('sFact').onclick=function(){var b=$('sFact');b.disabled=true;msg('mFact');post('/profil',{facturation:{societe:val('fSoc'),adresse:val('fAdr'),cp:val('fCp'),ville:val('fVil'),siret:val('fSir'),tva:val('fTva')}}).then(function(){return charger().then(function(){msg('mFact','Enregistré.',true)})}).catch(function(x){msg('mFact',x.message)}).then(function(){if($('sFact'))$('sFact').disabled=false})};
+ if($('sMdp'))$('sMdp').onclick=function(){msg('mMdp');if(val('m1')!==val('m2')){msg('mMdp','Les deux mots de passe ne correspondent pas.');return}
+  post('/mot-de-passe',{actuel:val('m0'),nouveau:val('m1')}).then(function(){return charger().then(function(){msg('mMdp','Mot de passe enregistré.',true)})}).catch(function(x){msg('mMdp',x.message)})};
+}
+
+/* mise à jour automatique : toutes les 10 s et au retour sur la page, sans toucher à ce que le client est en train de saisir */
+function majAuto(){if(document.hidden||$('appView').hidden)return;var f=document.activeElement;if(f&&/^(TEXTAREA|INPUT)$/.test(f.tagName))return;
+ var saisie=[].some.call(document.querySelectorAll('#page textarea,#page input'),function(x){return x.value&&!x.readOnly&&x.defaultValue!==x.value});if(saisie)return;
+ api('/me').then(function(d){if(JSON.stringify(d)!==JSON.stringify(D)){D=d;$('whoN').textContent=court(d.compte.nom);$('acN').textContent=complet(d.compte.nom)||d.compte.email;rendu()}}).catch(function(x){if(x.status===401)location.reload()})}
+setInterval(majAuto,5000);document.addEventListener('visibilitychange',function(){if(!document.hidden)majAuto()});
+route();charger();
+})();
+</script>
+<script src="/adresse-auto.js" defer></script>
+<script src="/centrer.js?v=5" defer></script>
+<link rel="stylesheet" href="/coherence.css?v=42"><script>(function(){var e=document.getElementById("anti-saut");e&&e.remove()})()</script>
+<script src="/coherence.js?v=11" defer></script>
+<div id="siteFoot"><footer>
+  <div class="ft">
+    <div>
+      <div class="ft-brand">VESPRA EVENT</div>
+      <p class="ft-desc">Vespra Event, spécialiste de l'événementiel, organise vos événements de A à Z : mariage, anniversaire, événements pro, association, etc.</p>
+      <ul class="ft-contact">
+        <li><a href="tel:+33650836828">06 50 83 68 28</a></li>
+        <li><a href="tel:+33667874642">06 67 87 46 42</a></li>
+        <li><a href="mailto:contact@vespraevent.com">contact@vespraevent.com</a></li>
+      </ul>
+      <div class="ft-social">
+        <a href="https://www.instagram.com/vespraevent" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/vespraevent" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H16.7V3.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.03 1.46-4.03 4.14V9.9H7.55V13h2.71v8z"/></svg></a>
+        <a href="https://maps.app.goo.gl/Xx467HsxADjk95Tw8" target="_blank" rel="noopener" aria-label="Voir notre fiche Google" title="Google Maps — nos avis"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></a>
+      </div>
+      <ul style="display:none">
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="evenements.html">Événements clé en main</a></li>
+        <li><a href="organisation-evenements-particuliers.html">Événements de particuliers</a></li>
+        <li><a href="organisation-mariage.html">Organisation de mariage</a></li>
+        <li><a href="organisation-anniversaire.html">Organisation d'anniversaire</a></li>
+        <li><a href="organisation-evenements-entreprises.html">Événements d'entreprise</a></li>
+        <li class="pk-on"><a href="pack-mariage.html">Pack −10 %</a></li>
+        <li><a href="nos-recommandations.html">Les lieux de réception</a></li>
+        <li><a href="nos-prestataires.html">Prestataires recommandés</a></li>
+        
+        <li><a href="faq.html">Questions fréquentes</a></li>
+        <li><a href="parrainage.html">Parrainage — 10 € offerts</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Société</h4>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="plan-du-site.html">Plan du site</a></li>
+        <li><a href="politique-de-confidentialite.html">Politique de confidentialité</a></li>
+        <li><a href="conditions-generales-location.html">Conditions générales de location</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Les locations favorites</h4>
+      <ul>
+        <li><a href="produit-photobooth.html">Location photobooth (borne photo)</a></li>
+        <li><a href="produit-canons-poudre.html">Location feux d'artifice de jour</a></li>
+        <li><a href="produit-barnum-4x8.html">Location barnums</a></li>
+        <li><a href="catalogue.html"><strong>Voir le catalogue &rarr;</strong></a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Zone desservie</h4>
+      <ul>
+        <li><a href="vitre.html">Vitr&eacute; &mdash; livraison offerte</a></li>
+        <li><a href="rennes.html">Rennes</a></li>
+        <li><a href="fougeres.html">Foug&egrave;res</a></li>
+        <li><a href="guipry-messac.html">Guipry-Messac</a></li>
+        <li><a href="zones-livraison.html"><strong>Voir les 21 villes &rarr;</strong></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2026 Vespra Event SARL. Tous droits réservés.</span>
+    <span>Une création de <a href="https://vespracom.fr" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px solid currentColor">Vespra Com</a></span>
+  </div>
+</footer></div>
+<script src="/nav-actif.js" defer></script>
+<script src="/prix-registre.js" defer></script><script src="/textes.js" defer></script><script src="/entete.js" defer></script><script src="/ambiance.js" defer></script>
+<script src="/panier-sync.js" defer></script>
+</body>
+</html>

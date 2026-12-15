@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+# Pas d'intérêt à indexer les paramètres de panier
+Disallow: /*?demande=
+Disallow: /*?produit=
+Disallow: /studio/
+Disallow: /videobooth
+Disallow: /videobooth/
+Disallow: /api/videobooth/
+Disallow: /photobooth/app/
+Disallow: /n/
+Disallow: /api/photobooth/
+
+Sitemap: https://www.vespraevent.fr/sitemap.xml

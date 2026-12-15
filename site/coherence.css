@@ -1,0 +1,743 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,400&display=swap');
+/* Vespra Event — couche de cohérence visuelle (chargée en dernier).
+   Une seule règle pour : les marges latérales, le rythme vertical, les fonds alternés. */
+:root{
+  --edge:max(48px,calc((100% - 1600px)/2));   /* marge latérale commune à toutes les sections */
+  --sec-y:96px;                                /* hauteur d'air haut/bas d'une section */
+  --sec-y-sm:56px;                             /* bandeaux légers (confiance, recherches) */
+  --head-gap:28px;                             /* espace sous un titre de section */
+}
+@media(max-width:960px){:root{--edge:32px;--sec-y:72px;--sec-y-sm:44px;--head-gap:28px}}
+@media(max-width:560px){:root{--edge:20px;--sec-y:56px;--sec-y-sm:36px;--head-gap:22px}}
+
+/* 1. Même rythme vertical pour toutes les grandes sections */
+html body .evs,html body .bests,html body .blog,html body .reviews,
+html body .faq,html body .contact-section{padding-top:var(--sec-y);padding-bottom:var(--sec-y)}
+html body .trust,html body .rv{padding-top:var(--sec-y-sm);padding-bottom:var(--sec-y-sm)}
+html body .reviews{padding-top:calc(var(--sec-y) * .5)}
+html body .rf{padding-top:var(--sec-y-sm);padding-bottom:var(--sec-y-sm)}
+html body .cta-engage{padding-top:calc(var(--sec-y) * .8);padding-bottom:calc(var(--sec-y) * .8)}
+
+/* 2. Même bord gauche/droit : titres, cartes, carrousels, hero */
+html body .blog,html body .reviews,html body .faq,html body .contact-section,
+html body .cta-engage,html body .rv,html body .rf{padding-left:var(--edge);padding-right:var(--edge)}
+html body .evs-head,html body .bests-head,html body .bests-cta{padding-left:var(--edge);padding-right:var(--edge)}
+html body .bests-track{padding-left:var(--edge);padding-right:var(--edge)}
+html body .faq{max-width:none}
+html body .rv-in,html body .rf-in{max-width:none;margin:0;width:100%}
+
+
+/* 3. Même espace entre un titre de section et son contenu */
+html body .evs-head,html body .bests-head,html body .blog-head{margin-bottom:var(--head-gap)}
+html body .sec-h{margin-bottom:var(--head-gap)}
+html body .evs-head .sec-h,html body .bests-head .sec-h,html body .blog-head .sec-h{margin-bottom:0}
+html body .reviews-wrap,html body .contact-grid{margin-top:var(--head-gap)}
+
+/* 4. Fonds alternés : blanc / gris clair, sans deux sections grises collées */
+html body .rf{background:var(--white,#fff)}
+html body .contact-section{background:var(--g4,#F0F2F5)}
+
+/* Les anciennes règles « !important » de l'accueil fixaient 110px : on les remplace. */
+@media(min-width:701px){
+  html body .bests{padding-top:var(--sec-y)!important;padding-bottom:var(--sec-y)!important}
+  html body .blog{padding:var(--sec-y) var(--edge) 52px!important}
+}
+
+/* ===== Touches de finition (le design actuel est conservé) ===== */
+/* A. Mot d'accent en italique serif dans les titres */
+html body em.ac{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:var(--gold,#F59E0B)}
+html body .cta-engage h2 em.ac{color:var(--gold,#F59E0B)}
+
+/* B. Sections colorées arrondies, détachées des bords */
+html body .hero,html body .off,html body .bests,html body .cta-engage,html body .contact-section{
+  margin-left:16px;margin-right:16px;border-radius:32px;overflow:hidden}
+html body .hero{margin-top:12px}
+/* En-tête de l'accueil en pleine largeur, sauf si le back-office demande la version arrondie */
+html:not(.hero-arrondi) body .hero{margin:0!important;border-radius:0!important}
+html body .bests,html body .cta-engage,html body .contact-section{margin-top:12px;margin-bottom:12px}
+html body .off{margin-top:12px;margin-bottom:12px}
+html body .contact-section{margin-bottom:16px}
+@media(max-width:960px){html body .hero,html body .off,html body .bests,html body .cta-engage,html body .contact-section{margin-left:10px;margin-right:10px;border-radius:24px}}
+@media(max-width:560px){html body .hero,html body .off,html body .bests,html body .cta-engage,html body .contact-section{margin-left:8px;margin-right:8px;border-radius:20px}}
+
+/* C. Carte produit : elle se soulève, le bouton passe à l'orange */
+html body .bc{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){
+  html body .bc:hover{transform:translateY(-8px);box-shadow:0 4px 12px rgba(0,0,0,.06),0 28px 44px -18px rgba(20,37,58,.35)}
+  html body .bc:hover .bc-add{background:var(--gold,#F59E0B);color:#0C0F14;transform:scale(1.08)}
+}
+html body .bc-add{transition:background .3s,color .3s,transform .3s}
+
+/* D. Chiffres clés : bloc en verre dépoli sur le hero */
+html body .hero-proof{position:absolute;z-index:3;right:32px;bottom:32px;display:flex;
+  background:rgba(255,255,255,.14);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+  border:1px solid rgba(255,255,255,.28);border-radius:22px;color:#fff;pointer-events:none}
+html body .hero-proof div{padding:16px 26px;text-align:center;border-right:1px solid rgba(255,255,255,.25)}
+html body .hero-proof div:last-child{border-right:0}
+html body .hero-proof b{display:block;font:400 32px/1 'Bebas Neue',sans-serif;letter-spacing:.02em}
+html body .hero-proof span{display:block;margin-top:4px;font-size:12px;color:rgba(255,255,255,.85);white-space:nowrap}
+/* Reste à droite et compact à toutes les largeurs (jamais pleine largeur) */
+@media(max-width:960px){html body .hero-proof{right:14px;bottom:52px;border-radius:16px}html body .hero-proof div{padding:10px 14px}html body .hero-proof b{font-size:24px}html body .hero-proof span{font-size:10.5px}}
+@media(max-width:560px){html body .hero-proof{right:10px;bottom:46px;left:auto;width:auto;border-radius:14px}
+  html body .hero-proof div{padding:7px 10px}html body .hero-proof b{font-size:19px}html body .hero-proof span{font-size:9px;margin-top:2px}}
+
+/* Boutons côte à côte : une seule ligne tant que la largeur le permet */
+html body .hero-cta,html body .hs-cta,html body .off-cta,html body .cta-engage .cta-btns,html body .bests-cta{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:10px}
+html body .off-cta,html body .cta-engage .cta-btns,html body .bests-cta{justify-content:center}
+html body .hero-cta>*,html body .hs-cta>*,html body .off-cta>*,html body .cta-engage .cta-btns>*{flex:0 1 auto;width:auto;min-width:0;white-space:nowrap}
+@media(max-width:560px){
+  html body .hero-cta,html body .hs-cta,html body .off-cta,html body .cta-engage .cta-btns{gap:8px}
+  html body .hero-cta>*,html body .hs-cta>*,html body .off-cta>*,html body .cta-engage .cta-btns>*{padding-left:14px!important;padding-right:14px!important;font-size:9.8px!important;letter-spacing:.05em!important}
+}
+@media(max-width:340px){html body .hero-cta,html body .hs-cta,html body .off-cta,html body .cta-engage .cta-btns{flex-wrap:wrap}}
+
+/* ===== Mouvement discret (désactivé si « réduire les animations ») ===== */
+@media(prefers-reduced-motion:no-preference){
+  /* apparition douce au défilement (ajoutée par coherence.js, visible par défaut sans JS) */
+  html.mv [data-mv]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+  html.mv [data-mv].in{opacity:1;transform:none}
+  /* pastille de chiffres : très légère flottaison */
+  html body .hero-proof{animation:mvfloat 7s ease-in-out infinite}
+  @keyframes mvfloat{50%{transform:translateY(-4px)}}
+  /* boutons : appui et reflet doux */
+  html body .btn-p,html body .btn-w,html body .btn-o,html body .reserver-btn{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s,color .3s}
+  @media(hover:hover){html body .btn-p:hover,html body .btn-w:hover,html body .btn-o:hover{transform:translateY(-2px)}}
+  html body .btn-p:active,html body .btn-w:active,html body .btn-o:active{transform:scale(.97)}
+  /* images de cartes : zoom lent */
+  html body .evs a img,html body .bc-img,html body .blog a img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+}
+
+/* ===== Survol des boutons : aucun bouton n'est statique ===== */
+html body :is(.btn-p,.btn-w,.btn-o,.btn-submit,.reserver-btn,.cart-btn,.hero-catalogue-pdf,.lnk-fl,.bests-arrow,.c-cls,.bc-add,.bests-dot,.faq-q,.rv-b,.home-btn,.cta-voir a,.hero-cta a,.hs-cta a,.off-cta a,.rf-l a,button[type=submit],a[class*="btn"],button[class*="btn"]){
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1),background-color .3s,color .3s,border-color .3s,filter .3s!important;
+  will-change:transform}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  html body :is(.btn-p,.btn-w,.btn-o,.btn-submit,.reserver-btn,.cart-btn,.hero-catalogue-pdf,.rv-b,.home-btn,.hero-cta a,.hs-cta a,.off-cta a,button[type=submit],a[class*="btn"],button[class*="btn"]):hover{
+    transform:translateY(-3px) scale(1.03)!important;box-shadow:0 14px 26px -10px rgba(20,37,58,.45)!important;filter:brightness(1.06)}
+  html body :is(.btn-w,.hero-catalogue-pdf):hover{background:var(--gold,#F59E0B)!important;color:#0C0F14!important;border-color:var(--gold,#F59E0B)!important}
+  html body :is(.btn-o,.cta-voir a):hover{border-color:var(--gold,#F59E0B)!important}
+  html body :is(.bests-arrow):hover{transform:translateY(-50%) scale(1.1)!important;box-shadow:0 10px 20px -8px rgba(20,37,58,.4)!important}
+  html body :is(.lnk-fl,.rf-l a,.faq-q):hover{transform:translateX(4px)}
+  html body :is(.rf-l a):hover{transform:translateY(-2px);box-shadow:0 8px 16px -8px rgba(20,37,58,.35);border-color:var(--gold,#F59E0B)}
+  html body :is(.btn-p,.btn-w,.btn-o,.reserver-btn,.cart-btn,button[type=submit]):active{transform:translateY(0) scale(.97)!important;box-shadow:none!important}
+}
+html body .lnk-fl{display:inline-flex;align-items:center;gap:8px}
+
+/* ===== Lot 2 : corrections et finitions ===== */
+
+/* Cartes « Meilleures locations » : la zone de défilement rognait l'ombre et le bas des cartes
+   (trait net en bas pendant le survol et le défilement). On lui laisse de la place autour. */
+html body .bests-carousel{padding-top:20px;padding-bottom:64px;margin-top:-20px;margin-bottom:-48px}
+html body .bests-carousel .bc{backface-visibility:hidden}
+
+/* Boutons : jamais de débordement. Sur petits écrans ils se partagent la largeur et le texte peut passer sur 2 lignes. */
+@media(max-width:480px){
+  html body :is(.hero-cta,.hs-cta,.off-cta,.cta-engage .cta-btns){width:100%;max-width:100%;flex-wrap:nowrap;gap:8px}
+  html body :is(.hero-cta,.hs-cta,.off-cta,.cta-engage .cta-btns)>*{flex:1 1 0!important;min-width:0!important;max-width:100%;white-space:normal!important;text-align:center;line-height:1.2;
+    padding:12px 8px!important;font-size:10.5px!important;letter-spacing:.03em!important;display:flex;align-items:center;justify-content:center}
+}
+@media(max-width:340px){html body :is(.hero-cta,.hs-cta,.off-cta,.cta-engage .cta-btns)>*{font-size:9.5px!important;padding:11px 6px!important}}
+
+/* Pastille de chiffres : un peu plus grande sur petits écrans, toujours à droite et compacte */
+@media(max-width:560px){
+  html body .hero-proof{right:10px;bottom:44px;border-radius:16px}
+  html body .hero-proof div{padding:9px 12px}html body .hero-proof b{font-size:24px}html body .hero-proof span{font-size:10px}}
+@media(prefers-reduced-motion:no-preference){
+}
+
+/* Menu mobile : balayage immédiat depuis la droite (0,14 s), sans fondu ni délai */
+@media(max-width:960px){
+  html body .nav-links{display:flex!important;visibility:hidden;opacity:1;pointer-events:none;transform:translateX(100%);
+    transition:transform .12s ease-in,visibility 0s linear .12s}
+  html body .nav-links.open{visibility:visible;pointer-events:auto;transform:none;
+    transition:transform .14s cubic-bezier(.1,.9,.2,1),visibility 0s}
+  html body .nav-links>*{opacity:1;transform:none;transition:none}
+}
+@media(prefers-reduced-motion:reduce){html body .nav-links,html body .nav-links>*{transition:none!important}}
+
+/* Mode sombre : le filtre d'inversion de la page ne peut pas rendre exactement les couleurs saturées.
+   Pour les logos, il est donc retiré de la racine et appliqué à chaque bloc de la page SAUF « Ils nous ont fait confiance »,
+   dont les logos (vrais PNG/WebP transparents) s'affichent sans aucun filtre. Les trois logos à encre noire
+   reposent sur une petite pastille claire pour rester lisibles. */
+html.am-sombre:has(.trust){filter:none!important;background:#000!important}
+html.am-sombre:has(.trust) body{background-color:#000!important}
+html.am-sombre:has(.trust) body>*:not(main):not(script):not(style):not(link):not(meta),
+html.am-sombre:has(.trust) main>*:not(.trust){filter:invert(1) hue-rotate(180deg)}
+html.am-sombre .trust{filter:none!important;background:#000!important;border-color:rgba(255,255,255,.12)}
+html.am-sombre .trust .trust-marquee-img,html.am-sombre .trust .trust-marquee-img:hover{filter:none!important;opacity:1!important;transition:none}
+html.am-sombre .trust-marquee-img[src*="t-logo-animal-trak"],
+html.am-sombre .trust-marquee-img[src*="t-logo-libre-inspi"],
+html.am-sombre .trust-marquee-img[src*="t-logo-viva-tattoo"]{background:#fff;background-clip:padding-box;border-radius:14px;padding:8px;margin:0 38px;box-sizing:content-box}
+
+/* Mode sombre : le voile derrière les fenêtres redevient sombre (il virait au gris clair après inversion) */
+html.am-sombre :is(.vm-ov,.c-overlay,#devisPopup,.devis-popup,.pop-ov,.modal-ov){background:rgba(255,255,255,.62)!important}
+
+/* ===== Bandeau « Offre événement » : phrase d'accroche plus discrète ===== */
+html body .off-k{font-size:12px;letter-spacing:.14em;margin-bottom:12px;opacity:.9}
+@media(max-width:700px){html body .off-k{font-size:10.5px;letter-spacing:.12em;margin-bottom:10px}}
+html body .off-s .hero-proof{display:none}
+
+/* ===== Pop-ups : fenêtre d'ajout au devis, panier, notification ===== */
+html body :is(.vm-ov,.c-overlay){background:rgba(12,22,36,.45)!important;backdrop-filter:blur(10px) saturate(120%);-webkit-backdrop-filter:blur(10px) saturate(120%);transition:opacity .35s ease!important}
+html body .vm{width:min(500px,94vw);padding:0;border-radius:28px;overflow:auto;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.2);
+  transform:translateY(26px) scale(.96);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .35s ease!important}
+html body .vm-ov.open .vm{transform:none;opacity:1}
+html body .vm-head{margin:0;padding:22px 22px 18px;gap:16px;align-items:center;background:linear-gradient(135deg,var(--g4,#F0F2F5),#fff)}
+html body .vm-img{width:84px;height:84px;border-radius:16px;border:0;padding:0;object-fit:cover;mix-blend-mode:multiply;background:#EDF0F4;box-shadow:0 8px 20px -10px rgba(20,37,58,.45)}
+html body .vm-info h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:32px;line-height:1;letter-spacing:.02em;margin-bottom:8px}
+html body .vm-info .vp{display:inline-block;background:var(--navy,#2B4A6B);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
+html body .vm-cls{align-self:flex-start;width:36px;height:36px;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+html body .vm-cls:hover{transform:rotate(90deg);background:var(--gold,#F59E0B)}
+html body .vm>:not(.vm-head){margin-left:22px;margin-right:22px}
+html body .vm #vmBody{margin-top:14px;color:var(--g2,#646D7C);font-size:14px;line-height:1.6}
+html body .vm-variants{margin:14px 22px 18px;gap:8px}
+html body .var-chip{padding:11px 18px;border:1.5px solid var(--g3,#C8CDD8);border-radius:999px;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,background .3s,color .3s,box-shadow .3s}
+html body .var-chip:hover:not(.selected){transform:translateY(-2px)}
+html body .var-chip.selected{box-shadow:0 8px 18px -8px rgba(43,74,107,.7)}
+html body #vmOptions label{border:1.5px solid var(--g3,#C8CDD8)!important;border-radius:16px!important;padding:13px 16px!important;transition:border-color .3s,background .3s,transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+html body #vmOptions label:hover{border-color:var(--navy,#2B4A6B)!important;transform:translateY(-1px)}
+html body #vmOptions label:has(input:checked){border-color:var(--navy,#2B4A6B)!important;background:rgba(43,74,107,.06);box-shadow:0 0 0 3px rgba(43,74,107,.12)}
+html body .vm>.btn-p{position:sticky;bottom:0;width:calc(100% - 44px)!important;margin:6px 22px 22px;border-radius:999px;box-shadow:0 -10px 20px 6px #fff}
+html body .vm select,html body .vm input[type=text]{border-radius:14px}
+
+/* panier */
+html body .c-drawer{border-radius:28px 0 0 28px;box-shadow:-30px 0 60px -30px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+html body .c-head{background:linear-gradient(135deg,var(--g4,#F0F2F5),#fff);border-radius:28px 0 0 0}
+html body .c-head h2{font-weight:400;letter-spacing:.04em;font-size:30px}
+html body .c-cls{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+html body .c-cls:hover{transform:rotate(90deg);background:var(--gold,#F59E0B)}
+html body .c-item{border-radius:16px;padding:14px 10px;transition:background .25s}
+html body .c-item:hover{background:rgba(43,74,107,.05)}
+html body .c-item-img{border-radius:14px;border:0;box-shadow:0 6px 14px -8px rgba(20,37,58,.5)}
+html body .c-foot{background:#fff;box-shadow:0 -14px 24px -18px rgba(20,37,58,.35)}
+html body .c-total{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px}
+html body .c-checkout{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s,box-shadow .3s}
+html body .c-checkout:hover{background:var(--gold,#F59E0B);color:#0C0F14;transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(245,158,11,.7)}
+@media(max-width:560px){html body .c-drawer{width:100vw;border-radius:0}html body .c-head{border-radius:0}html body .vm{border-radius:24px}}
+
+/* devis : même arrondi et même fermeture que les autres fenêtres */
+html body .devis-popup-card{border-radius:28px!important}
+html body .devis-popup-close{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s}
+html body .devis-popup-close:hover{transform:rotate(90deg);background:var(--gold,#F59E0B);color:#0C0F14}
+@media(prefers-reduced-motion:reduce){html body .vm,html body .c-drawer{transition:none!important}}
+
+/* ===== « Ils nous ont fait confiance » : juste sous le hero, plus lisible ===== */
+html body .trust{padding-top:calc(var(--sec-y-sm) * .8);padding-bottom:calc(var(--sec-y-sm) * .8);border-top:0}
+html body .trust-title{font-size:13px;margin-bottom:26px;color:var(--g1,#3D4452)}
+html body .trust-marquee-img{filter:grayscale(1) opacity(.78)}
+html body .trust-marquee-img:hover{filter:none}
+html.am-sombre .trust .trust-marquee-img,html.am-sombre .trust .trust-marquee-img:hover{filter:none!important;opacity:1!important}
+
+/* ===== Bandeaux d'en-tête de toutes les pages : même cadre que l'accueil ===== */
+html body :is(.cat-hero,.article-hero,.faq-hero,.blog-hero,.lg-hero,.res-hero){
+  margin:12px 16px 0;border-radius:32px;overflow:hidden}
+@media(max-width:960px){html body :is(.cat-hero,.article-hero,.faq-hero,.blog-hero,.lg-hero,.res-hero){margin:10px 10px 0;border-radius:24px}}
+@media(max-width:560px){html body :is(.cat-hero,.article-hero,.faq-hero,.blog-hero,.lg-hero,.res-hero){margin:8px 8px 0;border-radius:20px}}
+/* En-têtes de page (catalogue, FAQ, blog, zones de livraison…) en pleine largeur, comme l'accueil, sauf si le back-office demande la version arrondie.
+   Les en-têtes d'articles gardent leur cadre. */
+html:not(.hero-arrondi) body :is(.cat-hero,.faq-hero,.blog-hero,.lg-hero,.res-hero){margin:0!important;border-radius:0!important}
+
+/* ===== Sémantique : titres de section en <h2> sans changer leur aspect ===== */
+h2.sec-h{margin-top:0;font-weight:400}
+div.hero-h.hs-t{margin-top:0}
+
+/* Les images avec width/height gardent leurs proportions (zéro saut de mise en page) sans écraser les tailles fixées par les classes */
+img:where([width][height]){height:auto}
+
+/* ===== Maillage interne : « À découvrir aussi » ===== */
+.voir-aussi{margin:40px 16px 0;padding:34px clamp(18px,5vw,64px);background:var(--g4,#F0F2F5);border-radius:28px}
+.voir-aussi .va-t{font:700 11px 'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--navy,#2B4A6B);margin-bottom:14px}
+.voir-aussi .va-l{display:flex;flex-wrap:wrap;gap:10px}
+.voir-aussi a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--g3,#C8CDD8);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;color:var(--black,#0C0F14);text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.voir-aussi a:after{content:"→";color:var(--navy,#2B4A6B)}
+@media(hover:hover){.voir-aussi a:hover{transform:translateY(-2px);border-color:var(--gold,#F59E0B);box-shadow:0 10px 18px -10px rgba(20,37,58,.4)}}
+@media(max-width:560px){.voir-aussi{margin:28px 8px 0;border-radius:20px}}
+
+/* Mot d'accent : orange plus profond sur fond clair (lisibilité), orange vif sur fond sombre */
+html body em.ac{color:#D97706}
+html body :is(.article-hero,.cta-engage,.hero,.off,.cat-hero,.dk,.footer,.ft) em.ac{color:var(--gold,#F59E0B)}
+
+/* ===== Fenêtre « Ajouter au devis » : plus grande sur ordinateur ===== */
+@media(min-width:900px){
+  html body .vm{width:min(780px,92vw)!important;max-height:90vh}
+  html body .vm-head{padding:30px 34px 24px;gap:24px}
+  html body .vm-img{width:128px;height:128px;border-radius:20px;padding:0}
+  html body .vm-info h3{font-size:46px;margin-bottom:10px}
+  html body .vm-info .vp{font-size:14px;padding:6px 16px}
+  html body .vm-cls{width:42px;height:42px;font-size:22px}
+  html body .vm>:not(.vm-head){margin-left:34px;margin-right:34px}
+  html body .vm #vmBody{font-size:15.5px;margin-top:20px}
+  html body .vm-variants{margin:20px 34px 24px;gap:10px}
+  html body .var-chip{padding:14px 22px;font-size:14.5px}
+  html body #vmOptions label{padding:16px 20px!important;font-size:15px!important}
+  html body .vm>.btn-p{width:calc(100% - 68px)!important;margin:10px 34px 30px;padding:18px!important;font-size:15px!important}
+}
+
+
+/* ===== Page « Prestations » (serveuse privée, chef pâtissier) : « À louer en complément » et « Questions fréquentes » ===== */
+html body .pr-more{margin-top:14px!important;gap:14px!important}
+html body .pr-sec{background:#fff;border-radius:32px;padding:clamp(26px,4vw,48px);box-shadow:0 1px 4px rgba(0,0,0,.04)}
+html body .pr-lab{display:block;font:700 11px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--navy,#2B4A6B);margin-bottom:8px}
+html body .pr-t{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(32px,4.2vw,52px);line-height:.95;letter-spacing:.01em;color:var(--black,#0C0F14);margin:0 0 22px!important}
+html body .pr-t em{font:italic 400 .8em Fraunces,Georgia,serif;color:#D97706;letter-spacing:0;text-transform:none}
+html body .pr-bests{padding:0!important;margin:0!important;background:transparent!important;border-radius:0!important}
+html body .pr-bests .bests-shell{margin:0 -6px}
+html body .pr-bests .bests-dots{margin-top:14px}
+html body .pr-fq{background:transparent!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+html body .pr-faq{margin-top:0!important}
+html body .pr-faq details{border:0!important;border-bottom:1px solid var(--g3,#C8CDD8)!important;padding:0}
+html body .pr-faq details:last-child{border-bottom:0!important}
+html body .pr-faq summary{padding:18px 2px!important;font-size:16px!important}
+html body .pr-faq summary:hover{background:transparent!important;color:var(--navy,#2B4A6B)}
+html body .pr-faq p{padding:0 2px 18px!important;max-width:70ch!important}
+/* le bloc contact suit la largeur de la page */
+html body:has(.pr-in) .vcb{max-width:1128px;padding-left:24px;padding-right:24px}
+html body:has(.pr-in) .pr{padding-bottom:12px}
+@media(max-width:700px){html body .pr-sec{border-radius:24px}html body:has(.pr-in) .vcb{padding-left:12px;padding-right:12px}}
+
+
+/* ===== En-tête défilant des pages (hero-defile.js) : même rendu que l'accueil ===== */
+html body .hx{position:relative;margin:12px 16px 0;border-radius:32px;overflow:hidden;background:#0C0F14;min-height:clamp(380px,44vw,520px);isolation:isolate}
+html body .hx-s{position:absolute;inset:0;display:flex;align-items:center;background:#0C0F14 center/cover no-repeat;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.7,.2,1),visibility 0s linear .9s}
+html body .hx-s:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,15,20,.92) 8%,rgba(12,15,20,.62) 48%,rgba(12,15,20,.12))}
+html body .hx-s.hx-on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.7,.2,1),visibility 0s}
+html body .hx-c{position:relative;z-index:1;padding:clamp(28px,5vw,64px) clamp(20px,5vw,88px);max-width:760px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+html body .hx-h{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(40px,5.6vw,84px);line-height:.92;letter-spacing:.01em;color:#fff;margin:0}
+html body .hx-h em{display:block;font:italic 400 .58em Fraunces,Georgia,serif;color:var(--gold,#F59E0B);letter-spacing:0;text-transform:none;margin-top:4px}
+html body .hx-sub{font-size:16px;line-height:1.55;color:rgba(255,255,255,.86);max-width:520px;margin:0}
+html body .hx-cta{display:flex;gap:10px;margin-top:6px}
+html body .hx-s .hero-eye{margin:0!important}
+html body .hx-s.hx-on .hx-c>*{animation:hxin .8s cubic-bezier(.2,.7,.2,1) both}html body .hx-s.hx-on .hx-c>*:nth-child(2){animation-delay:.08s}html body .hx-s.hx-on .hx-c>*:nth-child(3){animation-delay:.16s}html body .hx-s.hx-on .hx-c>*:nth-child(4){animation-delay:.24s}
+@keyframes hxin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+html body .hx-dots{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;display:flex;gap:8px;padding:7px 12px;border-radius:99px;background:rgba(14,16,20,.62);backdrop-filter:blur(8px)}
+html body .hx-d{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.35);cursor:pointer;transition:width .35s cubic-bezier(.2,.7,.2,1),background .3s}
+html body .hx-d.hx-don{width:26px;background:#fff}
+@media(max-width:700px){html body .hx{margin:8px;border-radius:20px;min-height:420px}html body .hx-sub{font-size:14px}html body .hx-s:before{background:linear-gradient(0deg,rgba(12,15,20,.94) 20%,rgba(12,15,20,.55) 70%,rgba(12,15,20,.25))}html body .hx-s{align-items:flex-end}html body .hx-c{padding:24px 20px 56px}}
+@media(prefers-reduced-motion:reduce){html body .hx-s,html body .hx-s.hx-on{transition:none}html body .hx-s.hx-on .hx-c>*{animation:none}}
+
+/* Bouton seul dans une entête : petit, jamais étiré sur toute la largeur */
+@media(max-width:480px){
+  html body :is(.hero-cta,.hs-cta,.hx-cta)>*:only-child{flex:0 0 auto!important;width:auto!important;max-width:100%;padding:11px 18px!important;font-size:11px!important}
+  html body .hx-cta .hs-btn{padding:11px 18px;font-size:11px}
+}
+html body:has(.pr-in) .vcb{background:var(--g4,#F0F2F5);max-width:none;padding:12px 24px 44px}
+html body:has(.pr-in) .vcb-in{max-width:1080px;margin:0 auto}
+@media(max-width:700px){html body:has(.pr-in) .vcb{padding:10px 12px 32px}}
+
+/* Bloc « 5/5 · +1000 · 24H » supprimé partout */
+html body .hero-proof{display:none!important}
+
+/* « À louer en complément » sur téléphone : le carrousel va jusqu'aux bords, comme sur l'accueil */
+@media(max-width:700px){
+  html body .pr-sec-b{padding-inline:0!important}
+  html body .pr-sec-b>.pr-lab,html body .pr-sec-b>.pr-t{padding-inline:22px}
+  html body .pr-bests .bests-shell{margin:0!important}
+  html body .pr-bests .bests-carousel{padding-left:18px}
+  html body .pr-bests .bests-arrow{display:none!important}
+}
+
+/* Formulaire des pages prestataires : texte des champs et des listes plus petit */
+html body :is(.pr-i,.pr-card .sj-btn,.pr-form .sj-btn,.pr-box .sj-btn){font-size:13.5px!important}
+html body .pr-i::placeholder{font-size:13.5px;color:var(--g2,#646D7C);opacity:.85}
+html body .pr-card .sj-list .sj-opt,html body .sj-list .sj-opt{font-size:13.5px}
+@media(max-width:560px){html body :is(.pr-i,.pr-card .sj-btn,.pr-form .sj-btn,.pr-box .sj-btn){font-size:13px!important}html body .pr-i::placeholder{font-size:13px}}
+
+/* Fenêtre « Ajouter au devis » : rien ne dépasse, pas de défilement horizontal */
+html body .vm{overflow-x:hidden!important}
+html body .vm,html body .vm *{box-sizing:border-box}
+html body .vm>*{max-width:calc(100% - 44px);margin-left:auto;margin-right:auto}
+html body .vm>.vm-head{max-width:100%}
+html body .vm img,html body .vm select,html body .vm input,html body .vm .sj-wrap{max-width:100%}
+html body .vm-variants,html body #vmOptions,html body #vmBody{min-width:0}
+html body .vm>.btn-p,html body .vm>.btn-submit{max-width:calc(100% - 44px)!important}
+@media(min-width:900px){html body .vm>*{max-width:calc(100% - 68px)}html body .vm>.btn-p,html body .vm>.btn-submit{max-width:calc(100% - 68px)!important}}
+
+
+/* ===== Fenêtre « Ajouter au devis » : bouton compact, centré, avec de l'air autour ===== */
+html body .vm{padding-bottom:0}
+html body .vm>.btn-p,html body .vm>.btn-submit{position:static!important;box-shadow:none!important;width:auto!important;min-width:220px;max-width:calc(100% - 44px)!important;display:flex;align-self:center;margin:14px auto 30px!important;padding:15px 34px!important;font-size:13px!important;border-radius:999px;justify-content:center}
+html body .vm{display:block}
+html body .vm>a.vmLink,html body .vm>#vmLink{text-align:center}
+@media(min-width:900px){html body .vm>.btn-p,html body .vm>.btn-submit{max-width:calc(100% - 68px)!important;margin:16px auto 34px!important;padding:16px 40px!important}}
+
+
+/* En-tête : marge gauche fixe et modérée, même sur très grand écran */
+@media(min-width:961px){html body .hero-slide .hero-content,html body .hero:not(#hero) .hero-content{padding-left:64px!important}}
+
+/* Accueil : moins de vide entre l'en-tête et « Par où commencer » */
+html body .evs{padding-top:64px!important}
+@media(max-width:700px){html body .evs{padding-top:34px!important}}
+
+/* Fenêtre produit : bouton d'ajout toujours centré, pleine largeur du contenu (accueil comprise) */
+html body .vm>.btn-p,html body .vm>.btn-submit,html body .vm>.btn-add-cart{display:flex!important;align-items:center;justify-content:center;width:100%!important;margin-left:auto!important;margin-right:auto!important}
+
+/* Aucun élément ne doit jamais élargir la page : sur téléphone, un menu ou un
+   bandeau placé hors de l'écran agrandissait la page au double de sa largeur,
+   et il fallait la décaler vers la droite pour en voir le contenu.
+   « clip » rogne ce qui dépasse sans transformer la page en zone défilante
+   (le menu fixe en haut continue de fonctionner). */
+html{overflow-x:hidden;max-width:100%}
+body{overflow-x:hidden;max-width:100%}
+@supports (overflow:clip){
+  html{overflow-x:clip}
+  body{overflow-x:clip}
+}
+
+/* Carrousels pleine largeur : la rangée commence au bord gauche de l'écran et déborde à droite, sans vide (PC) */
+@media(min-width:701px){
+  html body .bests-track{padding-left:0!important;padding-right:0!important}
+}
+html body .blog-wrap{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;padding-left:0!important}
+html body .reviews-wrap{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+
+/* Fenêtre produit : le bouton « Ajouter au devis » reste compact et centré (pas sur toute la largeur) */
+html body .vm>.btn-p,html body .vm>.btn-submit,html body .vm>button[onclick*="confirmVM"]{width:auto!important;min-width:190px!important;max-width:calc(100% - 44px)!important;padding:13px 32px!important;border-radius:8px!important;margin-left:auto!important;margin-right:auto!important;display:flex!important;justify-content:center}
+
+/* « Meilleures locations » : plus de pastilles sous le carrousel (trop nombreuses) */
+html body .bests-dots{display:none!important}
+
+/* ===== En-tête des articles de blog : grande photo sur toute l'en-tête, texte à gauche centré verticalement, fondu sous le texte ===== */
+html body .article-hero{position:relative;isolation:isolate;min-height:clamp(360px,44vw,480px);display:flex;align-items:center;text-align:left;
+  background:linear-gradient(90deg,rgba(8,19,33,.92) 0%,rgba(11,26,44,.78) 34%,rgba(11,26,44,.34) 62%,rgba(11,26,44,.06) 100%),var(--hero-img) center 40%/cover no-repeat,#0d1f33}
+html body .article-hero>div{width:100%}
+html body .article-hero>div>*{max-width:min(54%,680px);margin-left:0;margin-right:0}
+/* pastille de catégorie : petite, transparente, juste un fin liseré orange */
+html body .article-hero .art-tag{display:inline-block;background:transparent!important;color:#F59E0B;border:1px solid rgba(245,158,11,.75);
+  padding:4px 10px;font-size:9.5px;letter-spacing:.14em;line-height:1.2;border-radius:5px;box-shadow:none}
+/* photos de produit sur fond blanc : en-tête clair, ordinateur uniquement */
+@media(min-width:901px){
+  html body .article-hero.clair{color:#0f2237;
+    background-color:#f6f2ea;background-repeat:no-repeat;
+    background-image:linear-gradient(90deg,#f6f2ea 0%,rgba(246,242,234,.94) 36%,rgba(246,242,234,0) 66%),var(--hero-img);
+    background-size:100% 100%,auto 108%;background-position:0 0,right 3% center;background-blend-mode:normal,multiply}
+  html body .article-hero.clair .art-h1{color:#0f2237}
+  html body .article-hero.clair em.ac{color:#b8740d}
+  html body .article-hero.clair .art-tag{color:#a8650a;border-color:rgba(168,101,10,.55)}
+}
+/* infos de l'article : une seule ligne grise sous l'en-tête */
+html body .art-meta-ligne{max-width:1400px;margin:0 auto;padding:14px 64px 0;font:500 12px/1.3 Inter,system-ui,sans-serif;color:#7b8594;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .art-meta-ligne i{font-style:normal;margin:0 7px;opacity:.6}
+@media(max-width:900px){
+  html body .article-hero{min-height:340px;align-items:center;
+    background:linear-gradient(90deg,rgba(8,19,33,.88) 0%,rgba(11,26,44,.70) 55%,rgba(11,26,44,.45) 100%),var(--hero-img) center/cover no-repeat,#0d1f33}
+  html body .article-hero>div>*{max-width:none}
+  html body .article-hero .art-tag{font-size:9px;padding:3px 9px}
+  html body .art-meta-ligne{padding:12px 20px 0;font-size:11px}
+}
+
+/* Fiches produit : photo principale et miniatures aux bords bien arrondis */
+html body .prod-img-main{border-radius:24px;overflow:hidden;box-shadow:0 22px 46px -30px rgba(15,34,55,.55)}
+html body .prod-thumb,html body .prod-thumbs button,html body .prod-thumbs img{border-radius:14px}
+
+/* Grand écran (≥ 1440 px) : les carrousels restent dans la même colonne que leurs titres (plus de rangée collée au bord de l'écran sous un titre centré) */
+@media(min-width:1440px){
+  html body .bests-shell,html body .evs-wrap{max-width:1600px;margin-left:auto!important;margin-right:auto!important;overflow:hidden}
+  html body .blog-wrap,html body .reviews-wrap{max-width:1600px;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;overflow:hidden}
+  html body .bests-arrow-prev{left:8px}html body .bests-arrow-next{right:8px}
+  /* pas d'aimantation (scroll-snap) : elle bloquait le défilement automatique des carrousels */
+}
+
+/* Onglets des prestataires (pages d'organisation) : une seule ligne qui défile au doigt, jamais de mot coupé */
+html body .pr-nav{right:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scroll-padding-left:16px;padding-right:16px}
+html body .pr-nav::-webkit-scrollbar{display:none}
+html body .pr-tab{flex:none;white-space:nowrap;scroll-snap-align:start}
+@media(max-width:820px){
+  html body .pr-nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  html body .pr-nav.fin{-webkit-mask-image:none;mask-image:none}
+}
+/* pages d'organisation : paragraphes plus compacts sur téléphone */
+@media(max-width:620px){html body .ev-txt p,html body .ev-svc-t p{font-size:15px;line-height:1.65;margin-bottom:12px}}
+/* image du prestataire cliquable vers sa page complète */
+html body .pr-hero.pr-cliquable{cursor:pointer}
+html body .pr-voir{position:absolute;right:20px;top:18px;z-index:3;display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.03em;color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;background:rgba(10,16,26,.45);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s}
+html body .pr-voir::after{content:"→"}
+html body .pr-voir:hover{background:rgba(10,16,26,.7)}
+@media(max-width:620px){html body .pr-voir{right:12px;top:12px;font-size:11.5px;padding:8px 12px}}
+/* Logos « Ils nous ont fait confiance » : même largeur que la colonne de texte, bords en fondu */
+html body .trust-marquee-wrap{width:auto;max-width:1600px;margin-left:auto;margin-right:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+html body .ev-logos{max-width:1080px;margin-left:auto!important;margin-right:auto!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+@media(max-width:1440px){html body .trust-marquee-wrap{margin-left:64px;margin-right:64px}}@media(max-width:1024px){html body .trust-marquee-wrap{margin-left:32px;margin-right:32px}}
+@media(max-width:1130px){html body .ev-logos{margin-left:0!important;margin-right:0!important}}
+@media(max-width:600px){html body .trust-marquee-wrap{margin-left:20px;margin-right:20px}}
+
+/* texte « Retrait possible… » : jamais collé à ce qui suit (formules, boutons) */
+html body .prod-duree{margin-bottom:14px!important}
+
+/* Fenêtre d'options : plus de double marge (36 px + 22 px) ; le contenu prend toute la largeur */
+html body .vm{padding:0 0 10px}
+html body .vm-head{border-radius:0}
+html body .vm>:not(.vm-head){margin-left:20px;margin-right:20px}
+html body .vm-variants{margin:14px 20px 18px}
+html body .vm>.btn-p{width:calc(100% - 40px)!important;margin:6px 20px 14px}
+@media(max-width:520px){
+ html body .vm{max-width:calc(100vw - 20px);width:calc(100vw - 20px)}
+ html body .vm-head{padding:18px 16px 14px}
+ html body .vm>:not(.vm-head){margin-left:14px;margin-right:14px}
+ html body .vm-variants{margin:12px 14px 16px}
+ html body .vm>.btn-p{width:calc(100% - 28px)!important;margin:6px 14px 12px}
+}
+html body #vmOptions{margin-top:22px}
+
+/* Largeur : sections plus larges sur grand écran (moins de blanc sur les côtés) */
+@media(min-width:1200px){
+ html body .vh-in,html body .cp-in,html body .city-local-in,html body .fin-rdv-in,html body .rdv-in,html body .ev-faq,html body .pr-in,html body .pr-hero,html body .pr-hero-in,html body .ev-in,html body .ev-hero-in,html body .pp-in,html body .pp-hero-in,html body .vcb,html body .vcb-in,html body .ev-logos,html body .faq,html body .related-inner,html body .prod-reviews-inner,html body .rfv-in,html body .why-section,html body .reco-section,html body .reco-part-in,html body .reco-intro,html body .re-in,html body .sv-in,html body .rf-in,html body .pm-list,html body .pm-hero-in,html body .pm-bar-in,html body .contact-bloc,html body .prod-split,html body .prod-section-inner,html body .prod-breadcrumb,html body .art-layout,html body .art-meta-ligne,html body .wrap,html body .v-pg,html body .rv-in,html body .blog-head{max-width:1600px!important}
+}
+
+/* En-têtes : un seul bouton, plus grand sur PC */
+html body .ev-hero .ev-cta2,html body .ev-hero .ev-cta3{display:none!important}
+@media(min-width:901px){
+ html:root:root body .ev-hero .ev-btns .ev-cta,html:root:root body .pp-hero .pp-b1{height:48px!important;padding:0 30px!important;font-size:12.5px!important;letter-spacing:.09em!important;border-radius:9px!important;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+}
+
+/* En-têtes prestataires et événements : même hauteur et même alignement que l'en-tête d'accueil */
+html body .pp-hero,html body .ev-hero{height:min(calc(100svh - 100px),780px)!important;min-height:480px!important;align-items:center!important}
+html body .pp-hero .pp-hero-in,html body .ev-hero .ev-hero-in{padding-top:40px!important;padding-bottom:40px!important}
+@media(max-width:700px){html body .pp-hero,html body .ev-hero{height:auto!important;min-height:72svh!important}}
+
+/* ===== Pages « événements » : alignement à gauche, promesse, liste de coches, pile de cartes ===== */
+@media(min-width:901px){
+ html body .ev-hero-in,html body .ev-in,html body .ev-faq,html body .rdv-in,html body .vcb-in,html body .pr-in{max-width:none!important;margin:0!important;padding-left:var(--edge)!important;padding-right:var(--edge)!important}
+ html body .ev-sec{padding-left:0;padding-right:0}
+}
+/* Promesse : fond marine, photo en diagonale, quatre pastilles */
+.ev-prom{position:relative;background:#10243a;color:#fff;overflow:hidden;min-height:620px;display:flex;align-items:center}
+.ev-prom-img{position:absolute;right:0;top:0;bottom:0;width:56%;clip-path:polygon(20% 0,100% 0,100% 100%,0 100%)}
+.ev-prom-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ev-prom-t{position:relative;z-index:2;width:min(620px,100%);padding:96px 0 96px var(--edge)}
+.ev-prom .ev-k{color:#F59E0B}
+.ev-prom .ev-t{color:#fff;font-size:clamp(40px,5vw,84px);line-height:.95;margin:0 0 20px}
+.ev-prom .ev-t em{color:#F59E0B}
+.ev-prom p.ev-pr-p{font-size:18px;line-height:1.7;color:rgba(255,255,255,.78);margin:0 0 32px;max-width:520px}
+.ev-ic{display:flex;gap:26px;flex-wrap:wrap}
+.ev-ic div{text-align:center;font-size:13px;color:rgba(255,255,255,.82)}
+.ev-ic i{display:flex;width:60px;height:60px;border-radius:16px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);align-items:center;justify-content:center;margin:0 auto 8px;color:#F59E0B}
+.ev-ic svg{width:24px;height:24px}
+@media(max-width:900px){
+ .ev-prom{display:block;min-height:0}
+ .ev-prom-img{position:relative;width:100%;height:260px;clip-path:none}
+ .ev-prom-t{width:100%;padding:44px 20px 52px}
+ .ev-prom .ev-t{font-size:clamp(34px,10vw,52px)}
+ .ev-prom p.ev-pr-p{font-size:16px}
+ .ev-ic{gap:16px}.ev-ic i{width:52px;height:52px}
+}
+/* Liste « ce dont vous n'aurez plus à vous soucier » */
+.ev-coch{display:grid;grid-template-columns:1fr 1fr;background:#f6f0e6}
+.ev-coch-t{padding:96px 64px 96px var(--edge)}
+.ev-coch .ev-k{color:#b8761a}
+.ev-coch .ev-t{font-size:clamp(38px,4.4vw,70px);line-height:.98;margin:0 0 30px;color:#10243a}
+.ev-coch ul{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 26px}
+.ev-coch li{display:flex;gap:12px;font-size:16px;line-height:1.4;color:#10243a}
+.ev-coch li::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:#14304f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.ev-coch-i{position:relative;min-height:520px}
+.ev-coch-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ev-bt{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 30px;border-radius:9px;background:#14304f;color:#fff;font:600 12.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .25s}
+.ev-bt:hover{background:#1c4670}
+@media(max-width:900px){
+ .ev-coch{grid-template-columns:1fr}
+ .ev-coch-t{padding:56px 20px 48px}
+ .ev-coch-i{min-height:0;height:260px}
+ .ev-coch ul{grid-template-columns:1fr;gap:14px}
+}
+/* Pile de cartes (pages thématiques) */
+.ev-pile{background:#e9eef5;padding:96px 0}
+.ev-pile-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center;padding:0 var(--edge)}
+.ev-pile .ev-k{color:#b8761a}
+.ev-pile .ev-t{font-size:clamp(40px,4.6vw,76px);line-height:.95;color:#10243a;margin:0 0 20px}
+.ev-pile .ev-t em{color:#b8761a}
+.ev-pile .ev-sub{margin:0 0 30px}
+.ev-st2{display:flex;flex-direction:column;gap:18px}
+.ev-cd{position:relative;display:flex;align-items:flex-end;min-height:170px;border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;box-shadow:0 26px 54px -28px rgba(10,20,40,.6);isolation:isolate;transition:transform .35s}
+.ev-cd:nth-child(odd){transform:rotate(-1.2deg);margin-right:36px}
+.ev-cd:nth-child(even){transform:rotate(1deg);margin-left:36px}
+.ev-cd:hover{transform:rotate(0) translateY(-3px)}
+.ev-cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.ev-cd::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,14,24,.9) 0%,rgba(8,14,24,.55) 60%,rgba(8,14,24,.2))}
+.ev-cd-b{padding:22px 26px;max-width:80%}
+.ev-cd h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:34px;letter-spacing:.02em;margin:0 0 6px;color:#fff}
+.ev-cd p{font-size:14.5px;line-height:1.55;margin:0 0 8px;color:rgba(255,255,255,.9)}
+.ev-cd span{color:#F59E0B;font-weight:700;font-size:14px}
+@media(max-width:900px){
+ .ev-pile{padding:60px 0}
+ .ev-pile-in{grid-template-columns:1fr;gap:34px;padding:0 20px}
+ .ev-cd:nth-child(odd),.ev-cd:nth-child(even){transform:none;margin:0}
+ .ev-cd-b{max-width:100%;padding:20px}
+ .ev-cd h3{font-size:30px}
+}
+@media(prefers-reduced-motion:reduce){.ev-cd{transition:none}}
+
+/* ── 09/12/2026 : cartes blog avec un contour très fin, cartes d'avis plus compactes sur téléphone,
+   marges latérales réduites sur téléphone ── */
+html body .blog-card{border:1px solid rgba(12,15,20,.14)!important;box-shadow:none!important}
+@media(max-width:560px){
+ :root{--edge:16px}
+ html body .rv-card{width:min(280px,78vw)!important;min-height:0!important;padding:18px!important}
+ html body .rv-card .rv-text{font-size:13.5px!important;line-height:1.6!important;margin-bottom:14px!important;-webkit-line-clamp:5!important}
+ html body .rv-card .rv-stars{margin-bottom:8px!important}
+}
+@media(max-width:560px){html body .blog-wrap{margin-left:calc(-1 * var(--edge))!important;margin-right:calc(-1 * var(--edge))!important;padding-left:var(--edge)!important;scroll-padding-left:var(--edge)}}
+
+/* ══════════ 09/12/2026 — EN-TÊTE UNIQUE : toutes les en-têtes = l'en-tête de l'accueil ══════════
+   Référence mesurée sur l'accueil (#hero) : hauteur, marges, tailles de texte, bouton, alignement à gauche,
+   contenu centré verticalement. S'applique aux pages événements, prestataires, villes, articles,
+   catalogue, zones de livraison, pack ; les pages utilitaires (mentions, réservation…) reprennent
+   les mêmes tailles de texte et le même alignement. */
+html:root:root body :is(.ev-hero,.pp-hero,.v-hero,.article-hero,.cat-hero,.pm-hero){
+  position:relative!important;isolation:isolate;margin:0!important;border-radius:0!important;
+  height:min(calc(100svh - 100px),780px)!important;min-height:480px!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  text-align:left!important;padding:0!important;overflow:hidden!important;color:#fff;box-sizing:border-box}
+@media(max-width:640px){html:root:root body :is(.ev-hero,.pp-hero,.v-hero,.article-hero,.cat-hero,.pm-hero){height:auto!important;min-height:72svh!important}}
+/* bloc de texte : mêmes marges que .hero-content */
+html:root:root body :is(.ev-hero-in,.pp-hero-in,.v-hero .v-tx,.article-hero>div,.cat-hero .ch-slide,.pm-hero .pm-hero-txt){
+  position:relative!important;z-index:2!important;box-sizing:content-box!important;width:auto!important;max-width:820px!important;
+  margin:0!important;padding:80px 88px 80px 64px!important;text-align:left!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:0!important}
+@media(max-width:960px){html:root:root body :is(.ev-hero-in,.pp-hero-in,.v-hero .v-tx,.article-hero>div,.cat-hero .ch-slide,.pm-hero .pm-hero-txt){max-width:none!important;padding:60px var(--edge)!important}}
+@media(max-width:640px){html:root:root body :is(.ev-hero-in,.pp-hero-in,.v-hero .v-tx,.article-hero>div,.cat-hero .ch-slide,.pm-hero .pm-hero-txt){padding:52px var(--edge)!important}}
+html:root:root body .article-hero>div>*{max-width:100%!important}
+/* surtitre (comme .hero-eye : Bebas orange avec un trait) */
+html:root:root body :is(.ev-eye,.pp-kick,.article-hero .art-tag,.cat-hero-tag,.pm-eyebrow,.lg-crumb,.res-hero-tag){
+  display:flex!important;align-items:center!important;gap:10px!important;font-family:'Bebas Neue',sans-serif!important;font-weight:400!important;
+  font-size:15px!important;letter-spacing:.2em!important;line-height:normal!important;text-transform:uppercase!important;color:#F59E0B!important;
+  margin:0 0 14px!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important}
+html:root:root body :is(.ev-eye,.pp-kick,.article-hero .art-tag,.cat-hero-tag,.pm-eyebrow,.lg-crumb,.res-hero-tag)::before{content:"";display:block;flex:none;width:22px;height:1.5px;background:#F59E0B}
+html:root:root body :is(.ev-eye,.pp-kick,.cat-hero-tag,.pm-eyebrow,.lg-crumb,.res-hero-tag)::after{display:none!important}
+html:root:root body .lg-crumb a{color:inherit!important}
+@media(max-width:640px){html:root:root body :is(.ev-eye,.pp-kick,.article-hero .art-tag,.cat-hero-tag,.pm-eyebrow,.lg-crumb,.res-hero-tag){font-size:min(15px,calc(8.64px + 1.2vw))!important;letter-spacing:.18em!important}
+ html:root:root body :is(.ev-eye,.pp-kick,.article-hero .art-tag,.cat-hero-tag,.pm-eyebrow,.lg-crumb,.res-hero-tag)::before{width:16px}}
+/* fils d'Ariane dans les en-têtes photo : absents de l'accueil */
+html:root:root body :is(.pp-fil,.v-crumb){display:none!important}
+/* titre (comme .hero-h) */
+html:root:root body :is(.ev-h,.pp-hero h1,.v-hero h1,.art-h1,.cat-hero-h,.pm-h,.lg-h1,.res-hero-h){
+  font-family:'Bebas Neue',sans-serif!important;font-weight:700!important;font-size:min(96px,calc(27px + 4.8vw))!important;
+  line-height:.88!important;letter-spacing:.01em!important;text-transform:uppercase!important;margin:0 0 18px!important;padding:0!important;max-width:100%!important;text-align:left!important}
+html:root:root body :is(.ev-hero,.pp-hero,.v-hero,.article-hero:not(.clair),.cat-hero,.pm-hero) :is(.ev-h,h1,.art-h1,.cat-hero-h,.pm-h){color:#fff!important}
+html:root:root body :is(.ev-h,.pp-hero h1,.v-hero h1,.art-h1,.cat-hero-h,.pm-h,.lg-h1,.res-hero-h) :is(em,.ac){font-family:'Bebas Neue',sans-serif!important;font-style:normal!important;font-weight:700!important;font-size:1em!important;color:#F59E0B!important;text-transform:uppercase!important;letter-spacing:inherit!important;display:inline!important}
+@media(max-width:640px){html:root:root body :is(.ev-h,.pp-hero h1,.v-hero h1,.art-h1,.cat-hero-h,.pm-h,.lg-h1,.res-hero-h){margin-bottom:12px!important}}
+@media(max-width:560px){html:root:root body :is(.ev-h,.pp-hero h1,.v-hero h1,.art-h1,.cat-hero-h,.pm-h,.lg-h1,.res-hero-h){font-size:clamp(27px,8.8vw,40px)!important}}
+/* texte d'accroche (comme .hs-sub) */
+html:root:root body :is(.ev-lead,.pp-sub,.v-sub,.cat-hero-sub,.pm-lead,.pr-baseline){
+  font-family:Inter,system-ui,sans-serif!important;font-size:16px!important;line-height:1.55!important;font-weight:400!important;max-width:520px!important;margin:0 0 30px!important;text-align:left!important}
+html:root:root body :is(.ev-hero,.pp-hero,.v-hero,.article-hero:not(.clair),.cat-hero,.pm-hero) :is(.ev-lead,.pp-sub,.v-sub,.cat-hero-sub,.pm-lead){color:rgba(255,255,255,.86)!important}
+@media(max-width:640px){html:root:root body :is(.ev-lead,.pp-sub,.v-sub,.cat-hero-sub,.pm-lead,.pr-baseline){font-size:14px!important;margin-bottom:22px!important}}
+/* boutons (comme le bouton de l'accueil) */
+html:root:root body :is(.ev-btns,.pp-btns,.v-hero .v-tx>div:has(.v-btn)){display:flex!important;gap:12px!important;margin:0!important;justify-content:flex-start!important}
+html:root:root:root body :is(.ev-hero .ev-btns .ev-cta:not(.ev-cta2):not(.ev-cta3),.pp-hero .pp-b1,.v-hero .v-btn.v-b1){
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;height:48px!important;padding:0 30px!important;
+  font:500 12.5px/1 Inter,system-ui,sans-serif!important;letter-spacing:.09em!important;text-transform:uppercase!important;border-radius:9px!important;
+  background:#fff!important;color:#10243a!important;border:0!important;box-shadow:none!important;width:auto!important;min-width:0!important}
+@media(max-width:640px){html:root:root:root body :is(.ev-hero .ev-btns .ev-cta:not(.ev-cta2):not(.ev-cta3),.pp-hero .pp-b1,.v-hero .v-btn.v-b1){height:34px!important;padding:0 14px!important;font-size:9px!important;letter-spacing:.06em!important;border-radius:8px!important}}
+/* villes : la photo principale passe en fond plein écran, comme l'accueil */
+html:root:root body .v-hero{display:flex!important;grid-template-columns:none!important;background:#0c0f14!important}
+html:root:root body .v-hero .v-ph{position:absolute!important;inset:0!important;z-index:0!important;min-height:0!important;order:0!important}
+html:root:root body .v-hero .v-ph>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important}
+html:root:root body .v-hero .v-pol{display:none!important}
+html:root:root body .v-hero .v-ph::before,html:root:root body .v-hero .v-ph::after{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;
+  background:linear-gradient(105deg,rgba(12,15,20,.88) 0%,rgba(12,15,20,.65) 55%,rgba(12,15,20,.2) 100%)!important;display:block!important}
+html:root:root body .v-hero .v-ph::after{display:none!important}
+html:root:root body .v-hero .v-tx{order:0!important}
+/* articles : même dégradé que l'accueil */
+html:root:root body .article-hero:not(.clair){background:linear-gradient(105deg,rgba(12,15,20,.88) 0%,rgba(12,15,20,.65) 55%,rgba(12,15,20,.2) 100%),var(--hero-img) center 40%/cover no-repeat,#0c0f14!important}
+/* pack : la photo passe en fond plein écran */
+html:root:root body .pm-hero .pm-hero-in{position:static!important;display:block!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+html:root:root body .pm-hero .pm-hero-photo{position:absolute!important;inset:0!important;z-index:0!important;width:auto!important;height:auto!important;border-radius:0!important;margin:0!important;aspect-ratio:auto!important;transform:none!important}
+html:root:root body .pm-hero .pm-hero-photo::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(105deg,rgba(12,15,20,.88) 0%,rgba(12,15,20,.65) 55%,rgba(12,15,20,.2) 100%)}
+html:root:root body .pm-hero{background:#0c0f14!important}
+html:root:root body .pm-hero :is(.pm-steps,.pm-steps li,.pm-note,.pm-lead strong){color:rgba(255,255,255,.86)!important}
+/* pages utilitaires (mentions, parrainage, réservation…) : mêmes textes, même alignement, hauteur selon le contenu */
+html:root:root body :is(.lg-hero,.res-hero){margin:0!important;border-radius:0!important;text-align:left!important;padding:80px 88px 64px 64px!important}
+@media(max-width:960px){html:root:root body :is(.lg-hero,.res-hero){padding:60px 40px 48px!important}}
+@media(max-width:640px){html:root:root body :is(.lg-hero,.res-hero){padding:44px 18px 36px!important}}
+html:root:root body .pm-hero .pm-hero-photo{max-height:none!important;max-width:none!important;box-shadow:none!important}
+/* catalogue / zones : carrousel conservé, chaque diapositive couvre toute l'en-tête */
+html:root:root body .cat-hero{background:#0c0f14!important}
+html:root:root body .cat-hero .ch-slide{box-sizing:border-box!important;width:100%!important;max-width:none!important;align-self:stretch!important;background:transparent!important}
+html:root:root body .cat-hero .ch-slide:not(.ch-base){position:absolute!important;inset:0!important}
+html:root:root body .cat-hero .ch-slide>*:not([class*=photo]){max-width:820px!important;position:relative;z-index:2}
+html:root:root:root body .pm-hero .pm-hero-photo{top:0!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;justify-self:auto!important;order:0!important}
+html:root:root body .v-pg>.v-hero,html:root:root body .v-hero{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important}
+html:root:root body .v-pg{padding-top:0!important}
+
+/* ══════════ 09/12/2026 — CHARTE DES TITRES (Lot 1) ══════════
+   Quatre niveaux, une seule règle pour tout le site, tailles fluides (s'adaptent à chaque largeur) :
+   --t-h2   : titre de section (Bebas)                      28 → 56 px
+   --t-h2a  : titre de partie dans un article / une fiche   24 → 34 px
+   --t-h3d  : sous-titre en Bebas (bloc, panneau, formulaire) 22 → 30 px
+   --t-h3   : titre de carte en Inter                       16 → 19 px
+   Exceptions voulues : titres d'en-tête (H1, voir « EN-TÊTE UNIQUE ») et le bandeau orange de l'accueil (.og-h). */
+:root{
+  --t-h2:clamp(28px,calc(16px + 3vw),56px);
+  --t-h2a:clamp(24px,calc(16px + 1.25vw),34px);
+  --t-h3d:clamp(22px,calc(16px + 1.1vw),30px);
+  --t-h3:clamp(16px,calc(14.5px + .35vw),19px);
+}
+html:root body :is(.sec-h,.ev-t,.v-t,.rdv-h,.pr-t,.pr-hero-in h2,.vcb-tx h2,.related>h2,.related-inner>h2,.prod-reviews-inner>h2,
+  .reco-part-txt h2,.cat-presta-in>h2,.cat-cta>h2,.cta-engage>h2,.art-cta>h2,.newsletter>h2,.faq-cta>h2,.cta-section>h2,.no-limits-text>h3,.cc-intro>h2){
+  font-family:'Bebas Neue',sans-serif!important;font-weight:400!important;font-size:var(--t-h2)!important;line-height:.95!important;letter-spacing:.01em!important}
+html:root body :is(.art-card>h2,.prod-article-inner>h2,.pm-seo>h2){
+  font-family:'Bebas Neue',sans-serif!important;font-weight:400!important;font-size:var(--t-h2a)!important;line-height:1!important;letter-spacing:.01em!important}
+html:root body :is(.rv-c>h2,.prod-video-h,.rdv-fh,.pr-form h3,.pr-form-wrap>h3,.reco-groupe-h h3,.reco-part-form h3,.ev-pan-b h3,.ev-cd-b h3,
+  .v-op h3,.v-azp h3,.dept-header h3,.pr-h2,.lg-wrap>h2){
+  font-family:'Bebas Neue',sans-serif!important;font-weight:400!important;font-size:var(--t-h3d)!important;line-height:1!important;letter-spacing:.02em!important}
+html:root body :is(.evc h3,.vm-lien h3,.v-pc h3,.v-tl h3,.ev-pc-b h3,.ev-st h3,.art-card>h3,.prod-article-inner>h3){
+  font-family:Inter,system-ui,sans-serif!important;font-weight:700!important;font-size:var(--t-h3)!important;line-height:1.3!important;letter-spacing:0!important}
+
+/* ── Lot 1 : rythme vertical fluide (remplace les paliers fixes 96 / 72 / 56 px) ── */
+:root{
+  --sec-y:clamp(52px,calc(36px + 4vw),96px);
+  --sec-y-sm:clamp(34px,calc(26px + 2vw),56px);
+  --head-gap:clamp(20px,calc(16px + 1vw),32px);
+  --t-kick:clamp(11px,calc(10.2px + .15vw),12.5px);
+}
+/* surtitres de section : même taille, même graisse, même espacement (la couleur suit le fond) */
+html:root body :is(.sec-tag,.ev-k,.rdv-eye,.v-lab,.cp-k,.rv-k,.pr-tag){
+  font-family:Inter,system-ui,sans-serif!important;font-size:var(--t-kick)!important;font-weight:700!important;
+  letter-spacing:.16em!important;line-height:1.3!important;margin-bottom:12px!important}
+/* sections de contenu : même air en haut et en bas */
+html:root body :is(.reco-section,.zones-section,.map-section,.tarifs-section,.cat-presta,.rdv,.related,.prod-reviews,.cta-section,.newsletter,.faq-cta,.art-cta,.blog-main,.prod-article,.prod-video,.no-limits){
+  padding-top:var(--sec-y)!important;padding-bottom:var(--sec-y)!important}
+/* sections enchaînées sur le même fond (pages événements, villes) : l'air est porté par le haut */
+html:root body :is(.ev-sec,.v-sec){padding-top:var(--sec-y)!important;padding-bottom:calc(var(--sec-y) * .3)!important}
+html:root body :is(.ev-sec,.v-sec):last-of-type{padding-bottom:var(--sec-y)!important}
+/* même espace sous un titre de section */
+html:root body :is(.ev-t,.v-t,.rdv-h,.pr-t,.related>h2,.related-inner>h2,.prod-reviews-inner>h2,.reco-part-txt h2,.cat-presta-in>h2,.no-limits-text>h3,.cc-intro>h2){margin-bottom:var(--head-gap)!important}
+
+/* ===== Organisation (evenements.html) : « On échange. On organise. On installe. » — une seule section (fusion avec « ce dont vous n'aurez plus à vous soucier ») ===== */
+.ev-prom-l .ev-prom-t{padding-top:clamp(64px,calc(40px + 4vw),104px);padding-bottom:clamp(64px,calc(40px + 4vw),104px)}
+.ev-prom-l .ev-pr-p{margin-bottom:28px}
+.ev-prom-s{margin:0 0 16px;font:700 var(--t-kick,12px)/1.3 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#F59E0B}
+.ev-prom-ul{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:auto auto;justify-content:start;gap:14px 28px}
+.ev-prom-ul li{display:flex;align-items:center;gap:12px;font-size:15.5px;line-height:1.4;color:rgba(255,255,255,.9)}
+.ev-prom-ul li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(245,158,11,.6);background:rgba(245,158,11,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F59E0B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.ev-bt.ev-bt-or{background:#F59E0B;color:#10243a}
+.ev-bt.ev-bt-or:hover{background:#ffb02e}
+@media(min-width:901px){.ev-prom-l .ev-prom-img{width:50%}.ev-prom-l .ev-prom-t{width:min(640px,100%)}}
+/* texte toujours à gauche de la diagonale de la photo : liste sur une colonne tant que la place manque */
+@media(max-width:1239px){.ev-prom-ul{grid-template-columns:auto;gap:12px}}
+/* de 901 à 1023 px (petites tablettes en paysage) : photo au-dessus, texte dessous, comme sur téléphone */
+@media(min-width:901px) and (max-width:1023px){.ev-prom-l{display:block;min-height:0}.ev-prom-l .ev-prom-img{position:relative;width:100%;height:320px;clip-path:none}.ev-prom-l .ev-prom-t{width:100%;max-width:760px}}
+@media(max-width:1023px){.ev-prom-l .ev-prom-t{padding:44px var(--edge,20px) 52px}}
+/* Pictogrammes discrets (Conseil · Ambiance · Livraison · Présence) : une simple ligne sous le bouton, sans cartes ni cadres */
+.ev-prom-m{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);max-width:520px}
+.ev-prom-m span{display:inline-flex;align-items:center;gap:8px;font:600 11.5px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.ev-prom-m svg{width:18px;height:18px;flex:none;color:#F59E0B;opacity:.9}
+@media(max-width:560px){.ev-prom-m{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:30px}}
+/* Lot 2 (09/12/2026) — 561 à 900 px : une seule marge latérale (--edge) pour les sections, la promesse et le rendez-vous ; l'en-tête (règle commune plus haut) suit aussi --edge (avant : 16/24 px, 32 px et 40 px selon le bloc, donc des titres non alignés) */
+@media(min-width:561px) and (max-width:900px){
+ html body .ev-sec{padding-left:var(--edge);padding-right:var(--edge)}
+  html body .rdv{padding-left:var(--edge);padding-right:var(--edge)}
+ html body .ev-vmq{margin-left:calc(-1 * var(--edge));margin-right:calc(-1 * var(--edge))}
+}
+/* Section « On échange. On organise. On installe. » : le deuxième membre du titre passe toujours à la ligne en entier (jamais « on » seul en bout de ligne) */
+.ev-prom-l .ev-t em{display:block}
+/* ≥ 1601 px : la marge latérale (--edge) grandit mais la largeur utile du texte de la promesse reste de 592 px (avant : 480 px à 1920 px, liste et titre écrasés) */
+@media(min-width:901px){.ev-prom-l .ev-prom-t{width:min(calc(var(--edge) + 592px),100%)}}
+
+/* En-tête mobile : « Réserver » / « Devis » ne s'affichent qu'une fois l'état du panier lu (entete.js pose .vp-pret).
+   Le visiteur ne voit donc jamais « Réserver » alors que son panier est déjà rempli. Secours : si le script tarde
+   ou échoue, les deux boutons réapparaissent seuls après 1,2 s (l'animation ne change que la visibilité). */
+@media(max-width:960px){
+  html:not(.vp-pret) body .nav .nav-right>.reserver-btn,
+  html:not(.vp-pret) body .nav .nav-right>button.cart-btn{visibility:hidden;animation:vp-secours 0s linear 1.2s forwards}
+}
+@keyframes vp-secours{to{visibility:visible}}

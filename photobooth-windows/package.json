@@ -1,0 +1,54 @@
+{
+  "name": "vespra-event-photobooth",
+  "productName": "Vespra Event Photobooth",
+  "version": "1.3.1",
+  "description": "Application des bornes photobooth Vespra Event",
+  "author": "Vespra Event",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.vespraevent.photobooth",
+    "productName": "Vespra Event Photobooth",
+    "files": [
+      "main.js",
+      "core.js",
+      "preload.js",
+      "canon.js",
+      "version.json",
+      "hors-ligne.html",
+      "icone.png",
+      "icone-vespra.png",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icone-vespra.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "Vespra Event Photobooth",
+      "runAfterFinish": true
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "asarUnpack": [
+      "node_modules/usb/**/*"
+    ],
+    "npmRebuild": false
+  },
+  "dependencies": {
+    "usb": "2.14.0"
+  }
+}

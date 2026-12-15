@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7ZQR38ZSDJ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());if(/--[a-z0-9-]+\.netlify\.app$/.test(location.hostname))window["ga-disable-G-7ZQR38ZSDJ"]=true;gtag("config","G-7ZQR38ZSDJ");</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Réserver — Vespra Event</title>
+<link rel="icon" href="/favicon.ico?v=11" sizes="any">
+<link rel="preload" as="font" type="font/woff2" href="/polices/bebas-neue-400-latin.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/polices/inter-300-latin.woff2" crossorigin><link rel="stylesheet" href="/polices.css?v=1">
+<style>
+@font-face{font-family:'Bebas Neue';src:url(/polices/bebas-neue-400-latin.woff2) format('woff2');font-display:swap}
+:root{--navy:#2B4A6B;--navy-h:#1e3650;--black:#0C0F14;--g1:#3D4452;--g2:#646D7C;--g3:#C8CDD8;--g4:#F0F2F5;--gold:#F59E0B;--ok:#15803D;--r:14px;--rl:22px}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--black);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,48px);border-bottom:1px solid rgba(12,15,20,.08)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.02em;color:var(--navy);text-decoration:none}
+.top small{font-size:12px;color:var(--g2)}
+.wrap{max-width:1180px;margin:0 auto;padding:34px clamp(16px,4vw,32px) 80px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:34px}
+.st{border-top:3px solid var(--g3);padding-top:10px;font-size:13px;font-weight:600;color:var(--g2);display:flex;gap:8px;align-items:center;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;cursor:default}
+.st em{font-style:normal;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;background:var(--g4);color:var(--g2)}
+.st.on{border-color:var(--gold);color:var(--black)}.st.on em{background:var(--gold);color:#fff}
+.st.ok{border-color:var(--navy);color:var(--black);cursor:pointer}.st.ok em{background:var(--navy);color:#fff}
+.kick{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin:0 0 10px}
+h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(36px,5vw,56px);line-height:.95;margin:0 0 10px}
+h1 em{font-family:Fraunces,Georgia,serif;font-style:italic;color:var(--gold);text-transform:none}
+.sub{color:var(--g2);font-size:15px;line-height:1.6;margin:0 0 28px;max-width:620px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.grid>*{min-width:0}
+.card{background:#fff;border:1px solid rgba(12,15,20,.08);border-radius:var(--rl);padding:24px;box-shadow:0 10px 34px rgba(12,15,20,.05)}
+/* calendrier */
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-h b{font-size:15px;text-transform:capitalize}
+.cal-fl{width:36px;height:36px;border-radius:50%;border:1px solid rgba(12,15,20,.12);background:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.cal-fl:disabled{opacity:.3;cursor:default}.cal-fl svg{width:16px;height:16px}
+.mois{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.m-t{text-align:center;font-weight:700;font-size:14px;text-transform:capitalize;margin-bottom:10px}
+.jours{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px}
+.jours span{font-size:11px;color:var(--g2);text-align:center;padding:6px 0;font-weight:600}
+.j{all:unset;box-sizing:border-box;height:40px;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;position:relative;z-index:0}
+.j:focus-visible{outline:2px solid var(--navy);outline-offset:-2px;border-radius:10px}
+.j.vide{cursor:default}
+.j.passe{color:#b9bfca;cursor:not-allowed;text-decoration:line-through}
+.j.entre::before{content:"";position:absolute;inset:2px 0;background:rgba(43,74,107,.09);z-index:-1}
+.j.deb::before,.j.fin::before{content:"";position:absolute;inset:2px 0;background:rgba(43,74,107,.09);z-index:-1}
+.j.deb::before{left:50%}.j.fin::before{right:50%}.j.deb.fin::before{display:none}
+.j.deb::after,.j.fin::after{content:"";position:absolute;width:38px;height:38px;border-radius:50%;background:var(--navy);z-index:-1}
+.j.deb,.j.fin{color:#fff;font-weight:700}
+.j:not(.passe):not(.vide):not(.deb):not(.fin):hover::after{content:"";position:absolute;width:38px;height:38px;border-radius:50%;border:1px solid var(--navy);z-index:-1}
+.j.auj{font-weight:700;color:var(--navy)}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px}
+.dt{border:1px solid rgba(12,15,20,.12);border-radius:var(--r);padding:12px 14px;background:#fff;text-align:left;cursor:pointer}
+.dt small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin-bottom:4px}
+.dt b{font-size:15px;font-weight:600}.dt.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.dt b.ph{color:#9aa1ad;font-weight:500}
+.sec-t{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin:28px 0 12px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mode{border:1px solid rgba(12,15,20,.12);border-radius:var(--r);padding:16px;background:#fff;text-align:left;cursor:pointer;display:flex;gap:12px;align-items:flex-start;transition:border-color .2s}
+.mode svg{width:22px;height:22px;color:var(--navy);flex:none;margin-top:1px}
+.mode b{display:block;font-size:14px;margin-bottom:3px}.mode span{font-size:12.5px;color:var(--g2);line-height:1.5}
+.mode.on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy);background:rgba(43,74,107,.03)}
+/* boutons */
+.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 26px;border-radius:999px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,opacity .2s}
+.btn:hover{background:var(--navy-h)}.btn:disabled{opacity:.35;cursor:not-allowed}
+.lien{background:none;border:0;color:var(--g2);font-size:13px;font-weight:600;cursor:pointer;padding:0}
+.lien:hover{color:var(--navy)}
+.aide{font-size:12.5px;color:var(--g2);margin:10px 0 0}
+/* récapitulatif */
+.rec{position:sticky;top:20px}
+.rec h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;margin:0 0 14px}
+.rl{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:9px 0;border-bottom:1px solid rgba(12,15,20,.07)}
+.rl span{color:var(--g2)}.rl b{font-weight:600;text-align:right}
+.items{margin:8px 0 0;padding:0;list-style:none}
+.it{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid rgba(12,15,20,.07);font-size:13.5px}
+.it small{grid-column:1;color:var(--g2);font-size:12px}
+.qte{grid-column:1;display:inline-flex;align-items:center;gap:0;border:1px solid rgba(12,15,20,.12);border-radius:999px;width:max-content;margin-top:4px}
+.qte button{all:unset;width:28px;height:26px;text-align:center;cursor:pointer;color:var(--g2)}
+.qte span{min-width:18px;text-align:center;font-size:12.5px;font-weight:600}
+.it .px{grid-column:2;grid-row:1;font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.tot span{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g2)}
+.tot b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:38px;color:var(--navy)}
+.vide-r{font-size:13px;color:var(--g2);padding:14px 0}
+/* mini catalogue */
+.filtres{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none}
+.filtres::-webkit-scrollbar{display:none}
+.ch{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(12,15,20,.12);background:#fff;font-size:12.5px;font-weight:600;color:var(--g1);cursor:pointer}
+.ch.on{background:var(--black);border-color:var(--black);color:#fff}
+.cherche{width:100%;height:44px;border:1px solid rgba(12,15,20,.12);border-radius:999px;padding:0 18px;font:inherit;font-size:14px;margin-bottom:14px}
+.cherche:focus{outline:none;border-color:var(--navy)}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.pc{border:1px solid rgba(12,15,20,.08);border-radius:18px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.pc img{width:100%;aspect-ratio:1/1;object-fit:cover;background:var(--g4);display:block}
+.pc-b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc-c{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);opacity:.8}
+.pc-n{font-size:15px;font-weight:700;color:var(--black,#0c0f14);line-height:1.3}
+.pc-p{font-size:12.5px;color:var(--g1);margin-top:auto}
+.pc-bas{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
+.pc-bas .pc-p{margin:0}
+.fen{position:fixed;inset:0;z-index:50;background:rgba(12,15,20,.42);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;transition:opacity .2s}
+.fen.on{opacity:1}
+.fen-b{position:relative;width:100%;max-width:460px;max-height:88vh;overflow:auto;background:#fff;border-radius:22px;padding:24px;box-shadow:0 24px 70px rgba(12,15,20,.25);transform:translateY(10px);transition:transform .25s}
+.fen.on .fen-b{transform:none}
+.fen-x{position:absolute;top:14px;right:14px;width:30px;height:30px;border:0;border-radius:50%;background:var(--g4);color:var(--g1);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fen-x svg{width:14px;height:14px}
+.fen-h{display:flex;gap:14px;align-items:center;margin:0 34px 18px 0}
+.fen-h img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--g4)}
+.fen-n{font-size:15px;font-weight:700;color:var(--black,#0c0f14);line-height:1.3}
+.fen-t{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g2);margin:16px 0 8px}
+.fen-l{display:flex;flex-direction:column;gap:6px}
+.fen-o{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(12,15,20,.12);border-radius:12px;font-size:13.5px;cursor:pointer}
+.fen-o:has(input:checked){border-color:var(--navy);background:rgba(43,74,107,.04)}
+.fen-o input{accent-color:var(--navy);margin:0}.fen-o span{flex:1}.fen-o b{font-weight:600;white-space:nowrap;font-size:13px}
+.fen-i{width:100%;font:inherit;font-size:14px;border:1px solid rgba(12,15,20,.14);border-radius:12px;padding:11px 13px;margin-bottom:8px}
+.fen-ok{width:100%;margin-top:18px}
+.fen-i.err{border-color:#b91c1c}
+.fen-pas{display:flex;gap:6px;margin:-4px 0 14px}.fen-pas i{flex:1;height:3px;border-radius:3px;background:var(--g4)}.fen-pas i.on{background:var(--navy)}
+.fen-t small{font-weight:500;letter-spacing:0;text-transform:none;color:#9aa1ad;margin-left:4px}
+.dd{position:relative}
+.dd-b{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid rgba(12,15,20,.14);border-radius:14px;background:#fff;cursor:pointer;text-align:left;transition:border-color .2s,box-shadow .2s}
+.dd-b:hover,.dd.ouvert .dd-b{border-color:var(--navy)}.dd.ouvert .dd-b{box-shadow:0 0 0 3px rgba(43,74,107,.08)}
+.dd-b svg{width:16px;height:16px;flex:none;color:var(--g2);transition:transform .2s}.dd.ouvert .dd-b svg{transform:rotate(180deg)}
+.dd-v{flex:1;display:flex;justify-content:space-between;gap:10px;font-size:14px}.dd-v b{font-weight:600}
+.dd-l{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid rgba(12,15,20,.1);border-radius:14px;box-shadow:0 18px 40px rgba(12,15,20,.14);max-height:260px;overflow:auto}
+.dd-l li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:10px;font-size:13.5px;cursor:pointer;outline:none}
+.dd-l li:hover,.dd-l li:focus{background:var(--g4)}.dd-l li[aria-selected=true]{color:var(--navy);font-weight:600}
+.dd-l li b{font-weight:600;white-space:nowrap}
+.fen-act{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+.fen-p[data-page="1"]{min-height:150px;display:flex;flex-direction:column}.fen-p[data-page="1"] .fen-ok{margin-top:auto}
+.fen-p[hidden]{display:none!important}
+.fen .dd-l{position:static;margin-top:6px;box-shadow:0 10px 26px rgba(12,15,20,.08);max-height:none}
+
+.pc-add-old{margin-top:8px;height:36px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.pc-add{flex:none;height:28px;padding:0 11px;border-radius:999px;border:1px solid rgba(12,15,20,.14);background:#fff;color:var(--navy);font-size:11.5px;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s}
+.pc-add:hover{border-color:var(--navy)}
+.pc-add.ok{background:rgba(21,128,61,.08);border-color:rgba(21,128,61,.35);color:var(--ok)}
+.vars{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.var{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid rgba(12,15,20,.12);border-radius:10px;background:#fff;font-size:12px;cursor:pointer;text-align:left}
+.var:hover{border-color:var(--navy)}.var b{white-space:nowrap}
+/* coordonnées */
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}
+.f .l2{grid-column:1/-1}
+.f input,.f textarea{font:inherit;font-size:14px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--black);border:1px solid rgba(12,15,20,.14);border-radius:12px;padding:12px 14px}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--navy)}
+.err{color:#b91c1c;font-size:13px;margin:12px 0 0;min-height:1em}
+.merci{text-align:center;padding:40px 10px}
+.merci svg{width:54px;height:54px;color:var(--ok)}
+[hidden]{display:none!important}
+.grp{display:flex;flex-direction:column;gap:8px}.grp-t{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--g2)}.grp-t small{font-weight:500;letter-spacing:0;text-transform:none;color:#9aa1ad}
+.puces{display:flex;flex-wrap:wrap;gap:8px}
+.puce{height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(12,15,20,.14);background:#fff;font-size:13px;font-weight:500;color:var(--g1);cursor:pointer;transition:border-color .2s,background .2s}
+.puce:hover{border-color:var(--navy)}.puce.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ok-c{flex-direction:row!important;align-items:flex-start;gap:10px!important;font-size:12.5px!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:var(--g1)!important;line-height:1.5}
+.ok-c input{margin-top:2px;accent-color:var(--navy);width:16px;height:16px;flex:none}.ok-c a{color:var(--navy)}
+.rl.rem span,.rl.rem b{color:var(--ok)}
+
+.barre-m{display:none}
+@media(max-width:960px){
+  .barre-m{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(12,15,20,.08)}
+  .barre-m small{display:block;font-size:11px;color:var(--g2)}.barre-m b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;color:var(--navy);line-height:1}
+  .barre-m .btn{height:42px;padding:0 22px}
+  .wrap{padding-bottom:110px}
+  .pc-sub-d{display:none}
+}
+@media(max-width:560px){h1{font-size:34px}.sub{font-size:13.5px;margin-bottom:18px}.top{padding:12px 16px}.logo{font-size:22px}.top small{display:none}.steps{margin-bottom:22px}.cherche{height:40px;font-size:13.5px}.ch{height:30px;font-size:11.5px}}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.rec{position:static}.mois{grid-template-columns:1fr}.mois .m2{display:none}}
+@media(max-width:560px){.prods{grid-template-columns:1fr 1fr;gap:8px}.pc{border-radius:14px}.pc img{aspect-ratio:4/3}.pc-b{padding:8px 10px 10px;gap:3px}.pc-c{font-size:9px}.pc-n{font-size:12.5px}.pc-p{font-size:11px}.pc-bas{flex-direction:column;align-items:stretch;gap:6px}.pc-add{height:26px;font-size:11px}.modes,.f,.dates{grid-template-columns:1fr}.card{padding:18px}.st{font-size:11.5px}.st span{display:none}.st.on span{display:inline}}
+/* en-tête du site */
+.logo{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 87.5;font-size:23px;letter-spacing:-.035em;color:var(--navy);flex-shrink:0}
+.nav-links{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--g1)}
+.nav-links a:hover{color:var(--navy)}
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.reserver-btn{background:var(--navy);color:var(--white);border:2px solid var(--navy);border-radius:var(--pill);height:40px;padding:0 20px;justify-content:center;font-size:14px;font-weight:600;display:inline-flex;align-items:center;transition:background .2s}
+.reserver-btn:hover{background:var(--navy-h)}
+.nav-toggle{display:none;font-size:26px;cursor:pointer;padding:8px 10px;color:var(--black);line-height:1;min-width:44px;min-height:44px;align-items:center;justify-content:center;border-radius:8px;transition:background .2s}
+@media(max-width:960px){.nav-links{
+    background:rgba(255,255,255,.72)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(180%)!important;
+    backdrop-filter:blur(18px) saturate(180%)!important;
+    border-bottom:1px solid rgba(255,255,255,.42)!important;
+    box-shadow:0 10px 24px rgba(12,15,20,.10)!important;
+  }}
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--g4);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 87.5;font-size:25px;letter-spacing:-.035em;color:var(--navy);flex-shrink:0}
+.nav-links{display:flex;position:static;flex-direction:row;gap:28px;font-size:14px;font-weight:500;color:var(--g1);flex-wrap:nowrap}
+.nav-links a{white-space:nowrap}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a.active{color:var(--navy);font-weight:700}
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.reserver-btn{background:var(--navy);color:var(--white);border:2px solid var(--navy);border-radius:var(--pill);height:40px;padding:0 20px;justify-content:center;font-size:14px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap;transition:background .2s}
+.reserver-btn:hover{background:var(--navy-h)}
+.nav-toggle{display:none;font-size:26px;cursor:pointer;color:var(--black);line-height:1;min-width:48px;min-height:48px;align-items:center;justify-content:center;border-radius:8px;transition:background .2s;padding:0;flex-shrink:0}
+.nav-toggle:hover{background:var(--g4)}
+@media(max-width:1120px) and (min-width:961px){.nav{padding:0 14px;gap:8px}.nav-links{gap:11px;font-size:12.5px}.reserver-btn{height:36px;padding:0 12px;font-size:12.5px}.logo{font-size:18px;letter-spacing:-.035em}}
+@media(max-width:960px){.nav{padding:0 20px;height:64px}.nav-links{display:none;position:fixed;top:64px;left:0;right:0;background:var(--white);backdrop-filter:blur(14px);border-bottom:2px solid var(--g4);padding:20px;flex-direction:column;gap:0;box-shadow:0 12px 32px rgba(0,0,0,.1);z-index:999}.nav-links a{display:block;padding:13px 4px;font-size:16px;border-bottom:1px solid var(--g4)}.nav-links a:last-of-type{border-bottom:none}.nav-links.open{display:flex}.nav-links.open .nav-reserver-mobile{display:block !important}.nav-toggle{display:flex}.reserver-btn{display:none}}
+@media(max-width:640px){.logo{font-size:17px}}
+@media(max-width:480px){.nav{gap:8px}.logo{font-size:16px;letter-spacing:-.035em}.nav-right{gap:6px}.nav-toggle{min-width:38px;min-height:38px;font-size:22px}}
+@media(max-width:400px){.logo{font-size:15px;letter-spacing:-.035em}.nav{padding:0 12px;gap:6px}}
+@media(max-width:1010px) and (min-width:961px){.nav .reserver-btn{display:none}.nav-links{gap:9px;font-size:12px}}
+.nav-toggle:hover,.nav-toggle:focus,.nav-toggle:active{background:none!important;outline:none}
+.burger{display:block;width:24px;height:16px;position:relative}
+.burger span{position:absolute;left:0;width:100%;height:2px;background:var(--navy);border-radius:2px;transition:transform .25s ease,opacity .18s ease,top .25s ease}
+.burger span:nth-child(1){top:0}
+.burger span:nth-child(2){top:7px}
+.burger span:nth-child(3){top:14px}
+.nav-toggle.open .burger span:nth-child(1){top:7px;transform:rotate(45deg)}
+.nav-toggle.open .burger span:nth-child(2){opacity:0}
+.nav-toggle.open .burger span:nth-child(3){top:7px;transform:rotate(-45deg)}
+.nav a{text-decoration:none}.nav-links a{color:var(--g1)}.nav-toggle{border:0;background:none;padding:8px 10px}.nav-links a:hover{color:var(--navy)}
+.nav .nav-links.open{background:#fff!important;z-index:200;box-shadow:0 18px 30px rgba(12,15,20,.12)}
+.nav-note{font-size:12px;color:var(--g2);white-space:nowrap}@media(max-width:720px){.nav-note{display:none}}
+</style>
+<script src="/donnees.js"></script>
+<script src="/theme.js"></script>
+<script src="/mouvement.js" defer></script>
+<script src="/pack-mariage.js"></script>
+<script src="/adresse-autocomplete.js?v=2" defer></script>
+<style id="chrome-site">.contact-bloc{max-width:1240px;margin:56px auto 56px;padding:0 24px}.contact-bloc .cb{display:grid;grid-template-columns:1fr 1.4fr;gap:0;background:#fff;border:1px solid rgba(12,15,20,.1);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(12,15,20,.06)}.cb-txt{padding:32px 34px}.cb-txt .cb-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy)}.cb-txt h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:34px;letter-spacing:.01em;margin:8px 0 10px}.cb-txt p{font-size:14.5px;line-height:1.6;color:#4a5262;margin:0 0 18px}.cb-l{display:flex;flex-direction:column;gap:10px}.cb-l a{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#0c0f14;text-decoration:none}.cb-l a span{width:36px;height:36px;border-radius:50%;background:#eef2f7;display:inline-flex;align-items:center;justify-content:center;flex:none}.cb-l svg{width:17px;height:17px;stroke:var(--navy);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.cb-adr{font-size:13.5px;color:#4a5262;margin-top:16px;line-height:1.5}.cb-map{min-height:300px}.cb-map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}@media(max-width:820px){.contact-bloc{padding:0 16px;margin-top:40px}.contact-bloc .cb{grid-template-columns:1fr}.cb-txt{padding:26px 22px}.cb-map,.cb-map iframe{min-height:240px}}
+html body .nav-links a.nav-reserver-mobile{color:#fff!important}footer,footer *,.ticker,.ticker *{box-sizing:border-box}footer ul,footer li,footer p,footer h4,footer div{margin:0;padding:0}footer ul{list-style:none}footer a{text-decoration:none;color:inherit}footer svg{display:block}html body footer .ft-brand{color:#fff!important;-webkit-text-fill-color:#fff!important;margin-bottom:12px}footer .ft-desc{margin-top:0}.ticker a{text-decoration:none;color:inherit}
+.ticker{background:var(--navy);color:var(--white);padding:5px 0;line-height:1.2;overflow:hidden;white-space:nowrap}
+@media(max-width:768px){.ticker{display:none}}
+.ticker-inner{display:inline-block;animation:tk 38s linear infinite;font-size:12px;letter-spacing:.06em;font-weight:500}
+.ticker .tk-m{display:inline-flex;align-items:center;gap:9px;margin-right:64px}
+.ticker .tk-b{color:#F59E0B;font-size:14px;line-height:1;font-weight:400;letter-spacing:0;text-transform:none;text-decoration:none;display:inline-block;transform:translateY(-1px);transition:transform .16s}
+.ticker a.tk-m{color:inherit;text-decoration:none;cursor:pointer;padding:0;line-height:1.2}
+.ticker a.tk-m:hover .tk-b{transform:translate(3px,-1px)}
+.ticker a.tk-m:hover .tk-t{opacity:.85}
+.ticker .tk-t{font-weight:400;font-size:12px;letter-spacing:.03em;text-transform:none;color:#fff}
+.ticker .tk-l{color:rgba(255,255,255,.92);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .16s,color .16s}
+.ticker .tk-l:hover{color:#fff;border-bottom-color:rgba(255,255,255,.7)}
+@keyframes tk{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--g4);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:66px;gap:24px}
+.logo{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 87.5;font-size:23px;letter-spacing:-.035em;color:var(--navy);flex-shrink:0}
+.nav-links{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--g1)}
+.nav-links a:hover{color:var(--navy)}
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.reserver-btn{background:var(--navy);color:var(--white);border:2px solid var(--navy);border-radius:var(--pill);height:40px;padding:0 20px;justify-content:center;font-size:14px;font-weight:600;display:inline-flex;align-items:center;transition:background .2s}
+.reserver-btn:hover{background:var(--navy-h)}
+.nav-toggle{display:none;font-size:26px;cursor:pointer;padding:8px 10px;color:var(--black);line-height:1;min-width:44px;min-height:44px;align-items:center;justify-content:center;border-radius:8px;transition:background .2s}
+@keyframes scPop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes scRing{to{stroke-dashoffset:0}}
+@keyframes scTick{to{stroke-dashoffset:0}}
+footer{background:var(--black);color:var(--white);padding:64px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:32px}
+.ft-brand{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 87.5;font-size:22px;letter-spacing:-.035em;margin-bottom:12px}
+.ft-desc{font-size:13px;color:rgba(255,255,255,.4);line-height:1.65}
+.ft-col h4{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:18px}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:10px}
+.ft-col a{font-size:14px;color:rgba(255,255,255,.6);transition:color .2s}
+.ft-col a:hover{color:var(--white)}
+.ft-bot{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.26)}
+.ft-contact{list-style:none;margin-top:16px}
+.ft-contact li{margin-bottom:8px}
+.ft-contact a{font-size:14px;color:rgba(255,255,255,.6);transition:color .2s}
+.ft-contact a:hover{color:var(--white)}
+@media(max-width:1024px){.nav{padding:0 20px;height:60px}.nav-links{display:none;position:absolute;top:60px;left:0;right:0;background:var(--white);backdrop-filter:blur(12px);border-bottom:1px solid var(--g4);padding:16px 28px;flex-direction:column;gap:16px;box-shadow:0 8px 24px rgba(0,0,0,.09);z-index:101}.nav-links.open{display:flex}.nav-links.open .nav-reserver-mobile{display:block !important}.nav-toggle{display:flex}.reserver-btn{display:none}}
+@media(max-width:760px){footer{padding:40px 20px}.ft{grid-template-columns:1fr;gap:28px}.ft-bot{flex-direction:column;gap:8px;text-align:center}}
+@media(max-width:640px){.cart-btn{height:36px;padding:0 12px;font-size:13px;gap:6px}}
+.nav{
+  background:rgba(255,255,255,.68)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(180%)!important;
+  backdrop-filter:blur(18px) saturate(180%)!important;
+  border-bottom:1px solid rgba(255,255,255,.45)!important;
+  box-shadow:0 4px 18px rgba(12,15,20,.08)!important;
+}
+@media(max-width:960px){.nav-links{
+    background:rgba(255,255,255,.72)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(180%)!important;
+    backdrop-filter:blur(18px) saturate(180%)!important;
+    border-bottom:1px solid rgba(255,255,255,.42)!important;
+    box-shadow:0 10px 24px rgba(12,15,20,.10)!important;
+  }}
+.ticker{background:var(--navy);color:var(--white);padding:5px 0;line-height:1.2;overflow:hidden;white-space:nowrap;width:100%;position:relative}
+.ticker-inner{display:inline-block;animation:tk 38s linear infinite;font-size:12px;letter-spacing:.06em;font-weight:500;will-change:transform}
+@keyframes tk{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--g4);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+.logo{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 87.5;font-size:25px;letter-spacing:-.035em;color:var(--navy);flex-shrink:0}
+.nav-links{display:flex;position:static;flex-direction:row;gap:28px;font-size:14px;font-weight:500;color:var(--g1);flex-wrap:nowrap}
+.nav-links a{white-space:nowrap}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a.active{color:var(--navy);font-weight:700}
+.nav-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.cart-btn{background:transparent;color:var(--black);border-radius:var(--pill);height:40px;padding:0 16px;font-size:18px;font-weight:600;display:flex;align-items:center;gap:8px;transition:background .2s,border-color .2s,color .2s;border:2px solid var(--g3);cursor:pointer;white-space:nowrap}
+.cart-btn:hover{border-color:var(--navy);color:var(--navy)}
+.cart-n{background:var(--navy);color:var(--white);border-radius:50%;min-width:20px;width:20px;height:20px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cart-label{font-size:14px}
+.reserver-btn{background:var(--navy);color:var(--white);border:2px solid var(--navy);border-radius:var(--pill);height:40px;padding:0 20px;justify-content:center;font-size:14px;font-weight:600;display:inline-flex;align-items:center;white-space:nowrap;transition:background .2s}
+.reserver-btn:hover{background:var(--navy-h)}
+.nav-toggle{display:none;font-size:26px;cursor:pointer;color:var(--black);line-height:1;min-width:48px;min-height:48px;align-items:center;justify-content:center;border-radius:8px;transition:background .2s;padding:0;flex-shrink:0}
+.nav-toggle:hover{background:var(--g4)}
+@media(max-width:1120px) and (min-width:961px){.nav{padding:0 14px;gap:8px}.nav-links{gap:11px;font-size:12.5px}.reserver-btn{height:36px;padding:0 12px;font-size:12.5px}.cart-btn{height:36px;padding:0 10px;font-size:12.5px}.logo{font-size:18px;letter-spacing:-.035em}}
+@media(max-width:960px){.nav{padding:0 20px;height:64px}.nav-links{display:none;position:fixed;top:64px;left:0;right:0;background:var(--white);backdrop-filter:blur(14px);border-bottom:2px solid var(--g4);padding:20px;flex-direction:column;gap:0;box-shadow:0 12px 32px rgba(0,0,0,.1);z-index:999}.nav-links a{display:block;padding:13px 4px;font-size:16px;border-bottom:1px solid var(--g4)}.nav-links a:last-of-type{border-bottom:none}.nav-links.open{display:flex}.nav-links.open .nav-reserver-mobile{display:block !important}.nav-toggle{display:flex}.reserver-btn{display:none}}
+@media(max-width:640px){.logo{font-size:17px}}
+@media(max-width:480px){.nav{gap:8px}.logo{font-size:16px;letter-spacing:-.035em}.nav-right{gap:6px}.cart-btn{height:34px;padding:0 10px;font-size:13px;gap:5px}.cart-label{display:none}.nav-toggle{min-width:38px;min-height:38px;font-size:22px}}
+@media(max-width:400px){.logo{font-size:15px;letter-spacing:-.035em}.cart-btn{height:32px;padding:0 9px}.nav{padding:0 12px;gap:6px}}
+footer{background:var(--black);color:var(--white);padding:64px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:32px}
+.ft-brand{font-family:'Archivo','Archivo Narrow','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-variation-settings:'wdth' 87.5;font-size:22px;letter-spacing:-.035em;margin-bottom:12px}
+.ft-desc{font-size:13px;color:rgba(255,255,255,.4);line-height:1.65}
+.ft-col h4{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:18px}
+.ft-col ul{list-style:none}
+.ft-col li{margin-bottom:10px}
+.ft-col a{font-size:14px;color:rgba(255,255,255,.6);transition:color .2s}
+.ft-col a:hover{color:var(--white)}
+.ft-bot{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.26)}
+@media(max-width:960px){footer{padding:48px 24px}.ft{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:540px){footer{padding:36px 20px}.ft{grid-template-columns:1fr;gap:28px}.ft-bot{flex-direction:column;gap:8px;text-align:center}}
+@media(max-width:960px){.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.nav>.nav-toggle{display:flex;justify-self:start}.nav>.logo{justify-self:center}.nav>.nav-right{justify-self:end}.nav>a.logo{font-size:0!important;line-height:0;letter-spacing:0!important}.nav>a.logo::before{content:'';display:block;width:31px;height:31px;background:url("/logo-vespra.svg?v=3") center/contain no-repeat;filter:none;pointer-events:none}.nav .nav-right>button.cart-btn{border:none!important;background:transparent!important;height:44px!important;padding:0 4px!important;gap:0;position:relative}.cart-label{display:none!important}.cart-ico{width:23px;height:23px}.cart-n{position:absolute;top:4px;right:-2px;min-width:17px;width:17px;height:17px;font-size:10px;border:2px solid var(--white)}.reserver-btn{display:none}}
+@media(max-width:1010px) and (min-width:961px){.nav .reserver-btn{display:none}.nav-links{gap:9px;font-size:12px}}
+.nav-toggle{background:none!important;border:none;font-size:0;padding:0;width:44px;height:44px;align-items:center;justify-content:flex-start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nav-toggle:hover,.nav-toggle:focus,.nav-toggle:active{background:none!important;outline:none}
+.burger{display:block;width:24px;height:16px;position:relative}
+.burger span{position:absolute;left:0;width:100%;height:2px;background:var(--navy);border-radius:2px;transition:transform .25s ease,opacity .18s ease,top .25s ease}
+.burger span:nth-child(1){top:0}
+.burger span:nth-child(2){top:7px}
+.burger span:nth-child(3){top:14px}
+.nav-toggle.open .burger span:nth-child(1){top:7px;transform:rotate(45deg)}
+.nav-toggle.open .burger span:nth-child(2){opacity:0}
+.nav-toggle.open .burger span:nth-child(3){top:7px;transform:rotate(-45deg)}
+@media(max-width:960px){.nav{overflow:visible}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;bottom:auto;
+   height:calc(100vh - var(--navh,60px));max-height:calc(100dvh - var(--navh,60px));
+   background:var(--white);backdrop-filter:none;border:none;box-shadow:none;
+   padding:8px 0 28px;flex-direction:column;gap:0;overflow-y:auto;z-index:999}.nav-links.open{display:flex}.nav-links>a{display:flex;align-items:center;justify-content:space-between;
+   padding:17px 20px;margin:0;font-size:16px;font-weight:600;color:var(--black);
+   border-bottom:1px solid var(--g4);border-radius:0}.nav-links>a::after{content:'';width:8px;height:8px;border-right:2px solid var(--g3);
+   border-top:2px solid var(--g3);transform:rotate(45deg);flex-shrink:0;margin-left:12px}.nav-links>a:active{background:var(--g4)}.nav-links>a.nav-reserver-mobile{display:block!important;margin:22px 20px 0;padding:15px 20px;
+   background:var(--navy);color:var(--white);border:none;border-radius:var(--pill);
+   text-align:center;font-size:15px;font-weight:700}.nav-links>a.nav-reserver-mobile::after{display:none}}
+.ft-social{display:flex;gap:10px;margin-top:16px}
+.ft-social a{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;color:#fff;opacity:.85;transition:opacity .18s,background .18s,border-color .18s}
+.ft-social a:hover{opacity:1;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.45)}
+footer ::-webkit-scrollbar-track,.drawer ::-webkit-scrollbar-track{background:rgba(255,255,255,.12)}
+footer ::-webkit-scrollbar-thumb,.drawer ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.5);border-color:transparent}
+@keyframes vslTrace{0%{stroke-dashoffset:1;opacity:.9}38%{stroke-dashoffset:0;opacity:1}
+78%{stroke-dashoffset:0;opacity:1}90%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+@keyframes vslSerre{from{letter-spacing:.62em;text-indent:.62em}to{letter-spacing:.26em;text-indent:.26em}}
+@keyframes vslLettre{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes vslApp{to{opacity:1}}
+@keyframes vslGlisse{0%{transform:translateX(-115%)}100%{transform:translateX(255%)}}
+html body .ft{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,1.15fr) minmax(0,1fr);gap:36px 28px}
+html body .ft > *{min-width:0}
+@media (max-width:1100px) and (min-width:761px){html body .ft{grid-template-columns:repeat(4,minmax(0,1fr))}html body .ft > :first-child{grid-column:1 / -1}html body .ft-desc{max-width:560px}}
+@media (max-width:760px){html body .ft{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}html body .ft > :first-child{grid-column:1 / -1}}
+@media (max-width:359px){html body .ft{grid-template-columns:minmax(0,1fr)}html body .ft > *{grid-column:1 !important;grid-row:auto !important}}
+@keyframes vibre{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}</style>
+<link rel="stylesheet" href="/boutons-petits.css?v=2"><link rel="stylesheet" href="/bandeau.css">
+</head>
+<body>
+<div class="ticker">
+  <span class="ticker-inner">
+    <a class="tk-m" href="/zones-livraison.html" title="Livraison offerte à Vitré, sauf barnums, tentes, structures gonflables et cabine téléphonique : sur devis"><span class="tk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span><strong class="tk-t"><span class="l-long">Livraison offerte à Vitré*</span><span class="l-court">Livraison offerte*</span></strong></a>
+    <span class="tk-s"></span>
+    <a class="tk-m" href="/evenements.html#rdv"><span class="tk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><strong class="tk-t"><span class="l-long">Visite sur rendez-vous</span><span class="l-court">Sur rendez-vous</span></strong></a>
+    <span class="tk-s"></span>
+    <a class="tk-m" href="tel:+33650836828"><span class="tk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><strong class="tk-t"><span class="l-long">Service client 7j/7</span><span class="l-court">7j/7</span></strong></a>
+  </span>
+</div>
+<nav class="nav">
+  <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu"><span class="burger" aria-hidden="true"><span></span><span></span><span></span></span></button>
+  <a href="/" class="logo">VESPRA EVENT</a>
+  <div class="nav-links" id="navLinks">
+    <a href="/">Accueil</a>
+    <a href="catalogue.html">Catalogue</a>
+    <a href="evenements.html">Événements clé en main</a>
+    <a href="blog.html">Blog</a>
+    <a href="faq.html">FAQ</a>
+    <a href="/reserver" class="nav-reserver-mobile" style="display:none;background:var(--navy);color:var(--white);padding:12px 20px;border-radius:var(--pill);font-weight:600;font-size:15px;text-align:center;border-radius:8px">Réserver</a>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="location.href='/reservation'" aria-label="Devis"><svg class="cart-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6a1 1 0 0 1 1 1v1H8V4a1 1 0 0 1 1-1z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg><span class="cart-label">Devis</span> <span class="cart-n" id="cartCount">0</span></button>
+    <a href="/reserver" class="reserver-btn">Réserver</a>
+  </div>
+</nav>
+<script>function toggleNav(){var nl=document.getElementById('navLinks');if(!nl)return;var open=nl.classList.toggle('open');var bt=document.querySelector('.nav-toggle');if(bt){bt.classList.toggle('open',open);bt.setAttribute('aria-expanded',open)}document.body.style.overflow=open?'hidden':'';}</script>
+<main class="wrap">
+  <nav class="steps" id="steps" aria-label="Étapes"></nav>
+
+  <div class="grid">
+    <section id="zone"></section>
+    <aside class="card rec" id="rec" aria-live="polite"></aside>
+  </div>
+  <div class="barre-m" id="barreM" hidden></div>
+  <div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var S={etape:1,deb:null,fin:null,choix:'deb',mode:'',panier:[],cat:'Tout',q:'',mois:null,ouvert:null};
+  var PRODUITS=[];window.PRODUCTS=PRODUITS;   /* même tableau que le catalogue : prix.js y applique les réglages du back-office */
+  var ORDRE_CAT={},CATS_ORDRE=[];
+  var JOURS=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'];
+  var auj=new Date();auj.setHours(0,0,0,0);
+  S.mois=new Date(auj.getFullYear(),auj.getMonth(),1);
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var eur=function(n){return Number(n||0).toLocaleString('fr-FR')+' €'};
+  var fmt=function(d,long){return d?d.toLocaleDateString('fr-FR',long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'}):''};
+  var memeJour=function(a,b){return a&&b&&a.getTime()===b.getTime()};
+  var nbJours=function(){return S.deb&&S.fin?Math.round((S.fin-S.deb)/864e5)+1:0};
+  var ico={
+    gauche:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    droite:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>',
+    depot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-7h6v7"/></svg>',
+    camion:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',
+    ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg>'
+  };
+
+  /* ── étapes ── */
+  function etapes(){
+    var L=[['Vos dates','Dates et retrait'],['Votre matériel','Matériel'],['Vos coordonnées','Coordonnées']];
+    $('#steps').innerHTML=L.map(function(x,i){var n=i+1,c=n===S.etape?'on':(n<S.etape?'ok':'');
+      return '<button type="button" class="st '+c+'" data-e="'+n+'"'+(c==='ok'?'':' tabindex="-1"')+'><em>'+(c==='ok'?'✓':n)+'</em><span>'+x[0]+'</span></button>'}).join('');
+  }
+  $('#steps').addEventListener('click',function(e){var b=e.target.closest('.st.ok');if(b)aller(+b.dataset.e)});
+  function aller(n){S.etape=n;rendre();window.scrollTo({top:0,behavior:'smooth'})}
+
+  /* ── étape 1 : dates + mode ── */
+  function moisHTML(m,cls){
+    var an=m.getFullYear(),mo=m.getMonth(),premier=(new Date(an,mo,1).getDay()+6)%7,n=new Date(an,mo+1,0).getDate(),h='';
+    for(var i=0;i<premier;i++)h+='<span class="j vide"></span>';
+    for(var d=1;d<=n;d++){
+      var j=new Date(an,mo,d),c=['j'];
+      if(j<auj)c.push('passe');
+      if(memeJour(j,auj))c.push('auj');
+      if(memeJour(j,S.deb))c.push('deb');
+      if(memeJour(j,S.fin))c.push('fin');
+      if(S.deb&&S.fin&&j>S.deb&&j<S.fin)c.push('entre');
+      h+='<button type="button" class="'+c.join(' ')+'" data-t="'+j.getTime()+'"'+(j<auj?' disabled':'')+' aria-label="'+fmt(j,1)+'">'+d+'</button>';
+    }
+    return '<div class="'+cls+'"><div class="m-t">'+m.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})+'</div><div class="jours">'+JOURS.map(function(x){return '<span>'+x+'</span>'}).join('')+h+'</div></div>';
+  }
+  function etape1(){
+    var m2=new Date(S.mois.getFullYear(),S.mois.getMonth()+1,1),premierMois=S.mois<=new Date(auj.getFullYear(),auj.getMonth(),1);
+    return '<p class="kick">Étape 1 sur 3</p><h1>VOS <em>dates</em></h1><p class="sub">Choisissez le jour où vous récupérez le matériel et le jour où vous le rendez. Vous pourrez ensuite composer votre sélection.</p>'+
+    '<div class="card">'+
+      '<div class="dates"><button type="button" class="dt'+(S.choix==='deb'?' on':'')+'" data-c="deb"><small>Début de location</small><b class="'+(S.deb?'':'ph')+'">'+(S.deb?fmt(S.deb,1):'Choisir une date')+'</b></button>'+
+      '<button type="button" class="dt'+(S.choix==='fin'?' on':'')+'" data-c="fin"><small>Fin de location</small><b class="'+(S.fin?'':'ph')+'">'+(S.fin?fmt(S.fin,1):'Choisir une date')+'</b></button></div>'+
+      '<div class="cal-h"><button type="button" class="cal-fl" data-m="-1" aria-label="Mois précédent"'+(premierMois?' disabled':'')+'>'+ico.gauche+'</button><b></b><button type="button" class="cal-fl" data-m="1" aria-label="Mois suivant">'+ico.droite+'</button></div>'+
+      '<div class="mois">'+moisHTML(S.mois,'m1')+moisHTML(m2,'m2')+'</div>'+
+      '<p class="aide">'+(S.deb&&S.fin?'Location de '+nbJours()+' jour'+(nbJours()>1?'s':'')+(weekend()?'.':' : en dehors d’un week-end, le tarif est établi sur devis.'):S.deb?'Choisissez maintenant la date de fin.':'Une date de début et une date de fin sont nécessaires.')+'</p>'+
+      '<div class="sec-t">Retrait ou livraison</div>'+
+      '<div class="modes">'+modesHTML()+'</div>'+
+      '<div class="actions"><span></span><button type="button" class="btn" id="suiv1"'+(S.deb&&S.fin&&S.mode?'':' disabled')+'>Choisir mon matériel</button></div>'+
+    '</div>';
+  }
+  function modesHTML(){
+    var M={retrait:'<button type="button" class="mode'+(S.mode==='retrait'?' on':'')+'" data-mode="retrait">'+ico.depot+'<div><b>Retrait au dépôt de Vitré</b><span>Vous venez chercher le matériel, avec une prise en main sur place.</span></div></button>',
+      livraison:'<button type="button" class="mode'+(S.mode==='livraison'?' on':'')+'" data-mode="livraison">'+ico.camion+'<div><b>Livraison et installation</b><span>Sur le lieu de votre événement, où qu’il se trouve. Tarif selon la distance.</span></div></button>'};
+    /* l'option choisie passe à gauche, l'autre reste proposée à droite */
+    return S.mode==='livraison'?M.livraison+M.retrait:M.retrait+M.livraison;
+  }
+  /* glissement des deux cartes quand elles échangent leur place */
+  function choisirMode(m){
+    var avant={};document.querySelectorAll('.mode').forEach(function(b){avant[b.dataset.mode]=b.getBoundingClientRect().left});
+    S.mode=m;rendre();
+    document.querySelectorAll('.mode').forEach(function(b){var dx=avant[b.dataset.mode]-b.getBoundingClientRect().left;if(!dx)return;
+      b.style.transition='none';b.style.transform='translateX('+dx+'px)';void b.offsetWidth;b.style.transition='transform .45s cubic-bezier(.2,.8,.2,1)';b.style.transform='';});
+  }
+  /* Tarif affiché : seulement pour une location de week-end (du vendredi au lundi au plus).
+     Toute autre période (jeudi-lundi, en semaine, un mois…) est établie sur devis. */
+  function weekend(){
+    if(!S.deb||!S.fin)return true;
+    var a=S.deb.getDay(),b=S.fin.getDay(),n=nbJours();
+    return n<=4&&[5,6,0].indexOf(a)>=0&&[6,0,1].indexOf(b)>=0&&!(a===0&&b!==0&&b!==1);
+  }
+  function prixTxt(n){return weekend()?eur(n):'Sur devis'}
+  function clicJour(t){
+    var d=new Date(t);
+    if(S.choix==='deb'||!S.deb||d<S.deb){S.deb=d;if(S.fin&&S.fin<d)S.fin=null;S.choix='fin';}
+    else{S.fin=d;S.choix='deb';}
+    rendre();
+  }
+
+  /* ── étape 2 : mini catalogue ── */
+  var CAT_ANC={'Photobooth et accessoires':'Photobooth et Vidéobooth','Confort':'Chauffage et ventilation','Décoration et signalétique':'Décoration','Photobooth':'Photobooth et Vidéobooth','Animation':'Animations','Son et vidéo':'Son, lumière et vidéo','Lumière':'Son, lumière et vidéo','Lumières':'Son, lumière et vidéo','Effets':'Effets spéciaux et artifices','Barnums':'Mobilier, réception et barnums'};
+  var LIB_CAT={'Décoration':'Panneau de bienvenue et décoration'};
+  var ncat=function(c){return CAT_ANC[c]||c},lib=function(c){return LIB_CAT[c]||c};
+  var cp=function(p){return (p.cats||[p.cat]).map(ncat)};
+  /* mêmes catégories, dans le même ordre que le catalogue ; mêmes produits, dans l'ordre choisi dans le back-office */
+  function cats(){var c=['Tout'];CATS_ORDRE.forEach(function(x){if(PRODUITS.some(function(p){return cp(p).indexOf(x)>=0}))c.push(x)});PRODUITS.forEach(function(p){cp(p).forEach(function(x){if(x&&c.indexOf(x)<0)c.push(x)})});return c}
+  function classer(l,cat){
+    var o=cat!=='Tout'&&ORDRE_CAT[cat];if(!o||!o.length)return l;
+    var pos=function(id){var k=o.indexOf(String(id));return k<0?100000:k};
+    return l.map(function(p,k){return [p,k]}).sort(function(x,y){return (pos(x[0].id)-pos(y[0].id))||(x[1]-y[1])}).map(function(x){return x[0]});
+  }
+  function reglages(d,noms){
+    var cfg=Array.isArray(d&&d.categoriesCatalogue)?d.categoriesCatalogue.slice():[];
+    CATS_ORDRE=noms.slice();ORDRE_CAT={};
+    if(!cfg.length)return;
+    cfg.sort(function(a,b){return (a.ordre||0)-(b.ordre||0)});
+    cfg.forEach(function(c){c.nom=ncat(c.nom)});
+    cfg.forEach(function(c){var pr=c.produits;if(typeof pr==='string'){try{pr=JSON.parse(pr)}catch(e){pr=[]}}c.produits=Array.isArray(pr)?pr:[];ORDRE_CAT[c.nom]=c.produits.map(String)});
+    var supp=(d.categoriesSupprimees||[]).map(ncat);
+    noms.forEach(function(n){if(!cfg.some(function(c){return c.nom===n})&&supp.indexOf(n)<0)cfg.push({nom:n,produits:[]})});
+    CATS_ORDRE=cfg.map(function(c){return c.nom});
+    var assoc={};cfg.forEach(function(c){c.produits.forEach(function(id){(assoc[String(id)]||(assoc[String(id)]=[])).push(c.nom)})});
+    var connus={};(d.categoriesConnus||[]).forEach(function(x){connus[String(x)]=1});
+    if(Object.keys(assoc).length)PRODUITS.forEach(function(p){var a=assoc[String(p.id)];if(a&&a.length){p.cats=a;p.cat=a[0]}else if(connus[String(p.id)]){p.cats=[]}});
+    var MOB='Mobilier, réception et barnums',RES='Restauration',EXTRA={p7:[MOB],p53:[MOB],p59:[MOB,RES],p60:[MOB,RES]};
+    PRODUITS.forEach(function(p){var e=EXTRA[p.id];if(e){var cs=(p.cats||[]).slice();e.forEach(function(c){if(cs.indexOf(c)<0)cs.push(c)});p.cats=cs}});
+  }
+  function norm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+  function etape2(){
+    var l=classer(PRODUITS.filter(function(p){return (S.cat==='Tout'||cp(p).indexOf(S.cat)>=0)&&(!S.q||norm(p.name+' '+p.cat).indexOf(norm(S.q))>=0)}),S.cat);
+    return '<p class="kick">Étape 2 sur 3</p><h1>VOTRE <em>matériel</em></h1><p class="sub">Du '+fmt(S.deb,1)+' au '+fmt(S.fin,1)+'. <span class="pc-sub-d">Ajoutez ce dont vous avez besoin : le total se met à jour à droite.</span></p>'+
+    '<input class="cherche" id="q" type="search" placeholder="Rechercher un produit" value="'+esc(S.q)+'">'+
+    '<div class="filtres">'+cats().map(function(c){return '<button type="button" class="ch'+(c===S.cat?' on':'')+'" data-cat="'+esc(c)+'">'+esc(lib(c))+'</button>'}).join('')+'</div>'+
+    (PRODUITS.length?'<div class="prods">'+l.map(carte).join('')+'</div>':'<p class="aide">Chargement du catalogue…</p>')+
+    '<div class="actions"><button type="button" class="lien" data-go="1">← Modifier les dates</button><button type="button" class="btn" id="suiv2"'+(S.panier.length?'':' disabled')+'>Continuer</button></div>';
+  }
+  function src(u){u=String(u||'');return esc(/^(\/|https?:)/.test(u)?u:'/'+u)}
+  function titre(p){return (window.VESPRA_TITRES||{})[p.id]||p.name}
+  function carte(p){
+    var n=S.panier.filter(function(x){return x.pid===p.id}).reduce(function(a,x){return a+x.qty},0);
+    return '<div class="pc"><img src="'+src(p.img)+'" alt="" loading="lazy"><div class="pc-b"><div class="pc-c">'+esc(lib(ncat(p.cat)))+'</div><div class="pc-n">'+esc(titre(p))+'</div>'+
+      '<div class="pc-bas"><div class="pc-p">'+(p.devis||!weekend()?'Sur devis':((p.variants||[]).length>1?'Dès ':'')+eur(p.price))+'</div>'+
+      '<button type="button" class="pc-add'+(n?' ok':'')+'" data-add="'+esc(p.id)+'" aria-label="Ajouter '+esc(p.name)+'">'+(n?'✓ '+n:'+ Ajouter')+'</button></div>'+
+    '</div></div>';
+  }
+  function ajouter(id,v){
+    var p=PRODUITS.find(function(x){return x.id===id});if(!p)return;
+    /* produit à personnaliser (formule, options, texte) : petite fenêtre de choix */
+    if(v==null&&((p.variants||[]).length>1||(p.options||[]).length||(p.perso||[]).length)){fenetre(p);return}
+    var va=v!=null&&v>=0&&p.variants?p.variants[v]:null;
+    var opts=(arguments[2]||[]),txt=(arguments[3]||'');
+    var cle=id+(va?'_'+v:'')+(opts.length?'_'+opts.map(function(o){return o.id}).join('-'):'')+(txt?'_'+txt:'');
+    var prix=(va?va.price:(p.devis?0:p.price))+opts.reduce(function(a,o){return a+(Number(o.price)||0)},0);
+    var label=[va?va.label:''].concat(opts.map(function(o){return o.label})).concat(txt?['« '+txt+' »']:[]).filter(Boolean).join(' · ');
+    var ex=S.panier.find(function(x){return x.cle===cle});
+    if(ex)ex.qty++;else S.panier.push({cle:cle,pid:id,nom:p.name,label:label,price:prix,devis:!!p.devis,qty:1,img:p.img});
+    rendre();
+  }
+
+  /* Fenêtre de personnalisation en deux temps : 1. la formule (liste déroulante), 2. les options. */
+  function fenetre(p){
+    var f=document.createElement('div');f.className='fen';f.setAttribute('role','dialog');f.setAttribute('aria-modal','true');f.setAttribute('aria-label',p.name);
+    var vs=(p.variants||[]),os=(p.options||[]),ps=(p.perso||[]);
+    var avecF=vs.length>1,avecO=os.length||ps.length,choix=Math.min(p.vdef||0,Math.max(0,vs.length-1)),page=avecF?1:2;
+    var X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+    f.innerHTML='<div class="fen-b"><button type="button" class="fen-x" aria-label="Fermer">'+X+'</button>'+
+      '<div class="fen-h"><img src="'+src(p.img)+'" alt=""><div><div class="pc-c">'+esc(lib(ncat(p.cat)))+'</div><div class="fen-n">'+esc(titre(p))+'</div></div></div>'+
+      (avecF&&avecO?'<div class="fen-pas"><i class="on"></i><i></i></div>':'')+
+      '<div class="fen-p" data-page="1">'+(avecF?
+        '<div class="fen-t">'+esc(p.varTitre||'Formule')+'</div>'+
+        '<div class="dd"><button type="button" class="dd-b" aria-haspopup="listbox" aria-expanded="false"><span class="dd-v"></span>'+CHEV+'</button>'+
+        '<ul class="dd-l" role="listbox" hidden>'+vs.map(function(v,i){return '<li role="option" tabindex="-1" data-i="'+i+'"><span>'+esc(v.label)+'</span><b>'+prixTxt(v.price)+'</b></li>'}).join('')+'</ul></div>':'')+
+        '<button type="button" class="btn fen-ok" data-a="'+(avecO?'suiv':'ok')+'">'+(avecO?'Suivant':'Ajouter au devis')+'</button></div>'+
+      '<div class="fen-p" data-page="2">'+
+        (os.length?'<div class="fen-t">'+esc(p.optTitre||'Options')+' <small>facultatif</small></div><div class="fen-l">'+os.map(function(o,i){return '<label class="fen-o"><input type="checkbox" value="'+i+'"><span>'+esc(o.label)+'</span><b>'+(o.price&&weekend()?'+ '+eur(o.price):'Sur devis')+'</b></label>'}).join('')+'</div>':'')+
+        (ps.length?'<div class="fen-t">Personnalisation</div>'+ps.map(function(x){return '<input class="fen-i" data-p="'+esc(x.id)+'"'+(x.req?' data-req':'')+' maxlength="'+(x.max||60)+'" placeholder="'+esc(x.label)+(x.ph?' — '+esc(x.ph):'')+'">'}).join(''):'')+
+        '<div class="fen-act">'+(avecF?'<button type="button" class="lien" data-a="prec">← Formule</button>':'<span></span>')+'<button type="button" class="btn" data-a="ok">Valider</button></div></div>'+
+      '</div>';
+    document.body.appendChild(f);requestAnimationFrame(function(){f.classList.add('on')});
+    var dd=f.querySelector('.dd'),ddb=f.querySelector('.dd-b'),ddl=f.querySelector('.dd-l');
+    function majDD(){if(!dd)return;f.querySelector('.dd-v').innerHTML='<span>'+esc(vs[choix].label)+'</span><b>'+prixTxt(vs[choix].price)+'</b>';
+      ddl.querySelectorAll('li').forEach(function(li){li.setAttribute('aria-selected',String(+li.dataset.i===choix))})}
+    function ouvrirDD(o){if(!dd)return;ddl.hidden=!o;ddb.setAttribute('aria-expanded',String(o));dd.classList.toggle('ouvert',o);if(o){var c=ddl.querySelector('[aria-selected=true]');if(c)c.focus()}}
+    function montrer(n){page=n;f.querySelectorAll('.fen-p').forEach(function(x){x.hidden=+x.dataset.page!==n});
+      f.querySelectorAll('.fen-pas i').forEach(function(x,i){x.classList.toggle('on',i<n)})}
+    majDD();montrer(page);
+    function fermer(){f.classList.remove('on');document.removeEventListener('keydown',clavier);setTimeout(function(){f.remove()},200)}
+    function valider(){
+      var manque=[].filter.call(f.querySelectorAll('.fen-i[data-req]'),function(i){return !i.value.trim()});
+      if(manque.length){if(page!==2)montrer(2);manque[0].classList.add('err');manque[0].focus();return}
+      var opts=[].map.call(f.querySelectorAll('.fen-l input:checked'),function(c){return os[+c.value]});
+      var txt=[].map.call(f.querySelectorAll('.fen-i'),function(i){return i.value.trim()}).filter(Boolean).join(' / ');
+      fermer();ajouter(p.id,vs.length?choix:-1,opts,txt);
+    }
+    function clavier(e){
+      if(e.key==='Escape'){if(dd&&!ddl.hidden){ouvrirDD(false);ddb.focus()}else fermer();return}
+      if(dd&&!ddl.hidden&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();var l=[].slice.call(ddl.children),i=l.indexOf(document.activeElement);i=Math.max(0,Math.min(l.length-1,i+(e.key==='ArrowDown'?1:-1)));l[i].focus()}
+      if(dd&&!ddl.hidden&&e.key==='Enter'&&document.activeElement.dataset.i!=null){e.preventDefault();choix=+document.activeElement.dataset.i;majDD();ouvrirDD(false);ddb.focus()}
+    }
+    document.addEventListener('keydown',clavier);
+    f.addEventListener('click',function(e){
+      if(e.target===f||e.target.closest('.fen-x')){fermer();return}
+      if(e.target.closest('.dd-b')){ouvrirDD(ddl.hidden);return}
+      var li=e.target.closest('.dd-l li');if(li){choix=+li.dataset.i;majDD();ouvrirDD(false);return}
+      if(dd&&!e.target.closest('.dd'))ouvrirDD(false);
+      var a=e.target.closest('[data-a]');if(!a)return;
+      if(a.dataset.a==='suiv')montrer(2);else if(a.dataset.a==='prec')montrer(1);else if(a.dataset.a==='ok')valider();
+    });
+  }
+
+  /* ── étape 3 : coordonnées ── */
+  var CONV=['Moins de 30 personnes','30 à 80 personnes','80 à 150 personnes','150 à 300 personnes','Plus de 300 personnes'];
+  var TYP=['Mariage','Anniversaire','Fête de village / Comité des fêtes',"Événement d'entreprise",'Concert / Spectacle','Autre'];
+  function puces(nom,l){return '<div class="puces" data-nom="'+nom+'">'+l.map(function(x){return '<button type="button" class="puce'+(S[nom]===x?' on':'')+'" data-puce="'+esc(x)+'">'+esc(x.replace(' personnes',''))+'</button>'}).join('')+'</div>'}
+  function etape3(){
+    var c=S.coord||{};var v=function(k){return esc(c[k]||'')};
+    return '<p class="kick">Étape 3 sur 3</p><h1>VOS <em>coordonnées</em></h1><p class="sub">Nous vérifions la disponibilité et vous envoyons votre devis sous 24 h. Sans engagement.</p>'+
+    '<form class="card" id="form" novalidate><div class="f">'+
+      '<label>Prénom<input name="prenom" autocomplete="given-name" required value="'+v('prenom')+'"></label>'+
+      '<label>Nom<input name="nom" autocomplete="family-name" required value="'+v('nom')+'"></label>'+
+      '<label>E-mail<input name="email" type="email" autocomplete="email" required value="'+v('email')+'"></label>'+
+      '<label>Téléphone<input name="tel" type="tel" autocomplete="tel" required value="'+v('tel')+'"></label>'+
+      (S.mode==='livraison'?'<label class="l2">Adresse du lieu de l’événement<textarea name="adresse" rows="2" data-adresse-autocomplete autocomplete="street-address" required placeholder="N° et rue&#10;Code postal Ville" style="min-height:64px;resize:none">'+v('adresse')+'</textarea></label>':'')+
+      '<div class="l2 grp"><span class="grp-t">Nombre d’invités</span>'+puces('convives',CONV)+'</div>'+
+      '<div class="l2 grp"><span class="grp-t">Type d’événement <small>facultatif</small></span>'+puces('type',TYP)+'</div>'+
+      '<label class="l2">Message (facultatif)<textarea name="message" placeholder="Lieu, horaires, contraintes d’accès, questions…">'+v('message')+'</textarea></label>'+
+      '<label class="l2 ok-c"><input type="checkbox" name="cgv"> <span>J’accepte les <a href="/cgv" target="_blank" rel="noopener">conditions de location</a> et que mes informations servent à traiter ma demande (<a href="/politique-de-confidentialite" target="_blank" rel="noopener">confidentialité</a>).</span></label>'+
+    '</div><p class="err" id="err"></p>'+
+    '<div class="actions"><button type="button" class="lien" data-go="2">← Modifier le matériel</button><button type="submit" class="btn" id="envoyer">Envoyer ma demande</button></div></form>';
+  }
+  function merci(){
+    return '<div class="card merci">'+ico.ok+'<h1 style="margin-top:14px">DEMANDE <em>envoyée</em></h1><p class="sub" style="margin:0 auto">Merci ! Nous vérifions la disponibilité du matériel à vos dates et nous vous répondons sous 24 h.</p><div class="actions" style="justify-content:center"><a class="btn" href="/">Retour à l’accueil</a></div></div>';
+  }
+
+  /* ── récapitulatif ── */
+  function recap(){
+    var tot=0,devis=false;
+    var items=S.panier.map(function(x,i){tot+=x.price*x.qty;if(x.devis)devis=true;
+      return '<li class="it"><span>'+esc(x.nom)+'</span><span class="px">'+(x.devis?'Sur devis':prixTxt(x.price*x.qty))+'</span>'+(x.label?'<small>'+esc(x.label)+'</small>':'')+
+      '<span class="qte"><button type="button" data-q="'+i+'" data-d="-1" aria-label="Retirer un">−</button><span>'+x.qty+'</span><button type="button" data-q="'+i+'" data-d="1" aria-label="Ajouter un">+</button></span></li>'}).join('');
+    $('#rec').innerHTML='<h3>VOTRE RÉSERVATION</h3>'+
+      '<div class="rl"><span>Début</span><b>'+(S.deb?fmt(S.deb):'—')+'</b></div>'+
+      '<div class="rl"><span>Fin</span><b>'+(S.fin?fmt(S.fin):'—')+'</b></div>'+
+      '<div class="rl"><span>Mode</span><b>'+(S.mode==='retrait'?'Retrait à Vitré':S.mode==='livraison'?'Livraison et installation':'—')+'</b></div>'+
+      (S.panier.length?'<ul class="items">'+items+'</ul>':'<p class="vide-r">Aucun produit pour l’instant.</p>')+
+      ((function(){var pk=infoPack();return weekend()&&pk&&pk.actif?'<div class="rl rem"><span>Remise 10 %</span><b>− '+eur(pk.remise)+'</b></div>':''})())+
+      (weekend()?'<div class="tot"><span>Total estimé</span><b>'+eur(tot-((infoPack()||{}).actif?infoPack().remise:0))+'</b></div>':'<div class="tot"><span>Total</span><b style="font-size:26px">Sur devis</b></div><p class="aide">Location hors week-end : le tarif dépend de la durée et du matériel, nous vous l’envoyons sous 24 h.</p>')+
+      (devis||S.mode==='livraison'?'<p class="aide">'+(S.mode==='livraison'?'+ livraison selon la distance':'')+(devis?(S.mode==='livraison'?' · ':'')+'+ éléments sur devis':'')+'</p>':'');
+  }
+  $('#barreM').addEventListener('click',function(e){if(e.target.closest('[data-suiv]'))aller(3)});
+  $('#rec').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;var x=S.panier[+b.dataset.q];x.qty+=+b.dataset.d;if(x.qty<1)S.panier.splice(+b.dataset.q,1);rendre()});
+
+  /* ── rendu ── */
+  function rendre(){
+    etapes();
+    var z=$('#zone');
+    z.innerHTML=S.etape===1?etape1():S.etape===2?etape2():S.etape===3?etape3():merci();
+    recap();sauver();
+    /* téléphone : total et bouton « Continuer » toujours visibles en bas de l'écran */
+    var bm=$('#barreM');
+    if(S.etape===2){var tot=S.panier.reduce(function(a,x){return a+x.price*x.qty},0),n=S.panier.reduce(function(a,x){return a+x.qty},0);
+      bm.innerHTML='<div><small>'+n+' produit'+(n>1?'s':'')+'</small><b>'+(weekend()?eur(tot):'Sur devis')+'</b></div><button type="button" class="btn" data-suiv'+(n?'':' disabled')+'>Continuer</button>';bm.hidden=false;}
+    else bm.hidden=true;
+  }
+  $('#zone').addEventListener('click',function(e){
+    var t=e.target.closest('button');if(!t)return;
+    if(t.dataset.t){clicJour(+t.dataset.t);return}
+    if(t.dataset.c){S.choix=t.dataset.c;rendre();return}
+    if(t.dataset.m){S.mois=new Date(S.mois.getFullYear(),S.mois.getMonth()+(+t.dataset.m),1);rendre();return}
+    if(t.dataset.mode){choisirMode(t.dataset.mode);return}
+    if(t.id==='suiv1'){aller(2);return}
+    if(t.id==='suiv2'){aller(3);return}
+    if(t.dataset.go){aller(+t.dataset.go);return}
+    if(t.dataset.cat){S.cat=t.dataset.cat;rendre();return}
+    if(t.dataset.add){ajouter(t.dataset.add,t.dataset.v!=null?+t.dataset.v:null);return}
+  });
+  $('#zone').addEventListener('input',function(e){if(e.target.id==='q'){S.q=e.target.value;var pos=e.target.selectionStart;rendre();var q=$('#q');q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}});
+  /* Envoi : même formulaire Netlify « reservation » que la page Réservation, donc même arrivée dans le back-office. */
+  function jj(d){return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()}
+  function infoPack(){try{return window.VESPRA_PACK?VESPRA_PACK.info(S.panier.map(function(x){return {id:x.pid,name:x.nom,label:x.label,price:x.price,qty:x.qty}})):null}catch(e){return null}}
+  $('#zone').addEventListener('input',function(e){if(e.target.form&&e.target.form.id==='form'){S.coord=S.coord||{};S.coord[e.target.name]=e.target.value}});
+  $('#zone').addEventListener('submit',function(e){
+    e.preventDefault();var f=e.target,ok=true,g=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};
+    f.querySelectorAll('input[required]').forEach(function(i){if(!i.value.trim())ok=false});
+    if(!ok||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email'))){$('#err').textContent='Merci de compléter vos coordonnées (e-mail valide).';return}
+    if(!S.convives){$('#err').textContent='Merci d’indiquer le nombre d’invités.';return}
+    if(!f.elements.cgv.checked){$('#err').textContent='Merci d’accepter les conditions de location.';return}
+    var we=weekend(),pk=infoPack(),n=nbJours();
+    var lignes=S.panier.map(function(x){var l=String(x.label||'').split(' · ');return {produit:x.nom,formule:l[0]||'',options:l.slice(1).join(', '),quantite:x.qty,prix:x.devis||!we?'sur devis':(x.price*x.qty)+' €'}});
+    var periode='Du '+fmt(S.deb,1)+' '+S.deb.getFullYear()+' au '+fmt(S.fin,1)+' '+S.fin.getFullYear()+' ('+n+' jour'+(n>1?'s':'')+')';
+    var det=['PÉRIODE DE LOCATION : '+periode+(we?'':' — hors week-end : tarif sur devis'),
+      'MODE : '+(S.mode==='livraison'?'Livraison et installation':'Retrait au dépôt de Vitré'),''].concat(S.panier.map(function(x){return '• '+x.nom+(x.label?' — '+x.label:'')+' × '+x.qty+' : '+(x.devis||!we?'sur devis':(x.price*x.qty)+' €')}));
+    if(pk&&pk.actif&&we){det.push('');det.push('OFFRE ÉVÉNEMENT : '+pk.n+' produits — remise de 10 % ('+pk.remise+' €) à déduire du total des locations (livraison exclue)')}
+    var d={'form-name':'reservation','bot-field':'','subject':'📅 Demande de disponibilité — Vespra Event','demande':'Disponibilités pour réserver',
+      'client_type':S.type==="Événement d'entreprise"?'Entreprise ou association':'Particulier',
+      prenom:g('prenom'),nom:g('nom'),email:g('email'),tel:g('tel'),date:jj(S.deb),convives:S.convives||'',type:S.type||'',
+      livraison:S.mode==='livraison'?'oui':'non',adresse_livraison:g('adresse'),source:'Parcours de réservation en 3 étapes',
+      message:periode+(g('message')?'\n\n'+g('message'):''),cartData:JSON.stringify(lignes,null,1),
+      livraison_installation:S.mode==='livraison'?'Oui — livraison et installation demandées':'Non',
+      details_devis:det.join('\n'),pack_mariage:(pk&&pk.actif&&we)?('Oui — '+pk.n+' produits différents — remise de 10 % ('+pk.remise+' €) à déduire'):'',
+      conditions_acceptees:'Oui',donnees_acceptees:'Oui'};
+    var b=$('#envoyer');b.disabled=true;b.textContent='Envoi en cours…';
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d).toString()})
+      .then(function(r){if(!r.ok)throw 0;S.panier=[];S.etape=4;rendre();try{localStorage.removeItem('vespra_cart');localStorage.removeItem('vespra_parcours')}catch(x){}window.scrollTo(0,0)})
+      .catch(function(){b.disabled=false;b.textContent='Envoyer ma demande';$('#err').textContent='Envoi impossible pour le moment. Réessayez ou appelez le 06 50 83 68 28 ou le 06 67 87 46 42.'});
+  });
+  $('#zone').addEventListener('click',function(e){var p=e.target.closest('[data-puce]');if(!p)return;var nom=p.parentNode.dataset.nom;
+    S[nom]=(S[nom]===p.dataset.puce&&nom==='type')?'':p.dataset.puce;
+    p.parentNode.querySelectorAll('.puce').forEach(function(x){x.classList.toggle('on',x.dataset.puce===S[nom])});});
+
+  /* Panier partagé avec le reste du site (« vespra_cart ») ; dates et mode gardés si la page est rechargée */
+  function sauver(){
+    if(S.etape===4)return;
+    try{localStorage.setItem('vespra_cart',JSON.stringify(S.panier.map(function(x){return {id:x.pid+'_'+x.cle.replace(/[^a-z0-9]/gi,'').slice(-12),baseName:x.nom,name:x.nom+(x.label?' — '+x.label:''),label:x.label,price:x.price,qty:x.qty,devis:x.devis,img:x.img}})));
+      localStorage.setItem('vespra_parcours',JSON.stringify({deb:S.deb&&S.deb.getTime(),fin:S.fin&&S.fin.getTime(),mode:S.mode}))}catch(x){}
+  }
+  (function reprendre(){
+    try{var c=JSON.parse(localStorage.getItem('vespra_cart')||'[]');
+      S.panier=c.filter(function(x){return x&&x.price!=null}).map(function(x,i){return {cle:'ext'+i+'_'+(x.id||''),pid:String(x.id||'').split('_')[0],nom:x.baseName||String(x.name||'Produit').split(' — ')[0],label:x.label||'',price:Number(x.price)||0,devis:!!x.devis,qty:x.qty||1,img:x.img||''}});
+      var p=JSON.parse(localStorage.getItem('vespra_parcours')||'null');
+      if(p){if(p.deb&&p.deb>=auj.getTime())S.deb=new Date(p.deb);if(p.fin&&S.deb&&p.fin>=S.deb.getTime())S.fin=new Date(p.fin);S.mode=p.mode||''}
+    }catch(x){}
+  })();
+
+  /* petit lecteur d'objets JavaScript littéraux (clés sans guillemets, chaînes '…' ou "…", nombres, true/false/null) */
+  function litJS(src){
+    var i=0,n=src.length;
+    function blanc(){for(;;){while(i<n&&/\s/.test(src[i]))i++;if(src[i]==='/'&&src[i+1]==='/'){while(i<n&&src[i]!=='\n')i++;continue}if(src[i]==='/'&&src[i+1]==='*'){i=src.indexOf('*/',i+2);i=i<0?n:i+2;continue}break}}
+    function chaine(){var q=src[i++],o='';while(i<n&&src[i]!==q){if(src[i]==='\\'){var c=src[i+1];if(c==='u'){o+=String.fromCharCode(parseInt(src.substr(i+2,4),16));i+=6;continue}o+=({n:'\n',t:'\t',r:'\r'}[c]||c);i+=2;continue}o+=src[i++]}i++;return o}
+    function valeur(){blanc();var c=src[i];
+      if(c==='{'){i++;var o={};blanc();while(src[i]!=='}'){blanc();var k;if(src[i]==='"'||src[i]==="'")k=chaine();else{var m=/^[A-Za-z_$][\w$]*/.exec(src.slice(i,i+80));k=m[0];i+=k.length}blanc();i++;o[k]=valeur();blanc();if(src[i]===',')i++;blanc()}i++;return o}
+      if(c==='['){i++;var a=[];blanc();while(src[i]!==']'){a.push(valeur());blanc();if(src[i]===',')i++;blanc()}i++;return a}
+      if(c==='"'||c==="'")return chaine();
+      var m=/^(-?\d+(\.\d+)?([eE][+-]?\d+)?|true|false|null|undefined)/.exec(src.slice(i,i+40));
+      if(!m)throw new Error('litJS '+i);i+=m[0].length;return m[0]==='true'?true:m[0]==='false'?false:(m[0]==='null'||m[0]==='undefined')?null:Number(m[0]);}
+    return valeur();
+  }
+  rendre();
+  fetch('/catalogue.html',{credentials:'omit'}).then(function(r){return r.text()}).then(function(t){
+    var d=t.indexOf('const PRODUCTS=[');if(d<0)return;var fin=t.indexOf('\n];',d);
+    /* lecture sans eval : la politique de sécurité du site (CSP) interdit new Function en ligne */
+    var lu=[];try{lu=litJS(t.slice(d+'const PRODUCTS='.length,fin+2))}catch(x){lu=[]}
+    PRODUITS.splice(0,PRODUITS.length);lu.forEach(function(p){PRODUITS.push(p)});
+    var noms=[],a=t.indexOf('let P=[[');if(a>=0){var b=t.indexOf(']];',a);try{noms=litJS(t.slice(a+6,b+2)).map(function(c){return c[0]})}catch(x){}}
+    /* ordre général « Tout » : même règle que le catalogue (ordre enregistré dans le back-office, sinon Photobooth puis Feux d'artifice de jour, étincelles en 4e) */
+    function ordreGeneral(items){
+      var base={};PRODUITS.forEach(function(p,i){base[p.id]=i});
+      var liste=function(v){if(Array.isArray(v))return v;if(typeof v==='string'&&v.trim()){try{var q=JSON.parse(v);if(Array.isArray(q))return q}catch(e){}return v.split(',').map(function(x){return x.trim()}).filter(Boolean)}return[]};
+      var o=Array.isArray(items)?items.find(function(x){return x&&x.type==='ordre'&&liste(x.ordre).length}):null;
+      var pos={};if(o)liste(o.ordre).forEach(function(id,i){pos[id]=i});
+      var fixe={p3:0,p22:1};
+      if(o){PRODUITS.sort(function(a,b){return (pos[a.id]===undefined?100000+base[a.id]:pos[a.id])-(pos[b.id]===undefined?100000+base[b.id]:pos[b.id])});return}
+      PRODUITS.sort(function(a,b){var fa=fixe[a.id],fb=fixe[b.id];if(fa!==undefined||fb!==undefined){if(fa===undefined)return 1;if(fb===undefined)return -1;return fa-fb}
+        return (pos[a.id]===undefined?100000+base[a.id]:10+pos[a.id])-(pos[b.id]===undefined?100000+base[b.id]:10+pos[b.id])});
+      var k=PRODUITS.findIndex(function(x){return x&&x.id==='p35'});if(k>=0){var e=PRODUITS.splice(k,1)[0];PRODUITS.splice(Math.min(3,PRODUITS.length),0,e)}
+    }
+    var titresLus=fetch('/vm-popup.js',{credentials:'omit'}).then(function(r){return r.text()}).then(function(s){var m=/VESPRA_TITRES\|\|\{([^}]*)\}/.exec(s);if(m){try{window.VESPRA_TITRES=Object.assign(JSON.parse('{'+m[1]+'}'),window.VESPRA_TITRES||{})}catch(e){}}}).catch(function(){});
+    function synchro(){
+      return Promise.all([Promise.resolve(typeof window.VESPRA_DONNEES==='function'?window.VESPRA_DONNEES():null).catch(function(){return null}),Promise.resolve(typeof window.VESPRA_DONNEES==='function'?window.VESPRA_DONNEES('produits'):null).catch(function(){return null}),titresLus]).then(function(r){var dd=r[0];
+        try{ordreGeneral(r[1])}catch(e){}
+        try{reglages(dd||{},noms)}catch(e){}
+        try{if(window.VESPRA_APPLIQUER_CATALOGUE)window.VESPRA_APPLIQUER_CATALOGUE()}catch(e){}
+        /* le back-office peut avoir changé le classement après le rechargement des prix */
+        try{reglages(dd||{},noms)}catch(e){}
+        if(S.etape===2)rendre();
+      });
+    }
+    synchro();
+    document.addEventListener('vespra-prix',synchro);
+  }).catch(function(){});
+})();
+</script>
+<section class="contact-bloc" aria-label="Nous contacter"><div class="cb"><div class="cb-txt"><span class="cb-k">Une question ?</span><h2>Parlons de votre événement</h2><p>Une équipe à Vitré vous répond, 7j/7. Visite du showroom sur rendez-vous.</p><div class="cb-l">
+<a href="tel:+33650836828"><span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>06 50 83 68 28</a>
+<a href="mailto:contact@vespraevent.com"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>contact@vespraevent.com</a>
+<a href="/evenements.html#rdv"><span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>Prendre rendez-vous au showroom</a></div>
+<div class="cb-adr">1 bis allée de la Haute Gasniais<br>35500 Vitré</div></div>
+<div class="cb-map"><iframe title="Plan : Vespra Event, Vitré" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=1+bis+all%C3%A9e+de+la+Haute+Gasniais+35500+Vitr%C3%A9&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe></div></div></section>
+<footer>
+  <div class="ft">
+    <div>
+      <div class="ft-brand">VESPRA EVENT</div>
+      <p class="ft-desc">Vespra Event, spécialiste de l'événementiel, organise vos événements de A à Z : mariage, anniversaire, événements pro, association, etc.</p>
+      <ul class="ft-contact">
+        <li><a href="tel:+33650836828">06 50 83 68 28</a></li>
+        <li><a href="tel:+33667874642">06 67 87 46 42</a></li>
+        <li><a href="mailto:contact@vespraevent.com">contact@vespraevent.com</a></li>
+      </ul>
+      <div class="ft-social">
+        <a href="https://www.instagram.com/vespraevent" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/vespraevent" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H16.7V3.6c-.29-.04-1.27-.12-2.41-.12-2.39 0-4.03 1.46-4.03 4.14V9.9H7.55V13h2.71v8z"/></svg></a>
+        <a href="https://maps.app.goo.gl/Xx467HsxADjk95Tw8" target="_blank" rel="noopener" aria-label="Voir notre fiche Google" title="Google Maps — nos avis"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></a>
+      </div>
+      <ul style="display:none">
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Informations</h4>
+      <ul>
+        <li><a href="evenements.html">Événements clé en main</a></li>
+        <li><a href="organisation-evenements-particuliers.html">Événements de particuliers</a></li>
+        <li><a href="organisation-mariage.html">Organisation de mariage</a></li>
+        <li><a href="organisation-anniversaire.html">Organisation d'anniversaire</a></li>
+        <li><a href="organisation-evenements-entreprises.html">Événements d'entreprise</a></li>
+        <li class="pk-on"><a href="pack-mariage.html">Pack −10 %</a></li>
+        <li><a href="nos-recommandations.html">Les lieux de réception</a></li>
+        <li><a href="nos-prestataires.html">Prestataires recommandés</a></li>
+        
+        <li><a href="faq.html">Questions fréquentes</a></li>
+        <li><a href="parrainage.html">Parrainage — 10 € offerts</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Société</h4>
+      <ul>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="plan-du-site.html">Plan du site</a></li>
+        <li><a href="politique-de-confidentialite.html">Politique de confidentialité</a></li>
+        <li><a href="conditions-generales-location.html">Conditions générales de location</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Les locations favorites</h4>
+      <ul>
+        <li><a href="produit-photobooth.html">Location photobooth (borne photo)</a></li>
+        <li><a href="produit-canons-poudre.html">Location feux d'artifice de jour</a></li>
+        <li><a href="produit-barnum-4x8.html">Location barnums</a></li>
+        <li><a href="catalogue.html"><strong>Voir le catalogue &rarr;</strong></a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Zone desservie</h4>
+      <ul>
+        <li><a href="vitre.html">Vitr&eacute; &mdash; livraison offerte</a></li>
+        <li><a href="rennes.html">Rennes</a></li>
+        <li><a href="fougeres.html">Foug&egrave;res</a></li>
+        <li><a href="guipry-messac.html">Guipry-Messac</a></li>
+        <li><a href="zones-livraison.html"><strong>Voir les 21 villes &rarr;</strong></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <span>© 2026 Vespra Event SARL. Tous droits réservés.</span>
+    <span>Une création de <a href="https://vespracom.fr" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;border-bottom:1px solid currentColor">Vespra Com</a></span>
+  </div>
+</footer>
+<script src="/nav-actif.js" defer></script>
+<script src="/images-registre.js" defer></script><script src="/images.js" defer></script><script src="/prix-registre.js" defer></script><script src="/prix.js" defer></script><script src="/textes.js" defer></script><script src="/entete.js" defer></script>
+<script src="/panier-sync.js" defer></script>
+<link rel="stylesheet" href="/mobile.css?v=627"><link rel="stylesheet" href="/fluide.css?v=627"><link rel="stylesheet" href="/boutons.css?v=688"><link rel="stylesheet" href="/coherence.css?v=42">
+<script src="/coherence.js?v=11" defer></script>
+</body>
+</html>

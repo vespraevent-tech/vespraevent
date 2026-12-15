@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<title>Vespra Event Photobooth</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/videobooth/icones/favicon-32.png?v=3">
+<link rel="stylesheet" href="app.css?v=108">
+</head>
+<body>
+<!-- 0. hors du logiciel Windows -->
+<section id="s-appli" class="ecran clair">
+  <div class="carte-centre">
+    <div class="marque">Vespra Event <b>Photobooth</b></div>
+    <p class="aide">Ce photobooth fonctionne uniquement dans le logiciel Vespra Event Photobooth pour Windows.</p>
+  </div>
+</section>
+
+<!-- 1. connexion de la borne (une seule fois : elle reste connectée 1 an) -->
+<section id="s-connexion" class="ecran">
+  <div class="carte-centre">
+    <div class="marque">Vespra Event <b>Photobooth</b></div>
+    <p class="aide">Saisissez le mot de passe d’accès de la borne.</p>
+    <input id="c-mdp" type="text" class="secret" placeholder="Mot de passe" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="c-ok" class="btn plein">Connecter cette borne</button>
+    <p id="c-err" class="err"></p>
+  </div>
+</section>
+
+<!-- 2. liste des événements (comme l'appli PC) -->
+<section id="s-liste" class="ecran">
+  <header class="barre">
+    <div class="marque">Vespra Event <b>Photobooth</b></div>
+    <div class="barre-d">
+      <span id="l-cam" class="puce"></span>
+      <button id="l-reg" class="btn">Réglages de la borne</button>
+      <a class="btn" href="/studio/#photobooth" target="_blank" rel="noopener">+ Nouvel événement</a>
+    </div>
+  </header>
+  <div class="liste-corps">
+    <div class="liste-g">
+      <input id="l-filtre" type="search" placeholder="Rechercher un événement">
+      <div id="l-evts"></div>
+    </div>
+  </div>
+  <div id="l-modal" class="voile-ap" hidden>
+    <div class="boite-ap"><button type="button" class="fermer-ap" id="ap-fermer" aria-label="Fermer">✕</button><div id="l-apercu"></div></div>
+  </div>
+</section>
+
+<!-- 3. écran d'accueil de l'événement -->
+<section id="s-accueil" class="ecran plein-ecran">
+  <div id="a-scene" class="scene"></div>
+  <button id="a-coin" class="coin" aria-label="Réglages"></button>
+  <button id="a-gal" class="a-gal" aria-label="Galerie" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.5" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></button>
+</section>
+
+<!-- 4. choix du cadre -->
+<section id="s-cadres" class="ecran plein-ecran clair">
+  <h1>Choisissez votre cadre</h1>
+  <div id="k-liste" class="cadres"></div>
+  <button id="k-retour" class="btn lien">Retour</button>
+</section>
+
+<!-- 5. prise de vue -->
+<section id="s-prise" class="ecran plein-ecran noir">
+  <video id="p-video" playsinline muted autoplay></video>
+  <img id="p-live" alt="">
+  <div id="p-pose" class="pose"></div>
+  <button id="p-annuler" class="p-annuler" aria-label="Annuler" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div id="p-stage" class="pstage"><div id="p-compte" class="compte"></div><div id="p-flash" class="flash"></div></div>
+</section>
+
+<!-- 6. partage : photo + QR code + impression -->
+<!-- validation : la photo qui vient d'être prise -->
+<section id="s-valid" class="ecran plein-ecran clair">
+  <div id="v-scene" class="pscene">
+    <img id="v-photo" class="pe" alt="Votre photo">
+    <h1 id="v-titre" class="pe"></h1>
+    <button id="v-recommencer" class="pe pbtn">Recommencer</button>
+    <button id="v-suivant" class="pe pbtn">Suivant</button>
+  </div>
+</section>
+
+<!-- partage : QR code, impression -->
+<section id="s-partage" class="ecran plein-ecran clair">
+  <div id="p-scene" class="pscene">
+    <h1 id="r-titre" class="pe"></h1>
+    <div id="r-qr-bloc" class="pe"><div id="r-qr" class="qr"></div></div>
+    <p id="r-legende" class="pe"></p>
+    <div id="r-imp" class="pe imp">
+      <button id="r-imprimer" class="pcarte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/><path d="M17 11h.01"/></svg><span id="r-imprimer-txt">Imprimer</span></button>
+      <div id="r-copies" class="copies"></div>
+      <p id="r-imp-msg"></p>
+    </div>
+    <button id="r-terminer" class="pe pbtn">Terminer</button>
+    <button id="r-mail" class="r-mail" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span id="r-mail-txt">Recevoir par e-mail</span></button>
+    <p id="r-temps"></p>
+  </div>
+</section>
+
+<!-- saisie de l'adresse e-mail : clavier à l'écran (la borne n'a pas de clavier) -->
+<div id="mail" class="voile mail-voile" hidden>
+  <div class="mail-carte">
+    <button id="mail-fermer" class="mail-x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2 id="mail-titre">Votre adresse e-mail</h2>
+    <div id="mail-champ" class="mail-champ"><span id="mail-val"></span><i class="curseur"></i></div>
+    <p id="mail-msg" class="mail-msg"></p>
+    <div id="mail-clavier" class="mail-clavier"></div>
+    <button id="mail-envoyer" class="mail-envoyer">Envoyer</button>
+  </div>
+</div>
+
+<!-- galerie de la borne -->
+<section id="s-galerie" class="ecran plein-ecran clair">
+  <header class="barre"><h1>Galerie</h1><button id="g-fermer" class="btn">Fermer</button></header>
+  <div id="g-grille" class="grille"></div>
+</section>
+
+<!-- code PIN -->
+<div id="pin" class="voile" hidden>
+  <div class="carte-centre pin">
+    <h2>Code de sécurité</h2>
+    <div id="pin-pts" class="pts"></div>
+    <div id="pin-pave" class="pave"></div>
+    <p id="pin-err" class="err"></p>
+    <button id="pin-annuler" class="btn lien">Annuler</button>
+  </div>
+</div>
+
+<!-- menu de l'événement (réglages sur la borne) -->
+<!-- réglages de l'événement : tiroir en haut de l'écran d'accueil, replié ou déplié avec la flèche -->
+<div id="s-menu" class="reg" hidden>
+  <div class="reg-tiroir">
+    <header class="barre">
+      <div class="evt-choix">
+        <button id="m-evt" class="btn evt-nom"></button>
+        <div id="m-evt-liste" class="deroulant" hidden></div>
+      </div>
+      <div class="barre-d">
+        <span id="m-cam" class="puce"></span>
+        <button id="m-lien" class="icone" title="Lien de l’événement"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+        <button id="m-stats" class="icone" title="Statistiques"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></button>
+        <button id="m-lancer" class="btn plein">Lancer l’événement</button>
+      </div>
+      <div id="m-pop" class="pop" hidden></div>
+    </header>
+    <nav id="m-nav" class="reg-nav"></nav>
+    <div id="m-panneau" class="panneau"></div>
+  </div>
+  <button id="m-fleche" class="reg-fleche" aria-label="Replier ou déplier les réglages"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+</div>
+
+<!-- réglages de la borne (ce PC) : mise à jour, code de sécurité, déconnexion — sans rapport avec un événement -->
+<section id="s-borne" class="ecran">
+  <header class="barre"><button id="b-retour" class="btn lien">‹ Événements</button><h1 class="b-titre">Réglages de la borne</h1><span></span></header>
+  <div id="b-panneau" class="panneau"></div>
+</section>
+
+<!-- mise à jour en direct -->
+<div id="maj" class="voile maj" hidden>
+  <div class="carte-centre">
+    <h2>Mise à jour en cours</h2>
+    <div class="barre-prog"><i id="maj-barre"></i></div>
+    <p id="maj-pct" class="pct">0 %</p>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+<iframe id="impr" title="impression" aria-hidden="true"></iframe>
+
+<script src="/videobooth/qr.js?v=1"></script>
+<script src="app.js?v=35"></script>
+</body>
+</html>

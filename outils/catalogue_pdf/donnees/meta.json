@@ -1,0 +1,30 @@
+{
+ "DESC": {
+  "Photobooth et Vidéobooth": "Photobooth, cabines téléphoniques, livre d'or audio, panneau de bienvenue et néon : des souvenirs que vos invités garderont.",
+  "Voitures de collection": "Une Citroën Traction ou une Ford Mustang pour vos photos, votre arrivée ou une belle mise en scène.",
+  "Animations": "Karaoké, jeux, photobooth, pop-corn et châteaux gonflables : de quoi animer toute la soirée, des enfants aux plus grands.",
+  "Son, lumière et vidéo": "Sonorisation, micros, jeux de lumières, boule à facettes et vidéoprojecteur pour une ambiance à la hauteur.",
+  "Effets spéciaux et artifices": "Feux d'artifice de jour, fumée lourde, étincelles froides et machines à bulles pour les grands moments.",
+  "Châteaux gonflables": "Du mini château aux grands châteaux avec toboggan, sans oublier la boîte de nuit gonflable : livrés et installés chez vous.",
+  "Mobilier, réception et barnums": "Barnums, tentes étoile, buvette et mange-debout pour recevoir à l'abri, à l'extérieur comme à l'intérieur.",
+  "Restauration": "Brasero, pop-corn, fontaine à cocktail, machine à glaçons et mange-debout pour régaler vos invités.",
+  "Chauffage et ventilation": "Chauffage pour l'hiver, ventilateur pour l'été : tout le monde est bien, quelle que soit la météo.",
+  "Décoration": "Panneau de bienvenue, panneau de direction, néon lumineux, guirlandes et spots LED : accueillez vos invités et soignez l'ambiance de votre événement.",
+  "Jeux en bois": "Baby-foot, cornhole, palet breton, puissance 4 géant et passe-trappe pour occuper petits et grands."
+ },
+ "CAT_ANCIENNES": {
+  "Photobooth et accessoires": "Photobooth et Vidéobooth",
+  "Confort": "Chauffage et ventilation",
+  "Décoration et signalétique": "Décoration",
+  "Photobooth": "Photobooth et Vidéobooth",
+  "Animation": "Animations",
+  "Son et vidéo": "Son, lumière et vidéo",
+  "Lumière": "Son, lumière et vidéo",
+  "Lumières": "Son, lumière et vidéo",
+  "Effets": "Effets spéciaux et artifices",
+  "Barnums": "Mobilier, réception et barnums"
+ },
+ "LIB_CAT": {
+  "Décoration": "Panneau de bienvenue et décoration"
+ }
+}

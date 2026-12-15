@@ -1,0 +1,85 @@
+VESPRA EVENT PHOTOBOOTH — INSTALLATION SUR UN MINI-PC (Windows 10/11)
+=====================================================================
+
+À faire une seule fois par photobooth (environ 20 minutes).
+
+1. L'APPLI
+   - Décompressez « Vespra-Event-Photobooth-Windows-1.3.0.zip » dans C:\VespraEvent\App
+     (clic droit > Extraire tout).
+   - Double-cliquez sur « Vespra Event Photobooth.exe ».
+     Windows peut afficher « Windows a protégé votre ordinateur » (l'appli n'est pas
+     signée) : cliquez sur « Informations complémentaires » puis « Exécuter quand même ».
+   - Au premier lancement : mot de passe d'accès des bornes (le même que le vidéobooth).
+   - Démarrage automatique : l'appli s'inscrit toute seule au démarrage de Windows
+     (réglable dans le menu > Général). Au rallumage du PC, elle rouvre le dernier
+     événement lancé, en plein écran.
+   - Conseillé : ouverture de session Windows automatique (sans mot de passe) et
+     mises à jour Windows réglées hors des heures d'événement.
+
+2. L'APPAREIL PHOTO CANON EOS 1300D
+   - Sur le Canon : mode M (réglez ouverture, vitesse, ISO une fois pour toutes), mise au
+     point AF, extinction automatique désactivée (menu > Arrêt auto > Désactivé), batterie
+     factice branchée, boîtier allumé, câble USB branché au PC.
+   - Au lancement, l'appli cherche l'appareil toute seule. Son nom (« Canon EOS 1300D »)
+     s'affiche en haut à droite, dans la liste des événements et dans les paramètres d'un
+     événement. Rien à configurer.
+   - UNE SEULE FOIS PAR PC, la 1re fois (1 minute) : si l'appli affiche
+     « Canon détecté : activation USB requise », Windows garde l'appareil pour son propre
+     pilote. Il faut lui donner le pilote USB libre « WinUSB » avec l'outil libre Zadig :
+       a) Menu > Paramètres de l'appareil photo > « Activer l'accès USB » (ouvre la page
+          de Zadig). Téléchargez et lancez Zadig.
+       b) Zadig : menu Options > « List All Devices ». Choisissez « Canon Digital Camera »
+          (ou « EOS 1300D »). Choisissez « WinUSB ». Cliquez « Replace Driver », attendez.
+       c) Éteignez puis rallumez le boîtier : le nom apparaît.
+     Ensuite plus jamais, même après redémarrage. Les logiciels Canon (EOS Utility) ne voient
+     plus l'appareil sur ce PC, ce qui ne gêne pas le photobooth.
+   - Repli : digiCamControl (webserver activé, port 5513), utilisé automatiquement si le
+     pilote intégré n'a pas pu se connecter.
+
+3. L'IMPRIMANTE (DNP DS620, RX1HS ou autre)
+   - Installez le pilote de l'imprimante comme d'habitude (une seule imprimante par modèle).
+   - Dans l'appli : menu de l'événement > Paramètres d'impression > choisissez l'imprimante
+     de ce PC dans la liste. Elle est mémorisée.
+   - Découpe : un événement est soit en 10×15, soit en bandelettes 5×15 (choix du client
+     avant l'événement). Pour une soirée en bandelettes :
+       a) Activez la découpe dans les paramètres de l'imprimante Windows
+          (Panneau de configuration > Imprimantes > Options d'impression de la DNP :
+          option « 2 inch cut » / coupe 2 pouces).
+       b) Dans l'appli, Paramètres d'impression : interrupteur « Découpe en deux » activé
+          (il l'est d'office pour un événement en bandelettes). L'appli envoie alors deux
+          bandelettes par feuille 10×15 et l'imprimante coupe en deux.
+     Pour une soirée en 10×15 : découpe désactivée à la fois dans l'imprimante et dans
+     l'appli, la photo sort entière.
+     L'appli ne peut pas changer l'option du pilote Windows elle-même : pensez à la régler
+     avant l'événement.
+
+4. MENU DE LA BORNE
+   - 5 appuis rapides (ou appui long de 3 s) dans le coin en haut à droite de l'écran
+     d'accueil, code 0104.
+   - Clavier (personnel) : Ctrl+Maj+K = quitter/remettre le plein écran,
+     Ctrl+Maj+Q = fermer l'appli.
+
+5. METTRE À JOUR L'APPLI (sans rien désinstaller)
+   - Menu de la borne (code 0104) > Général > « Rechercher une mise à jour » > « Installer et
+     redémarrer ». L'appli redémarre et rouvre le dernier événement.
+   - Vos événements (enregistrés sur le serveur), vos photos (C:\VespraEvent\Photobooth) et vos
+     réglages ne sont pas touchés : rien à désinstaller, rien à réinstaller.
+   - Les écrans (accueil, partage, éditeurs) se mettent à jour tout seuls avec le site ;
+     « Recharger l'écran » force l'actualisation. Le bouton de mise à jour sert quand
+     l'appli Windows elle-même change (appareil photo, impression, démarrage).
+   - Le Windows de l'appli ne se remplace en entier qu'exceptionnellement (nouvelle version d'Electron).
+     Même dans ce cas, décompressez le nouveau dossier par-dessus l'ancien : les données restent.
+
+6. LES PHOTOS
+   - Sur le PC : C:\VespraEvent\Photobooth\<nom de l'événement>\ (modifiable dans Général).
+   - En ligne : back-office > Photobooth > l'événement > Tableau de bord.
+   - Sans internet, la borne continue : les photos partent toutes seules au retour du réseau.
+     (Il faut internet au tout premier lancement d'un événement.)
+
+7. WINDOWS NE DOIT PAS SE METTRE À JOUR EN PLEIN ÉVÉNEMENT
+   - Une seule fois sur le mini-PC : clic droit sur « outils\mises-a-jour-windows.ps1 » > Exécuter avec PowerShell.
+     Windows prévient qu'une mise à jour existe mais ne la télécharge, ne l'installe et ne redémarre plus tout seul.
+     (Pour annuler : lancer le même fichier avec l'option -Annuler.)
+   - Lancez les mises à jour Windows vous-même, de temps en temps, HORS événement : Paramètres > Windows Update > Rechercher.
+   - Aussi : réglez le Wi-Fi en « connexion limitée » (Paramètres > Réseau > Wi-Fi > propriétés) pour retarder les gros téléchargements.
+   - Le logiciel du photobooth, lui, ne se met jamais à jour tout seul : seulement quand vous touchez « Installer et redémarrer ».
